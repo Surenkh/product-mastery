@@ -1,0 +1,32 @@
+# Local extracted book text, source books & reference media (do not commit large/copyrighted files)
+.book-cache/
+Books/
+AI Knowledge Hub/
+tsconfig.tsbuildinfo
+GEMINI.md.txt
+
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Impeccable local/runtime scratch (keep PRODUCT.md, DESIGN.md, .impeccable/config.json, surfaces, design.json tracked)
+.impeccable/config.local.json
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/build/
+.impeccable/reference/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

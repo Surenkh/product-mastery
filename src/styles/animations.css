@@ -1,0 +1,1015 @@
+/*
+ * Big Fat Product Notebook — Tactile Pencil, Highlighter, Paper-Flip, Modal Peel,
+ * Rubber Stamp & Graphic Keyframe Animations (GPU-composited + prefers-reduced-motion safe)
+ */
+
+/* 1. Gentle Notebook Reveal */
+@keyframes gentleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Uxcel Quiz Card Paper Slip-In */
+@keyframes pageSlipIn {
+  from {
+    opacity: 0;
+    transform: translateX(12px) rotate(0.4deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+/* 3. Highlighter Marker Left-to-Right Paint Swipe */
+@keyframes markerSwipeReveal {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+.marker-highlight {
+  background-image: linear-gradient(
+    104deg,
+    transparent 0.8%,
+    var(--note-yellow) 2.4%,
+    var(--note-yellow) 97.4%,
+    transparent 99%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--color-ink-on-sticker);
+  padding: 0 7px;
+  border-radius: 5px;
+  animation: markerSwipeReveal 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll-triggered subtle underline marker sweep on chapter titles */
+@keyframes underlineSweep {
+  from {
+    background-size: 0% 34%;
+  }
+  to {
+    background-size: 100% 34%;
+  }
+}
+
+.chapter-underline-marker {
+  display: inline;
+  background-image: linear-gradient(
+    to right,
+    var(--pillar-tint),
+    var(--pillar-tint)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 34%;
+  animation: underlineSweep 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 4. Taped Field-Card Modal Peel-In (Practical Example Dialog) */
+@keyframes modalCardPeel {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96) rotate(-0.8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes modalTapeDrop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px) rotate(-2.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) rotate(-1deg);
+  }
+}
+
+/* 5. Quiz Pip Rubber Pop */
+@keyframes pipRubberPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.24); }
+  100% { transform: scale(1); }
+}
+
+.uxcel-pip-btn[data-state='correct'] {
+  animation: pipRubberPop 240ms var(--ease-stamp);
+}
+
+/* 6. Hand-Drawn SVG Pencil Strike-Through (Playbook / Margin Checklist) */
+.pencil-strike-wrap {
+  position: relative;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.pencil-strike-block {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.pencil-strike-svg {
+  position: absolute;
+  left: -4px;
+  top: 0;
+  width: calc(100% + 8px);
+  height: 100%;
+  min-height: 24px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.pencil-stroke-main {
+  fill: none;
+  stroke: var(--color-graphite);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  stroke-dasharray: 105;
+  stroke-dashoffset: 105;
+  transition: stroke-dashoffset 170ms ease-in, opacity 120ms ease-out 60ms;
+}
+
+.pencil-stroke-echo {
+  fill: none;
+  stroke: var(--color-graphite);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  stroke-dasharray: 105;
+  stroke-dashoffset: 105;
+  transition: stroke-dashoffset 140ms ease-in, opacity 100ms ease-out 40ms;
+}
+
+.playbook-row[data-checked='true'] .pencil-stroke-main {
+  opacity: 0.92;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 320ms cubic-bezier(0.22, 0.85, 0.36, 1), opacity 30ms linear;
+}
+
+.playbook-row[data-checked='true'] .pencil-stroke-echo {
+  opacity: 0.56;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 200ms cubic-bezier(0.22, 0.85, 0.36, 1) 125ms, opacity 30ms linear 120ms;
+}
+
+/* Custom Hand-Drawn Ink Checkbox */
+.pencil-checkbox-box {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  border-radius: 6px;
+  border: 2px solid var(--color-ink-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.playbook-row[data-checked='true'] .pencil-checkbox-box {
+  background: var(--note-lime);
+}
+
+.pencil-checkbox-box:active {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.pencil-checkbox-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.pencil-checkbox-box:has(.pencil-checkbox-input:focus-visible) {
+  outline: 2px solid var(--color-ink-border);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--note-yellow);
+}
+
+.pencil-check-path {
+  fill: none;
+  stroke: var(--color-ink-on-sticker);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  stroke-dasharray: 105;
+  stroke-dashoffset: 105;
+  transition: stroke-dashoffset 200ms cubic-bezier(0.2, 0.9, 0.3, 1), opacity 80ms ease-out;
+}
+
+.playbook-row[data-checked='true'] .pencil-check-path {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+
+/* 7. Animated SVG Checkmark & Red-Pencil X for Quiz Badges */
+@keyframes inkStrokeDraw {
+  from {
+    stroke-dashoffset: 105;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ink-draw-check {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 105;
+  stroke-dashoffset: 105;
+  animation: inkStrokeDraw 230ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+.ink-draw-x1 {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 105;
+  stroke-dashoffset: 105;
+  animation: inkStrokeDraw 120ms ease-out forwards;
+}
+
+.ink-draw-x2 {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 105;
+  stroke-dashoffset: 105;
+  animation: inkStrokeDraw 120ms ease-out 105ms forwards;
+}
+
+/* 8. Gentle Wrong-Answer Nudge */
+@keyframes wrongNudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  65% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-wrong-nudge {
+  animation: wrongNudge 220ms ease-in-out;
+}
+
+/* 9. Celebratory "MASTERED!" Rubber Ink Stamp Slam */
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(2.35) rotate(-18deg);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-5.5deg);
+  }
+  82% {
+    transform: scale(1.04) rotate(-7.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6.5deg);
+  }
+}
+
+.mastered-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border: 3px double var(--color-success);
+  border-radius: 10px;
+  color: var(--color-success);
+  background: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  animation: stampSlam 420ms var(--ease-stamp) both;
+}
+
+:root[data-theme='dark'] .mastered-stamp {
+  background: var(--color-surface-sunk);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   10. Senior Graphic Designer SVG Keyframes
+   Covers: LandingHeroNotebookSvg (bfn-hero-*),
+           LandingAnimatedShowcaseSvg (bfn-sc-*),
+           QuizArenaDoodle & ArtifactCornerDoodle (bfn-qd-*)
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes bfnHeroFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.6px); }
+}
+
+@keyframes bfnHeroPenFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes bfnHeroSparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.92; }
+  50% { transform: scale(1.12) rotate(8deg); opacity: 1; }
+}
+
+@keyframes bfnHeroHighlightSwipe {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes bfnHeroFlow {
+  from { stroke-dashoffset: 14; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes bfnHeroStrokeDraw {
+  from { stroke-dashoffset: 102; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes bfnHeroStampSettle {
+  0% { opacity: 0; transform: scale(1.42) rotate(-8deg); }
+  65% { opacity: 1; transform: scale(0.95) rotate(1.5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.bfn-hero-highlight {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: bfnHeroHighlightSwipe 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.bfn-hero-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bfnHeroFloat 4.6s ease-in-out infinite;
+}
+
+.bfn-hero-pen-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bfnHeroPenFloat 5.2s ease-in-out 0.6s infinite;
+}
+
+.bfn-hero-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bfnHeroSparkle 3.8s ease-in-out infinite;
+}
+
+.bfn-hero-sparkle-delay {
+  animation-delay: 1.4s;
+}
+
+.bfn-hero-flow {
+  animation: bfnHeroFlow 1.4s linear infinite;
+}
+
+.bfn-hero-draw-1 {
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+  animation: bfnHeroStrokeDraw 320ms cubic-bezier(0.2, 0.9, 0.3, 1) 180ms forwards;
+}
+
+.bfn-hero-strike-1 {
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+  animation: bfnHeroStrokeDraw 360ms cubic-bezier(0.22, 0.85, 0.36, 1) 420ms forwards;
+}
+
+.bfn-hero-draw-2 {
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+  animation: bfnHeroStrokeDraw 320ms cubic-bezier(0.2, 0.9, 0.3, 1) 660ms forwards;
+}
+
+.bfn-hero-strike-2 {
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+  animation: bfnHeroStrokeDraw 360ms cubic-bezier(0.22, 0.85, 0.36, 1) 900ms forwards;
+}
+
+.bfn-hero-stamp {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bfnHeroStampSettle 460ms cubic-bezier(0.22, 1.35, 0.36, 1) 980ms both;
+}
+
+/* 6-Second Animated Learning Loop Showcase (`bfn-sc-*`) */
+@keyframes bfnScProgress {
+  0% { transform: scaleX(0); opacity: 0.92; }
+  94% { transform: scaleX(1); opacity: 0.92; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes bfnScStep1 {
+  0%, 36% { opacity: 1; }
+  40%, 96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes bfnScStep1Idle {
+  0%, 36% { opacity: 0; }
+  40%, 96% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes bfnScStep2 {
+  0%, 35% { opacity: 0; }
+  39%, 65% { opacity: 1; }
+  69%, 100% { opacity: 0; }
+}
+
+@keyframes bfnScStep2Idle {
+  0%, 35% { opacity: 1; }
+  39%, 65% { opacity: 0; }
+  69%, 100% { opacity: 1; }
+}
+
+@keyframes bfnScStep3 {
+  0%, 64% { opacity: 0; }
+  68%, 93% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes bfnScStep3Idle {
+  0%, 64% { opacity: 1; }
+  68%, 93% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+
+@keyframes bfnScCursor {
+  0% { opacity: 0; transform: translate(294px, 290px) scale(1); }
+  6% { opacity: 1; transform: translate(294px, 290px) scale(1); }
+  20% { opacity: 1; transform: translate(216px, 223px) scale(1); }
+  23.5% { opacity: 1; transform: translate(216px, 224px) scale(0.84); }
+  27% { opacity: 1; transform: translate(216px, 223px) scale(1); }
+  38% { opacity: 0.9; transform: translate(268px, 248px) scale(1); }
+  45%, 100% { opacity: 0; transform: translate(294px, 272px) scale(1); }
+}
+
+@keyframes bfnScRipple {
+  0%, 22% { opacity: 0; transform: scale(0.35); }
+  24% { opacity: 0.85; transform: scale(0.55); }
+  33%, 100% { opacity: 0; transform: scale(1.65); }
+}
+
+@keyframes bfnScOpt2Hover {
+  0%, 14% { opacity: 0; }
+  19%, 24% { opacity: 1; }
+  26%, 100% { opacity: 0; }
+}
+
+@keyframes bfnScOpt2Lime {
+  0%, 23% { opacity: 0; }
+  26%, 93% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes bfnScOpt2TextIdle {
+  0%, 23% { opacity: 1; }
+  26%, 93% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+
+@keyframes bfnScOpt2Badge {
+  0%, 24% { opacity: 0; transform: scale(0.55); }
+  28% { opacity: 1; transform: scale(1.1); }
+  31%, 93% { opacity: 1; transform: scale(1); }
+  98%, 100% { opacity: 0; transform: scale(0.8); }
+}
+
+@keyframes bfnScOpt2Check {
+  0%, 26% { stroke-dashoffset: 102; }
+  33%, 93% { stroke-dashoffset: 0; }
+  98%, 100% { stroke-dashoffset: 102; }
+}
+
+@keyframes bfnScArrow1 {
+  0%, 31% { stroke-dashoffset: 102; opacity: 0; }
+  32% { opacity: 1; }
+  40%, 93% { stroke-dashoffset: 0; opacity: 1; }
+  98%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes bfnScArrow1Head {
+  0%, 37% { opacity: 0; }
+  40%, 93% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes bfnScSticky {
+  0%, 37% { opacity: 0; transform: translateY(8px) scale(0.84) rotate(-4deg); }
+  44% { opacity: 1; transform: translateY(-2px) scale(1.03) rotate(1.2deg); }
+  48%, 93% { opacity: 1; transform: translateY(0) scale(1) rotate(-1deg); }
+  98%, 100% { opacity: 0; transform: translateY(4px) scale(0.95) rotate(-1deg); }
+}
+
+@keyframes bfnScArrow2 {
+  0%, 59% { stroke-dashoffset: 102; opacity: 0; }
+  60% { opacity: 1; }
+  66%, 93% { stroke-dashoffset: 0; opacity: 1; }
+  98%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes bfnScArrow2Head {
+  0%, 64% { opacity: 0; }
+  67%, 93% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes bfnScCheckBg {
+  0%, 66% { opacity: 0; }
+  70%, 93% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes bfnScCheckIdle {
+  0%, 66% { opacity: 1; }
+  70%, 93% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+
+@keyframes bfnScCheckMark {
+  0%, 68% { stroke-dashoffset: 102; opacity: 0; }
+  69% { opacity: 1; }
+  75%, 93% { stroke-dashoffset: 0; opacity: 1; }
+  98%, 100% { stroke-dashoffset: 102; opacity: 0; }
+}
+
+@keyframes bfnScStrikeMain {
+  0%, 73% { stroke-dashoffset: 102; opacity: 0; }
+  74% { opacity: 0.92; }
+  81%, 93% { stroke-dashoffset: 0; opacity: 0.92; }
+  98%, 100% { stroke-dashoffset: 102; opacity: 0; }
+}
+
+@keyframes bfnScStrikeEcho {
+  0%, 77% { stroke-dashoffset: 102; opacity: 0; }
+  78% { opacity: 0.56; }
+  84%, 93% { stroke-dashoffset: 0; opacity: 0.56; }
+  98%, 100% { stroke-dashoffset: 102; opacity: 0; }
+}
+
+@keyframes bfnScHabitTag {
+  0%, 80% { opacity: 0; transform: translateY(3px); }
+  84%, 93% { opacity: 1; transform: translateY(0); }
+  98%, 100% { opacity: 0; transform: translateY(0); }
+}
+
+.bfn-sc-progress { transform-box: fill-box; transform-origin: left center; animation: bfnScProgress 6s linear infinite; }
+.bfn-sc-step1 { animation: bfnScStep1 6s ease-in-out infinite; }
+.bfn-sc-step1-idle { animation: bfnScStep1Idle 6s ease-in-out infinite; }
+.bfn-sc-step2 { animation: bfnScStep2 6s ease-in-out infinite; }
+.bfn-sc-step2-idle { animation: bfnScStep2Idle 6s ease-in-out infinite; }
+.bfn-sc-step3 { animation: bfnScStep3 6s ease-in-out infinite; }
+.bfn-sc-step3-idle { animation: bfnScStep3Idle 6s ease-in-out infinite; }
+.bfn-sc-cursor { animation: bfnScCursor 6s cubic-bezier(0.25, 0.8, 0.25, 1) infinite; }
+.bfn-sc-ripple { transform-box: fill-box; transform-origin: center; animation: bfnScRipple 6s ease-out infinite; }
+.bfn-sc-opt2-hover { animation: bfnScOpt2Hover 6s ease-in-out infinite; }
+.bfn-sc-opt2-lime { animation: bfnScOpt2Lime 6s ease-in-out infinite; }
+.bfn-sc-opt2-text-idle { animation: bfnScOpt2TextIdle 6s ease-in-out infinite; }
+.bfn-sc-opt2-badge { transform-box: fill-box; transform-origin: center; animation: bfnScOpt2Badge 6s cubic-bezier(0.22, 1.35, 0.36, 1) infinite; }
+.bfn-sc-opt2-check { stroke-dasharray: 102; stroke-dashoffset: 102; animation: bfnScOpt2Check 6s ease-out infinite; }
+.bfn-sc-arrow-1 { stroke-dasharray: 102; stroke-dashoffset: 102; animation: bfnScArrow1 6s ease-out infinite; }
+.bfn-sc-arrow-1-head { animation: bfnScArrow1Head 6s ease-out infinite; }
+.bfn-sc-sticky { transform-box: fill-box; transform-origin: center; animation: bfnScSticky 6s cubic-bezier(0.22, 1.3, 0.36, 1) infinite; }
+.bfn-sc-arrow-2 { stroke-dasharray: 102; stroke-dashoffset: 102; animation: bfnScArrow2 6s ease-out infinite; }
+.bfn-sc-arrow-2-head { animation: bfnScArrow2Head 6s ease-out infinite; }
+.bfn-sc-check-bg { animation: bfnScCheckBg 6s ease-out infinite; }
+.bfn-sc-check-idle { animation: bfnScCheckIdle 6s ease-out infinite; }
+.bfn-sc-check-mark { stroke-dasharray: 102; stroke-dashoffset: 102; animation: bfnScCheckMark 6s ease-out infinite; }
+.bfn-sc-strike-main { stroke-dasharray: 102; stroke-dashoffset: 102; animation: bfnScStrikeMain 6s ease-out infinite; }
+.bfn-sc-strike-echo { stroke-dasharray: 102; stroke-dashoffset: 102; animation: bfnScStrikeEcho 6s ease-out infinite; }
+.bfn-sc-habit-tag { animation: bfnScHabitTag 6s ease-out infinite; }
+
+/* Quiz Arena & Artifact Corner Doodle Micro-Motion (`bfn-qd-*`) */
+@keyframes bfnQdGearCw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bfnQdGearCcw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes bfnQdNeedleSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@keyframes bfnQdPulse {
+  0%, 100% { transform: scale(0.96); opacity: 0.28; }
+  50% { transform: scale(1.06); opacity: 0.44; }
+}
+
+@keyframes bfnQdTwinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.08) rotate(6deg); }
+}
+
+@keyframes bfnQdFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes bfnQdRecBlink {
+  0%, 46%, 100% { opacity: 1; }
+  54%, 88% { opacity: 0.32; }
+}
+
+.bfn-qd-gear-cw { transform-box: fill-box; transform-origin: center; animation: bfnQdGearCw 18s linear infinite; }
+.bfn-qd-gear-ccw { transform-box: fill-box; transform-origin: center; animation: bfnQdGearCcw 12s linear infinite; }
+.bfn-qd-needle { transform-box: fill-box; transform-origin: center; animation: bfnQdNeedleSway 4.2s ease-in-out infinite; }
+.bfn-qd-pulse { transform-box: fill-box; transform-origin: center; animation: bfnQdPulse 3.6s ease-in-out infinite; }
+.bfn-qd-twinkle { transform-box: fill-box; transform-origin: center; animation: bfnQdTwinkle 3.4s ease-in-out infinite; }
+.bfn-qd-float { transform-box: fill-box; transform-origin: center; animation: bfnQdFloat 4s ease-in-out infinite; }
+.bfn-qd-rec { animation: bfnQdRecBlink 2.2s ease-in-out infinite; }
+
+/* Track A2 Dynamic Quiz Arena Doodle Keyframes (`bfn-qd-*`) */
+@keyframes bfnQdDashFlow {
+  from { stroke-dashoffset: 14; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes bfnQdStepLift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.2px); }
+}
+
+@keyframes bfnQdBeaconRing {
+  0% { transform: scale(0.84); opacity: 0.9; }
+  70% { transform: scale(1.26); opacity: 0; }
+  100% { transform: scale(1.26); opacity: 0; }
+}
+
+@keyframes bfnQdGaugeSwing {
+  0%, 12% { transform: rotate(-60deg); }
+  48% { transform: rotate(68deg); }
+  56% { transform: rotate(62deg); }
+  78% { transform: rotate(66deg); }
+  94%, 100% { transform: rotate(-60deg); }
+}
+
+@keyframes bfnQdGateGlow {
+  0%, 38% { transform: scale(1); opacity: 0.78; }
+  48%, 78% { transform: scale(1.28); opacity: 1; }
+  92%, 100% { transform: scale(1); opacity: 0.78; }
+}
+
+@keyframes bfnQdDateStamp {
+  0%, 42% { transform: scale(0.94); opacity: 0.62; }
+  50% { transform: scale(1.07); opacity: 1; }
+  56%, 80% { transform: scale(1); opacity: 1; }
+  94%, 100% { transform: scale(0.94); opacity: 0.62; }
+}
+
+@keyframes bfnQdOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bfnQdStairBreath {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2.5px); }
+}
+
+@keyframes bfnQdShieldPulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.34; }
+  50% { transform: scale(1.09); opacity: 0.62; }
+}
+
+@keyframes bfnQdClockTick {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bfnQdKanoDrift {
+  0%, 12% { transform: translate(0px, 0px) scale(1.08) rotate(0deg); opacity: 1; }
+  46% { transform: translate(31px, 10px) scale(0.96) rotate(14deg); opacity: 1; }
+  76%, 88% { transform: translate(56px, 31px) scale(0.82) rotate(28deg); opacity: 0.92; }
+  96% { transform: translate(56px, 31px) scale(0.75) rotate(28deg); opacity: 0; }
+  100% { transform: translate(0px, 0px) scale(1.08) rotate(0deg); opacity: 0; }
+}
+
+@keyframes bfnQdSonarSweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bfnQdSparkPing {
+  0%, 10% { transform: scale(0.45); opacity: 0; }
+  18% { transform: scale(0.7); opacity: 0.95; }
+  44%, 100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes bfnQdSparkGlow {
+  0%, 8%, 52%, 100% { transform: scale(0.92); opacity: 0.78; }
+  18%, 34% { transform: scale(1.16); opacity: 1; }
+}
+
+@keyframes bfnQdMatchPop {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  40% { transform: scale(1.18); opacity: 1; }
+}
+
+@keyframes bfnQdScaleTilt {
+  0%, 100% { transform: rotate(-5.5deg); }
+  50% { transform: rotate(4.5deg); }
+}
+
+@keyframes bfnQdLensSweep {
+  0%, 100% { transform: translate(-8px, -3px); }
+  50% { transform: translate(4px, 4px); }
+}
+
+.bfn-qd-dash-flow { animation: bfnQdDashFlow 1.5s linear infinite; }
+.bfn-qd-step-1 { transform-box: fill-box; transform-origin: center; animation: bfnQdStepLift 3.6s ease-in-out 0s infinite; }
+.bfn-qd-step-2 { transform-box: fill-box; transform-origin: center; animation: bfnQdStepLift 3.6s ease-in-out 0.35s infinite; }
+.bfn-qd-step-3 { transform-box: fill-box; transform-origin: center; animation: bfnQdStepLift 3.6s ease-in-out 0.7s infinite; }
+.bfn-qd-beacon-ring { transform-box: fill-box; transform-origin: center; animation: bfnQdBeaconRing 2.6s ease-out infinite; }
+.bfn-qd-gauge-needle { transform-box: fill-box; transform-origin: center; animation: bfnQdGaugeSwing 4.6s cubic-bezier(0.25, 0.9, 0.3, 1) infinite; }
+.bfn-qd-gate-glow { transform-box: fill-box; transform-origin: center; animation: bfnQdGateGlow 4.6s ease-in-out infinite; }
+.bfn-qd-date-stamp { transform-box: fill-box; transform-origin: center; animation: bfnQdDateStamp 4.6s cubic-bezier(0.22, 1.35, 0.36, 1) infinite; }
+.bfn-qd-orbit { transform-box: fill-box; transform-origin: center; animation: bfnQdOrbit 4.2s linear infinite; }
+.bfn-qd-stair-1 { transform-box: fill-box; transform-origin: left center; animation: bfnQdStairBreath 4s ease-in-out 0s infinite; }
+.bfn-qd-stair-2 { transform-box: fill-box; transform-origin: left center; animation: bfnQdStairBreath 4s ease-in-out 0.18s infinite; }
+.bfn-qd-stair-3 { transform-box: fill-box; transform-origin: left center; animation: bfnQdStairBreath 4s ease-in-out 0.36s infinite; }
+.bfn-qd-stair-4 { transform-box: fill-box; transform-origin: left center; animation: bfnQdStairBreath 4s ease-in-out 0.54s infinite; }
+.bfn-qd-stair-5 { transform-box: fill-box; transform-origin: left center; animation: bfnQdStairBreath 4s ease-in-out 0.72s infinite; }
+.bfn-qd-shield-pulse { transform-box: fill-box; transform-origin: center; animation: bfnQdShieldPulse 3.2s ease-in-out infinite; }
+.bfn-qd-clock-hand { transform-box: fill-box; transform-origin: center; animation: bfnQdClockTick 4.8s steps(12, end) infinite; }
+.bfn-qd-kano-drift { transform-box: fill-box; transform-origin: center; animation: bfnQdKanoDrift 4.8s ease-in-out infinite; }
+.bfn-qd-sonar { transform-box: fill-box; transform-origin: center; animation: bfnQdSonarSweep 3.6s linear infinite; }
+.bfn-qd-spark-ping { transform-box: fill-box; transform-origin: center; animation: bfnQdSparkPing 3.6s ease-out infinite; }
+.bfn-qd-spark-glow { transform-box: fill-box; transform-origin: center; animation: bfnQdSparkGlow 3.6s ease-in-out infinite; }
+.bfn-qd-match-1 { transform-box: fill-box; transform-origin: center; animation: bfnQdMatchPop 3.6s ease-in-out 0.2s infinite; }
+.bfn-qd-match-2 { transform-box: fill-box; transform-origin: center; animation: bfnQdMatchPop 3.6s ease-in-out 0.5s infinite; }
+.bfn-qd-match-3 { transform-box: fill-box; transform-origin: center; animation: bfnQdMatchPop 3.6s ease-in-out 0.8s infinite; }
+.bfn-qd-scale-beam { transform-box: fill-box; transform-origin: center; animation: bfnQdScaleTilt 4.2s ease-in-out infinite; }
+.bfn-qd-lens-sweep { transform-box: fill-box; transform-origin: center; animation: bfnQdLensSweep 3.8s ease-in-out infinite; }
+
+/* 11. Gamification XP Spark, Streak Flame, Auto-Shield & Collector Toast Motion */
+@keyframes bfnXpFloatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.84);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 10px) scale(1.06);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(-50%, 18px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 24px) scale(0.95);
+  }
+}
+
+@keyframes bfnFlameFlicker {
+  0%, 100% { transform: scale(1) rotate(-1.5deg); }
+  50% { transform: scale(1.07) rotate(2deg); }
+}
+
+@keyframes bfnShieldShimmer {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes bfnBadgeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.4px); }
+}
+
+@keyframes bfnBadgeSpark {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(6deg); }
+}
+
+@keyframes bfnToastSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95) rotate(-1deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.01) rotate(0.3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.hud-xp-float {
+  animation: bfnXpFloatUp 1650ms var(--ease-out) both;
+}
+
+.bfn-flame-flicker {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: bfnFlameFlicker 2.8s ease-in-out infinite;
+}
+
+.bfn-shield-shimmer {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bfnShieldShimmer 3.2s ease-in-out infinite;
+}
+
+.bfn-badge-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bfnBadgeFloat 3.6s ease-in-out infinite;
+}
+
+.bfn-badge-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bfnBadgeSpark 3.4s ease-in-out infinite;
+}
+
+.gamification-toast {
+  animation: bfnToastSlideIn 320ms var(--ease-stamp) both;
+}
+
+/* Respect reduced motion immediately without losing final readable states */
+@media (prefers-reduced-motion: reduce) {
+  .playbook-row[data-checked='true'] .pencil-stroke-main,
+  .playbook-row[data-checked='true'] .pencil-stroke-echo,
+  .playbook-row[data-checked='true'] .pencil-check-path,
+  .ink-draw-check,
+  .ink-draw-x1,
+  .ink-draw-x2 {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .mastered-stamp {
+    opacity: 1 !important;
+    transform: rotate(-6.5deg) !important;
+    animation: none !important;
+  }
+
+  .animate-wrong-nudge,
+  .marker-highlight,
+  .chapter-underline-marker,
+  .bfn-hero-highlight,
+  .bfn-hero-float,
+  .bfn-hero-pen-float,
+  .bfn-hero-sparkle,
+  .bfn-hero-flow,
+  .bfn-hero-stamp,
+  .bfn-sc-progress,
+  .bfn-sc-step1,
+  .bfn-sc-step1-idle,
+  .bfn-sc-step2,
+  .bfn-sc-step2-idle,
+  .bfn-sc-step3,
+  .bfn-sc-step3-idle,
+  .bfn-sc-cursor,
+  .bfn-sc-ripple,
+  .bfn-sc-opt2-hover,
+  .bfn-sc-opt2-lime,
+  .bfn-sc-opt2-text-idle,
+  .bfn-sc-opt2-badge,
+  .bfn-sc-arrow-1-head,
+  .bfn-sc-sticky,
+  .bfn-sc-arrow-2-head,
+  .bfn-sc-check-bg,
+  .bfn-sc-check-idle,
+  .bfn-sc-habit-tag,
+  .bfn-qd-gear-cw,
+  .bfn-qd-gear-ccw,
+  .bfn-qd-needle,
+  .bfn-qd-pulse,
+  .bfn-qd-twinkle,
+  .bfn-qd-float,
+  .bfn-qd-rec,
+  .bfn-qd-dash-flow,
+  .bfn-qd-step-1,
+  .bfn-qd-step-2,
+  .bfn-qd-step-3,
+  .bfn-qd-beacon-ring,
+  .bfn-qd-gauge-needle,
+  .bfn-qd-gate-glow,
+  .bfn-qd-date-stamp,
+  .bfn-qd-orbit,
+  .bfn-qd-stair-1,
+  .bfn-qd-stair-2,
+  .bfn-qd-stair-3,
+  .bfn-qd-stair-4,
+  .bfn-qd-stair-5,
+  .bfn-qd-shield-pulse,
+  .bfn-qd-clock-hand,
+  .bfn-qd-kano-drift,
+  .bfn-qd-sonar,
+  .bfn-qd-spark-ping,
+  .bfn-qd-spark-glow,
+  .bfn-qd-match-1,
+  .bfn-qd-match-2,
+  .bfn-qd-match-3,
+  .bfn-qd-scale-beam,
+  .bfn-qd-lens-sweep,
+  .hud-xp-float,
+  .bfn-flame-flicker,
+  .bfn-shield-shimmer,
+  .bfn-badge-float,
+  .bfn-badge-spark,
+  .gamification-toast {
+    animation: none !important;
+  }
+
+  .bfn-qd-gauge-needle { transform: rotate(66deg) !important; }
+  .bfn-qd-kano-drift { transform: translate(31px, 10px) scale(0.96) !important; opacity: 1 !important; }
+  .bfn-qd-date-stamp,
+  .bfn-qd-gate-glow,
+  .bfn-qd-spark-glow,
+  .bfn-qd-match-1,
+  .bfn-qd-match-2,
+  .bfn-qd-match-3 { opacity: 1 !important; transform: none !important; }
+  .bfn-qd-beacon-ring,
+  .bfn-qd-spark-ping { opacity: 0.4 !important; transform: none !important; }
+
+  .bfn-hero-highlight { transform: scaleX(1) !important; }
+  .bfn-hero-draw-1,
+  .bfn-hero-strike-1,
+  .bfn-hero-draw-2,
+  .bfn-hero-strike-2,
+  .bfn-sc-opt2-check,
+  .bfn-sc-arrow-1,
+  .bfn-sc-arrow-2,
+  .bfn-sc-check-mark,
+  .bfn-sc-strike-main,
+  .bfn-sc-strike-echo {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+  .bfn-sc-strike-echo { opacity: 0.56 !important; }
+  .bfn-sc-cursor,
+  .bfn-sc-ripple,
+  .bfn-sc-opt2-hover,
+  .bfn-sc-opt2-text-idle,
+  .bfn-sc-check-idle,
+  .bfn-sc-step1,
+  .bfn-sc-step2,
+  .bfn-sc-step3-idle { opacity: 0 !important; }
+  .bfn-sc-opt2-lime,
+  .bfn-sc-opt2-badge,
+  .bfn-sc-arrow-1-head,
+  .bfn-sc-sticky,
+  .bfn-sc-arrow-2-head,
+  .bfn-sc-check-bg,
+  .bfn-sc-habit-tag,
+  .bfn-sc-step1-idle,
+  .bfn-sc-step2-idle,
+  .bfn-sc-step3,
+  .bfn-qd-rec { opacity: 1 !important; transform: none !important; }
+  .bfn-sc-sticky { transform: rotate(-1deg) !important; }
+}

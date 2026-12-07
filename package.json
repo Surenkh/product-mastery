@@ -1,0 +1,39 @@
+{
+  "name": "product-mastery",
+  "description": "Interactive 3-path learning platform for Product Management, Applied AI Systems (30 visual courses), and 5-minute Product Quiz Arena drills.",
+  "private": true,
+  "version": "1.0.0",
+  "homepage": "https://surenkh.github.io/product-mastery/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Surenkh/product-mastery.git"
+  },
+  "keywords": [
+    "product-management",
+    "ai-learning",
+    "react",
+    "typescript",
+    "vite",
+    "edtech",
+    "interactive-course"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

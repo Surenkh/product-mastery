@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "name": "Product Mastery Course",
+  "description": "Luminous Field Atlas — Vivid interactive PM publication in Read + Operate mode with a 7-pillar semantic color architecture and light/dark themes.",
+  "colors": {
+    "canvas-alabaster": "#f8f7f4",
+    "rail-linen": "#f2f1ec",
+    "surface-white": "#ffffff",
+    "surface-sunk": "#efede7",
+    "border-subtle": "#e4e2da",
+    "border-strong": "#cfcdc3",
+    "ink-obsidian": "#16161a",
+    "ink-slate": "#3e404c",
+    "ink-muted": "#646776",
+    "pillar-1-indigo": "#4338ca",
+    "pillar-1-tint": "#eef2ff",
+    "pillar-2-emerald": "#059669",
+    "pillar-2-tint": "#ecfdf5",
+    "pillar-3-coral": "#e11d48",
+    "pillar-3-tint": "#fff1f2",
+    "pillar-4-amber": "#d97706",
+    "pillar-4-tint": "#fffbeb",
+    "pillar-5-violet": "#7c3aed",
+    "pillar-5-tint": "#f5f3ff",
+    "pillar-6-teal": "#0d9488",
+    "pillar-6-tint": "#f0fdfa",
+    "pillar-7-sky": "#0284c7",
+    "pillar-7-tint": "#f0f9ff",
+    "semantic-success": "#059669",
+    "semantic-success-tint": "#ecfdf5",
+    "semantic-error": "#e11d48",
+    "semantic-error-tint": "#fff1f2",
+    "dark-canvas": "#0f1117",
+    "dark-rail": "#12151e",
+    "dark-surface": "#171a23",
+    "dark-ink": "#f2f3f7"
+  },
+  "typography": {
+    "display": {
+      "fontFamily": "Plus Jakarta Sans, Segoe UI, system-ui, sans-serif",
+      "fontSize": "2.125rem",
+      "fontWeight": 800,
+      "lineHeight": 1.18,
+      "letterSpacing": "-0.03em"
+    },
+    "headline": {
+      "fontFamily": "Plus Jakarta Sans, Segoe UI, system-ui, sans-serif",
+      "fontSize": "1.375rem",
+      "fontWeight": 700,
+      "lineHeight": 1.28,
+      "letterSpacing": "-0.02em"
+    },
+    "title": {
+      "fontFamily": "Plus Jakarta Sans, Segoe UI, system-ui, sans-serif",
+      "fontSize": "1.0625rem",
+      "fontWeight": 700,
+      "lineHeight": 1.38,
+      "letterSpacing": "-0.01em"
+    },
+    "body": {
+      "fontFamily": "Inter, Segoe UI, system-ui, sans-serif",
+      "fontSize": "1.03125rem",
+      "fontWeight": 400,
+      "lineHeight": 1.75,
+      "letterSpacing": "0em"
+    },
+    "quote": {
+      "fontFamily": "Newsreader, Georgia, serif",
+      "fontSize": "1.125rem",
+      "fontWeight": 400,
+      "lineHeight": 1.65,
+      "letterSpacing": "0em"
+    },
+    "label": {
+      "fontFamily": "Plus Jakarta Sans, Segoe UI, system-ui, sans-serif",
+      "fontSize": "0.8125rem",
+      "fontWeight": 600,
+      "lineHeight": 1.4,
+      "letterSpacing": "0.005em"
+    }
+  },
+  "rounded": {
+    "xs": "6px",
+    "sm": "10px",
+    "md": "14px",
+    "lg": "18px",
+    "pill": "999px"
+  },
+  "spacing": {
+    "space-1": "4px",
+    "space-2": "8px",
+    "space-3": "12px",
+    "space-4": "16px",
+    "space-5": "20px",
+    "space-6": "24px",
+    "space-8": "32px",
+    "space-10": "40px",
+    "space-12": "48px",
+    "space-16": "64px"
+  },
+  "components": {
+    "button-primary": {
+      "backgroundColor": "{colors.pillar-1-indigo}",
+      "textColor": "{colors.surface-white}",
+      "rounded": "{rounded.sm}",
+      "padding": "10px 18px"
+    },
+    "button-secondary": {
+      "backgroundColor": "{colors.surface-white}",
+      "textColor": "{colors.ink-obsidian}",
+      "rounded": "{rounded.sm}",
+      "padding": "9px 15px"
+    },
+    "chapter-hero": {
+      "backgroundColor": "{colors.pillar-1-tint}",
+      "textColor": "{colors.ink-obsidian}",
+      "rounded": "{rounded.lg}",
+      "padding": "28px 32px"
+    },
+    "citation-pill": {
+      "backgroundColor": "{colors.pillar-1-tint}",
+      "textColor": "{colors.pillar-1-indigo}",
+      "rounded": "{rounded.pill}",
+      "padding": "3px 10px"
+    }
+  }
+}

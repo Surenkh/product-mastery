@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Product Mastery — Product Management Course, AI Knowledge Hub, and Product Quiz Arena">
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#dbe5f0" stroke-width="1" />
+    </pattern>
+    <linearGradient id="hubGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="50%" stop-color="#bbf7d0" />
+      <stop offset="100%" stop-color="#ddd6fe" />
+    </linearGradient>
+    <filter id="hardShadow" x="-5%" y="-5%" width="115%" height="125%">
+      <feDropShadow dx="4" dy="4" stdDeviation="0" flood-color="#18181b" flood-opacity="1" />
+    </filter>
+  </defs>
+
+  <!-- Notebook Paper Background -->
+  <rect width="1200" height="320" rx="22" fill="#f8fafc" stroke="#18181b" stroke-width="3" />
+  <rect x="3" y="3" width="1194" height="314" rx="19" fill="url(#grid)" opacity="0.7" />
+  <!-- Pink Notebook Margin Rule -->
+  <line x1="76" y1="4" x2="76" y2="316" stroke="#f472b6" stroke-width="2" opacity="0.65" />
+
+  <!-- Top Pill Badge -->
+  <g transform="translate(104, 34)">
+    <rect x="0" y="0" width="330" height="34" rx="17" fill="url(#hubGrad)" stroke="#18181b" stroke-width="2" filter="url(#hardShadow)" />
+    <text x="165" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#18181b" letter-spacing="0.8">BIG FAT PRODUCT NOTES · v1.0.0</text>
+  </g>
+
+  <!-- Main Title -->
+  <text x="104" y="132" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="54" font-weight="900" fill="#18181b" letter-spacing="-1.2">Product Mastery</text>
+  <rect x="104" y="144" width="420" height="10" rx="5" fill="#fde047" opacity="0.9" />
+
+  <!-- Subtitle -->
+  <text x="104" y="186" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="500" fill="#334155">
+    3 equal-weight interactive learning paths in one gamified visual notebook:
+  </text>
+
+  <!-- 3 Path Cards -->
+  <g transform="translate(104, 212)">
+    <!-- Path 1 -->
+    <rect x="0" y="0" width="295" height="72" rx="14" fill="#ffffff" stroke="#18181b" stroke-width="2.2" filter="url(#hardShadow)" />
+    <rect x="0" y="0" width="295" height="8" rx="4" fill="#15803d" />
+    <text x="18" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#18181b">Path 1 · Product Course</text>
+    <text x="18" y="56" font-family="ui-monospace, monospace" font-size="12" fill="#475569">7 Pillars · 25 Book-Cited Lessons</text>
+
+    <!-- Path 2 -->
+    <rect x="318" y="0" width="310" height="72" rx="14" fill="#ffffff" stroke="#18181b" stroke-width="2.2" filter="url(#hardShadow)" />
+    <rect x="318" y="0" width="310" height="8" rx="4" fill="#6d28d9" />
+    <text x="336" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#18181b">Path 2 · AI Knowledge Hub</text>
+    <text x="336" y="56" font-family="ui-monospace, monospace" font-size="12" fill="#475569">30 Visual Courses · 150 Gate Qs</text>
+
+    <!-- Path 3 -->
+    <rect x="652" y="0" width="295" height="72" rx="14" fill="#ffffff" stroke="#18181b" stroke-width="2.2" filter="url(#hardShadow)" />
+    <rect x="652" y="0" width="295" height="8" rx="4" fill="#b45309" />
+    <text x="670" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#18181b">Path 3 · Product Quiz Arena</text>
+    <text x="670" y="56" font-family="ui-monospace, monospace" font-size="12" fill="#475569">30 Live 5-Min Decision Drills</text>
+  </g>
+
+  <!-- Right Side Gamification Sticker -->
+  <g transform="translate(888, 36)">
+    <rect x="0" y="0" width="256" height="148" rx="16" fill="#fef9c3" stroke="#18181b" stroke-width="2.2" filter="url(#hardShadow)" />
+    <text x="20" y="32" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#854d0e" letter-spacing="0.6">UNIFIED PROGRESSION</text>
+    <text x="20" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#18181b">XP · Ranks · Streaks</text>
+    <text x="20" y="92" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="#334155">• 2 Monthly Auto-Shields</text>
+    <text x="20" y="114" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="#334155">• 18 Hand-Inked Badges</text>
+    <text x="20" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="#334155">• Light &amp; Night Desk Themes</text>
+  </g>
+</svg>

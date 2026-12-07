@@ -1,0 +1,783 @@
+/*
+ * Big Fat Product Notebook — Index Rail Sidebar, Top Breadcrumb Bar & Mobile Drawer
+ * Zero backdrop-filter / blur; crisp 2px ink borders & tactile offset sticker shadows.
+ */
+
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--color-canvas);
+  transition: grid-template-columns var(--duration-base) var(--ease-out);
+}
+
+.app-shell[data-sidebar-collapsed='true'] {
+  grid-template-columns: 0 minmax(0, 1fr);
+}
+
+/* ─── Left Course Map Notebook Index Rail ─── */
+.sidebar-rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--color-rail);
+  border-right: 2px solid var(--color-ink-border);
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 var(--space-8);
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.app-shell[data-sidebar-collapsed='true'] .sidebar-rail {
+  opacity: 0;
+  pointer-events: none;
+  border-right-width: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-4);
+  border-bottom: 2px solid var(--color-margin-pink);
+  background: var(--color-surface);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: var(--color-ink);
+}
+
+.brand-emblem {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--color-ink-border);
+  background: var(--note-yellow);
+  color: var(--color-ink-on-sticker);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.brand-mark:hover .brand-emblem {
+  transform: translate(-1px, -1px) rotate(-3deg);
+  box-shadow: var(--shadow-sm);
+}
+
+.brand-text-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--p1-main);
+  letter-spacing: 0.015em;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-muted);
+  margin-top: 3px;
+}
+
+/* Sticky-Gold Overall Progress Card (Signature Big Fat Notebook Sticky Note) */
+.sidebar-progress-wrap {
+  padding: var(--space-4);
+}
+
+.sidebar-progress-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--color-ink-border);
+  background: var(--note-gold);
+  color: var(--color-ink-on-sticker);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sidebar-progress-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sidebar-progress-title {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-on-sticker);
+}
+
+.sidebar-progress-pct {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-ink-on-sticker);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-ink-on-sticker);
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  gap: 1px;
+}
+
+.progress-fill-mastered {
+  height: 100%;
+  background: #006633;
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.progress-fill-built {
+  height: 100%;
+  background: #005db7;
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.sidebar-progress-sub {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--color-ink-on-sticker);
+  line-height: 1.25;
+}
+
+.sidebar-arena-wrap {
+  padding: 0 var(--space-4) var(--space-3);
+}
+
+.sidebar-arena-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-ink-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-xs);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  transition: transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.sidebar-arena-btn:hover {
+  transform: translate(-1px, -1px);
+  background: var(--note-yellow);
+  color: var(--color-ink-on-sticker);
+  box-shadow: var(--shadow-sm);
+}
+
+.sidebar-arena-btn[aria-current='page'] {
+  background: var(--note-yellow);
+  color: var(--color-ink-on-sticker);
+  box-shadow: var(--shadow-sm);
+}
+
+.sidebar-arena-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sidebar-arena-badge {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-ink-border);
+  background: var(--note-lime);
+  color: var(--color-ink-on-sticker);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+/* Course Map Index Header */
+.sidebar-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0 var(--space-4) var(--space-2);
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--color-ruled-line);
+}
+
+.sidebar-map-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.overview-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  color: var(--p2-main);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.overview-nav-pill:hover {
+  background: var(--color-surface);
+  border-color: var(--color-ink-border);
+}
+
+.overview-nav-pill[aria-current='page'] {
+  background: var(--note-yellow);
+  color: var(--color-ink-on-sticker);
+  border-color: var(--color-ink-border);
+  box-shadow: var(--shadow-xs);
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 0 var(--space-3) var(--space-8);
+}
+
+/* 7-Pillar Marker Index Groups */
+.pillar-group {
+  padding-top: 4px;
+  margin-bottom: 4px;
+}
+
+.pillar-group + .pillar-group {
+  border-top: 1px dashed var(--color-divider);
+}
+
+.pillar-toggle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 0.4rem 0.55rem;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: 0.015em;
+  color: var(--pillar-main);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.pillar-toggle:hover {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.pillar-title-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pillar-num-pip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--pillar-tint);
+  color: var(--pillar-ink);
+  border: 1.5px solid var(--pillar-border);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.pillar-right-meta {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-ink-muted);
+  flex-shrink: 0;
+}
+
+.topic-branch-list {
+  list-style: none;
+  margin: 4px 0 var(--space-3) 0;
+  padding: 0 0 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.topic-node-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 6px;
+  padding: 0.45rem 0.65rem;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 0.96875rem;
+  line-height: 1.3;
+  color: var(--color-ink);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.topic-node-btn:hover:not([aria-disabled='true']) {
+  background: var(--color-surface);
+  border-color: var(--color-ink-border);
+}
+
+/* Signature Big Fat Notebook Active Lesson Highlighter Pill */
+.topic-node-btn[aria-current='page'] {
+  background: var(--note-yellow);
+  border-color: var(--color-ink-border);
+  color: var(--color-ink-on-sticker);
+  box-shadow: var(--shadow-xs);
+}
+
+.topic-node-btn[aria-disabled='true'] {
+  color: var(--color-ink-muted);
+  opacity: 0.72;
+  cursor: default;
+}
+
+.topic-node-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.topic-node-id {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-node-btn[aria-current='page'] .topic-node-id {
+  color: var(--color-ink-on-sticker);
+}
+
+.topic-status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.topic-status-ready {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-ink-border);
+  background: var(--pillar-main);
+}
+
+.topic-node-btn[aria-current='page'] .topic-status-ready {
+  background: var(--color-ink-on-sticker);
+  border-color: var(--color-ink-on-sticker);
+}
+
+.topic-status-mastered {
+  color: var(--color-success);
+}
+
+.topic-node-btn[aria-current='page'] .topic-status-mastered {
+  color: #004d26;
+}
+
+.topic-status-locked {
+  color: var(--color-ink-muted);
+  opacity: 0.55;
+}
+
+/* ─── Main Workspace Column & Crisp Ink-Bordered Topbar ─── */
+.workspace-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-canvas);
+}
+
+.workspace-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0 var(--space-6);
+  background: var(--color-topbar);
+  border-bottom: 2px solid var(--color-ink-border);
+}
+
+/* Crisp Highlighter Reading-Progress Strip (GPU-Composited ScaleX) */
+.reading-progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 4px;
+  background: var(--pillar-main);
+  transform-origin: left center;
+  transition: transform 90ms linear;
+  pointer-events: none;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Circular Sticker Icon Buttons (Sidebar Toggle, Sound Toggle, Theme Toggle) */
+.icon-action-btn,
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-ink-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-xs);
+  flex-shrink: 0;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.icon-action-btn:hover,
+.theme-toggle-btn:hover {
+  background: var(--note-yellow);
+  color: var(--color-ink-on-sticker);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.icon-action-btn:active,
+.theme-toggle-btn:active {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.theme-toggle-btn[data-active='true'] {
+  background: var(--note-sky);
+  color: var(--color-ink-on-sticker);
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.breadcrumb-sep {
+  color: var(--color-ink-muted);
+  opacity: 0.6;
+  user-select: none;
+}
+
+.breadcrumb-btn {
+  background: transparent;
+  border: 0;
+  padding: 2px 0;
+  color: var(--color-ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+
+.breadcrumb-btn:hover {
+  color: var(--pillar-main);
+  text-decoration: underline;
+}
+
+.breadcrumb-pillar-tag {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--pillar-main);
+}
+
+.breadcrumb-current {
+  color: var(--color-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-mastery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-quiet);
+  background: var(--color-surface-sunk);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-ink-secondary);
+}
+
+.topbar-mastery-pill[data-passed='true'] {
+  border: 1.5px solid var(--color-success-border);
+  background: var(--slab-lime-bg);
+  color: var(--color-success-ink);
+}
+
+.topbar-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-ink-secondary);
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.topbar-nav-link:hover {
+  background: var(--color-surface-sunk);
+  color: var(--color-ink);
+  border-color: var(--color-border-quiet);
+}
+
+.topbar-nav-link[aria-current='page'] {
+  background: var(--note-yellow);
+  color: var(--color-ink-on-sticker);
+  border-color: var(--color-ink-border);
+  box-shadow: var(--shadow-xs);
+}
+
+.sidebar-arena-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 var(--space-4) var(--space-3);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border-card);
+  background: var(--slab-sky-bg);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.sidebar-arena-pill:hover {
+  transform: translate(-1px, -1px);
+  background: var(--note-yellow);
+  color: var(--color-ink-on-sticker);
+  border-color: var(--color-ink-border);
+}
+
+.sidebar-arena-pill[aria-current='page'] {
+  background: var(--note-yellow);
+  color: var(--color-ink-on-sticker);
+  border-color: var(--color-ink-border);
+}
+
+.sidebar-arena-badge {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-quiet);
+  background: var(--color-surface);
+  color: var(--p2-ink);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.sidebar-arena-pill[aria-current='page'] .sidebar-arena-badge {
+  background: #ffffff;
+  color: #181d18;
+  border-color: #181d18;
+}
+
+.workspace-main {
+  flex: 1;
+  padding: var(--space-8) var(--space-6) var(--space-16);
+}
+
+/* Native Modal <dialog> Mobile Drawer */
+.mobile-drawer {
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.mobile-drawer::backdrop {
+  background: rgba(18, 22, 27, 0.56);
+}
+
+.mobile-drawer-sheet {
+  width: min(20rem, 86vw);
+  height: 100svh;
+  background: var(--color-rail-solid);
+  border-right: 2px solid var(--color-ink-border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 var(--space-8);
+}
+
+@media (max-width: 960px) {
+  .app-shell,
+  .app-shell[data-sidebar-collapsed='true'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar-rail {
+    display: none;
+  }
+
+  .desktop-collapse-btn {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .workspace-topbar {
+    padding: 0 var(--space-4);
+  }
+
+  .workspace-main {
+    padding: var(--space-5) var(--space-3) var(--space-12);
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.95rem;
+    line-height: 1.15;
+  }
+
+  .workspace-topbar {
+    padding: 0 var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .topbar-left {
+    min-width: 0;
+    flex: 1;
+    gap: 6px;
+  }
+
+  .breadcrumb-nav {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .breadcrumb-nav .breadcrumb-sep,
+  .breadcrumb-nav .breadcrumb-current,
+  .breadcrumb-nav .breadcrumb-pillar-tag,
+  .breadcrumb-nav .breadcrumb-btn:not(:first-child) {
+    display: none;
+  }
+
+  .topbar-right {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .icon-action-btn,
+  .theme-toggle-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .topbar-mastery-pill {
+    display: none;
+  }
+}

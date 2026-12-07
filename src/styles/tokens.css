@@ -1,0 +1,404 @@
+/*
+ * Product Mastery — Big Fat Product Notebook Tokens (V2 Readability & 3-Tier Hierarchy)
+ * Creative North Star: "Big Fat Product Notebook" (Tactile Ruled-Paper Study Guide)
+ * Zero blur / zero glassmorphism; crisp ink borders, sharp Nunito 500 ink & calm ruled paper.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Stationery & Ruled-Paper Surfaces (Light Desk) */
+  --color-canvas: #eef4f8;
+  --color-rail: #f6f9fc;
+  --color-rail-solid: #f6f9fc;
+  --color-topbar: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-sunk: #f3f7fb;
+  --color-surface-container: #e6eff6;
+  --color-surface-hover: #dde9f2;
+  --color-stage-bg: #fcfdff;
+  --color-ruled-line: rgba(114, 174, 220, 0.3);
+  --color-margin-pink: #f1a7be;
+  --color-graph-line: rgba(130, 178, 214, 0.25);
+
+  /* Ink Hierarchy — Deeper Gel-Pen Sharpness (>= 7.5:1 WCAG AAA on #FFFFFF) */
+  --color-ink: #121713;
+  --color-ink-secondary: #2d3830;
+  --color-ink-muted: #4b574e;
+  --color-ink-on-sticker: #141915;
+  --color-ink-border: #181d18;
+  --color-ink-shadow: #181d18;
+  --color-border: #b8cde0;
+  --color-border-strong: #181d18;
+  --color-border-card: #2c352e;
+  --color-border-quiet: rgba(24, 29, 24, 0.22);
+  --color-divider: rgba(114, 174, 220, 0.36);
+  --color-graphite: #3a433d;
+
+  /* Tier-1 Stationery Stickers (Reserved Exclusively for Active Focals & Mastery) */
+  --note-yellow: #ffe94a;
+  --note-lime: #c8e23c;
+  --note-sky: #7ad0f8;
+  --note-gold: #ffd43b;
+  --note-blush: #ffd9e5;
+  --note-cream: #fff9df;
+  --marker-pink: #b8326f;
+  --marker-purple: #633d96;
+
+  /* Tier-2 Calm Reading Slabs (No Neon Overwhelm, Zero Dark-Mode Glare) */
+  --slab-gold-bg: #fff5cc;
+  --slab-gold-bar: #c99200;
+  --slab-lime-bg: #eef8ce;
+  --slab-lime-bar: #006633;
+  --slab-blush-bg: #fff1f6;
+  --slab-blush-bar: #ba1a1a;
+  --slab-sky-bg: #edf7ff;
+  --slab-sky-bar: #005db7;
+
+  /* 7-Pillar Semantic Marker Palette (Light — All >= 4.8:1 on white) */
+  --p1-main: #006633;
+  --p1-deep: #004d26;
+  --p1-ink: #004723;
+  --p1-tint: #d4f4be;
+  --p1-tint-soft: #eefbe4;
+  --p1-border: #006633;
+
+  --p2-main: #005db7;
+  --p2-deep: #00448a;
+  --p2-ink: #003e7d;
+  --p2-tint: #cceaff;
+  --p2-tint-soft: #ebf6ff;
+  --p2-border: #005db7;
+
+  --p3-main: #b4236c;
+  --p3-deep: #8c1752;
+  --p3-ink: #82134b;
+  --p3-tint: #ffd9ea;
+  --p3-tint-soft: #fff0f6;
+  --p3-border: #b4236c;
+
+  --p4-main: #9a5200;
+  --p4-deep: #7a3f00;
+  --p4-ink: #723b00;
+  --p4-tint: #ffebb0;
+  --p4-tint-soft: #fff7dc;
+  --p4-border: #9a5200;
+
+  --p5-main: #66429e;
+  --p5-deep: #4e2f7d;
+  --p5-ink: #4b2c78;
+  --p5-tint: #e8dcff;
+  --p5-tint-soft: #f5f0ff;
+  --p5-border: #66429e;
+
+  --p6-main: #006b68;
+  --p6-deep: #00514f;
+  --p6-ink: #004d4b;
+  --p6-tint: #c7f6f0;
+  --p6-tint-soft: #e9fbf9;
+  --p6-border: #006b68;
+
+  --p7-main: #2948a8;
+  --p7-deep: #1d3580;
+  --p7-ink: #1d3580;
+  --p7-tint: #d8e5ff;
+  --p7-tint-soft: #eef4ff;
+  --p7-border: #2948a8;
+
+  /* Default Active Pillar Context (Overridden via [data-pillar]) */
+  --pillar-main: var(--p1-main);
+  --pillar-deep: var(--p1-deep);
+  --pillar-ink: var(--p1-ink);
+  --pillar-tint: var(--p1-tint);
+  --pillar-tint-soft: var(--p1-tint-soft);
+  --pillar-border: var(--p1-border);
+  --pillar-btn-text: #ffffff;
+
+  /* Semantic Grading & Feedback */
+  --color-success: #006633;
+  --color-success-ink: #004723;
+  --color-success-tint: #c8e23c;
+  --color-success-soft: #eef8ce;
+  --color-success-border: #006633;
+
+  --color-error: #ba1a1a;
+  --color-error-ink: #8f0f0f;
+  --color-error-tint: #ffd9e5;
+  --color-error-soft: #fff0f4;
+  --color-error-border: #ba1a1a;
+
+  --color-warn: #9a5200;
+  --color-warn-ink: #6e3900;
+  --color-warn-tint: #ffd43b;
+  --color-warn-border: #181d18;
+
+  /* Hard-Edge Tactile Sticker Shadows (Zero Blur) */
+  --shadow-xs: 2px 2px 0px var(--color-ink-shadow);
+  --shadow-sm: 3px 3px 0px var(--color-ink-shadow);
+  --shadow-card: 4px 4px 0px var(--color-ink-shadow);
+  --shadow-hero: 6px 6px 0px var(--color-ink-shadow);
+  --shadow-hover: 5px 5px 0px var(--color-ink-shadow);
+  --shadow-pressed: 1px 1px 0px var(--color-ink-shadow);
+
+  /* Four-Voice Notebook Typography — Sharp Rounded Pen Print (Nunito 500) + Marker Display */
+  --font-display: 'Boogaloo', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, monospace;
+  --font-quote: 'Newsreader', Georgia, 'Times New Roman', serif;
+
+  /* Calibrated Scale Locked to 30px Ruled Lines */
+  --text-xs: 0.78125rem;    /* 12.5px mono metadata */
+  --text-sm: 0.95rem;       /* 15.2px secondary notebook copy */
+  --text-base: 1.0625rem;   /* 17px Nunito 500 — sharp & effortlessly legible */
+  --text-lg: 1.25rem;       /* 20px */
+  --text-xl: 1.75rem;       /* 28px Boogaloo h2 */
+  --text-2xl: 2.45rem;      /* 39px Boogaloo h1 */
+
+  /* Spatial Measure & Layout — Full-Frame Reading Column */
+  --measure-prose: 100%;
+  --measure-lesson: 58rem;
+  --measure-overview: 64rem;
+  --measure-landing: 72rem;
+  --sidebar-width: 18rem;
+  --topbar-height: 3.75rem;
+  --ruled-step: 30px;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Hand-Cut Notebook Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  /* Snappy Physical Paper Motion */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-stamp: cubic-bezier(0.22, 1.35, 0.36, 1);
+  --duration-fast: 110ms;
+  --duration-base: 200ms;
+  --duration-slow: 340ms;
+}
+
+/* ─── Composed Dark "Night-Desk" Notebook Mode (Zero Glare Slabs) ─── */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-canvas: #12161b;
+  --color-rail: #171c22;
+  --color-rail-solid: #171c22;
+  --color-topbar: #171c22;
+  --color-surface: #1b2128;
+  --color-surface-sunk: #222932;
+  --color-surface-container: #28313c;
+  --color-surface-hover: #303a47;
+  --color-stage-bg: #161b22;
+  --color-ruled-line: rgba(122, 208, 248, 0.085);
+  --color-margin-pink: rgba(241, 167, 190, 0.34);
+  --color-graph-line: rgba(122, 208, 248, 0.1);
+
+  --color-ink: #edf2f7;
+  --color-ink-secondary: #c8d4e0;
+  --color-ink-muted: #96a5b5;
+  --color-ink-on-sticker: #14181d;
+  --color-ink-border: #607082;
+  --color-ink-shadow: #070a0d;
+  --color-border: #3a4654;
+  --color-border-strong: #607082;
+  --color-border-card: #4d5c6d;
+  --color-border-quiet: rgba(186, 206, 224, 0.24);
+  --color-divider: #2e3844;
+  --color-graphite: #c8d4e0;
+
+  /* Matte Night-Desk Tier-1 Stickers (Compact focals only, >= 9:1 with #14181D ink) */
+  --note-yellow: #e6d144;
+  --note-lime: #a9c938;
+  --note-sky: #6dbfe8;
+  --note-gold: #e0c140;
+  --note-blush: #34212a;
+  --note-cream: #242117;
+  --marker-pink: #ff99c2;
+  --marker-purple: #c8a8ff;
+
+  /* Calm Dark Night-Desk Tier-2 Reading Slabs (Light #EDF2F7 text + luminous 4px marker bar) */
+  --slab-gold-bg: rgba(224, 193, 64, 0.12);
+  --slab-gold-bar: #e0c140;
+  --slab-lime-bg: rgba(169, 201, 56, 0.12);
+  --slab-lime-bar: #a9c938;
+  --slab-blush-bg: rgba(255, 142, 133, 0.11);
+  --slab-blush-bar: #ff8e85;
+  --slab-sky-bg: rgba(109, 191, 232, 0.12);
+  --slab-sky-bar: #6dbfe8;
+
+  /* 7-Pillar Semantic Markers (Dark — Luminous Chalk Markers) */
+  --p1-main: #7eda96;
+  --p1-deep: #4cc26f;
+  --p1-ink: #b9f5c8;
+  --p1-tint: rgba(126, 218, 150, 0.18);
+  --p1-tint-soft: rgba(126, 218, 150, 0.1);
+  --p1-border: #7eda96;
+
+  --p2-main: #7cc4ff;
+  --p2-deep: #4aa3f5;
+  --p2-ink: #c7e6ff;
+  --p2-tint: rgba(124, 196, 255, 0.18);
+  --p2-tint-soft: rgba(124, 196, 255, 0.1);
+  --p2-border: #7cc4ff;
+
+  --p3-main: #ff99c2;
+  --p3-deep: #f0629c;
+  --p3-ink: #ffd1e4;
+  --p3-tint: rgba(255, 153, 194, 0.18);
+  --p3-tint-soft: rgba(255, 153, 194, 0.1);
+  --p3-border: #ff99c2;
+
+  --p4-main: #ffd166;
+  --p4-deep: #f4b731;
+  --p4-ink: #ffebb8;
+  --p4-tint: rgba(255, 209, 102, 0.18);
+  --p4-tint-soft: rgba(255, 209, 102, 0.1);
+  --p4-border: #ffd166;
+
+  --p5-main: #c7a6ff;
+  --p5-deep: #a678f5;
+  --p5-ink: #e7d9ff;
+  --p5-tint: rgba(199, 166, 255, 0.18);
+  --p5-tint-soft: rgba(199, 166, 255, 0.1);
+  --p5-border: #c7a6ff;
+
+  --p6-main: #5eead4;
+  --p6-deep: #2dd4bf;
+  --p6-ink: #c2fbf2;
+  --p6-tint: rgba(94, 234, 212, 0.18);
+  --p6-tint-soft: rgba(94, 234, 212, 0.1);
+  --p6-border: #5eead4;
+
+  --p7-main: #93b4ff;
+  --p7-deep: #6b95f7;
+  --p7-ink: #d4e2ff;
+  --p7-tint: rgba(147, 180, 255, 0.18);
+  --p7-tint-soft: rgba(147, 180, 255, 0.1);
+  --p7-border: #93b4ff;
+
+  --pillar-btn-text: #12161b;
+
+  --color-success: #7eda96;
+  --color-success-ink: #b9f5c8;
+  --color-success-tint: #a9c938;
+  --color-success-soft: rgba(169, 201, 56, 0.14);
+  --color-success-border: #7eda96;
+
+  --color-error: #ff8e85;
+  --color-error-ink: #ffc9c4;
+  --color-error-tint: rgba(255, 110, 110, 0.2);
+  --color-error-soft: rgba(255, 110, 110, 0.12);
+  --color-error-border: #ff8e85;
+
+  --color-warn: #ffd166;
+  --color-warn-ink: #ffe7a8;
+  --color-warn-tint: #e0c140;
+  --color-warn-border: #607082;
+}
+
+/* ─── Dynamic Pillar Context Inheritance ─── */
+[data-pillar='pillar-1'] {
+  --pillar-main: var(--p1-main);
+  --pillar-deep: var(--p1-deep);
+  --pillar-ink: var(--p1-ink);
+  --pillar-tint: var(--p1-tint);
+  --pillar-tint-soft: var(--p1-tint-soft);
+  --pillar-border: var(--p1-border);
+}
+
+[data-pillar='pillar-2'] {
+  --pillar-main: var(--p2-main);
+  --pillar-deep: var(--p2-deep);
+  --pillar-ink: var(--p2-ink);
+  --pillar-tint: var(--p2-tint);
+  --pillar-tint-soft: var(--p2-tint-soft);
+  --pillar-border: var(--p2-border);
+}
+
+[data-pillar='pillar-3'] {
+  --pillar-main: var(--p3-main);
+  --pillar-deep: var(--p3-deep);
+  --pillar-ink: var(--p3-ink);
+  --pillar-tint: var(--p3-tint);
+  --pillar-tint-soft: var(--p3-tint-soft);
+  --pillar-border: var(--p3-border);
+}
+
+[data-pillar='pillar-4'] {
+  --pillar-main: var(--p4-main);
+  --pillar-deep: var(--p4-deep);
+  --pillar-ink: var(--p4-ink);
+  --pillar-tint: var(--p4-tint);
+  --pillar-tint-soft: var(--p4-tint-soft);
+  --pillar-border: var(--p4-border);
+}
+
+[data-pillar='pillar-5'] {
+  --pillar-main: var(--p5-main);
+  --pillar-deep: var(--p5-deep);
+  --pillar-ink: var(--p5-ink);
+  --pillar-tint: var(--p5-tint);
+  --pillar-tint-soft: var(--p5-tint-soft);
+  --pillar-border: var(--p5-border);
+}
+
+[data-pillar='pillar-6'] {
+  --pillar-main: var(--p6-main);
+  --pillar-deep: var(--p6-deep);
+  --pillar-ink: var(--p6-ink);
+  --pillar-tint: var(--p6-tint);
+  --pillar-tint-soft: var(--p6-tint-soft);
+  --pillar-border: var(--p6-border);
+}
+
+[data-pillar='pillar-7'] {
+  --pillar-main: var(--p7-main);
+  --pillar-deep: var(--p7-deep);
+  --pillar-ink: var(--p7-ink);
+  --pillar-tint: var(--p7-tint);
+  --pillar-tint-soft: var(--p7-tint-soft);
+  --pillar-border: var(--p7-border);
+}
+
+/* ─── Equal-Weight 3-Path Marker Color Triad ─── */
+
+[data-path='course'] {
+  --path-main: var(--p1-main);
+  --path-deep: var(--p1-deep);
+  --path-ink: var(--p1-ink);
+  --path-tint: var(--p1-tint);
+  --path-tint-soft: var(--p1-tint-soft);
+  --path-border: var(--p1-border);
+}
+
+[data-path='ai'] {
+  --path-main: var(--p5-main);
+  --path-deep: var(--p5-deep);
+  --path-ink: var(--p5-ink);
+  --path-tint: var(--p5-tint);
+  --path-tint-soft: var(--p5-tint-soft);
+  --path-border: var(--p5-border);
+}
+
+[data-path='arena'] {
+  --path-main: var(--p4-main);
+  --path-deep: var(--p4-deep);
+  --path-ink: var(--p4-ink);
+  --path-tint: var(--p4-tint);
+  --path-tint-soft: var(--slab-gold-bg);
+  --path-border: var(--p4-border);
+}
