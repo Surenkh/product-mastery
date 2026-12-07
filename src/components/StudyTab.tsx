@@ -149,9 +149,6 @@ function renderChapterBlock(
         <div key={key} className="stories-group" data-cols={block.items.length > 1 ? '2' : '1'}>
           {block.items.map((story) => (
             <article key={story.title} className="story-inset">
-              <div className="story-head-row">
-                <span className="story-tag">{story.organization}</span>
-              </div>
               <h4>{story.title}</h4>
               <dl className="story-dl">
                 <div className="story-dl-row">

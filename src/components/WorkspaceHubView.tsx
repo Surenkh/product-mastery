@@ -159,21 +159,14 @@ export function WorkspaceHubView({
             <strong>Next up:</strong> Course {String(nextAiMeta.number).padStart(2, '0')} · {nextAiMeta.shortTitle}
           </div>
 
-          <div className="hub-path-cta-row">
-            <button
-              type="button"
-              className="hub-path-cta"
-              onClick={() => (aiPassed.length === 0 ? onOpenAiCourse(1) : onOpenAiHub())}
-            >
-              <span>{aiPassed.length === 0 ? 'Start Course 01 Free' : 'Open AI Roadmap'}</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </button>
-            {aiPassed.length === 0 && (
-              <button type="button" className="hub-path-secondary" onClick={onOpenAiHub}>
-                Browse all 30
-              </button>
-            )}
-          </div>
+          <button
+            type="button"
+            className="hub-path-cta"
+            onClick={() => (aiPassed.length === 0 ? onOpenAiCourse(1) : onOpenAiHub())}
+          >
+            <span>{aiPassed.length === 0 ? 'Start Course 01 Free' : 'Open AI Roadmap'}</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </button>
         </article>
 
         {/* Path 3: Product Quiz Arena */}
