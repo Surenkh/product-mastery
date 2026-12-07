@@ -7,7 +7,6 @@ import {
   Compass,
   Cpu,
   Moon,
-  ShieldCheck,
   Sparkles,
   Sun,
   Volume2,
@@ -179,12 +178,10 @@ export function LandingPage({
               Product Course
             </button>
             <button type="button" className="landing-nav-link" onClick={onOpenAiHub}>
-              <span>AI Hub</span>
-              <span className="landing-ai-chip">30 COURSES</span>
+              AI Hub
             </button>
             <button type="button" className="landing-nav-link" onClick={onOpenArena}>
-              <span>Quiz Arena</span>
-              <span className="landing-beta-chip">30 LIVE</span>
+              Quiz Arena
             </button>
             <button
               type="button"
@@ -359,7 +356,6 @@ export function LandingPage({
                 <div className="landing-value-icon" aria-hidden="true">
                   <BookOpen size={16} />
                 </div>
-                <span className="ai-badge-free">LESSON 1.1 FREE</span>
               </div>
               <h3>Product Course</h3>
               <p>
@@ -381,7 +377,6 @@ export function LandingPage({
                 <div className="landing-value-icon" aria-hidden="true">
                   <Cpu size={16} />
                 </div>
-                <span className="ai-badge-free">COURSE 01 FREE</span>
               </div>
               <h3>AI Knowledge Hub</h3>
               <p>
@@ -403,7 +398,6 @@ export function LandingPage({
                 <div className="landing-value-icon" aria-hidden="true">
                   <Zap size={16} />
                 </div>
-                <span className="ai-badge-free">5 DRILLS FREE</span>
               </div>
               <h3>Product Quiz Arena</h3>
               <p>
@@ -713,21 +707,6 @@ export function LandingPage({
                 ))}
               </ul>
             </article>
-          </div>
-
-          {/* Slim Horizontal Free Preview Strip */}
-          <div className="landing-free-strip">
-            <div className="landing-free-copy">
-              <ShieldCheck size={18} style={{ color: 'var(--color-success)', flexShrink: 0 }} aria-hidden="true" />
-              <span>
-                <strong>Try all 3 paths free</strong> — Lesson 1.1, AI Course 01 &amp; 5 Quiz Arena
-                drills open with zero sign-up · Switch or cancel anytime
-              </span>
-            </div>
-            <button type="button" className="btn-secondary" onClick={onOpenHub}>
-              <span>Explore Hub Free</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </button>
           </div>
         </section>
 

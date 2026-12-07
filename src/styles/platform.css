@@ -686,6 +686,7 @@
 }
 
 .landing-nav-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -701,10 +702,28 @@
     color var(--duration-fast) var(--ease-out);
 }
 
+.landing-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
 .landing-nav-link:hover {
   background: var(--color-surface-sunk);
   color: var(--color-ink);
   border-color: var(--color-border-quiet);
+}
+
+.landing-nav-link:hover::after {
+  transform: scaleX(1);
 }
 
 .landing-beta-chip {
@@ -836,11 +855,16 @@
 }
 
 .landing-preview-caption {
-  font-size: 0.98rem;
-  line-height: 1.52;
+  font-size: 0.94rem;
+  line-height: 1.54;
   color: var(--color-ink-secondary);
   text-align: center;
-  max-width: 54ch;
+  max-width: 58ch;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-xs);
 }
 
 /* Landing Section Wrapper */
@@ -1189,7 +1213,11 @@
 .landing-plan-subnote {
   font-size: 0.86rem;
   font-weight: 600;
+  line-height: 1.45;
   color: var(--color-ink-muted);
+  min-height: 2.55rem;
+  display: flex;
+  align-items: flex-start;
 }
 
 .landing-plan-btn {
