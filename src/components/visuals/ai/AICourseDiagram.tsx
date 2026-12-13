@@ -110,7 +110,7 @@ export function AICourseDiagram({
                   style={{
                     background: t.bg,
                     borderColor: isSelected ? 'var(--color-ink-border)' : t.border,
-                    marginInline: `${Math.min(idx * 10, 32)}px`,
+                    marginInline: `${Math.min(idx * (spec.nestIndent ?? 10), 32)}px`,
                   }}
                   onClick={() => handleSelectNode(node.id)}
                 >
@@ -264,7 +264,7 @@ export function AICourseDiagram({
                       {node.sublabel && <span className="ai-diag-node-sub">{node.sublabel}</span>}
                     </span>
                   </button>
-                  {idx < spec.nodes.length - 1 && (
+                  {idx < spec.nodes.length - 1 && spec.connectors !== false && (
                     <span className="ai-diag-stack-connector" aria-hidden="true">
                       <ArrowDown size={15} />
                     </span>
@@ -278,10 +278,12 @@ export function AICourseDiagram({
       case 'loop-decision':
         return (
           <div className="ai-diag-loop-wrap">
-            <div className="ai-diag-loop-banner">
-              <RefreshCw size={15} aria-hidden="true" />
-              <span>Continuous Feedback &amp; Verification Cycle — tap any stage to inspect</span>
-            </div>
+            {spec.loopBanner !== false && (
+              <div className="ai-diag-loop-banner">
+                <RefreshCw size={15} aria-hidden="true" />
+                <span>{spec.loopBanner ?? 'Continuous Feedback & Verification Cycle. Tap any stage to inspect.'}</span>
+              </div>
+            )}
             <div className="ai-diag-loop-grid">
               {spec.nodes.map((node, idx) => {
                 const t = getTone(node.tone);

@@ -44,6 +44,12 @@ export interface AiDiagramSpec {
   centerDetail?: string;
   leftColumnTitle?: string;
   rightColumnTitle?: string;
+  /** Layered-stack only: draw downward arrows between tiers (default true). Set false for static stacks and grids. */
+  connectors?: boolean;
+  /** Loop-decision only: custom banner text, or false to hide the cycle banner for non-cyclic step grids. */
+  loopBanner?: string | false;
+  /** Nested-hierarchy only: cap on inward indent per ring in pixels (default 10). Use 0 for flat containment. */
+  nestIndent?: number;
   nodes: AiDiagramNode[];
   rows?: AiComparisonRow[];
 }

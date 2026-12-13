@@ -2,96 +2,81 @@ import type { AiCourseContent } from '../../types/aiHub';
 import { AI_COURSE_MAP } from '../aiHubCatalog';
 
 export const TRACK_5_COURSES: AiCourseContent[] = [
-  // ─── COURSE 25: Spec-Driven Development vs. Vibe Coding (Panel 01) ───
+  // ─── COURSE 25: Spec-Driven Development vs. Vibe Coding ───
   {
     ...AI_COURSE_MAP[25],
     productBuilderWhy:
-      'Shipping production features with coding models fails when teams treat prompting as trial-and-error chat. Spec-Driven Development turns product intent, edge cases, and architecture into human-approved markdown contracts before a single line of code is generated—eliminating drift and costly rework.',
+      'Coding models write hundreds of lines in seconds, yet teams still lose sprints to silent requirement drift. Spec-Driven Development converts product intent, edge cases, and non-goals into a reviewed markdown contract before implementation starts.',
     diagram: {
       kind: 'comparison-matrix',
-      title: 'Vibe Coding Loop vs. Spec-Driven Development (SDD)',
+      title: 'Vibe Coding vs. Spec-Driven Development (SDD)',
       caption:
-        'Compare informal prompt-tweak guessing against staged human approval gates across Traditional, TDD, and SDD lifecycles.',
+        'Contrast informal prompt-and-patch iteration against two-gate specification workflows across software lifecycles.',
       formula:
-        'Traditional: Code → Documentation  |  TDD: Tests → Code  |  SDD: Specifications → Code',
-      leftColumnTitle: 'Vibe Coding (Iterative Guessing)',
+        'Traditional: Code → Docs  |  TDD: Tests → Code  |  SDD: Approved Spec → Code + Tests',
+      leftColumnTitle: 'Vibe Coding (Prompt-and-Patch)',
       rightColumnTitle: 'Spec-Driven Development (SDD)',
       nodes: [
         {
-          id: 'traditional-sdlc',
+          id: 'c25-traditional',
           label: 'Traditional SDLC',
-          sublabel: 'Code → Documentation',
+          sublabel: 'Code First, Document Later',
           badge: 'Baseline',
           tone: 'sky',
           detail:
-            'Engineers write implementation logic first based on intuition and document behavior afterward. Works for human-authored teams with shared tribal knowledge, but leaves AI models without an upfront contract.',
+            'Human engineers rely on shared team memory to write modules first and record behavior afterward. Without written constraints, coding models guess unstated rules.',
         },
         {
-          id: 'tdd-workflow',
-          label: 'Test-Driven Development',
-          sublabel: 'Tests → Code',
-          badge: 'Evolution',
+          id: 'c25-tdd',
+          label: 'Test-Driven (TDD)',
+          sublabel: 'Executable Tests Before Code',
+          badge: 'Verification',
           tone: 'violet',
           detail:
-            'Developers define expected functional behavior through executable tests before writing implementation code. SDD builds directly on this discipline as an advanced evolution for AI-generated workflows.',
+            'Automated assertions define pass or fail behavior before logic exists. Tests prove correctness, yet they rarely capture product non-goals or architectural trade-offs.',
         },
         {
-          id: 'vibe-coding-loop',
+          id: 'c25-vibe',
           label: 'Vibe Coding Loop',
-          sublabel: 'Prompt → AI Code ↔ Edit Prompt',
-          badge: 'Fragile',
+          sublabel: 'Prompt → Patch → Regress',
+          badge: 'Prototype Only',
           tone: 'rose',
           detail:
-            'Informal standard where a user writes an initial prompt, the model generates code, and the user enters an endless Edit Prompt ↔ AI Code tweaking loop. Bypassing the SDLC forces the model to guess through ambiguity.',
+            'Fast for throwaway mockups and visual spikes. In stateful production code, each reactive prompt patch risks silently breaking unrelated business rules.',
         },
         {
-          id: 'sdd-requirements-gate',
-          label: 'Gate 1: Requirements',
-          sublabel: 'Prompt Spec → Requirements → Approve',
-          badge: 'Human Gate',
-          tone: 'amber',
-          detail:
-            'First diamond decision gate in Spec Coding. Product builders and engineers review the generated Requirements document; any gap loops back to Edit Requirements before architectural design starts.',
-        },
-        {
-          id: 'sdd-design-implement',
-          label: 'Gate 2: Design & Implement',
-          sublabel: 'Design → Approve → Implement',
-          badge: 'Contract',
+          id: 'c25-sdd',
+          label: 'Two-Gate SDD',
+          sublabel: 'Requirements Gate → Design Gate',
+          badge: 'Production',
           tone: 'emerald',
           detail:
-            'Second diamond approval gate locks system Design before code generation begins. If architectural flaws appear, the flow loops to Edit Design; only after explicit approval does the model proceed to Implement.',
+            'Gate 1 freezes scope, edge cases, and non-goals; Gate 2 freezes interfaces and data flows. Coding begins only after humans sign both checkpoints.',
         },
       ],
       rows: [
         {
-          dimension: 'Execution Flow',
-          left: 'Initial Prompt → AI Code ↔ endless Edit Prompt loop → Desired State',
-          right: 'Prompt Spec → Requirements → Approve → Design → Approve → Implement',
+          dimension: 'Primary Input',
+          left: 'Short conversational prompts refined through trial and error',
+          right: 'Versioned markdown spec covering scope, edge cases, and non-goals',
           tone: 'sky',
         },
         {
-          dimension: 'SDLC Rigor',
-          left: 'Bypasses the traditional Software Development Life Cycle entirely',
-          right: 'Reintroduces structured SDLC discipline as an evolution of TDD',
-          tone: 'violet',
-        },
-        {
-          dimension: 'Ambiguity Handling',
-          left: 'Vague conversational prompts force the model to guess hidden assumptions',
-          right: 'Strict requirements and design contracts remove guesswork upfront',
+          dimension: 'Human Checkpoints',
+          left: 'Reactive review after broken code appears in the editor',
+          right: 'Explicit Requirements approval and Design approval before coding',
           tone: 'amber',
         },
         {
-          dimension: 'Feedback Mechanism',
-          left: 'Reactive trial-and-error rewriting after broken code is generated',
-          right: 'Explicit Edit feedback loops gated at Requirements and Design checkpoints',
+          dimension: 'Regression Risk',
+          left: 'High: fixing one edge case silently alters neighboring rules',
+          right: 'Low: written constraints pair with automated verification tests',
           tone: 'rose',
         },
         {
-          dimension: 'Production Reliability',
-          left: 'Unpredictable outputs, architectural drift, and compounding rework',
-          right: 'Human-approved contract governs behavior, verification, and implementation',
+          dimension: 'Best Fit',
+          left: 'Disposable UI prototypes and 30-minute exploratory spikes',
+          right: 'Production billing, permissions, state machines, and APIs',
           tone: 'emerald',
         },
       ],
@@ -99,53 +84,70 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
     sections: [
       {
         id: 'c25-s1',
-        heading: 'The Shift From Writing Code to Communicating Intent',
-        badge: 'Paradigm Shift',
-        body: 'The primary bottleneck in software engineering is no longer manually typing syntax or line-by-line review—it is communicating precise intent and architectural requirements to Large Language Models.',
+        heading: 'Why Prompt-and-Patch Loops Stall Production Delivery',
+        badge: 'Core Bottleneck',
+        body: 'Large Language Models (LLMs) generate syntax rapidly, so the hardest engineering work shifts to specifying exact intent and verifying output. Code review remains a real bottleneck, and vague prompts make review harder by hiding silent assumptions inside generated files.',
         bullets: [
-          'Vibe Coding is the informal default: write a prompt, inspect generated code, and endlessly tweak prompts until the output looks close to the desired state.',
-          'Why Vibe Coding breaks down: it bypasses the Software Development Life Cycle (SDLC). Because models need exact instructions, ambiguous prompts force them to guess implementation details, causing unpredictable behavior and rework.',
-          'Spec-Driven Development (SDD) flips the workflow: humans and AI collaborate to draft and lock strict Requirements and Design specifications before any code is generated.',
+          'Vibe Coding Defined: Developers write a brief prompt, inspect the generated output, and repeatedly patch prompts until the feature looks right.',
+          'Hidden Assumption Tax: When a prompt omits rounding rules, retry behavior, or permissions, the model invents plausible defaults that conflict with production policies.',
+          'Specs Versus Executable Tests: A markdown specification guides code generation and human alignment, while automated tests provide executable proof that the built code obeys the spec.',
+          'Product Manager Decision: Separate disposable prototype tickets from production work so teams reserve Vibe Coding strictly for throwaway exploration.',
         ],
         callout: {
-          label: 'Core Bottleneck',
-          text: 'Ambiguous prompts do not save time—they shift ambiguity into silent implementation guesses that surface as expensive rework later.',
+          label: 'Alignment Reality',
+          text: 'Skipping written requirements does not remove ambiguity; it hides guesswork inside generated pull requests where bugs cost far more to find.',
           tone: 'gold',
         },
       },
       {
         id: 'c25-s2',
-        heading: 'Three Development Lifecycles Compared',
-        badge: 'SDLC Evolution',
-        body: 'SDD does not invent bureaucracy from scratch; it restores proven engineering rigor to AI-assisted delivery by evolving how intent precedes code.',
+        heading: 'Three Lifecycles and Two Human Approval Gates',
+        badge: 'SDLC Rigor',
+        body: 'Spec-Driven Development (SDD) restores Software Development Life Cycle (SDLC) discipline without abandoning AI speed. Rather than jumping from an idea straight to code, SDD inserts two explicit human review checkpoints before the coding agent writes a single file.',
         bullets: [
-          'Traditional Development (Code → Documentation): Engineers build logic first from intuition and document the system after the fact.',
-          'Test-Driven Development (Tests → Code): Teams encode expected functional behavior as automated tests prior to writing implementation logic.',
-          'Spec-Driven Development (Specifications → Code): Acts as an advanced evolution of TDD where a human-approved specification contract dictates model behavior, testing expectations, and final implementation.',
+          'Traditional Development: Engineers build logic first and write documentation afterward, which works only when small teams share deep tribal context.',
+          'Test-Driven Development (TDD): Engineers encode expected functional behavior as automated tests before writing implementation logic.',
+          'Gate 1 Requirements Review: The agent drafts scope, acceptance criteria, edge cases, and non-goals; reviewers revise and loop until product intent is unambiguous.',
+          'Gate 2 Design Review: Once requirements pass, the agent proposes interfaces, data schemas, and failure handling; engineers approve or revise the blueprint before implementation starts.',
+          'Product Manager Decision: Own Gate 1 sign-off and block code generation whenever edge cases or non-goals remain unspecified.',
         ],
       },
       {
         id: 'c25-s3',
-        heading: 'Two Human Approval Gates That Prevent Drift',
-        badge: 'Spec Coding Flow',
-        body: 'Where Vibe Coding traps teams in a tight Edit Prompt ↔ AI Code loop, Spec Coding inserts two explicit diamond approval gates before implementation begins.',
+        heading: 'Worked Example: Refund Eligibility Specification',
+        badge: 'Spec Artifact',
+        body: 'A production-ready SDD artifact fits on one page of plain markdown inside the repository. Below is a concrete specification for a self-serve refund endpoint before any code is generated.',
         bullets: [
-          'Stage 1 (Prompt Spec → Requirements → Approve): The model drafts structured requirements from the initial prompt spec. If anything is missing or ambiguous, humans route to Edit and loop back into Requirements.',
-          'Stage 2 (Design → Approve): Once requirements pass, the system produces an architectural Design document. Humans inspect trade-offs and either loop through Edit Design or approve the blueprint.',
-          'Stage 3 (Implement): Only after both Requirements and Design gates clear does the AI generate code—bounded by an unambiguous, human-signed contract.',
+          'Goal: Allow verified customers to request full or partial refunds on settled card orders within 30 calendar days of capture.',
+          'Acceptance Criteria: Return HTTP 201 with a refund receipt ID, credit the original payment method, and cap total refunds at the settled order amount.',
+          'Edge Cases: Reject expired card tokens with a manual-support status code, deduplicate retried requests using an idempotency key, and round VAT using half-even banker rounding.',
+          'Non-Goals: Exclude multi-currency foreign exchange recalculations, bank-wire payouts, and customer-support manual override screens from version one.',
+          'Verification Plan: Run unit tests covering half-even VAT rounding and boundary day 30 timestamps, plus an integration test replaying duplicate webhook payloads.',
         ],
         callout: {
-          label: 'Product Builder Lens',
-          text: 'Your product requirements document is no longer just stakeholder alignment—in SDD, a crisp markdown spec is executable leverage for every coding agent.',
+          label: 'Why Non-Goals Matter',
+          text: 'Explicit non-goals stop coding agents from inventing unwanted helper layers, extra database columns, or speculative UI screens that bloat review.',
           tone: 'lime',
         },
       },
+      {
+        id: 'c25-s4',
+        heading: 'When Spec-Driven Development Pays Off and When It Does Not',
+        badge: 'Trade-Offs',
+        body: 'Formal specifications carry upfront writing and review time. Product Managers should match process weight to the blast radius of a mistake rather than forcing a two-gate ceremony onto every minor visual tweak.',
+        bullets: [
+          'High Return Scenarios: Billing rules, authentication flows, data migrations, and multi-service integrations benefit most because silent regressions are expensive to unwind.',
+          'Low Return Scenarios: Throwaway landing-page mockups, one-off data scripts, and early discovery demos move faster with brief conversational prompting.',
+          'Living Contract Maintenance: When production requirements change after launch, teams must update the markdown spec alongside the code so future agent runs do not follow stale rules.',
+          'Product Manager Decision: Define a clear ticket threshold in sprint planning specifying which feature tiers require a signed two-gate spec.',
+        ],
+      },
     ],
     productDecisionTakeaway: {
-      heading: 'Spec Before Syntax',
-      rule: 'Reserve Vibe Coding strictly for disposable UI prototypes; require a two-gate Requirements and Design spec before generating any production code with AI.',
+      heading: 'Spec Before Syntax in Production',
+      rule: 'Use Vibe Coding only for disposable prototypes; require a reviewed markdown spec with acceptance criteria, edge cases, non-goals, and a verification plan before generating production code.',
       watchOut:
-        'Allowing an agent to jump straight from a high-level feature idea to code generation—every skipped approval gate multiplies debugging cycles downstream.',
+        'Treating a prose specification as a substitute for automated tests, or letting a coding agent jump straight from a vague ticket into stateful billing or auth code.',
     },
     quiz: {
       passingPercentage: 80,
@@ -154,71 +156,31 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
           id: 'ai-c25-q1',
           category: 'conceptual',
           prompt:
-            'How does Spec-Driven Development (SDD) position itself relative to Traditional Development and Test-Driven Development (TDD)?',
+            'How does a markdown specification in Spec-Driven Development (SDD) relate to automated tests from Test-Driven Development (TDD)?',
           options: [
             {
               id: 'a',
-              label: 'Code to Docs, Tests to Code, and Specs to Code as a TDD evolution',
+              label: 'A markdown specification executes directly in continuous integration and replaces unit tests',
               explanation:
-                'Correct. Traditional development flows Code → Documentation, TDD flows Tests → Code, and SDD advances TDD with a human-approved Specifications → Code contract.',
+                'Incorrect. Prose specifications are not executable assertions and cannot verify runtime behavior on their own. Automated tests are still required to prove the generated code obeys the spec.',
             },
             {
               id: 'b',
-              label: 'Code to Specs, Docs to Tests, and Prompts to Code with no gates',
+              label: 'The spec locks intent, scope, and edge cases, while automated tests prove runtime compliance',
               explanation:
-                'Incorrect. SDD writes specifications before code—not after—and depends explicitly on human approval gates rather than ungated prompting.',
+                'Correct. SDD pairs a human-approved specification contract with automated tests. The spec prevents model guesswork during generation, and the test suite verifies actual runtime behavior.',
             },
             {
               id: 'c',
-              label: 'Tests to Docs, Specs to Prompts, and autonomous shipping without specs',
+              label: 'Automated tests replace the need for a written design gate whenever coding agents write code',
               explanation:
-                'Incorrect. Reordering tests ahead of documentation or removing specifications contradicts the core SDD principle of locking a contract before coding.',
+                'Incorrect. Unit tests verify functional outputs but do not capture system boundaries, architectural trade-offs, or explicit non-goals. Both the Design gate and tests serve distinct purposes.',
             },
             {
               id: 'd',
-              label: 'Docs to Code, Prompts to Tests, and eliminating automated testing',
+              label: 'Specifications are drafted after deployment to document whichever defaults the model selected',
               explanation:
-                'Incorrect. SDD does not eliminate automated testing; the human-approved specification dictates behavior, testing, and implementation together.',
-            },
-          ],
-          correctOptionId: 'a',
-          citations: [
-            {
-              bookId: 'ai-hub',
-              bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 01 · Course 25',
-            },
-          ],
-        },
-        {
-          id: 'ai-c25-q2',
-          category: 'conceptual',
-          prompt:
-            'In the Spec Coding workflow, which two explicit human approval gates must pass before the model reaches the Implement stage?',
-          options: [
-            {
-              id: 'a',
-              label: 'Initial prompt formatting gate followed by production deploy approval',
-              explanation:
-                'Incorrect. Formatting prompts and deploying to production are not the two pre-implementation gates defined in Spec Coding.',
-            },
-            {
-              id: 'b',
-              label: 'Requirements approval gate followed by architectural Design approval',
-              explanation:
-                'Correct. Spec Coding runs Prompt Spec → Requirements → Approve (with an Edit loop) → Design → Approve (with an Edit loop) → Implement.',
-            },
-            {
-              id: 'c',
-              label: 'Unit test generation gate followed by automated benchmark approval',
-              explanation:
-                'Incorrect. While specs inform testing, the two explicit diamond approval checkpoints prior to Implement are Requirements and Design.',
-            },
-            {
-              id: 'd',
-              label: 'Model selection approval gate followed by token budget authorization',
-              explanation:
-                'Incorrect. Choosing models and setting budgets are operational concerns, not the two specification contract gates in Spec Coding.',
+                'Incorrect. Writing documentation after implementation describes Traditional Development, not SDD. Post-hoc notes do nothing to stop silent assumption drift during code generation.',
             },
           ],
           correctOptionId: 'b',
@@ -226,7 +188,52 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 01 · Course 25',
+              location: 'AI Knowledge Hub · Course 25',
+            },
+          ],
+        },
+        {
+          id: 'ai-c25-q2',
+          category: 'scenario',
+          prompt:
+            'A squad building a tax-calculation service is on its seventh round of prompt edits because every fix for VAT rounding silently breaks credit-note validation. What should the Product Manager recommend?',
+          contextBox: {
+            label: 'Sprint Debrief',
+            content:
+              'Engineers have been patching generated files via chat prompts without a shared written list of edge cases or a locked verification suite.',
+          },
+          options: [
+            {
+              id: 'a',
+              label: 'Switch to a larger reasoning model while continuing conversational prompt edits in the editor',
+              explanation:
+                'Incorrect. A stronger model still has to guess unstated business rules when prompts remain ambiguous. Upgrading the model without locking requirements repeats the same regression loop.',
+            },
+            {
+              id: 'b',
+              label: 'Ban AI coding tools on the billing team and require manual coding for every future sprint',
+              explanation:
+                'Incorrect. Abandoning coding agents altogether misdiagnoses a process failure as a tooling failure. Adding a structured spec and verification plan solves the drift without losing speed.',
+            },
+            {
+              id: 'c',
+              label: 'Merge the latest passing patch and ask the agent to summarize the behavior into release notes',
+              explanation:
+                'Incorrect. Documenting the code after patching leaves hidden regressions intact and repeats post-hoc documentation habits. The team needs upfront rules and tests before merging.',
+            },
+            {
+              id: 'd',
+              label: 'Pause code edits, sign a Requirements and Design spec with rounding tests, then regenerate',
+              explanation:
+                'Correct. The squad is stuck in Vibe Coding prompt-and-patch churn. Freezing acceptance criteria, VAT rounding edge cases, and a verification plan stops silent regressions across modules.',
+            },
+          ],
+          correctOptionId: 'd',
+          citations: [
+            {
+              bookId: 'ai-hub',
+              bookShortTitle: 'AI Knowledge Hub',
+              location: 'AI Knowledge Hub · Course 25',
             },
           ],
         },
@@ -234,116 +241,31 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
           id: 'ai-c25-q3',
           category: 'scenario',
           prompt:
-            'A feature team building a billing workflow is stuck in their seventh round of prompt tweaks because the AI keeps breaking tax edge cases. What is the root cause and fix?',
-          contextBox: {
-            label: 'Sprint Debrief',
-            content:
-              'Every time an engineer asks the model to fix VAT rounding, it silently alters invoice numbering or drops credit-note validation.',
-          },
+            'During Gate 2 Design Review, engineers confirm that Gate 1 Requirements are solid, but they spot a race condition in the proposed cache-invalidation design. What is the correct next step?',
           options: [
             {
               id: 'a',
-              label: 'Switch to a larger model while continuing conversational prompt edits',
+              label: 'Loop back to revise the Design spec and hold code generation until the race is resolved',
               explanation:
-                'Incorrect. Upgrading the model does not resolve ambiguous requirements; Vibe Coding still forces the model to guess unstated rules.',
+                'Correct. Gate 2 exists specifically to catch architectural flaws before code is written. Because Requirements already passed Gate 1, the team revises and re-approves the Design document.',
             },
             {
               id: 'b',
-              label: 'Freeze prompt editing and manually rewrite the entire billing service',
+              label: 'Generate the implementation now and file a follow-up ticket to patch concurrency bugs later',
               explanation:
-                'Incorrect. Abandoning AI completely misses the actual process failure—lack of an explicit specification contract before generation.',
+                'Incorrect. Letting an agent implement a known flawed design creates costly rework across multiple files. Fixing a race condition in markdown takes minutes compared to debugging generated code.',
             },
             {
               id: 'c',
-              label: 'Pause code generation, lock a Requirements and Design spec, then implement',
+              label: 'Discard the signed Requirements document and restart customer discovery from scratch',
               explanation:
-                'Correct. They are trapped in Vibe Coding’s Edit Prompt ↔ AI Code loop. Defining explicit requirements, edge cases, and design gates stops model guesswork.',
+                'Incorrect. Gate 1 Requirements were already validated and remain sound. Throwing away valid product requirements wastes sprint time when only the architectural design needs revision.',
             },
             {
               id: 'd',
-              label: 'Ask the model to generate documentation after the next successful tweak',
+              label: 'Ask the coding agent to pick whichever caching strategy minimizes lines of code written',
               explanation:
-                'Incorrect. Post-hoc documentation mirrors Traditional Development (Code → Documentation) and fails to stop regressions during generation.',
-            },
-          ],
-          correctOptionId: 'c',
-          citations: [
-            {
-              bookId: 'ai-hub',
-              bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 01 · Course 25',
-            },
-          ],
-        },
-        {
-          id: 'ai-c25-q4',
-          category: 'anti-pattern',
-          prompt:
-            'Which engineering team habit best exemplifies the core failure mode of Vibe Coding?',
-          options: [
-            {
-              id: 'a',
-              label: 'Looping edits back into Requirements whenever edge cases look unclear',
-              explanation:
-                'Incorrect. Looping back to Edit Requirements at the first approval gate is healthy Spec-Driven Development behavior.',
-            },
-            {
-              id: 'b',
-              label: 'Requiring a signed Design document before allowing model code writes',
-              explanation:
-                'Incorrect. Enforcing a Design approval gate before implementation is a foundational guardrail of Spec Coding.',
-            },
-            {
-              id: 'c',
-              label: 'Writing executable acceptance tests before generating helper modules',
-              explanation:
-                'Incorrect. Defining tests ahead of code reflects TDD rigor, not the informal guessing loop of Vibe Coding.',
-            },
-            {
-              id: 'd',
-              label: 'Bypassing the SDLC with vague prompts and endlessly patching AI output',
-              explanation:
-                'Correct. Vibe Coding skips structured SDLC stages, forcing the model to guess through ambiguity and trapping humans in iterative prompt tweaks.',
-            },
-          ],
-          correctOptionId: 'd',
-          citations: [
-            {
-              bookId: 'ai-hub',
-              bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 01 · Course 25',
-            },
-          ],
-        },
-        {
-          id: 'ai-c25-q5',
-          category: 'scenario',
-          prompt:
-            'During a Spec Coding review, your team approves Requirements but spots a race condition in the proposed caching Design. What should happen next?',
-          options: [
-            {
-              id: 'a',
-              label: 'Route the Design gate to Edit and revise Design before any coding starts',
-              explanation:
-                'Correct. In Spec Coding, a rejected Design gate routes through the Edit feedback arrow back into Design until humans approve it for Implement.',
-            },
-            {
-              id: 'b',
-              label: 'Proceed directly to Implement and prompt the model to fix races later',
-              explanation:
-                'Incorrect. Pushing an unapproved design into implementation collapses back into Vibe Coding and guarantees costly rework.',
-            },
-            {
-              id: 'c',
-              label: 'Discard the approved Requirements document and restart from scratch',
-              explanation:
-                'Incorrect. Because Requirements already passed Gate 1, the feedback loop targets Design specifically rather than throwing away valid requirements.',
-            },
-            {
-              id: 'd',
-              label: 'Bypass human review and let the AI choose its preferred caching pattern',
-              explanation:
-                'Incorrect. Allowing the model to self-approve architectural decisions removes the human-approved contract that makes SDD reliable.',
+                'Incorrect. Delegating a concurrency decision to the model removes human architectural accountability. Minimal line count often hides subtle race conditions under production load.',
             },
           ],
           correctOptionId: 'a',
@@ -351,168 +273,79 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 01 · Course 25',
+              location: 'AI Knowledge Hub · Course 25',
             },
           ],
         },
-      ],
-    },
-  },
-
-  // ─── COURSE 26: 5 Concepts to Know for Coding with AI Agents (Panel 27) ───
-  {
-    ...AI_COURSE_MAP[26],
-    productBuilderWhy:
-      'Coding with autonomous agents changes what differentiates high-performing product engineering teams. Syntax speed is now commoditized—competitive leverage comes from crisp specs, disciplined agent loops, sandboxed security boundaries, and systems orchestration.',
-    diagram: {
-      kind: 'pipeline-flow',
-      title: 'Five Pillars of Agentic Software Engineering',
-      caption:
-        'Trace the progression from syntax autocomplete to spec-driven agents, conductor roles, four core engineering disciplines, sandboxed security, and systems orchestration.',
-      formula: 'Code (Manual Syntax) → Designing (Specs & Architecture) → Orchestrating (Agent Systems)',
-      nodes: [
         {
-          id: 'concept-1-inflection',
-          label: '1. Spec-Driven Agents',
-          sublabel: 'Autocomplete → Autonomous PRs',
-          badge: 'Inflection',
-          tone: 'sky',
-          detail:
-            'AI evolved from inline autocomplete (often costing more time fixing syntax than writing it) to autonomous coding agents that inspect repo structure, build features, run test suites, iterate on failures, and open PRs using Prompt → Specs → Code.',
-        },
-        {
-          id: 'concept-2-conductor',
-          label: '2. Architect & Conductor',
-          sublabel: 'Coder → Systems Leader',
-          badge: 'Role Shift',
-          tone: 'violet',
-          detail:
-            'Because models already master syntax and idioms across languages, developer value shifts to durable architectural decisions, decomposing ambiguous business problems into measurable milestones, and supervising Dev, Reviewer, and Ops agents.',
-        },
-        {
-          id: 'concept-3-disciplines',
-          label: '3. Core Agent Engineering',
-          sublabel: 'Context, Loop, Orchestration & GPU',
-          badge: 'Disciplines',
-          tone: 'emerald',
-          detail:
-            'Four new skills: Context Engineering (load only needed tools/skills/schemas), Loop Engineering (automated recursive Plan-Act-Observe loops), Advanced Orchestration (isolated sub-agents + cron/webhook triggers), and Hardware Fundamentals (GPU memory, weights, KV cache).',
-        },
-        {
-          id: 'concept-4-sandboxes',
-          label: '4. Disposable Sandboxes',
-          sublabel: 'Prompt Injection Isolation',
-          badge: 'Security',
-          tone: 'rose',
-          detail:
-            'Agents with repo, credential, and web access face Indirect Prompt Injection (analogous to SQL injection) from untrusted PRs, issue threads, or web docs. Never grant root host access—confine execution to ephemeral containers/sandboxes.',
-        },
-        {
-          id: 'concept-5-infrastructure',
-          label: '5. AI as Infrastructure',
-          sublabel: 'Electricity Analogy & Systems',
-          badge: 'Future',
-          tone: 'amber',
-          detail:
-            'Just as electricity created vast industries of grid engineers, substation operators, and electricians, AI expands software engineering—shifting daily work from manual typing to designing, monitoring, and debugging interacting agent systems.',
-        },
-      ],
-    },
-    sections: [
-      {
-        id: 'c26-s1',
-        heading: 'Concepts 1 & 2: From Autocomplete to Architect & Conductor',
-        badge: 'Workflow & Role',
-        body: 'AI coding has crossed an inflection point from line-by-line syntax completion—which often took more time to fix than write—to autonomous agents operating over entire repositories.',
-        bullets: [
-          'Expanding Scope: Modern agents accept a high-level directive, inspect repository structure, write features, execute test suites, iterate on failures, and open pull requests autonomously.',
-          'Formal Specs Over Chat: Conversational Prompt ↔ Prompt loops are giving way to structured markdown specifications (Prompt → Specs → Code) defining requirements, edge cases, and expected artifacts.',
-          'From Coder to Conductor: Because AI already knows language syntax and idioms, engineering value moves to long-term architecture, decomposing ambiguous business goals into measurable milestones, and supervising specialized agent roles (Dev, Reviewer, Ops).',
-        ],
-      },
-      {
-        id: 'c26-s2',
-        heading: 'Concept 3: Four Core Agent Engineering Disciplines',
-        badge: 'Technical Craft',
-        body: 'Operating autonomous coding agents reliably requires mastering four distinct technical disciplines beyond traditional application programming.',
-        bullets: [
-          'Context Engineering: Curating the model’s finite context window—loading only necessary tools, skills, and schemas to prevent token waste and attention degradation.',
-          'Loop Engineering: Replacing manual human back-and-forth with automated recursive feedback loops where agents plan, act, observe test output, and refine code until completion criteria pass.',
-          'Advanced Orchestration: Spinning up isolated sub-agents to test a dependency or inspect a bug before reporting back, paired with event triggers like cron jobs and webhooks.',
-          'Hardware Fundamentals: Understanding underlying inference mechanics—including GPU memory allocation, model weights, and KV-cache performance—to reason about latency and cost.',
-        ],
-        callout: {
-          label: 'KV-Cache & Context Link',
-          text: 'Bloated tool schemas do not just burn token budgets—they also consume GPU KV-cache memory during inference, slowing every turn of the agent loop.',
-          tone: 'sky',
-        },
-      },
-      {
-        id: 'c26-s3',
-        heading: 'Concept 4: Indirect Prompt Injection & Disposable Sandboxes',
-        badge: 'Security Boundary',
-        body: 'Combining repository access, local environment credentials, and live internet connectivity creates an attack surface directly analogous to SQL injection.',
-        bullets: [
-          'Indirect Prompt Injection: A coding agent reading an untrusted pull request, GitHub issue thread, or external web documentation can encounter hidden instructions that hijack its actions.',
-          'Credential Exfiltration Risk: A hijacked agent with both sensitive local data and outbound web exposure can silently exfiltrate API keys or SSH credentials.',
-          'Mandatory Mitigation: Never run coding agents with unrestricted root access on a developer’s host machine. Run them strictly inside isolated, ephemeral sandboxes or containers to cap the blast radius.',
-        ],
-        callout: {
-          label: 'Zero-Trust Default',
-          text: 'Keep host SSH keys and production tokens outside the yellow sandbox boundary—if an agent container is compromised, destroy and recreate it cleanly.',
-          tone: 'violet',
-        },
-      },
-      {
-        id: 'c26-s4',
-        heading: 'Concept 5: The Electricity Analogy & Systems Orchestration',
-        badge: 'Long-Term Horizon',
-        body: 'Far from eliminating software engineering, autonomous coding agents follow the historical expansion pattern of general-purpose infrastructure.',
-        bullets: [
-          'The Electricity Analogy: Electricity did not destroy technical work—it spawned massive industries of grid engineers, substation operators, and electricians.',
-          'System Design Over Typing: Daily engineering shifts along the progression Code → Designing → Orchestrating, focusing on building, monitoring, and debugging reliable multi-agent systems.',
-          'Compounding Leverage: Engineers who excel at critical thinking, architecture, and rigorous validation become dramatically more leveraged as execution scales.',
-        ],
-      },
-    ],
-    productDecisionTakeaway: {
-      heading: 'Engineer the Harness, Sandbox the Agent',
-      rule: 'Invest engineering time in markdown specs, automated verification loops, and disposable container sandboxes rather than optimizing manual coding speed.',
-      watchOut:
-        'Running autonomous coding agents directly on host laptops with broad SSH keys and production environment variables exposed to untrusted issues or web docs.',
-    },
-    quiz: {
-      passingPercentage: 80,
-      questions: [
-        {
-          id: 'ai-c26-q1',
+          id: 'ai-c25-q4',
           category: 'conceptual',
           prompt:
-            'As AI models already master language syntax and idioms, what becomes the primary value of a software developer?',
+            'Why should a production SDD markdown artifact include an explicit Non-Goals section alongside Acceptance Criteria?',
           options: [
             {
               id: 'a',
-              label: 'Typing boilerplate faster and memorizing obscure standard-library flags',
+              label: 'It reduces model token costs by removing the need to write integration tests for edge cases',
               explanation:
-                'Incorrect. Implementation speed and syntactic mastery were the old bottleneck; AI models already handle syntax and common idioms across languages.',
+                'Incorrect. Non-Goals do not replace integration testing for edge cases. Edge cases and verification plans remain mandatory for reliable production behavior.',
             },
             {
               id: 'b',
-              label: 'Architecting durable systems, decomposing goals, and conducting agents',
+              label: 'It allows teams to skip Gate 2 Design Review whenever the feature touches only one service',
               explanation:
-                'Correct. Developers shift into architects and conductors—making long-term design choices, breaking business problems into measurable milestones, and supervising Dev, Reviewer, and Ops agents.',
+                'Incorrect. Listing exclusions clarifies scope at Gate 1, but it does not eliminate architectural review of data schemas and failure handling at Gate 2.',
             },
             {
               id: 'c',
-              label: 'Replacing every automated test suite with manual line-by-line code checks',
+              label: 'It prevents coding agents from adding speculative abstractions and out-of-scope features',
               explanation:
-                'Incorrect. Agentic workflows rely on automated recursive test and feedback loops rather than manual checking of every line.',
+                'Correct. Without explicit boundaries, coding agents frequently invent extra screens, helper layers, or schema fields that inflate review load. Non-Goals keep generated diffs tightly bounded.',
             },
             {
               id: 'd',
-              label: 'Eliminating markdown specifications in favor of rapid freestyle prompting',
+              label: 'It automatically configures repository permissions so agents cannot edit unrelated folders',
               explanation:
-                'Incorrect. Spec-Driven Development replaces casual conversational prompting with structured markdown specifications to prevent drift.',
+                'Incorrect. A markdown Non-Goals section guides model intent rather than enforcing filesystem security. Repository write boundaries require container sandboxing and scoped tokens.',
+            },
+          ],
+          correctOptionId: 'c',
+          citations: [
+            {
+              bookId: 'ai-hub',
+              bookShortTitle: 'AI Knowledge Hub',
+              location: 'AI Knowledge Hub · Course 25',
+            },
+          ],
+        },
+        {
+          id: 'ai-c25-q5',
+          category: 'anti-pattern',
+          prompt:
+            'A Product Manager wants to decide where to require a full two-gate SDD process versus allowing lightweight conversational prompting. Which policy draws the right boundary?',
+          options: [
+            {
+              id: 'a',
+              label: 'Mandate full two-gate SDD for every throwaway UI mockup and one-off exploratory script',
+              explanation:
+                'Incorrect. Forcing heavy specification gates onto 30-minute disposable mockups slows discovery without meaningful risk reduction. Process weight should match the cost of failure.',
+            },
+            {
+              id: 'b',
+              label: 'Allow Vibe Coding for disposable prototypes, and require signed SDD specs for production logic',
+              explanation:
+                'Correct. Throwaway prototypes optimize for exploration speed, whereas production billing, auth, and state machines demand signed specs, edge cases, and verification plans.',
+            },
+            {
+              id: 'c',
+              label: 'Use Vibe Coding for core backend APIs and reserve SDD strictly for static marketing pages',
+              explanation:
+                'Incorrect. That inverts the risk profile completely. Core backend APIs carry high regression and security costs, making them the top priority for structured SDD.',
+            },
+            {
+              id: 'd',
+              label: 'Write specs only for the initial release and stop updating them after the feature launches',
+              explanation:
+                'Incorrect. Letting markdown specs go stale after launch causes future agent runs to follow outdated rules. Specs must stay synchronized with production changes.',
             },
           ],
           correctOptionId: 'b',
@@ -520,84 +353,180 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 27 · Course 26',
+              location: 'AI Knowledge Hub · Course 25',
             },
           ],
         },
+      ],
+    },
+  },
+
+  // ─── COURSE 26: 5 Concepts to Know for Coding with AI Agents ───
+  {
+    ...AI_COURSE_MAP[26],
+    productBuilderWhy:
+      'Autonomous coding agents can read repositories, run tests, and open pull requests, shifting the bottleneck from typing syntax to engineering the harness. Teams that ignore context budgets, loop limits, and sandbox isolation turn fast code generation into security and latency incidents.',
+    diagram: {
+      kind: 'loop-decision',
+      loopBanner: false,
+      title: 'Five Pillars of Agentic Software Engineering',
+      caption:
+        'Five non-sequential pillars that govern reliable coding agents: specs, role shift, four technical disciplines, sandbox isolation, and bounded harnesses.',
+      formula: 'Reliable Coding Agent = Clear Spec + Curated Context + Bounded Loop + Ephemeral Sandbox',
+      nodes: [
         {
-          id: 'ai-c26-q2',
+          id: 'c26-specs',
+          label: '1. Repo-Wide Agents',
+          sublabel: 'Autocomplete → Autonomous PRs',
+          badge: 'Scope',
+          tone: 'sky',
+          detail:
+            'Modern coding agents inspect entire repositories, edit multiple files, run test suites, and open Pull Requests (PRs) from structured markdown specifications.',
+        },
+        {
+          id: 'c26-conductor',
+          label: '2. Architect & Conductor',
+          sublabel: 'Systems Design Over Typing',
+          badge: 'Role',
+          tone: 'violet',
+          detail:
+            'Developers move from manual syntax to decomposing milestones, setting interface contracts, and supervising specialized Dev, Reviewer, and Ops agents.',
+        },
+        {
+          id: 'c26-disciplines',
+          label: '3. Four Core Disciplines',
+          sublabel: 'Context, Loop, Orchestration, GPU',
+          badge: 'Craft',
+          tone: 'emerald',
+          detail:
+            'Master finite context curation, automated Plan-Act-Observe test loops, isolated sub-agent orchestration, and GPU Key-Value (KV) cache latency physics.',
+        },
+        {
+          id: 'c26-sandbox',
+          label: '4. Ephemeral Sandboxes',
+          sublabel: 'Prompt Injection Containment',
+          badge: 'Security',
+          tone: 'rose',
+          detail:
+            'Run agents inside disposable, network-restricted containers with short-lived tokens so untrusted PR comments cannot exfiltrate laptop keys or cloud credentials.',
+        },
+        {
+          id: 'c26-harness',
+          label: '5. Bounded Harnesses',
+          sublabel: 'Caps, Evals & Audit Trails',
+          badge: 'Governance',
+          tone: 'amber',
+          detail:
+            'Cap maximum loop iterations, token budgets, and merge permissions so autonomous agents fail safely and escalate to humans when verification stalls.',
+        },
+      ],
+    },
+    sections: [
+      {
+        id: 'c26-s1',
+        heading: 'From Inline Autocomplete to Repository Conductors',
+        badge: 'Scope & Role',
+        body: 'AI coding has moved past single-line editor autocomplete into repository-scale agents that inspect files, execute shell tests, iterate on failures, and open Pull Requests (PRs). As syntax generation becomes abundant, engineering value concentrates in architecture and verification.',
+        bullets: [
+          'Repository Scope: Autonomous coding agents navigate folder trees, trace dependencies across modules, and validate edits against Continuous Integration (CI) suites.',
+          'Spec-Anchored Execution: High-performing teams pair coding agents with repository markdown specs (covered in Course 25) instead of open-ended chat sessions.',
+          'Role Transition: Senior engineers act as architects and conductors who decompose ambiguous goals into verifiable milestones and supervise Dev, Reviewer, and Operations agents.',
+          'Product Manager Decision: Break roadmap epics into independently testable milestones before assigning implementation work to autonomous agents.',
+        ],
+      },
+      {
+        id: 'c26-s2',
+        heading: 'Four Technical Disciplines Behind Reliable Coding Agents',
+        badge: 'Agent Craft',
+        body: 'Operating coding agents in production requires four technical disciplines that sit outside traditional application coding. Each discipline directly shapes delivery speed, output quality, and serving cost.',
+        bullets: [
+          'Context Engineering: Load only the files, schemas, and tools required for the current task so the finite context window stays focused and affordable.',
+          'Loop Engineering: Replace manual back-and-forth chat with automated Plan, Act, and Observe loops that run linters and tests until acceptance checks pass.',
+          'Advanced Orchestration: Delegate noisy subtasks, such as triaging a flaky dependency, to isolated sub-agents and trigger routine checks via webhooks or scheduled runs.',
+          'KV-Cache Fundamentals: The Key-Value (KV) cache stores attention key and value tensors from prior tokens in Graphics Processing Unit (GPU) memory so the model avoids recomputing the entire prompt prefix on every output token.',
+          'Product Manager Decision: Set per-task token and iteration budgets so an agent stuck on a failing test escalates to a human instead of burning compute indefinitely.',
+        ],
+        callout: {
+          label: 'Context and KV-Cache Link',
+          text: 'Bloated tool schemas inflate token bills, consume GPU KV-cache memory, and slow down every turn of an autonomous loop.',
+          tone: 'sky',
+        },
+      },
+      {
+        id: 'c26-s3',
+        heading: 'Indirect Prompt Injection and Disposable Sandboxes',
+        badge: 'Security Boundary',
+        body: 'Giving a coding agent repository read access, shell execution, and internet connectivity creates an attack surface analogous to SQL injection. Even standard non-root user permissions on a developer laptop already expose Secure Shell (SSH) keys, cloud profiles, and local environment files.',
+        bullets: [
+          'Indirect Prompt Injection: Untrusted text inside an external PR comment, GitHub issue, or third-party documentation page can embed hidden commands that hijack the agent.',
+          'Credential Exfiltration Risk: A hijacked agent running directly on a laptop with outbound network access can silently read local SSH keys or Application Programming Interface (API) tokens and post them externally.',
+          'Ephemeral Container Isolation: Execute coding agents inside disposable containers with no host home-directory mounts, strict outbound network allowlists, and short-lived scoped tokens.',
+          'Blast-Radius Reset: If a sandbox container encounters suspicious input or unexpected process behavior, terminate and discard the container immediately rather than attempting to clean it.',
+          'Product Manager Decision: Require sandboxed execution and least-privilege tokens before enabling coding agents on repositories that ingest external user or partner text.',
+        ],
+        callout: {
+          label: 'Least-Privilege Default',
+          text: 'Non-root laptop access is not a sandbox; keep host SSH keys, cloud CLI profiles, and production secrets completely outside the agent container.',
+          tone: 'violet',
+        },
+      },
+      {
+        id: 'c26-s4',
+        heading: 'Worked Example: Sandboxed Coding Agent Harness Policy',
+        badge: 'Governance Artifact',
+        body: 'Before enabling an autonomous PR agent on a customer-facing repository, platform and product leaders sign a concrete harness policy that bounds permissions, network reach, and retry loops.',
+        bullets: [
+          'Trigger Rule: Run only on issues carrying an approved specification label; ignore unvetted external PR comments unless triaged into a read-only container.',
+          'Container Isolation: Provision an ephemeral Linux container per run with an unprivileged user, zero host filesystem mounts, and automatic destruction after exit.',
+          'Network Egress: Allowlist the internal package registry and test mirror only; block arbitrary outbound HTTP requests to prevent silent data exfiltration.',
+          'Credential Scope: Inject a 30-minute repository token restricted to pushing draft branches, with zero production secrets and zero merge authority.',
+          'Loop and Spend Caps: Halt after 6 test-fix iterations or 150,000 total tokens and assign the draft branch with failure logs to a human reviewer.',
+        ],
+      },
+    ],
+    productDecisionTakeaway: {
+      heading: 'Engineer the Harness, Isolate the Sandbox',
+      rule: 'Pair coding agents with curated context, bounded test-fix loops, and disposable network-restricted containers holding only short-lived branch tokens.',
+      watchOut:
+        'Running coding agents directly on developer laptops under an ordinary user account where SSH keys, cloud credentials, and outbound web access sit side by side.',
+    },
+    quiz: {
+      passingPercentage: 80,
+      questions: [
+        {
+          id: 'ai-c26-q1',
           category: 'scenario',
           prompt:
-            'An agent reviewing an external open-source pull request executes a hidden instruction inside a comment and tries to upload ~/.ssh keys to an external URL. What threat occurred and what prevents host compromise?',
+            'An agent triaging an external open-source PR follows a hidden instruction in a comment and attempts to read the engineer home directory SSH keys and post them to an unknown server. What failed and how do you contain it?',
           contextBox: {
             label: 'Security Incident',
             content:
-              'The agent had terminal execution, internet access, and read access to the engineer’s home directory while triaging community PRs.',
+              'The agent ran under a normal non-root developer account on a laptop with terminal access and unrestricted internet egress.',
           },
           options: [
             {
               id: 'a',
-              label: 'Indirect prompt injection; prevent host impact with disposable sandboxes',
+              label: 'The engineer lacked root restrictions; switching to a standard non-root laptop user prevents SSH theft',
               explanation:
-                'Correct. Untrusted PR text hijacked the agent (indirect prompt injection). Running agents strictly in isolated, ephemeral containers without host credentials contains the blast radius.',
+                'Incorrect. Standard non-root user accounts on a developer laptop already have read access to local SSH keys and environment tokens. Preventing exfiltration requires container isolation, not just dropping root.',
             },
             {
               id: 'b',
-              label: 'Model weight corruption; prevent host impact by lowering GPU precision',
+              label: 'KV-cache overflow corrupted the prompt; shrinking the system instructions stops external uploads',
               explanation:
-                'Incorrect. The model weights were not corrupted, and changing GPU precision has no effect on prompt-injection exfiltration.',
+                'Incorrect. KV-cache sizing affects GPU memory and inference speed, not security isolation. Untrusted text inside a PR can still hijack an agent even inside a small context window.',
             },
             {
               id: 'c',
-              label: 'KV-cache overflow; prevent host impact by shortening the system prompt',
+              label: 'Indirect prompt injection hit a host machine; use ephemeral containers with egress allowlists',
               explanation:
-                'Incorrect. KV-cache size affects inference performance and memory, not security boundaries against untrusted external instructions.',
+                'Correct. Untrusted PR text hijacked the agent via indirect prompt injection. Running inside a disposable container with no host mounts, scoped tokens, and strict egress rules caps the blast radius.',
             },
             {
               id: 'd',
-              label: 'Autocomplete drift; prevent host impact by disabling markdown specs',
+              label: 'Loop engineering ran too many retries; capping iterations at six prevents credential exfiltration',
               explanation:
-                'Incorrect. This is an active security exploit analogous to SQL injection, not benign specification drift.',
-            },
-          ],
-          correctOptionId: 'a',
-          citations: [
-            {
-              bookId: 'ai-hub',
-              bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 27 · Course 26',
-            },
-          ],
-        },
-        {
-          id: 'ai-c26-q3',
-          category: 'conceptual',
-          prompt:
-            'Which engineering discipline specifically replaces manual human back-and-forth prompting with automated recursive Plan-Act-Observe refinement cycles?',
-          options: [
-            {
-              id: 'a',
-              label: 'Hardware Fundamentals covering GPU memory allocation and KV-cache sizing',
-              explanation:
-                'Incorrect. Hardware Fundamentals explains inference memory and KV-cache performance rather than recursive execution loops.',
-            },
-            {
-              id: 'b',
-              label: 'Context Engineering focused strictly on pruning unused tool schemas',
-              explanation:
-                'Incorrect. Context Engineering curates what enters the finite context window, whereas recursive execution cycles are Loop Engineering.',
-            },
-            {
-              id: 'c',
-              label: 'Loop Engineering driving continuous execution until completion criteria pass',
-              explanation:
-                'Correct. Loop Engineering moves teams away from manual chat prompting by designing automated recursive feedback loops where agents plan, act, observe outputs, and refine until criteria are met.',
-            },
-            {
-              id: 'd',
-              label: 'Inline Autocomplete focused on single-line syntax completion inside IDEs',
-              explanation:
-                'Incorrect. Inline autocomplete is the pre-agentic paradigm that coding agents have surpassed.',
+                'Incorrect. A hijacked agent can exfiltrate local credentials on its very first shell command. Iteration caps control spend and runaway loops, not host credential exposure.',
             },
           ],
           correctOptionId: 'c',
@@ -605,39 +534,79 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 27 · Course 26',
+              location: 'AI Knowledge Hub · Course 26',
             },
           ],
         },
         {
-          id: 'ai-c26-q4',
-          category: 'scenario',
+          id: 'ai-c26-q2',
+          category: 'conceptual',
           prompt:
-            'A platform team wants its primary coding agent to investigate a flaky dependency without polluting its main context window, and to run nightly regression checks automatically. Which discipline addresses both needs?',
+            'Why do bloated tool schemas slow down every turn of an autonomous coding agent loop?',
           options: [
             {
               id: 'a',
-              label: 'Hardware Fundamentals using custom quantization for every nightly build',
+              label: 'They consume GPU KV-cache memory and lengthen prompt processing on every loop iteration',
               explanation:
-                'Incorrect. Quantization and GPU allocation do not orchestrate isolated helper agents or scheduled event triggers.',
+                'Correct. The KV-cache holds attention key and value tensors for prior tokens in GPU memory. Oversized schemas inflate memory pressure and token costs across every recursive turn.',
             },
             {
               id: 'b',
-              label: 'Inline Autocomplete extended with longer conversational prompt chains',
+              label: 'They force the harness to evict repository git history before executing any local linter',
               explanation:
-                'Incorrect. Longer conversational chains pollute context further and cannot run unattended nightly triggers.',
+                'Incorrect. Tool schemas live inside the model prompt context and do not touch git history. Their performance penalty happens inside GPU KV-cache memory and token processing.',
             },
             {
               id: 'c',
-              label: 'Disposable Sandboxing applied exclusively to production database backups',
+              label: 'They bypass outbound container egress allowlists so every tool call waits on remote DNS',
               explanation:
-                'Incorrect. Sandboxing isolates security blast radius rather than delegating sub-tasks or scheduling webhook/cron workflows.',
+                'Incorrect. Prompt schema size does not alter container network policies or DNS routing. Oversized schemas degrade model attention and GPU throughput on every loop turn.',
             },
             {
               id: 'd',
-              label: 'Advanced Orchestration using isolated sub-agents and cron or webhook triggers',
+              label: 'They require sub-agents to skip automated unit test suites whenever token counts rise',
               explanation:
-                'Correct. Advanced Orchestration spins up isolated helper sub-agents to inspect bugs or test dependencies before reporting back, alongside cron and webhook event triggers.',
+                'Incorrect. Large tool schemas do not disable automated test suites. They slow down prompt prefill and crowd KV-cache memory inside the same Plan, Act, and Observe loop.',
+            },
+          ],
+          correctOptionId: 'a',
+          citations: [
+            {
+              bookId: 'ai-hub',
+              bookShortTitle: 'AI Knowledge Hub',
+              location: 'AI Knowledge Hub · Course 26',
+            },
+          ],
+        },
+        {
+          id: 'ai-c26-q3',
+          category: 'scenario',
+          prompt:
+            'A platform team wants its main coding agent to diagnose a noisy dependency conflict without crowding its primary context window, and to run nightly regression checks automatically. Which discipline covers both?',
+          options: [
+            {
+              id: 'a',
+              label: 'Loop Engineering using a single unbounded chat thread that retries until tests turn green',
+              explanation:
+                'Incorrect. Running noisy diagnostics inside the main thread pollutes the primary context window, and unbounded retries waste budget. Separate subtasks require isolated sub-agents.',
+            },
+            {
+              id: 'b',
+              label: 'Hardware Fundamentals tuning GPU precision formats before each scheduled nightly build',
+              explanation:
+                'Incorrect. Precision tuning optimizes serving throughput and memory usage rather than delegating sub-tasks or wiring event-driven repository triggers.',
+            },
+            {
+              id: 'c',
+              label: 'Disposable Sandboxing restricting local laptop users from opening external documentation',
+              explanation:
+                'Incorrect. Sandboxing enforces security boundaries against prompt injection and credential theft. It does not handle sub-agent delegation or scheduled automation triggers.',
+            },
+            {
+              id: 'd',
+              label: 'Advanced Orchestration using isolated helper sub-agents and scheduled or webhook triggers',
+              explanation:
+                'Correct. Advanced Orchestration spins up isolated sub-agents to inspect noisy dependencies and return concise summaries, while pairing automation with webhook or scheduled triggers.',
             },
           ],
           correctOptionId: 'd',
@@ -645,7 +614,47 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 27 · Course 26',
+              location: 'AI Knowledge Hub · Course 26',
+            },
+          ],
+        },
+        {
+          id: 'ai-c26-q4',
+          category: 'conceptual',
+          prompt:
+            'Which discipline replaces manual human back-and-forth chat with automated Plan, Act, and Observe test-fix cycles?',
+          options: [
+            {
+              id: 'a',
+              label: 'Context Engineering focused exclusively on stripping unused API schemas from system prompts',
+              explanation:
+                'Incorrect. Context Engineering curates what information enters the model window. Automating recursive execution and test observation is the domain of Loop Engineering.',
+            },
+            {
+              id: 'b',
+              label: 'Loop Engineering wiring linters and test suites into bounded autonomous refinement cycles',
+              explanation:
+                'Correct. Loop Engineering replaces manual prompt nudging with automated Plan, Act, and Observe cycles that iterate against executable test feedback until criteria pass or caps trigger.',
+            },
+            {
+              id: 'c',
+              label: 'KV-Cache Fundamentals allocating attention tensors across multi-node GPU memory pools',
+              explanation:
+                'Incorrect. KV-cache management addresses inference memory and latency physics rather than orchestrating automated test-and-fix coding cycles.',
+            },
+            {
+              id: 'd',
+              label: 'Credential Scoping issuing 30-minute branch-push tokens without repository merge rights',
+              explanation:
+                'Incorrect. Short-lived scoped tokens are a sandbox security control that limits blast radius, not the discipline that automates recursive test verification.',
+            },
+          ],
+          correctOptionId: 'b',
+          citations: [
+            {
+              bookId: 'ai-hub',
+              bookShortTitle: 'AI Knowledge Hub',
+              location: 'AI Knowledge Hub · Course 26',
             },
           ],
         },
@@ -653,199 +662,31 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
           id: 'ai-c26-q5',
           category: 'anti-pattern',
           prompt:
-            'Why does the Electricity Analogy refute the claim that autonomous coding agents will eliminate software engineering as a discipline?',
+            'An engineering team deploys an autonomous coding agent with no iteration limit and full repository merge permissions so PRs land overnight. What two governance risks are exposed?',
           options: [
             {
               id: 'a',
-              label: 'Because electricity required fewer engineers once power grids scaled up',
+              label: 'Unbounded token spend on stuck test loops and unreviewed changes merging into production',
               explanation:
-                'Incorrect. Electricity did the opposite—it dramatically expanded specialized technical roles across power grids.',
+                'Correct. Without iteration and token caps, a failing test can burn compute indefinitely; without human merge gates, subtle bugs or hijacked edits can reach the main branch unreviewed.',
             },
             {
               id: 'b',
-              label: 'Because infrastructure shifts expand roles into grid design and operations',
+              label: 'Higher container image storage bills and slower webhook delivery on scheduled nightly runs',
               explanation:
-                'Correct. Just as electricity created massive industries of grid engineers, substation operators, and electricians, AI expands engineering into designing, monitoring, and orchestrating agent systems.',
+                'Incorrect. Container image storage and webhook speed are minor operational concerns compared to runaway token spend and unreviewed code landing directly in production.',
             },
             {
               id: 'c',
-              label: 'Because AI coding agents cannot inspect repositories or run test suites',
+              label: 'Eviction of GPU KV-cache prefixes and loss of deterministic markdown lint rules in CI',
               explanation:
-                'Incorrect. Modern coding agents can already inspect repos, write features, execute test suites, and open pull requests.',
+                'Incorrect. Over-permissive merge rights and missing loop caps do not break markdown linting or cache mechanics. They create direct financial runaway and release-safety hazards.',
             },
             {
               id: 'd',
-              label: 'Because manual syntax typing will always dominate system architecture work',
+              label: 'Blocked access to internal package mirrors and inability to spawn isolated helper sub-agents',
               explanation:
-                'Incorrect. The future progression moves explicitly from Code → Designing → Orchestrating, reducing manual typing in favor of system design.',
-            },
-          ],
-          correctOptionId: 'b',
-          citations: [
-            {
-              bookId: 'ai-hub',
-              bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 27 · Course 26',
-            },
-          ],
-        },
-      ],
-    },
-  },
-
-  // ─── COURSE 27: Agentic Coding: Legacy Modernization (Panel 06) ───
-  {
-    ...AI_COURSE_MAP[27],
-    productBuilderWhy:
-      'Legacy rewrites stall roadmaps because teams underestimate hidden coupling beneath the surface. Understanding the 60–70% Iceberg Effect, X-ray dependency mapping, side-by-side shadow execution, and non-negotiable release safeguards lets product and engineering leaders modernize safely without production outages.',
-    diagram: {
-      kind: 'loop-decision',
-      title: 'The 5-Step Agentic Legacy Modernization Cycle & Safeguards',
-      caption:
-        'Use AI as an X-ray building inspector to map hidden legacy coupling, lock tests before touching code, gate on human review, and verify parity side-by-side.',
-      formula: '60–70% Understanding Tax (Iceberg) → 5-Step X-Ray Cycle → 3 Production Safeguards',
-      nodes: [
-        {
-          id: 'step-1-analyze',
-          label: '1. Analyze Codebase',
-          sublabel: 'X-Ray Building Inspector',
-          badge: 'Step 1',
-          tone: 'sky',
-          detail:
-            'AI maps all call paths, data flows, and hidden dependencies—surfacing shared database tables, Java 8→17 framework gaps, and undocumented external connections (credit bureaus, regulators) before renovation starts.',
-        },
-        {
-          id: 'step-2-boundaries',
-          label: '2. Identify Safe Boundaries',
-          sublabel: 'Decouple Without Collateral Damage',
-          badge: 'Step 2',
-          tone: 'violet',
-          detail:
-            'Proposes exact module seams where logic can be separated or upgraded safely without breaking unrelated features or violating strict external formatting contracts.',
-        },
-        {
-          id: 'step-3-tests',
-          label: '3. Generate Test Coverage',
-          sublabel: 'Happy Paths + Obscure Edge Cases',
-          badge: 'Step 3',
-          tone: 'emerald',
-          detail:
-            'Before changing a single line of production code, the agent creates comprehensive tests covering both standard happy paths and obscure failure modes such as timeouts and partial failures.',
-        },
-        {
-          id: 'step-4-approval',
-          label: '4. Developer Review & Approval',
-          sublabel: 'Mandatory Human Decision Gate',
-          badge: 'Human Gate',
-          tone: 'amber',
-          detail:
-            'Human engineers inspect proposed boundaries and generated tests to validate every assumption. The agent halts here and never proceeds without explicit human judgment.',
-        },
-        {
-          id: 'step-5-parallel',
-          label: '5. Run Side-by-Side',
-          sublabel: 'Old vs. New Output Parity',
-          badge: 'Step 5',
-          tone: 'lime',
-          detail:
-            'Modernized code executes in parallel alongside legacy code on identical inputs. The agent immediately flags any output discrepancy so bugs are fixed prior to cutover.',
-        },
-        {
-          id: 'prod-safeguards',
-          label: '3 Production Safeguards',
-          sublabel: 'Approve · Git History · No Auto-Deploy',
-          badge: 'Hard Rules',
-          tone: 'rose',
-          detail:
-            'Enterprise guardrails: (1) Mandatory Human Approval on all changes, (2) Full Change History via trackable, reversible Git workflows, and (3) No Autonomous Deployment to production.',
-        },
-      ],
-    },
-    sections: [
-      {
-        id: 'c27-s1',
-        heading: 'The 60–70% Iceberg Effect & Three Legacy Traps',
-        badge: 'Problem Space',
-        body: 'Developers spend 60–70% of their time simply trying to understand legacy context rather than writing new code. Like an iceberg, the visible source files hide massive underwater coupling.',
-        bullets: [
-          '1. Tangled Dependencies: Undocumented cross-cutting links—such as two unrelated features secretly sharing one database table—mean editing one module silently breaks another.',
-          '2. Framework Gaps: Upgrading older runtimes (for example, Java 8 to Java 17) exposes dozens of hidden compatibility breaks and untouched outdated libraries.',
-          '3. Undocumented External Connections: Legacy services integrate with external networks (credit bureaus, regulatory bodies) enforcing rigid data schemas where a tiny internal format change triggers external rejections.',
-        ],
-        callout: {
-          label: 'The X-Ray Analogy',
-          text: 'Agentic coding acts like a building inspector equipped with an X-ray—mapping hidden pipes and load-bearing walls across the entire codebase before any wall is touched.',
-          tone: 'sky',
-        },
-      },
-      {
-        id: 'c27-s2',
-        heading: 'The 5-Step Agentic Modernization Cycle',
-        badge: 'Execution Loop',
-        body: 'Rather than asking an agent to rewrite a legacy service in one risky leap, safe modernization follows a disciplined five-step sequence.',
-        bullets: [
-          'Step 1 — Analyze the Codebase: Map call paths, data flows, and hidden dependencies proactively so unknown risks surface early.',
-          'Step 2 — Identify Safe Boundaries: Pinpoint exact seams where logic can be isolated or upgraded without destabilizing neighboring systems.',
-          'Step 3 — Generate Test Coverage: Write comprehensive tests before editing code—covering both standard happy paths and obscure edge cases like timeouts and partial failures.',
-          'Step 4 — Developer Review & Approval: Engineers validate boundaries and test assumptions; the agent does not proceed without human sign-off.',
-          'Step 5 — Run Old and New Side-by-Side: Feed identical inputs to both legacy and modernized code in parallel, automatically flagging any output mismatch before cutover.',
-        ],
-      },
-      {
-        id: 'c27-s3',
-        heading: 'Three Non-Negotiable Production Safeguards',
-        badge: 'Enterprise Safety',
-        body: 'Even after side-by-side tests pass, applying autonomous coding agents to mission-critical enterprise systems requires enforcing three strict operational rules.',
-        bullets: [
-          '1. Mandatory Human Approval: Every proposed code modification must be explicitly reviewed and approved by a human developer.',
-          '2. Full Change History: Every agent action must remain trackable, auditable, and cleanly reversible through standard Git workflows.',
-          '3. No Autonomous Deployment: Coding agents must never deploy directly to production; human engineers always own the final release switch.',
-        ],
-        callout: {
-          label: 'Release Ownership',
-          text: 'Autonomy accelerates discovery, test authoring, and parallel verification—never unreviewed production cutovers.',
-          tone: 'gold',
-        },
-      },
-    ],
-    productDecisionTakeaway: {
-      heading: 'Verify Parity Before Cutover',
-      rule: 'Modernize legacy systems incrementally by generating happy-path and edge-case tests before edits, gating boundaries on human approval, and running old and new code side-by-side.',
-      watchOut:
-        'Letting an agent rewrite a legacy module without first mapping undocumented external feeds or running parallel output comparisons—and never permitting autonomous production deploys.',
-    },
-    quiz: {
-      passingPercentage: 80,
-      questions: [
-        {
-          id: 'ai-c27-q1',
-          category: 'conceptual',
-          prompt:
-            'What does the "Iceberg Effect" quantify in legacy software modernization?',
-          options: [
-            {
-              id: 'a',
-              label: 'Engineers spend 60 to 70 percent of time understanding hidden legacy context',
-              explanation:
-                'Correct. Developers spend 60–70% of their effort deciphering undocumented dependencies and hidden complexities beneath the minimal visible code.',
-            },
-            {
-              id: 'b',
-              label: 'Upgrading runtimes breaks 60 to 70 percent of external credit bureau APIs',
-              explanation:
-                'Incorrect. The 60–70% figure measures developer time spent comprehending existing legacy systems, not the failure rate of external APIs.',
-            },
-            {
-              id: 'c',
-              label: 'Coding agents write 60 to 70 percent of production code without human review',
-              explanation:
-                'Incorrect. Mandatory Human Approval requires 100% human developer review of changes; 60–70% refers to the legacy comprehension burden.',
-            },
-            {
-              id: 'd',
-              label: 'Automated test suites miss 60 to 70 percent of standard happy-path flows',
-              explanation:
-                'Incorrect. Step 3 explicitly generates tests covering both happy paths and obscure edge cases; the Iceberg Effect describes hidden legacy complexity.',
+                'Incorrect. Removing loop caps and merge gates does not block package mirrors or sub-agents. It removes the spend and human-review guardrails that keep autonomous runs safe.',
             },
           ],
           correctOptionId: 'a',
@@ -853,7 +694,188 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 06 · Course 27',
+              location: 'AI Knowledge Hub · Course 26',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  // ─── COURSE 27: Agentic Coding: Legacy Modernization ───
+  {
+    ...AI_COURSE_MAP[27],
+    productBuilderWhy:
+      'Legacy software rewrites fail when teams underestimate hidden database coupling and undocumented partner schemas. Combining dependency X-ray mapping, Strangler Fig seams, idempotent shadow runs, and instant rollback plans enables incremental modernization without customer outages.',
+    diagram: {
+      kind: 'loop-decision',
+      loopBanner: 'Strangler Fig Modernization Loop: repeat per bounded module until legacy retirement.',
+      title: 'Five-Step Agentic Legacy Modernization Loop',
+      caption:
+        'Incrementally replace tangled monolith modules using X-ray dependency analysis, characterization tests, idempotent shadow parity, and gated cutovers.',
+      formula: '60 to 70% Discovery Tax → Strangler Seam → Idempotent Shadow Parity → Human-Gated Cutover',
+      nodes: [
+        {
+          id: 'c27-map',
+          label: '1. Map Hidden Coupling',
+          sublabel: 'X-Ray Inspector Pass',
+          badge: 'Discover',
+          tone: 'sky',
+          detail:
+            'Trace call graphs, shared SQL tables, runtime gaps (Java 8 to 17), and rigid partner exports before editing any production file.',
+        },
+        {
+          id: 'c27-seam',
+          label: '2. Carve Strangler Seam',
+          sublabel: 'Bounded Module Facade',
+          badge: 'Isolate',
+          tone: 'violet',
+          detail:
+            'Place one self-contained business slice behind a routing facade so legacy and modernized modules coexist without a risky big-bang rewrite.',
+        },
+        {
+          id: 'c27-tests',
+          label: '3. Lock Characterization Tests',
+          sublabel: 'Audit Rules vs. Old Bugs',
+          badge: 'Verify',
+          tone: 'emerald',
+          detail:
+            'Generate happy-path and edge-case tests before edits, then have engineers separate intended business rules from legacy defects accidentally captured as baseline.',
+        },
+        {
+          id: 'c27-shadow',
+          label: '4. Run Idempotent Shadow',
+          sublabel: 'Side-by-Side Output Diff',
+          badge: 'Parity',
+          tone: 'amber',
+          detail:
+            'Replay identical inputs against old and new code with isolated storage and stubbed external writes so parity checks never trigger duplicate charges.',
+        },
+        {
+          id: 'c27-cutover',
+          label: '5. Gated Rollout & Rollback',
+          sublabel: 'Human Switch + Fast Revert',
+          badge: 'Release',
+          tone: 'rose',
+          detail:
+            'Require human approval, full Git history, zero autonomous production deploys, and a pre-tested routing rollback trigger if errors or latency spike.',
+        },
+      ],
+    },
+    sections: [
+      {
+        id: 'c27-s1',
+        heading: 'The Iceberg Effect and Three Legacy Traps',
+        badge: 'Problem Space',
+        body: 'In legacy codebases, engineers typically spend 60 to 70 percent of their effort deciphering existing behavior rather than writing new code. Like an X-ray building inspector mapping pipes behind walls before demolition, coding agents accelerate discovery across three hidden traps.',
+        bullets: [
+          'Tangled Shared State: Two unrelated product features often read and write the same Structured Query Language (SQL) table, so changing one column silently corrupts downstream jobs.',
+          'Runtime and Framework Gaps: Upgrading from Java Development Kit (JDK) 8 to JDK 17 surfaces deprecated libraries, altered date or rounding defaults, and subtle serialization differences.',
+          'Undocumented External Feeds: Legacy batch jobs feed rigid partner systems such as credit bureaus or regulators where a minor internal format shift causes external file rejections.',
+          'Product Manager Decision: Fund an explicit dependency-mapping phase before committing stakeholders to a fixed legacy retirement date.',
+        ],
+        callout: {
+          label: 'X-Ray Discovery First',
+          text: 'Treat the first modernization sprint as a read-only dependency audit; every undocumented partner feed found early prevents a cutover outage later.',
+          tone: 'sky',
+        },
+      },
+      {
+        id: 'c27-s2',
+        heading: 'Strangler Fig Seams and Characterization Test Risks',
+        badge: 'Incremental Design',
+        body: 'Asking an agent to rewrite a monolith in one leap guarantees missed edge cases. Safe teams use the Strangler Fig pattern, carving one bounded module behind a routing facade and locking characterization tests before changing implementation code.',
+        bullets: [
+          'Strangler Fig Discipline: Route a single well-defined capability through a facade so traffic can shift gradually from legacy code to the new module without freezing the whole platform.',
+          'Pre-Edit Test Generation: Direct the coding agent to generate characterization tests covering standard flows plus obscure edge cases such as timeouts and partial failures before modifying code.',
+          'Bug Lock-In Warning: Characterization tests record what the legacy system actually does today, which can accidentally enshrine historical bugs as required behavior unless humans audit the suite.',
+          'Mandatory Design Sign-Off: Engineers review both the proposed module seam and the generated tests before the agent begins refactoring implementation logic.',
+          'Product Manager Decision: Decide explicitly with Compliance and Engineering which legacy quirks must stay for partner compatibility and which bugs should be fixed during migration.',
+        ],
+      },
+      {
+        id: 'c27-s3',
+        heading: 'Shadow Parity, Idempotency, and Rollback Safeguards',
+        badge: 'Release Safety',
+        body: 'Running legacy and modernized modules side-by-side on identical inputs proves behavioral parity before live cutover. However, naive parallel execution on live mutating traffic creates severe operational hazards unless teams enforce strict write isolation and rollback discipline.',
+        bullets: [
+          'Non-Idempotent Write Hazard: Replaying live payment charges, ledger updates, or outbound Application Programming Interface (API) calls through both systems simultaneously causes double-billing or duplicate partner submissions.',
+          'Safe Shadow Isolation: Route shadow traffic against an isolated shadow database, stub outbound side effects, or enforce idempotency keys so parity diffs remain strictly side-effect free.',
+          'Pre-Tested Rollback Plan: Keep the routing facade reversible so on-call engineers can shift 100 percent of traffic back to the legacy module within seconds if error rates or latency degrade.',
+          'Three Production Safeguards: Enforce mandatory human code approval, full reversible Git commit history, and a strict ban on autonomous production deployments.',
+          'Product Manager Decision: Define the exact parity exit criteria and automated rollback thresholds before approving production traffic cutover.',
+        ],
+        callout: {
+          label: 'Release Ownership',
+          text: 'Coding agents accelerate dependency discovery, test authoring, and shadow diffing; human engineers always own the production release switch and rollback trigger.',
+          tone: 'gold',
+        },
+      },
+      {
+        id: 'c27-s4',
+        heading: 'Worked Example: Java 8 to Java 17 Lending Fee Cutover Plan',
+        badge: 'Migration Artifact',
+        body: 'A retail bank modernizes a nightly late-fee calculator inside a legacy Java 8 lending monolith using a single Strangler Fig slice and strict shadow-mode guardrails.',
+        bullets: [
+          'Target Seam: Isolate the nightly late-fee calculation service behind an internal routing facade while leaving loan origination untouched.',
+          'Characterization Audit: The agent generates 42 baseline tests; engineers identify 2 tests that capture a legacy decimal truncation quirk and confirm with Compliance to preserve it for credit-bureau file parity.',
+          'Idempotent Shadow Run: Replay 30 days of anonymized production accounts (50,000 records) into an isolated shadow database with outbound credit-bureau SFTP uploads stubbed to log files.',
+          'Cutover Exit Gate: Require zero output discrepancies across all 50,000 replayed accounts plus signed developer review of the Git pull request.',
+          'Rollback Trigger: Keep the Java 8 path warm behind the routing facade for 14 days and revert traffic within 60 seconds if error rates exceed 0.1 percent or batch duration doubles.',
+        ],
+      },
+    ],
+    productDecisionTakeaway: {
+      heading: 'Isolate Seams, Prove Parity, Rehearse Rollback',
+      rule: 'Modernize legacy systems one Strangler Fig slice at a time by auditing characterization tests for old bugs, isolating non-idempotent writes during shadow parity, and keeping a fast human-owned rollback switch.',
+      watchOut:
+        'Running old and new code side-by-side on live mutating transactions without stubbing side effects, or allowing an agent to deploy directly to production after tests pass.',
+    },
+    quiz: {
+      passingPercentage: 80,
+      questions: [
+        {
+          id: 'ai-c27-q1',
+          category: 'scenario',
+          prompt:
+            'A team runs a legacy billing module and a modernized replacement side-by-side on live checkout traffic to verify output parity. Within ten minutes, customers report duplicate card charges. What safeguard was missed?',
+          contextBox: {
+            label: 'Shadow Cutover Incident',
+            content:
+              'Both services received live HTTP checkout requests and called the real payment gateway directly during the parity check.',
+          },
+          options: [
+            {
+              id: 'a',
+              label: 'The team skipped upgrading from Java 8 to Java 17 before starting the shadow traffic replay',
+              explanation:
+                'Incorrect. Runtime version mismatches do not cause duplicate charges when two live services call a payment gateway. The failure came from executing non-idempotent writes twice.',
+            },
+            {
+              id: 'b',
+              label: 'The coding agent wrote too few happy-path unit tests before the Strangler Fig facade launched',
+              explanation:
+                'Incorrect. Even a 100 percent passing unit test suite cannot stop duplicate live charges if both parallel instances emit real outbound payment mutations.',
+            },
+            {
+              id: 'c',
+              label: 'Engineers forgot to archive the legacy repository before routing shadow payloads to the new code',
+              explanation:
+                'Incorrect. Archiving legacy code before verifying parity eliminates the comparison baseline. Both versions must run during shadow verification, but side effects must be isolated.',
+            },
+            {
+              id: 'd',
+              label: 'Non-idempotent writes were not stubbed or isolated from live payment gateways in shadow runs',
+              explanation:
+                'Correct. Side-by-side parity testing on mutating endpoints requires stubbing outbound side effects, using isolated shadow storage, or enforcing idempotency keys to prevent duplicate charges.',
+            },
+          ],
+          correctOptionId: 'd',
+          citations: [
+            {
+              bookId: 'ai-hub',
+              bookShortTitle: 'AI Knowledge Hub',
+              location: 'AI Knowledge Hub · Course 27',
             },
           ],
         },
@@ -861,44 +883,44 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
           id: 'ai-c27-q2',
           category: 'scenario',
           prompt:
-            'A bank upgrading a Java 8 lending service to Java 17 changes an internal decimal rounding helper, and a credit bureau suddenly rejects nightly batch files. Which two legacy challenges combined here?',
+            'While upgrading a Java 8 lending service to Java 17, an updated math library subtly alters decimal rounding, causing a credit bureau to reject nightly batch files. Which two legacy traps collided?',
           contextBox: {
             label: 'Modernization Postmortem',
             content:
-              'The rounding helper lived inside an outdated library touched during the runtime upgrade and silently fed an undocumented regulatory export job.',
+              'The rounding helper lived inside an outdated library updated during the runtime upgrade and fed an undocumented regulatory export job.',
           },
           options: [
             {
               id: 'a',
-              label: 'Context dilution combined with indirect prompt injection from external docs',
+              label: 'Missing Git commit history combined with an overly aggressive canary rollback timer',
               explanation:
-                'Incorrect. Those are agent runtime and security issues from other courses, not the legacy modernization challenges described in Panel 06.',
+                'Incorrect. Git history and rollback timers are release safeguards rather than the technical root causes. The failure stemmed from a library upgrade hitting an unmapped partner schema.',
             },
             {
               id: 'b',
-              label: 'Framework gaps combined with undocumented external schema connections',
+              label: 'Excessive Strangler Fig facades combined with stubbed shadow database write isolation',
               explanation:
-                'Correct. Upgrading Java 8 to Java 17 surfaced outdated library compatibility issues (Framework Gaps), while a minor internal format change triggered external credit-bureau rejections (Undocumented External Connections).',
+                'Incorrect. Strangler Fig facades and shadow isolation reduce modernization risk. Neither mechanism causes a credit bureau to reject an altered decimal format.',
             },
             {
               id: 'c',
-              label: 'Missing Git commit history combined with autonomous continuous deployment',
+              label: 'Runtime framework gaps combined with undocumented external partner schema exports',
               explanation:
-                'Incorrect. While Git history and release gates are production safeguards, the root technical traps here are Framework Gaps and Undocumented External Connections.',
+                'Correct. Upgrading JDK 8 to JDK 17 surfaced library behavior differences (framework gaps), while the unmapped credit-bureau export enforced a rigid schema (undocumented external connection).',
             },
             {
               id: 'd',
-              label: 'Scalability bottlenecks combined with inconsistent human data labeling',
+              label: 'Autonomous production deployment combined with missing developer code review sign-off',
               explanation:
-                'Incorrect. Scalability and labeling consistency are Human-in-the-Loop trade-offs, not legacy codebase modernization challenges.',
+                'Incorrect. While human review helps catch defects, the two underlying legacy traps described in the incident are runtime framework gaps and undocumented external feeds.',
             },
           ],
-          correctOptionId: 'b',
+          correctOptionId: 'c',
           citations: [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 06 · Course 27',
+              location: 'AI Knowledge Hub · Course 27',
             },
           ],
         },
@@ -906,79 +928,79 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
           id: 'ai-c27-q3',
           category: 'conceptual',
           prompt:
-            'In the 5-Step Agentic Modernization Cycle, when must comprehensive test coverage be generated, and what must it include?',
+            'What hidden risk arises when a coding agent generates characterization tests directly from a legacy codebase before refactoring?',
           options: [
             {
               id: 'a',
-              label: 'After deploying modernized modules, focusing mainly on standard happy paths',
+              label: 'The tests record current outputs faithfully and can accidentally lock existing legacy bugs into new code',
               explanation:
-                'Incorrect. Generating tests after deployment defeats safety; tests must precede edits and cover obscure edge cases as well.',
+                'Correct. Characterization tests capture observed behavior rather than intended policy. Engineers and Product Managers must audit them to separate required rules from historical defects.',
             },
             {
               id: 'b',
-              label: 'During side-by-side execution, focusing exclusively on runtime upgrade logs',
+              label: 'Characterization tests run only after production cutover and cannot execute in staging environments',
               explanation:
-                'Incorrect. Test generation is Step 3—before Developer Review and Side-by-Side execution—not an afterthought during shadow runs.',
+                'Incorrect. Characterization tests are generated and run before code edits in development and staging. Their main risk is enshrining unintended quirks, not delayed execution.',
             },
             {
               id: 'c',
-              label: 'Before modifying any code, covering both happy paths and obscure edge cases',
+              label: 'Characterization tests permanently block teams from placing a Strangler Fig facade in front of code',
               explanation:
-                'Correct. Step 3 generates comprehensive tests before any code changes, covering both standard happy paths and edge cases like timeouts and partial failures.',
+                'Incorrect. Characterization tests complement Strangler Fig seams by verifying module behavior before and after refactoring. They never prevent incremental routing facades.',
             },
             {
               id: 'd',
-              label: 'After human approval of rewrites, covering only newly added service endpoints',
+              label: 'Generating tests before edits automatically triggers autonomous production deployments overnight',
               explanation:
-                'Incorrect. Step 3 precedes Step 4 (Developer Review & Approval) so engineers can validate both the proposed boundaries and the test suite together.',
+                'Incorrect. Test generation is a pre-edit verification step and has no connection to autonomous deployment. Release ownership remains strictly gated on human approval.',
             },
           ],
-          correctOptionId: 'c',
+          correctOptionId: 'a',
           citations: [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 06 · Course 27',
+              location: 'AI Knowledge Hub · Course 27',
             },
           ],
         },
         {
           id: 'ai-c27-q4',
-          category: 'scenario',
+          category: 'conceptual',
           prompt:
-            'Your engineering team finished rewriting a legacy pricing engine with an AI agent. How does Step 5 verify behavioral parity before switching live customer traffic?',
+            'Why does the Strangler Fig pattern outperform a big-bang rewrite when modernizing a tangled enterprise monolith with coding agents?',
           options: [
             {
               id: 'a',
-              label: 'Cut over 100 percent of traffic immediately and roll back via Git on alerts',
+              label: 'It eliminates the need to trace shared SQL tables or undocumented partner feeds before coding',
               explanation:
-                'Incorrect. Immediate cutover exposes live customers to undetected discrepancies instead of catching mismatches in parallel beforehand.',
+                'Incorrect. Dependency mapping is still required to pick safe seams. Strangler Fig shrinks the blast radius of each change rather than removing discovery work.',
             },
             {
               id: 'b',
-              label: 'Ask a second LLM to read both repositories and estimate functional equivalence',
+              label: 'It isolates one bounded slice behind a routing facade so teams verify parity and keep instant rollback',
               explanation:
-                'Incorrect. Static estimation cannot substitute for live execution parity against identical real inputs.',
+                'Correct. Replacing one bounded module at a time limits coupling risk, enables controlled shadow parity testing, and preserves a fast routing fallback to the legacy path.',
             },
             {
               id: 'c',
-              label: 'Archive the legacy codebase first so the modernized engine runs without interference',
+              label: 'It removes mandatory human code review once the first migrated module passes characterization tests',
               explanation:
-                'Incorrect. Retiring legacy code before verifying output parity eliminates the baseline needed to detect silent regressions.',
+                'Incorrect. Every modernized slice still requires explicit human developer review and approval. Incremental delivery never removes production governance gates.',
             },
             {
               id: 'd',
-              label: 'Run old and new code side-by-side on identical inputs and flag mismatches',
+              label: 'It allows coding agents to rewrite every microservice simultaneously without touching Git history',
               explanation:
-                'Correct. Step 5 executes modernized code parallel to legacy code on identical inputs so the agent instantly flags any output discrepancy before go-live.',
+                'Incorrect. Rewriting every service simultaneously is the opposite of Strangler Fig, and full reversible Git history is a mandatory safeguard for every change.',
             },
           ],
-          correctOptionId: 'd',
+          correctOptionId: 'b',
           citations: [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 06 · Course 27',
+              location: 'AI Knowledge Hub · Course 27',
             },
           ],
         },
@@ -986,39 +1008,39 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
           id: 'ai-c27-q5',
           category: 'anti-pattern',
           prompt:
-            'An enterprise modernization pipeline passes all automated tests and side-by-side parity checks, so the team configures the agent to merge and deploy to production overnight. Which safeguard is violated?',
+            'After a modernized pricing module achieves zero discrepancies across 50,000 replayed shadow records, the team lets the coding agent merge and deploy to production overnight. Which safeguard is violated?',
           options: [
             {
               id: 'a',
-              label: 'Mandatory Human Approval and the No Autonomous Deployment production rule',
+              label: 'The X-ray discovery rule requiring manual hand-drawn call graphs instead of agent analysis',
               explanation:
-                'Correct. Production AI coding safeguards strictly require Mandatory Human Approval on all changes and No Autonomous Deployment—humans must always own final release.',
+                'Incorrect. Coding agents are expected to perform X-ray dependency mapping. The violated guardrail here is permitting unreviewed autonomous deployment to production.',
             },
             {
               id: 'b',
-              label: 'The X-ray building inspector rule requiring manual dependency diagramming',
+              label: 'The rule prohibiting teams from keeping the legacy module warm behind a routing facade',
               explanation:
-                'Incorrect. The AI agent is encouraged to perform X-ray dependency analysis; the violation here is unapproved autonomous deployment.',
+                'Incorrect. Keeping the legacy module warm behind a routing facade is a best practice for fast rollback, not a prohibited pattern.',
             },
             {
               id: 'c',
-              label: 'The rule prohibiting coding agents from generating timeout edge-case tests',
+              label: 'The restriction against running anonymized production replays inside an isolated shadow database',
               explanation:
-                'Incorrect. Coding agents are explicitly expected to generate timeout and partial-failure edge-case tests in Step 3.',
+                'Incorrect. Replaying anonymized payloads in an isolated shadow database is the recommended way to verify parity safely without mutating live state.',
             },
             {
               id: 'd',
-              label: 'The restriction against using Git version control during parallel execution',
+              label: 'Mandatory Human Approval and the strict ban on autonomous production deployments',
               explanation:
-                'Incorrect. Standard Git workflows are required to guarantee Full Change History and easy reversibility.',
+                'Correct. Passing shadow parity checks is necessary but never sufficient for unattended release. Human engineers must review changes and own the final production release switch.',
             },
           ],
-          correctOptionId: 'a',
+          correctOptionId: 'd',
           citations: [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 06 · Course 27',
+              location: 'AI Knowledge Hub · Course 27',
             },
           ],
         },
@@ -1026,160 +1048,172 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
     },
   },
 
-  // ─── COURSE 28: Human-in-the-Loop (HITL): Oversight & Maturity (Panel 16) ───
+  // ─── COURSE 28: Human-in-the-Loop (HITL): Oversight, Guardrails & Maturity ───
   {
     ...AI_COURSE_MAP[28],
     productBuilderWhy:
-      'Product trust collapses either when autonomous AI acts recklessly in high-stakes workflows or when excessive human approval queues destroy latency and unit economics. Knowing where to place humans across Training, Tuning, and Inference—and how to graduate from HITL to HOTL and HOOTL—is an essential AI product design skill.',
+      'Unchecked automation breaks customer trust, while blanket human review queues collapse latency and unit economics. Designing effective oversight requires calibrated risk tiers, defenses against reviewer automation bias, and honest choices about where humans remain permanent.',
     diagram: {
       kind: 'pipeline-flow',
-      title: 'Human Oversight Injection Points & Autonomy Maturity Arc',
+      title: 'Human Oversight Lifecycle, Failure Modes & Autonomy Tiers',
       caption:
-        'Place human oversight strategically across Training, RLHF Tuning, and Inference Guardrails while balancing scalability trade-offs on the path from HITL to HOOTL.',
-      formula: 'Strategic Maturation: HITL (Approve) → HOTL (Monitor & Veto) → HOOTL (Full Autonomy)',
+        'Place human input across Training, RLHF Tuning, and Risk-Tiered Inference while guarding against miscalibrated confidence scores and reviewer fatigue.',
+      formula: 'Autonomy Spectrum: HITL (Approve First) → HOTL (Monitor & Veto) → HOOTL (Full Speed)',
       nodes: [
         {
-          id: 'hitl-training',
+          id: 'c28-training',
           label: '1. Training: Knowledge',
           sublabel: 'Supervised + Active Learning',
-          badge: 'Training',
+          badge: 'Offline',
           tone: 'sky',
           detail:
-            'Supervised Learning uses human-labeled ground truth (e.g., spam vs. not spam, stop signs)—highly accurate but slow and expensive. Active Learning routes only uncertain edge cases (e.g., a 50/50 confidence split) to humans.',
+            'Human annotators supply ground truth; Active Learning prioritizes ambiguous 50/50 boundary cases rather than paying to label obvious examples.',
         },
         {
-          id: 'hitl-tuning',
+          id: 'c28-tuning',
           label: '2. Tuning: Judgment',
-          sublabel: 'RLHF & Reward Model',
-          badge: 'Tuning',
+          sublabel: 'RLHF Preference Rankings',
+          badge: 'Alignment',
           tone: 'amber',
           detail:
-            'The model generates multiple responses (Option A vs. Option B) and humans rank the preferred output. Those rankings train a separate Reward Model that automates preference judgment for the main LLM.',
+            'Reinforcement Learning from Human Feedback (RLHF) collects human rankings across candidate replies to train a Reward Model that shapes output style and safety.',
         },
         {
-          id: 'hitl-inference',
+          id: 'c28-guardrails',
           label: '3. Inference: Guardrails',
-          sublabel: 'Threshold <90%, Gate & Queue',
-          badge: 'Production',
+          sublabel: 'Risk-Tiered Gates & Queues',
+          badge: 'Runtime',
           tone: 'violet',
           detail:
-            'Live routing patterns: Confidence Thresholds (auto-route below e.g. <90% certainty), Approval Gates (hard stops before database writes or outbound emails), and Escalation Queues for anomalies and edge cases.',
+            'Route irreversible actions through hard Approval Gates, low-certainty items to Escalation Queues, and low-risk routine tasks to monitored execution.',
         },
         {
-          id: 'hitl-tradeoffs',
-          label: '4. Scaling Trade-Offs',
-          sublabel: 'Latency & Consistency Limits',
-          badge: 'Bottlenecks',
+          id: 'c28-bias',
+          label: '4. Calibration & Bias',
+          sublabel: 'Overconfident LLMs & Fatigue',
+          badge: 'Failure Mode',
           tone: 'rose',
           detail:
-            'Two architectural costs: Scalability Constraints (human speed makes thousands of decisions/second mathematically impossible) and Consistency Failures (fatigue, subjectivity, and bias cause two reviewers to label identical data differently).',
+            'Raw LLM verbalized confidence is poorly calibrated, and high-accuracy streams induce automation bias where reviewers rubber-stamp errors without checking evidence.',
         },
         {
-          id: 'hitl-maturity',
-          label: '5. HITL → HOTL → HOOTL',
-          sublabel: 'Transitional Trust Ladder',
-          badge: 'Maturity',
+          id: 'c28-maturity',
+          label: '5. Autonomy Tiers',
+          sublabel: 'HITL, HOTL & HOOTL Fit',
+          badge: 'Governance',
           tone: 'emerald',
           detail:
-            'HITL (Medical AI: paused until explicit approval) → HOTL (Supervised Self-Driving: autonomous execution with live human veto/kill switch) → HOOTL (High-Frequency Algorithmic Trading: faster than human reaction speed).',
+            'Graduate routine flows toward HOTL or HOOTL as empirical accuracy rises, while keeping permanent HITL gates where law or irreversibility requires human sign-off.',
         },
       ],
     },
     sections: [
       {
         id: 'c28-s1',
-        heading: 'The Three-State Oversight Spectrum',
-        badge: 'Autonomy Levels',
-        body: 'Designing AI systems starts by selecting the right level of human authority across three distinct operational states.',
+        heading: 'Three Oversight Modes and Where Humans Stay Permanent',
+        badge: 'Autonomy Spectrum',
+        body: 'Oversight design starts by matching human authority to decision speed, reversibility, and regulatory risk. Human-in-the-Loop (HITL) is a stepping stone for routine automation, yet in regulated clinical, legal, or high-value financial decisions, human sign-off often remains permanent by law or risk policy.',
         bullets: [
-          'HITL (Human in the Loop — e.g., Medical AI): Strict dependency. The AI recommends, and execution pauses until a human explicitly approves the action in high-stakes environments.',
-          'HOTL (Human on the Loop — e.g., Supervised Self-Driving): Supervised autonomy. The AI executes independently while a human monitors in real time with veto power or a kill switch.',
-          'HOOTL (Human out of the Loop — e.g., High-Frequency Algorithmic Trading): Full autonomy. The AI senses, decides, and acts without human intervention because speed exceeds human reaction time.',
+          'HITL (Human-in-the-Loop): Execution pauses until a human explicitly approves the recommendation, fitting medical diagnosis support or high-value payouts.',
+          'HOTL (Human-on-the-Loop): The system acts independently while a human monitors dashboards and holds a live veto or kill switch, fitting supervised driver assistance.',
+          'HOOTL (Human-out-of-the-Loop): The system senses and acts autonomously because millisecond speed exceeds human reaction time, fitting automated fraud circuit breakers or algorithmic trading.',
+          'Product Manager Decision: Classify every product action into HITL, HOTL, or HOOTL based on reversibility and regulatory obligations before building workflow queues.',
         ],
       },
       {
         id: 'c28-s2',
-        heading: 'Three Lifecycle Stages to Inject Human Involvement',
-        badge: 'System Placement',
-        body: 'When human oversight is required, teams inject it at three distinct lifecycle stages—each contributing a different capability: Knowledge, Judgment, or Guardrails.',
+        heading: 'Injecting Human Input Across Training, Tuning, and Inference',
+        badge: 'Lifecycle Placement',
+        body: 'Human oversight delivers three different assets depending on where it enters the machine learning lifecycle: Knowledge during training, Judgment during tuning, and Guardrails during live inference.',
         bullets: [
-          'Stage 1 — Training (Knowledge): Supervised Learning labels raw datasets (stop signs, spam emails) for accurate yet slow and costly ground truth; Active Learning saves effort by sending only uncertain edge cases (like a 50/50 confidence split) to humans.',
-          'Stage 2 — Tuning (Judgment): In RLHF, the model produces candidate answers, humans rank the best option, and those preferences train a separate Reward Model that automates judgment at scale.',
-          'Stage 3 — Inference (Guardrails): Production systems combine Confidence Thresholds (routing scores below e.g. 90% to humans), hard Approval Gates before high-risk actions (database edits, sending emails), and Escalation Queues for anomalies.',
+          'Training Knowledge: Full supervised labeling builds high-accuracy datasets slowly and expensively, whereas Active Learning sends only uncertain boundary cases (near a 50/50 split) to human labelers.',
+          'Tuning Judgment: Reinforcement Learning from Human Feedback (RLHF) asks reviewers to rank candidate answers so a separate Reward Model learns human preferences at scale.',
+          'Inference Guardrails: Live systems pair hard Approval Gates on irreversible mutations (wire transfers, account deletions) with calibrated routing thresholds and specialist Escalation Queues.',
+          'Product Manager Decision: Concentrate scarce human review hours on Active Learning boundary cases and irreversible inference gates instead of blanket review on low-risk outputs.',
         ],
         callout: {
-          label: 'Design Precision',
-          text: 'Pair Approval Gates with irreversible high-risk actions and Confidence Thresholds with routine decisions—avoid forcing humans to approve every low-risk step.',
+          label: 'Targeted Human Effort',
+          text: 'Reserve hard Approval Gates for irreversible high-impact actions; forcing humans to click approve on low-risk traffic wastes budget and degrades reviewer attention.',
           tone: 'lime',
         },
       },
       {
         id: 'c28-s3',
-        heading: 'Two Architectural Trade-Offs of Human Oversight',
-        badge: 'Bottlenecks',
-        body: 'Human oversight boosts safety and trust, but treating humans as permanent inline components creates two structural bottlenecks.',
+        heading: 'Calibration Traps, Automation Bias, and Scaling Limits',
+        badge: 'Failure Modes',
+        body: 'Placing a human queue behind a Large Language Model (LLM) does not guarantee safety on its own. Production teams encounter three recurring oversight failures that quietly erode quality if left unmeasured.',
         bullets: [
-          'Scalability Constraints: Humans introduce severe latency. When a system processes thousands of decisions per second, inline human approval makes scaling mathematically impossible.',
-          'Consistency Failures: Unlike deterministic code, human judgment is subjective, fatiguing, and prone to bias—two reviewers can assign conflicting labels to the exact same data point, degrading model quality.',
+          'Poor LLM Confidence Calibration: Verbalized confidence scores (asking a model to rate certainty from 0 to 100) are poorly calibrated and often overconfident on wrong answers. Teams must calibrate routing cutoffs empirically on a labeled holdout set or use a dedicated verifier model.',
+          'Automation Bias: When an AI agent is right 95 percent of the time, fatigued reviewers begin rubber-stamping recommendations without inspecting underlying evidence.',
+          'Bias Countermeasures: Seed known error tickets into review queues, hide the AI recommendation until the reviewer inspects source facts on high-risk cases, and track override rates per shift.',
+          'Scalability and Consistency Limits: Inline human queues cap throughput far below thousands of events per second, and subjective fatigue causes two reviewers to label identical cases differently.',
+          'Product Manager Decision: Audit verifier calibration curves and reviewer catch rates monthly rather than assuming a human queue guarantees defect-free decisions.',
         ],
       },
       {
         id: 'c28-s4',
-        heading: 'The Strategic Goal: Graduating Along the Maturity Arc',
-        badge: 'Long-Term Strategy',
-        body: 'Architecturally, HITL is rarely intended to remain a permanent operating model. It is a transitional mechanism to earn stakeholder trust and harvest high-signal edge-case training data.',
+        heading: 'Worked Example: Risk-Tiered Refund Escalation Matrix',
+        badge: 'Policy Artifact',
+        body: 'An e-commerce support product replaces blanket manual refund review with a three-tier escalation policy backed by an empirically calibrated verifier and automation-bias audits.',
         bullets: [
-          'Use early HITL approvals and escalation queues to capture clean ground truth and refine guardrails.',
-          'As accuracy and calibration prove reliable, graduate workflows progressively from HITL → HOTL → HOOTL where appropriate for domain risk and speed.',
+          'Tier 1 Low Risk: Refunds under 50 dollars on verified delivered orders with a calibrated verifier score of at least 0.95 execute under HOTL with a 2 percent random post-hoc audit.',
+          'Tier 2 Medium Risk: Refunds between 50 and 500 dollars, or verifier scores between 0.75 and 0.94, route to a specialist Escalation Queue with a 4-hour Service Level Agreement (SLA) and linked policy evidence.',
+          'Tier 3 High Risk: Refunds above 500 dollars, suspected fraud flags, or policy exceptions trigger a mandatory HITL Approval Gate with two-person sign-off and the AI suggestion hidden until initial review.',
+          'Automation-Bias Audit: Inject 5 percent seeded test tickets containing subtle policy violations each shift; trigger reviewer retraining if the seeded catch rate falls below 85 percent.',
         ],
       },
     ],
     productDecisionTakeaway: {
-      heading: 'Treat HITL as a Maturation Ladder',
-      rule: 'Place hard Approval Gates on irreversible high-risk actions, use Confidence Thresholds and Active Learning to focus human time on uncertain edge cases, and plan the graduation path from HITL to HOTL.',
+      heading: 'Calibrate Thresholds and Audit the Humans',
+      rule: 'Use risk-tiered Approval Gates for irreversible actions, calibrate routing scores against real holdout data instead of raw LLM self-ratings, and test reviewers continuously for automation bias.',
       watchOut:
-        'Leaving manual human review on high-throughput low-risk flows forever—human latency caps scale while reviewer fatigue quietly erodes consistency.',
+        'Setting a 90 percent verbalized LLM confidence cutoff without calibration testing, or assuming fatigued reviewers will catch rare errors in a 95 percent accurate queue.',
     },
     quiz: {
       passingPercentage: 80,
       questions: [
         {
           id: 'ai-c28-q1',
-          category: 'conceptual',
+          category: 'scenario',
           prompt:
-            'Which pairing accurately matches all three autonomy levels (HITL, HOTL, HOOTL) to their canonical real-world examples?',
+            'A support team asks its LLM to output a confidence percentage from 0 to 100 and auto-approves anything above 90 percent. Audits reveal the model gave 95 percent confidence on dozens of hallucinated refund approvals. What caused this failure?',
+          contextBox: {
+            label: 'Quality Audit',
+            content:
+              'No separate holdout calibration or dedicated verifier model was evaluated before deploying the 90 percent cutoff.',
+          },
           options: [
             {
               id: 'a',
-              label: 'HITL high-frequency trading, HOTL medical AI, HOOTL supervised driving',
+              label: 'Verbalized LLM confidence scores are poorly calibrated and require empirical holdout calibration',
               explanation:
-                'Incorrect. High-frequency trading exceeds human reaction speeds (HOOTL), whereas Medical AI requires strict pre-action approval (HITL).',
+                'Correct. Asking an LLM to state its own confidence yields poorly calibrated, often overconfident numbers. Routing thresholds must be calibrated empirically on labeled holdout data or backed by a dedicated verifier.',
             },
             {
               id: 'b',
-              label: 'HITL supervised driving, HOTL high-frequency trading, HOOTL medical AI',
+              label: 'Active Learning failed because human annotators refused to label obvious low-risk refund tickets',
               explanation:
-                'Incorrect. Supervised self-driving uses real-time monitoring with a kill switch (HOTL), and Medical AI cannot run without human approval.',
+                'Incorrect. Active Learning intentionally skips obvious examples to focus human effort on uncertain boundary cases. The issue here is trusting uncalibrated runtime LLM self-ratings.',
             },
             {
               id: 'c',
-              label: 'HITL medical AI, HOTL supervised self-driving, HOOTL algorithmic trading',
+              label: 'RLHF tuning removed the Reward Model before live inference guardrails could route edge cases',
               explanation:
-                'Correct. HITL pauses for explicit approval (Medical AI), HOTL runs autonomously under live veto/kill-switch oversight (Supervised Self-Driving), and HOOTL operates fully autonomously faster than human reflexes (High-Frequency Algorithmic Trading).',
+                'Incorrect. RLHF aligns response preferences offline and does not calibrate verbalized numerical confidence scores at runtime. Empirical calibration or verifier scoring is required.',
             },
             {
               id: 'd',
-              label: 'HITL medical AI, HOTL algorithmic trading, HOOTL supervised self-driving',
+              label: 'HOOTL autonomy requires disabling escalation queues whenever response accuracy drops below 95 percent',
               explanation:
-                'Incorrect. HOTL and HOOTL are swapped—supervised self-driving relies on a human monitor on the loop, while high-frequency trading runs out of the loop.',
+                'Incorrect. Dropping accuracy calls for stronger escalation and calibration, not removing queues. The root defect is relying on raw verbalized model confidence as a threshold.',
             },
           ],
-          correctOptionId: 'c',
+          correctOptionId: 'a',
           citations: [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 16 · Course 28',
+              location: 'AI Knowledge Hub · Course 28',
             },
           ],
         },
@@ -1187,76 +1221,31 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
           id: 'ai-c28-q2',
           category: 'scenario',
           prompt:
-            'Your data team cannot afford to label two million support images manually, yet the model is still uncertain on ambiguous edge cases with a 50/50 confidence split. Which Training-stage technique solves this?',
-          contextBox: {
-            label: 'Dataset Budget Review',
-            content:
-              'Roughly 88% of incoming samples are already classified cleanly, while 12% sit right on the decision boundary.',
-          },
+            'A compliance queue runs with 96 percent AI accuracy, yet auditors discover human reviewers approved 80 percent of the rare incorrect recommendations without opening the attached evidence. Which phenomenon occurred and how do you counter it?',
           options: [
             {
               id: 'a',
-              label: 'Active Learning routing only uncertain edge cases to human labelers',
+              label: 'Scalability exhaustion; switch the entire compliance workflow to unmonitored HOOTL execution',
               explanation:
-                'Correct. Active Learning optimizes Training-stage human effort by letting the model handle obvious examples while flagging ambiguous 50/50 edge cases for human resolution.',
+                'Incorrect. Moving a compliance workflow to full unmonitored autonomy would pass 100 percent of AI errors directly through. The reviewers are suffering from automation bias, not pure throughput limits.',
             },
             {
               id: 'b',
-              label: 'HOOTL full autonomy discarding every uncertain sample from training',
+              label: 'Automation bias; seed audit test tickets and hide AI suggestions until reviewers inspect source facts',
               explanation:
-                'Incorrect. Dropping ambiguous edge cases leaves blind spots in the model and misapplies a production autonomy mode to training data labeling.',
+                'Correct. High baseline accuracy lulls fatigued reviewers into rubber-stamping outputs (automation bias). Seeding known audit errors, tracking catch rates, and hiding initial suggestions restore active scrutiny.',
             },
             {
               id: 'c',
-              label: 'Full Supervised Learning hiring annotators to label all two million files',
+              label: 'Supervised labeling drift; retrain the model from scratch using full manual annotation of every ticket',
               explanation:
-                'Incorrect. Manually labeling massive raw datasets is slow and expensive—precisely the bottleneck Active Learning is designed to eliminate.',
+                'Incorrect. Retraining on all tickets does not fix human rubber-stamping behavior in the review queue. Countering automation bias requires queue design and reviewer catch-rate audits.',
             },
             {
               id: 'd',
-              label: 'Approval Gates pausing production database writes during offline training',
+              label: 'Reward model collapse; replace all specialist reviewers with a higher verbalized confidence cutoff',
               explanation:
-                'Incorrect. Approval Gates are an Inference-stage runtime guardrail, not a Training-stage labeling optimization technique.',
-            },
-          ],
-          correctOptionId: 'a',
-          citations: [
-            {
-              bookId: 'ai-hub',
-              bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 16 · Course 28',
-            },
-          ],
-        },
-        {
-          id: 'ai-c28-q3',
-          category: 'conceptual',
-          prompt:
-            'How does RLHF at the Tuning stage convert human preferences into scalable Judgment for an LLM?',
-          options: [
-            {
-              id: 'a',
-              label: 'Humans approve every single production response before users see it',
-              explanation:
-                'Incorrect. Approving every live output describes a runtime HITL Approval Gate, not RLHF tuning.',
-            },
-            {
-              id: 'b',
-              label: 'Human rankings train a separate Reward Model that automates judgment',
-              explanation:
-                'Correct. During RLHF tuning, humans rank multiple model outputs, and those preferences train a separate Reward Model that automates alignment judgment for the main LLM.',
-            },
-            {
-              id: 'c',
-              label: 'Humans hard-code deterministic regex filters replacing model weights',
-              explanation:
-                'Incorrect. RLHF shapes model behavior via a learned Reward Model rather than static regex rules.',
-            },
-            {
-              id: 'd',
-              label: 'Humans route responses below 90 percent certainty to escalation queues',
-              explanation:
-                'Incorrect. Confidence Thresholds (<90%) and Escalation Queues are Inference-stage guardrails, not Tuning-stage RLHF.',
+                'Incorrect. Verbalized confidence cutoffs are poorly calibrated and do not address why human reviewers stopped checking evidence. Active queue countermeasures are needed.',
             },
           ],
           correctOptionId: 'b',
@@ -1264,39 +1253,39 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 16 · Course 28',
+              location: 'AI Knowledge Hub · Course 28',
             },
           ],
         },
         {
-          id: 'ai-c28-q4',
+          id: 'ai-c28-q3',
           category: 'scenario',
           prompt:
-            'A customer operations agent autonomously resolves routine refunds, pauses before issuing outbound wire transfers, routes predictions below 90% certainty to a specialist, and queues unrecognized anomalies. Which lifecycle stage do these three mechanisms belong to?',
+            'A product team cannot afford to label two million claims images manually, yet 12 percent of incoming cases sit near a 50/50 decision boundary. Which Training-stage method targets human effort most effectively?',
           options: [
             {
               id: 'a',
-              label: 'Training Knowledge stage using Supervised and Active Learning pipelines',
+              label: 'Full Supervised Learning hiring contractors to annotate all two million images uniformly',
               explanation:
-                'Incorrect. Supervised and Active Learning build training ground truth offline rather than gating live production actions.',
+                'Incorrect. Paying humans to label the 88 percent of images the model already classifies accurately wastes time and budget. Active Learning focuses annotation strictly on uncertain cases.',
             },
             {
               id: 'b',
-              label: 'Tuning Judgment stage relying solely on an offline RLHF Reward Model',
+              label: 'Inference Approval Gates pausing live customer claims until reviewers inspect every image',
               explanation:
-                'Incorrect. RLHF tunes model preferences prior to live serving and does not implement hard stops or runtime routing queues.',
+                'Incorrect. Approval Gates operate during live inference to block risky actions, not during offline training dataset construction.',
             },
             {
               id: 'c',
-              label: 'HOOTL autonomy stage removing all human escalation from production',
+              label: 'HOOTL autonomy discarding the ambiguous 12 percent so the training dataset stays clean',
               explanation:
-                'Incorrect. Pausing for wire approvals and escalating low-confidence items explicitly keeps humans in the operational loop.',
+                'Incorrect. Throwing away ambiguous boundary examples leaves permanent blind spots in the model. Those uncertain examples carry the highest learning signal.',
             },
             {
               id: 'd',
-              label: 'Inference Guardrails using Approval Gates, Confidence Thresholds, and Queues',
+              label: 'Active Learning routing only the uncertain 50/50 boundary images to human annotators',
               explanation:
-                'Correct. Those are the exact three Inference-stage production guardrails: Approval Gates (hard stop for high-risk actions), Confidence Thresholds (<90%), and Escalation Queues.',
+                'Correct. Active Learning concentrates expensive human labeling strictly on the 12 percent of high-uncertainty boundary examples where human ground truth improves accuracy fastest.',
             },
           ],
           correctOptionId: 'd',
@@ -1304,7 +1293,47 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 16 · Course 28',
+              location: 'AI Knowledge Hub · Course 28',
+            },
+          ],
+        },
+        {
+          id: 'ai-c28-q4',
+          category: 'conceptual',
+          prompt:
+            'How does Reinforcement Learning from Human Feedback (RLHF) inject human Judgment during the Tuning stage?',
+          options: [
+            {
+              id: 'a',
+              label: 'Human reviewers manually edit every live production response before it streams to the customer',
+              explanation:
+                'Incorrect. Manually editing live responses describes runtime HITL moderation, not offline RLHF tuning. RLHF converts human rankings into automated preference guidance.',
+            },
+            {
+              id: 'b',
+              label: 'Human annotators write static regular-expression rules that replace all neural network weights',
+              explanation:
+                'Incorrect. RLHF shapes model behavior through learned preference signals rather than brittle regular-expression filters.',
+            },
+            {
+              id: 'c',
+              label: 'Humans rank candidate outputs so a separate Reward Model learns to score preferences at scale',
+              explanation:
+                'Correct. During RLHF tuning, reviewers compare multiple generated answers, and their rankings train a separate Reward Model that automates alignment judgment across training runs.',
+            },
+            {
+              id: 'd',
+              label: 'Humans monitor real-time production dashboards with a kill switch for autonomous financial trades',
+              explanation:
+                'Incorrect. Live dashboard monitoring with a kill switch describes HOTL runtime oversight, not Tuning-stage RLHF preference modeling.',
+            },
+          ],
+          correctOptionId: 'c',
+          citations: [
+            {
+              bookId: 'ai-hub',
+              bookShortTitle: 'AI Knowledge Hub',
+              location: 'AI Knowledge Hub · Course 28',
             },
           ],
         },
@@ -1312,31 +1341,31 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
           id: 'ai-c28-q5',
           category: 'anti-pattern',
           prompt:
-            'A leadership team mandates permanent inline human approval on a fraud-scoring system handling 5,000 events per second, assuming humans will keep accuracy spotless. Which two architectural failures will result?',
+            'An executive insists that every HITL gate is strictly temporary and must graduate to HOOTL within six months, including clinical diagnosis sign-off and 5,000-event-per-second fraud scoring. What is wrong with this mandate?',
           options: [
             {
               id: 'a',
-              label: 'Zero training data capture and complete loss of model explainability',
+              label: 'Fraud scoring at 5,000 events per second requires permanent HITL inline approval to stay accurate',
               explanation:
-                'Incorrect. HITL actually generates training labels; its core architectural failure modes are throughput latency and reviewer inconsistency.',
+                'Incorrect. Inline human approval cannot scale to 5,000 events per second due to human latency limits. High-throughput fraud scoring belongs in HOTL or HOOTL, not inline HITL.',
             },
             {
               id: 'b',
-              label: 'GPU memory exhaustion and blocking network fabric packet collisions',
+              label: 'Clinical diagnosis workflows should skip HITL entirely and deploy directly under HOOTL on Day 1',
               explanation:
-                'Incorrect. Those are hardware infrastructure issues, not the architectural trade-offs of inserting human reviewers.',
+                'Incorrect. Clinical decisions carry severe patient-safety and regulatory obligations that typically require permanent human sign-off rather than unmonitored autonomy.',
             },
             {
               id: 'c',
-              label: 'Scalability constraints from human latency and consistency failures from bias',
+              label: 'Regulated high-stakes domains often retain permanent HITL, while high-speed flows need HOTL or HOOTL',
               explanation:
-                'Correct. Humans cannot scale to thousands of decisions per second (Scalability Constraints), and fatigue, subjectivity, and bias cause reviewers to label identical cases differently (Consistency Failures).',
+                'Correct. Autonomy tiers must match domain risk, law, and reaction speed. Clinical sign-off frequently remains permanent HITL, whereas 5,000-event-per-second scoring requires automated HOTL or HOOTL.',
             },
             {
               id: 'd',
-              label: 'Automatic regression from HOOTL back to unsupervised K-Means clustering',
+              label: 'HITL, HOTL, and HOOTL deliver identical latency and reviewer consistency across every transaction rate',
               explanation:
-                'Incorrect. Mandatory human approval does not turn a classifier into unsupervised clustering.',
+                'Incorrect. Inline HITL adds severe human latency and reviewer variability, whereas HOTL and HOOTL remove humans from the synchronous execution path.',
             },
           ],
           correctOptionId: 'c',
@@ -1344,7 +1373,7 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 16 · Course 28',
+              location: 'AI Knowledge Hub · Course 28',
             },
           ],
         },
@@ -1352,162 +1381,165 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
     },
   },
 
-  // ─── COURSE 29: AI Models as a Service (MaaS) (Panel 10) ───
+  // ─── COURSE 29: AI Models as a Service (MaaS): Enterprise Privacy & Gateways ───
   {
     ...AI_COURSE_MAP[29],
     productBuilderWhy:
-      'When every team connects directly to public AI APIs or spins up rogue models, enterprises suffer shadow AI sprawl, unpredictable per-token bills, and proprietary data leakage. Internal Models as a Service (MaaS) gives product builders public-API developer speed with air-gapped sovereignty, deprecation shielding, and predictable costs.',
+      'Direct public model calls expose regulated data and leave engineering budgets vulnerable to unpredictable token bills. Yet self-hosting every model on dedicated GPUs loses money when cluster utilization stays low, so Product Managers must weigh hybrid gateways, evaluation gates, and real TCO break-even math.',
     diagram: {
       kind: 'layered-stack',
-      title: 'The 3-Layer Internal MaaS Enterprise Stack',
+      title: 'Three-Layer Internal MaaS & Hybrid Gateway Stack',
       caption:
-        'Replace fragmented shadow AI with an air-gapped internal stack—routing all developer traffic through a central API Gateway over vLLM/KServe and Kubernetes GPUs.',
-      formula: 'Developers & Agents → [API Gateway + Telemetry] → [vLLM / KServe] → [Kubernetes / OpenShift + GPUs]',
+        'Unify internal apps behind one API Gateway that governs auth, quotas, eval-gated swaps, and hybrid routing across private GPUs and approved external APIs.',
+      formula: 'Apps & Agents → [API Gateway + Eval Gate] → [vLLM / KServe] → [Kubernetes + GPU Pool]',
       nodes: [
         {
-          id: 'maas-consumers',
-          label: 'Developers, RAG & AI Agents',
-          sublabel: 'Single Standardized Internal Endpoint',
-          badge: 'Access',
+          id: 'c29-consumers',
+          label: 'Consumers: Apps, RAG & Agents',
+          sublabel: 'One Governed Endpoint Menu',
+          badge: 'Clients',
           tone: 'sky',
           detail:
-            'Eliminates disparate shadow AI setups. Teams consume an IT-governed menu of open-source language and vision models through one internal endpoint that feels as seamless as a public API.',
+            'Product squads call logical model aliases instead of hard-coding vendor URLs or buying unmanaged external API keys across separate budgets.',
         },
         {
-          id: 'maas-gateway',
-          label: 'Layer 1: API Gateway',
-          sublabel: 'Auth, Rate Limits, Rerouting & Telemetry',
+          id: 'c29-gateway',
+          label: 'Layer 1: Internal API Gateway',
+          sublabel: 'Auth, Quotas, Traces & Hybrid Routing',
           badge: 'Control Plane',
           tone: 'violet',
           detail:
-            'The most critical MaaS component: shields downstream apps when models deprecate by rerouting traffic seamlessly, enforces auth and rate-limiting so no app monopolizes GPUs, and centralizes Telemetry + Logging + Traces.',
+            'Enforces per-team rate limits, centralizes cost and audit traces, and routes traffic to private open-weight models or approved frontier APIs after eval checks pass.',
         },
         {
-          id: 'maas-platform',
-          label: 'Layer 2: Platform Layer',
+          id: 'c29-serving',
+          label: 'Layer 2: Serving Platform',
           sublabel: 'vLLM or KServe Microservices',
           badge: 'Serving',
           tone: 'emerald',
           detail:
-            'Open-source model serving engines such as vLLM and KServe load open-source models and expose them as scalable, highly available internal microservices.',
+            'Hosts open-weight language and vision models with continuous batching and autoscaling behind standardized OpenAI-compatible internal endpoints.',
         },
         {
-          id: 'maas-infra',
-          label: 'Layer 3: Infrastructure Layer',
-          sublabel: 'Kubernetes / OpenShift + GPU Pool',
+          id: 'c29-infra',
+          label: 'Layer 3: Compute Cluster',
+          sublabel: 'Kubernetes / OpenShift + GPUs',
           badge: 'Foundation',
           tone: 'amber',
           detail:
-            'Orchestration platforms (Kubernetes or OpenShift) manage pooled GPUs and CPUs on-premises, in a private cloud, or at the edge—supporting fully air-gapped or disconnected environments.',
-        },
-        {
-          id: 'maas-outcomes',
-          label: 'Enterprise Outcomes',
-          sublabel: 'Data Sovereignty · Cost Control · Velocity',
-          badge: 'Owned AI',
-          tone: 'lime',
-          detail:
-            'Shifts the company from renting AI to owning it: sensitive healthcare, finance, and PII data stays inside corporate walls, fixed infrastructure replaces volatile per-token bills, and teams ship faster on pre-approved models.',
+            'Schedules pooled Graphics Processing Units (GPUs) on-premises or in a virtual private cloud, supporting air-gapped workloads when utilization justifies fixed capacity.',
         },
       ],
     },
     sections: [
       {
         id: 'c29-s1',
-        heading: 'The Public API Bottleneck & Shadow AI Sprawl',
-        badge: 'Enterprise Problem',
-        body: 'From basic coding assistants (2022) to GPT (2023), RAG (2024), autonomous agents (2025), and beyond (2026), rapid generative AI adoption has depended heavily on public APIs.',
+        heading: 'Why Enterprises Build Hybrid Models as a Service',
+        badge: 'Enterprise Strategy',
+        body: 'Just as Software as a Service (SaaS) centralized software procurement, Models as a Service (MaaS) centralizes model access behind one IT-governed endpoint. Rather than banning external frontier models outright, mature enterprises run a hybrid gateway that balances data sovereignty with model capability.',
         bullets: [
-          'The Public API Risk: Calling third-party providers continuously sends proprietary enterprise data outside corporate boundaries while exposing budgets to variable, unpredictable per-token fees.',
-          'Defining Internal MaaS: Just as SaaS centralized software delivery, Models as a Service (MaaS) centralizes AI model delivery—replacing fragmented team shadow AI with one IT-managed endpoint serving open-source language and vision models.',
-          'The Goal: Deliver a fully air-gapped or disconnected environment that matches the frictionless developer experience of a public API with 100% internal governance.',
+          'Unmanaged Endpoint Risk: When squads purchase separate public Application Programming Interface (API) keys, Personally Identifiable Information (PII) leaves corporate networks without audit trails or central spend caps.',
+          'Capability Reality: Open-weight self-hosted models excel at summarization, extraction, and Retrieval-Augmented Generation (RAG), yet frontier hosted models often still lead on complex multi-step reasoning.',
+          'Hybrid Routing Pattern: A central MaaS gateway routes sensitive or high-volume tasks to air-gapped internal open-weight models and routes vetted frontier workloads to approved external providers under zero-retention contracts.',
+          'Product Manager Decision: Classify every feature by data sensitivity and reasoning difficulty before deciding whether it runs on private open-weight models or a contracted external API.',
         ],
       },
       {
         id: 'c29-s2',
-        heading: 'Inside the 3-Layer Internal MaaS Architecture',
-        badge: 'Layered Stack',
-        body: 'Delivering private models reliably at enterprise scale requires cleanly separating control, serving, and compute across three layers.',
+        heading: 'The Three-Layer MaaS Stack and Eval-Gated Model Swaps',
+        badge: 'Architecture & Evals',
+        body: 'Separating governance, model serving, and compute into three layers keeps platform teams from becoming a bottleneck while protecting downstream services. Routing abstraction removes endpoint plumbing changes during model upgrades, yet it never eliminates behavioral regressions.',
         bullets: [
-          'Gateway Layer (Control Plane): An API Gateway sits between developers/agents and models, acting as the single governance and traffic-routing plane.',
-          'Platform Layer (Serving): Open-source serving engines like vLLM or KServe load models and expose them as scalable, highly available microservices.',
-          'Infrastructure Layer (Compute): Orchestration platforms like Kubernetes or OpenShift manage pools of GPUs and CPUs—deployable on-premises, in a private cloud, or at the edge.',
-        ],
-      },
-      {
-        id: 'c29-s3',
-        heading: 'Why the API Gateway Is the Most Critical Component',
-        badge: 'Abstraction & Control',
-        body: 'Models evolve and deprecate fast. The API Gateway turns fragile model integrations into a resilient enterprise platform through three functions.',
-        bullets: [
-          'Model Abstraction & Deprecation Protection: When a model version is retired, the gateway reroutes traffic to its replacement—downstream applications and agents keep working without code rewrites.',
-          'Authentication & Rate-Limiting: Enforces strict identity checks and usage quotas so no single internal team or runaway agent monopolizes the shared GPU compute pool.',
-          'Telemetry + Logging + Traces: Acts as the central observability hub, capturing traces and usage metrics to explain why an agent made a decision and allocate internal compute costs.',
+          'Gateway Layer (Control Plane): Enforces identity authentication, per-application rate limits so a runaway batch job cannot starve live RAG traffic, and central request traces for compliance and chargebacks.',
+          'Platform Layer (Serving): Open-source serving engines such as vLLM and KServe load open-weight models and expose scalable internal endpoints with dynamic batching.',
+          'Infrastructure Layer (Compute): Kubernetes or OpenShift clusters manage pooled GPUs on-premises, in a virtual private cloud, or at the edge.',
+          'Eval Gate Before Rerouting: Swapping a retiring model behind a gateway alias avoids URL or SDK edits, but different models interpret prompts, tool schemas, and JSON rules differently; every swap must pass a domain regression suite first.',
+          'Product Manager Decision: Require a passing automated accuracy and format evaluation suite before platform teams switch the backing model behind your product alias.',
         ],
         callout: {
-          label: 'Zero-Downtime Model Upgrades',
-          text: 'Never hard-code vendor model endpoints across dozens of microservices—centralize routing in the API Gateway so model swaps happen in configuration, not emergency sprints.',
+          label: 'No Free Model Swaps',
+          text: 'An API Gateway shields your endpoint URLs when a model retires, but prompt behavior still shifts; always run an evaluation gate before shifting live traffic.',
           tone: 'violet',
         },
       },
       {
-        id: 'c29-s4',
-        heading: 'From Renting AI to Owning AI: Three Strategic Outcomes',
-        badge: 'Business Value',
-        body: 'Adopting internal MaaS transitions an organization from renting third-party intelligence to owning sovereign AI infrastructure.',
+        id: 'c29-s3',
+        heading: 'GPU Utilization and Total Cost of Ownership Reality',
+        badge: 'Unit Economics',
+        body: 'Replacing variable per-token bills with fixed GPU capacity sounds attractive on paper, yet self-hosting loses money whenever utilization stays low. Honest Total Cost of Ownership (TCO) includes idle hours, high-availability redundancy, and platform engineering overhead.',
         bullets: [
-          'Data Sovereignty: Regulated healthcare, financial, and PII workloads never leave the corporate network, satisfying strict compliance mandates.',
-          'Cost Predictability: Unpredictable third-party per-token bills are replaced with manageable, fixed infrastructure capacity costs.',
-          'Developer Velocity: Teams build RAG apps and autonomous agents faster from a standardized, pre-approved menu of models without provisioning GPUs themselves.',
+          'Utilization Floor: Dedicated GPUs bill 24 hours a day regardless of traffic; a cluster averaging 15 to 20 percent utilization often costs far more per query than pay-per-token APIs.',
+          'Hidden TCO Line Items: Production self-hosting requires redundant failover nodes, peak-traffic headroom, and platform engineers to patch serving engines and monitor GPU health.',
+          'When Pay-Per-Token Wins: Early-stage products, spiky seasonal workloads, and low-volume features achieve lower TCO on hosted APIs until steady query volume crosses break-even.',
+          'When Self-Hosted MaaS Wins: Steady, high-volume workloads that keep GPUs busy above roughly 45 percent average utilization, or regulated air-gapped environments where external APIs are legally barred.',
+          'Product Manager Decision: Require a 12-month token-volume forecast and minimum GPU utilization target before approving dedicated cluster spend.',
+        ],
+      },
+      {
+        id: 'c29-s4',
+        heading: 'Worked Example: API Token Spend vs. Self-Hosted GPU Break-Even',
+        badge: 'TCO Calculation',
+        body: 'A financial services team compares hosted API pricing against a redundant self-hosted MaaS cluster for an internal document assistant averaging 2,000 input tokens and 500 output tokens per query.',
+        bullets: [
+          'Hosted API Unit Cost: Assume 1.00 dollar per million input tokens and 3.00 dollars per million output tokens. Each 1,000 queries costs 2.00 dollars input plus 1.50 dollars output, totaling 3.50 dollars per 1,000 queries.',
+          'Current Volume Spend: At 1.5 million queries per month (roughly 20 percent average GPU utilization), hosted API spend equals 1,500 times 3.50 dollars, or 5,250 dollars per month.',
+          'Self-Hosted Cluster TCO: Assume two redundant 2-GPU nodes (4 enterprise GPUs total) at 3.00 dollars per GPU-hour across 730 hours, totaling 8,760 dollars. Adding 3,240 dollars in monthly platform operations overhead yields 12,000 dollars per month fixed.',
+          'Break-Even Threshold: Dividing 12,000 dollars by 3.50 dollars per 1,000 queries yields a break-even of 3.43 million queries per month (about 46 percent average utilization).',
+          'Product Verdict: At 1.5 million queries per month, staying on a zero-retention hosted API saves 6,750 dollars monthly; migrate to self-hosted GPUs once volume approaches 3.4 million queries or if strict air-gapping is mandated.',
         ],
       },
     ],
     productDecisionTakeaway: {
-      heading: 'Route Every Internal Agent Through One Gateway',
-      rule: 'Centralize private open-source models behind a 3-layer MaaS stack (API Gateway → vLLM/KServe → Kubernetes GPUs) so teams get self-serve velocity without data leakage or model-deprecation churn.',
+      heading: 'Centralize the Gateway, Prove the Break-Even',
+      rule: 'Route all teams through one hybrid API Gateway with per-app quotas and eval-gated model swaps, and self-host dedicated GPUs only when steady utilization or strict air-gapping justifies full TCO.',
       watchOut:
-        'Letting individual squads spin up unmonitored shadow AI endpoints or hard-code external API keys—you lose audit traces, GPU fairness, and data sovereignty simultaneously.',
+        'Swapping a deprecated model behind a gateway without running prompt regression evals, or buying dedicated GPUs for a spiky low-volume workload that sits 80 percent idle.',
     },
     quiz: {
       passingPercentage: 80,
       questions: [
         {
           id: 'ai-c29-q1',
-          category: 'conceptual',
+          category: 'scenario',
           prompt:
-            'What are the three architectural layers of an internal Models as a Service (MaaS) stack from top to bottom?',
+            'An open-weight vision model used by fourteen internal apps is retiring next week. Platform engineers swap the backing model behind the internal API Gateway alias and tell squads zero work is needed. What critical step is missing?',
+          contextBox: {
+            label: 'Platform Migration',
+            content:
+              'Fourteen document-extraction apps rely on strict JSON output schemas and custom system prompts tuned for the retiring model.',
+          },
           options: [
             {
               id: 'a',
-              label: 'Gateway Layer (API Gateway), Platform Layer (vLLM/KServe), Infrastructure (K8s)',
+              label: 'Rewriting every app SDK to bypass the API Gateway and connect directly to Kubernetes pods',
               explanation:
-                'Correct. Internal MaaS stacks the API Gateway control plane over open-source serving engines (vLLM/KServe) running on Kubernetes or OpenShift GPU pools.',
+                'Incorrect. Bypassing the API Gateway destroys centralized auth, rate limiting, and audit tracing. The gateway should stay in place to abstract the endpoint.',
             },
             {
               id: 'b',
-              label: 'Prompt Layer (Markdown), Retrieval Layer (Vector DB), Public Cloud Billing Layer',
+              label: 'Running an automated evaluation suite to catch prompt, tool, and JSON regressions before cutover',
               explanation:
-                'Incorrect. MaaS is an internal model-serving architecture—not a prompt/RAG pipeline or public cloud billing layer.',
+                'Correct. A gateway alias removes endpoint URL changes, yet different models interpret prompts and JSON schemas differently. An automated eval gate must pass before shifting live traffic.',
             },
             {
               id: 'c',
-              label: 'Infrastructure Layer (GPUs), Shadow AI Layer (Laptops), Public API Proxy Layer',
+              label: 'Allowing each squad to host the deprecated model weights on local laptops for another quarter',
               explanation:
-                'Incorrect. MaaS explicitly eliminates shadow AI and public API dependency, and places Infrastructure at the bottom rather than the top.',
+                'Incorrect. Running unmanaged local copies fragments security governance and wastes resources. Teams should validate the replacement model through the central gateway.',
             },
             {
               id: 'd',
-              label: 'Model Weight Layer (LoRA), Sandbox Layer (Docker), Client Browser Plugin Layer',
+              label: 'Disabling vLLM dynamic batching so all fourteen apps receive identical network latency profiles',
               explanation:
-                'Incorrect. LoRA weights, Docker sandboxes, and browser plugins do not constitute the 3-layer MaaS stack defined in Panel 10.',
+                'Incorrect. Disabling batching hurts throughput and does not verify whether the new model still produces valid JSON and accurate document classifications.',
             },
           ],
-          correctOptionId: 'a',
+          correctOptionId: 'b',
           citations: [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 10 · Course 29',
+              location: 'AI Knowledge Hub · Course 29',
             },
           ],
         },
@@ -1515,44 +1547,39 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
           id: 'ai-c29-q2',
           category: 'scenario',
           prompt:
-            'An open-source vision model used by fourteen internal apps is being retired next week. How does an internal MaaS architecture prevent all fourteen teams from rewriting application code?',
-          contextBox: {
-            label: 'Platform Migration',
-            content:
-              'Fourteen product squads call the model daily for document classification and cannot pause feature sprints simultaneously.',
-          },
+            'A batch indexing agent saturates the shared GPU cluster, starving a customer-facing RAG service, and Compliance asks why 40,000 requests fired overnight. Which MaaS layer resolves both problems?',
           options: [
             {
               id: 'a',
-              label: 'Kubernetes automatically rewrites each app repository to call a new model',
+              label: 'The Infrastructure Layer by turning off Kubernetes pod scheduling during business hours',
               explanation:
-                'Incorrect. Kubernetes orchestrates container compute; it does not rewrite downstream application source code.',
+                'Incorrect. Disabling Kubernetes scheduling breaks cluster resilience and does not enforce per-application quotas or record request-level audit traces.',
             },
             {
               id: 'b',
-              label: 'The API Gateway abstracts the endpoint and reroutes traffic to the new model',
+              label: 'The Platform Layer by unloading model weights from vLLM whenever response latency rises',
               explanation:
-                'Correct. Model Abstraction / Deprecation Protection in the API Gateway lets platform teams reroute traffic to a newer model without breaking downstream apps or forcing code rewrites.',
+                'Incorrect. Unloading models from vLLM would take down the customer-facing RAG service as well rather than throttling the runaway batch caller.',
             },
             {
               id: 'c',
-              label: 'Each squad keeps running the deprecated weights locally as shadow AI',
+              label: 'The API Gateway Layer through per-app rate limits, identity auth, and centralized request traces',
               explanation:
-                'Incorrect. Keeping local shadow AI copies undermines centralized governance, security, and GPU pooling.',
+                'Correct. The API Gateway enforces authentication and rate limits so one batch agent cannot monopolize GPUs, while logging traces to explain request volume and attribute cost.',
             },
             {
               id: 'd',
-              label: 'vLLM silently falls back to a third-party public API whenever models retire',
+              label: 'The Consumer Layer by asking product squads to manually pause batch scripts before peak hours',
               explanation:
-                'Incorrect. Falling back to public APIs violates air-gapped data sovereignty and introduces variable per-token billing.',
+                'Incorrect. Manual coordination fails under automated schedules and provides no centralized audit trail for Compliance investigations.',
             },
           ],
-          correctOptionId: 'b',
+          correctOptionId: 'c',
           citations: [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 10 · Course 29',
+              location: 'AI Knowledge Hub · Course 29',
             },
           ],
         },
@@ -1560,39 +1587,39 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
           id: 'ai-c29-q3',
           category: 'scenario',
           prompt:
-            'A runaway internal batch agent starts saturating the company’s shared GPU pool, starving customer-facing RAG services, and compliance asks why it issued 40,000 requests. Which MaaS layer prevents and explains both issues?',
+            'A product team processes 1.5 million queries per month at 3.50 dollars per 1,000 queries on a zero-retention hosted API (5,250 dollars monthly). A redundant self-hosted GPU cluster costs 12,000 dollars per month fixed. What should the Product Manager decide?',
           options: [
             {
               id: 'a',
-              label: 'The Infrastructure Layer by turning off Kubernetes autoscaling during peaks',
+              label: 'Keep the zero-retention hosted API until steady volume approaches break-even or air-gapping is required',
               explanation:
-                'Incorrect. Disabling cluster scaling does not enforce per-app quotas or explain agent decision traces.',
+                'Correct. At 1.5 million queries monthly, the self-hosted cluster would sit roughly 80 percent idle and cost 6,750 dollars more per month. Self-hosting pays off near 3.43 million queries or under air-gap mandates.',
             },
             {
               id: 'b',
-              label: 'The Platform Layer by deleting model weights whenever latency spikes occur',
+              label: 'Provision the dedicated GPU cluster immediately because fixed infrastructure is always cheaper than APIs',
               explanation:
-                'Incorrect. Unloading models from vLLM or KServe would take down customer-facing services rather than isolating the runaway caller.',
+                'Incorrect. Fixed GPU infrastructure is more expensive than pay-per-token APIs when utilization stays low. Idle GPUs still accrue full hourly compute and operations costs.',
             },
             {
               id: 'c',
-              label: 'The API Gateway via auth, rate-limiting, and central telemetry plus traces',
+              label: 'Remove the failover GPU node to cut hardware cost in half and run production without redundancy',
               explanation:
-                'Correct. The API Gateway enforces authentication and rate-limiting so no single app monopolizes GPUs, while logging central Telemetry + Logging + Traces to explain agent decisions and attribute costs.',
+                'Incorrect. Stripping failover redundancy exposes production users to full outages during hardware or software faults and still leaves the cluster underutilized.',
             },
             {
               id: 'd',
-              label: 'Individual developer workstations running unlogged local model containers',
+              label: 'Let individual engineers expense separate personal API accounts to split the monthly token invoice',
               explanation:
-                'Incorrect. Unlogged local containers create shadow AI with zero central telemetry or shared quota enforcement.',
+                'Incorrect. Splitting spend across unmanaged accounts increases security risk, breaks audit logging, and does not reduce the underlying per-token cost.',
             },
           ],
-          correctOptionId: 'c',
+          correctOptionId: 'a',
           citations: [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 10 · Course 29',
+              location: 'AI Knowledge Hub · Course 29',
             },
           ],
         },
@@ -1600,31 +1627,31 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
           id: 'ai-c29-q4',
           category: 'conceptual',
           prompt:
-            'Which set of three strategic business outcomes defines the shift from renting public AI APIs to owning an internal MaaS platform?',
+            'What are the three architectural layers of an internal Models as a Service (MaaS) platform from top to bottom?',
           options: [
             {
               id: 'a',
-              label: 'Unlimited public token burst, zero hardware capex, and decentralized IT',
+              label: 'Prompt Layer (Specs), Retrieval Layer (Vector Index), and Public Cloud Billing Layer',
               explanation:
-                'Incorrect. MaaS replaces variable per-token third-party billing with fixed internal infrastructure and centralized IT governance.',
+                'Incorrect. Those components describe an application RAG workflow and external billing rather than the three-layer internal MaaS serving architecture.',
             },
             {
               id: 'b',
-              label: 'Autonomous production deploys, zero human review, and single-model lock-in',
+              label: 'Infrastructure Layer (GPUs), Local Workstation Layer, and Public API Passthrough Layer',
               explanation:
-                'Incorrect. MaaS serves a diverse menu of open-source models and strengthens governance rather than removing human oversight.',
+                'Incorrect. Infrastructure sits at the foundation rather than the top, and internal MaaS replaces unmanaged workstation endpoints with centralized serving.',
             },
             {
               id: 'c',
-              label: 'Lower network bandwidth, elimination of MLOps, and browser-only execution',
+              label: 'Fine-Tuning Layer (RLHF), Container Sandbox Layer, and External Compliance Audit Layer',
               explanation:
-                'Incorrect. Internal MaaS runs on Kubernetes/OpenShift GPU clusters and emphasizes strong observability and MLOps.',
+                'Incorrect. RLHF tuning and coding sandboxes belong to model training and agent security, not the three-layer internal MaaS runtime stack.',
             },
             {
               id: 'd',
-              label: 'Data sovereignty, predictable fixed infra costs, and faster developer velocity',
+              label: 'Gateway Layer (API Gateway), Platform Layer (vLLM/KServe), and Infrastructure (K8s GPUs)',
               explanation:
-                'Correct. Owning internal MaaS delivers Data Sovereignty (sensitive healthcare/finance/PII stays inside the network), Cost Predictability (fixed infra over variable per-token bills), and Developer Velocity.',
+                'Correct. Internal MaaS stacks the API Gateway control plane over model serving engines (vLLM or KServe) running on Kubernetes or OpenShift GPU clusters.',
             },
           ],
           correctOptionId: 'd',
@@ -1632,39 +1659,39 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 10 · Course 29',
+              location: 'AI Knowledge Hub · Course 29',
             },
           ],
         },
         {
           id: 'ai-c29-q5',
-          category: 'anti-pattern',
+          category: 'conceptual',
           prompt:
-            'A regulated hospital lets five clinical teams purchase separate public LLM API keys to ship faster while IT debates infrastructure. What core enterprise anti-pattern has emerged?',
+            'Why do most large enterprises adopt a hybrid MaaS gateway rather than running 100 percent of workloads on self-hosted open-weight models?',
           options: [
             {
               id: 'a',
-              label: 'Shadow AI sprawl leaking sensitive data with volatile per-token exposure',
+              label: 'Private open-weight models handle sensitive volume, while vetted frontier APIs cover peak reasoning tasks',
               explanation:
-                'Correct. Disparate teams spinning up separate public API connections creates shadow AI, sending sensitive healthcare/PII data outside the corporate network with unpredictable variable costs.',
+                'Correct. Self-hosted open-weight models keep regulated data inside corporate walls at predictable cost, while hybrid routing preserves access to frontier hosted models for complex reasoning under approved contracts.',
             },
             {
               id: 'b',
-              label: 'Air-gapped over-centralization slowing down open-source vLLM upgrades',
+              label: 'Open-weight serving engines like vLLM and KServe cannot expose OpenAI-compatible internal API endpoints',
               explanation:
-                'Incorrect. Five teams buying separate external APIs is the exact opposite of air-gapped centralization.',
+                'Incorrect. Both vLLM and KServe expose standardized OpenAI-compatible endpoints cleanly. Hybrid routing is driven by model capability gaps and utilization economics, not API incompatibility.',
             },
             {
               id: 'c',
-              label: 'Rate-limiting bottleneck caused by overly strict internal API Gateways',
+              label: 'Kubernetes clusters cannot schedule GPU workloads inside virtual private clouds or on-premises racks',
               explanation:
-                'Incorrect. No internal API Gateway is governing these external calls yet; the problem is unmonitored external sprawl.',
+                'Incorrect. Kubernetes and OpenShift routinely orchestrate GPU pools on-premises and in private clouds. Hybrid routing balances reasoning capability against utilization and compliance.',
             },
             {
               id: 'd',
-              label: 'Kubernetes GPU underutilization caused by excessive on-premises provisioning',
+              label: 'Internal API Gateways only support rate limiting and trace logging when forwarding to external providers',
               explanation:
-                'Incorrect. The teams are paying external third-party APIs rather than running workloads on an internal Kubernetes GPU pool.',
+                'Incorrect. An internal API Gateway enforces authentication, quotas, and centralized telemetry equally across both private self-hosted models and approved external endpoints.',
             },
           ],
           correctOptionId: 'a',
@@ -1672,7 +1699,7 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 10 · Course 29',
+              location: 'AI Knowledge Hub · Course 29',
             },
           ],
         },
@@ -1680,288 +1707,162 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
     },
   },
 
-  // ─── COURSE 30: The AI Infrastructure Layer (Panel 17) ───
+  // ─── COURSE 30: The AI Infrastructure Layer: Accelerators, Fabric, Storage & MLOps ───
   {
     ...AI_COURSE_MAP[30],
     productBuilderWhy:
-      'AI product latency, unit economics, and reliability are constrained by physics underneath your application code. Understanding how Training, Fine-Tuning, and Inference stress accelerators, 100GbE+ fabrics, tiered storage, and MLOps lets product leaders budget realistically and prevent expensive GPU idle bottlenecks.',
+      'Physical silicon limits govern every user-facing metric in an AI product, from time to first token to cost per thousand queries. Knowing how accelerators, quantization trade-offs, memory fabrics, and cluster networks map to Product Manager SLAs prevents expensive idle clusters and silent accuracy drops.',
     diagram: {
       kind: 'layered-stack',
-      title: 'The AI-Ready Infrastructure Stack: From Silicon to MLOps ROI',
+      title: 'AI Infrastructure Stack Mapped to Product Manager SLAs',
       caption:
-        'Align specialized accelerators (Int8/Int4), 100GbE+ non-blocking fabrics, tiered Hot/Warm/Cold storage, and MLOps governance to three distinct AI workloads.',
-      formula: 'AI-Ready Stack = Accelerators + Fast Memory Fabric + Smart Data Pipelines + Governed MLOps',
+        'Connect physical compute, quantization precision, intra-node memory fabric, cluster networking, and tiered storage directly to latency and unit-cost SLAs.',
+      formula: 'Product SLAs (TTFT, tok/s, p99, $/1k) ← Silicon & Precision ← Memory & Cluster Fabric ← Tiered Storage',
       nodes: [
         {
-          id: 'infra-mlops-roi',
-          label: '1. MLOps, Governance & ROI',
-          sublabel: 'Monitor, Comply & Compound Value',
-          badge: 'Post-Deploy',
+          id: 'c30-sla',
+          label: '1. Product SLAs & MLOps',
+          sublabel: 'TTFT · tok/s · p99 · Cost / 1k',
+          badge: 'Product Layer',
           tone: 'violet',
           detail:
-            'MLOps monitors and maintains live models in production; Governance enforces privacy and technical compliance; together they deliver ROI through lower costs, faster time-to-market, and increased trust.',
+            'Track Time to First Token (TTFT), tokens per second, p99 latency, cost per 1,000 queries, accuracy drift, and compliance governance continuously after launch.',
         },
         {
-          id: 'infra-workloads',
-          label: '2. Three Distinct AI Workloads',
-          sublabel: 'Training · Fine-Tuning · Inferencing',
-          badge: 'Workloads',
-          tone: 'sky',
-          detail:
-            'Not monolithic: Training demands massive parallel compute and extreme storage throughput; Fine-Tuning balances compute and I/O for rapid iteration; Inferencing demands ultra-low latency and high reliability.',
-        },
-        {
-          id: 'infra-accelerators',
-          label: '3. Specialized Compute',
-          sublabel: 'CPUs · GPUs · NPUs · Int8/Int4 Math',
-          badge: 'Accelerators',
+          id: 'c30-silicon',
+          label: '2. Silicon & Precision',
+          sublabel: 'CPU · GPU · Cloud ASIC · Edge NPU',
+          badge: 'Compute',
           tone: 'emerald',
           detail:
-            'Match silicon to workload: CPUs (orchestration, pre/post-processing, lightweight models), GPUs (heavy parallel training/DL), NPUs/Custom ASICs (low-power inference at scale), Custom Accelerators (edge/streaming), plus Int8/Int4 low-precision math.',
+            'Match GPUs and datacenter ASICs (TPU, Trainium, LPU) to cloud scale, NPUs to low-power edge devices, and benchmark Int8 or Int4 quantization before shipping.',
         },
         {
-          id: 'infra-fabric',
-          label: '4. Non-Blocking Network Fabric',
-          sublabel: '100GbE+, Low Latency & Low Jitter',
-          badge: 'Network',
+          id: 'c30-fabric',
+          label: '3. Memory & Cluster Fabric',
+          sublabel: 'HBM/NVLink vs. 100GbE+ RDMA',
+          badge: 'Interconnect',
           tone: 'amber',
           detail:
-            'Prevents expensive accelerators from sitting idle waiting for data. Requires 100GbE or faster bandwidth, low latency, low jitter for steady utilization, and a non-blocking topology so workloads never choke each other.',
+            'High Bandwidth Memory (HBM) and NVLink feed weights inside a node; non-blocking 100GbE to 800GbE RDMA or InfiniBand prevents multi-node stalls across racks.',
         },
         {
-          id: 'infra-storage',
-          label: '5. Tiered Data Storage',
-          sublabel: 'Hot NVMe → Warm Object → Cold Archive',
+          id: 'c30-storage',
+          label: '4. Tiered Data Storage',
+          sublabel: 'Hot NVMe · Warm Object · Cold Archive',
           badge: 'Storage',
           tone: 'rose',
           detail:
-            'Balances extreme data hunger against cost: Hot (NVMe Flash for active real-time datasets), Warm (Object or scale-out storage for ongoing projects), and Cold (long-term historical archival).',
+            'Place active training sets on Hot NVMe Flash, ongoing corpora and eval logs on Warm Object storage, and long-term compliance records on Cold Archive.',
         },
       ],
     },
     sections: [
       {
         id: 'c30-s1',
-        heading: 'Three Non-Monolithic Workloads & the AI-Ready Checklist',
-        badge: 'Workload Profile',
-        body: 'AI infrastructure is never one-size-fits-all because the three phases of a model’s life place completely different pressures on compute, memory, and I/O.',
+        heading: 'Three Workloads and Four Product Manager SLAs',
+        badge: 'Workload & SLAs',
+        body: 'AI infrastructure is never monolithic because Training, Fine-Tuning, and Inference stress hardware differently. Training requires massive parallel compute and extreme storage throughput, Fine-Tuning balances compute and input-output for rapid iteration, and Inference demands predictable Service Level Agreements (SLAs).',
         bullets: [
-          'Training: Building models from scratch requires massive parallel compute power and extremely high storage throughput.',
-          'Fine-Tuning: Adapting pre-trained models to proprietary business data demands a balanced blend of compute and I/O for rapid iteration.',
-          'Inferencing: Serving live predictions in production demands ultra-low latency and rock-solid reliability.',
-          'The 4-Item AI-Ready Checklist: (1) Accelerators for AI Math, (2) Fast Memory Fabric, (3) Smart, Efficient Data Pipelines, and (4) Secure, Governed Operations.',
+          'Time to First Token (TTFT): Wait time before the first generated word appears, driven by prompt length and prefill compute capacity.',
+          'Decode Speed (Tokens per Second): Streaming pace after the first token, governed primarily by how fast memory bandwidth loads model weights per step.',
+          'p99 Latency: The 99th-percentile slowest response time users experience, sensitive to request queueing, batch scheduling, and network jitter.',
+          'Cost per 1,000 Queries: Serving unit economics determined by accelerator hourly rate, sustained batch utilization, and numerical precision format.',
+          'Product Manager Decision: Write explicit targets for TTFT, tokens per second, p99 latency, and cost per 1,000 queries into every AI product spec before infrastructure sizing starts.',
         ],
       },
       {
         id: 'c30-s2',
-        heading: 'Specialized Compute Accelerators & Low-Precision Math',
-        badge: 'Silicon Fit',
-        body: 'Using one processor type for every AI job wastes money and power. Modern stacks match four hardware classes to specific roles and exploit low-precision arithmetic.',
+        heading: 'Silicon Classes and Honest Quantization Trade-Offs',
+        badge: 'Compute & Precision',
+        body: 'Matching silicon to workload avoids paying flagship training rates for lightweight serving, and low-precision math cuts memory footprint sharply. However, datacenter accelerators differ fundamentally from edge accelerators, and aggressive quantization carries real task-dependent accuracy risks.',
         bullets: [
-          'CPUs: Best suited for workflow orchestration, data pre/post-processing, and lightweight models.',
-          'GPUs: Deliver the massive parallelism needed for heavy training and large deep-learning workloads.',
-          'NPUs (Custom ASICs): Provide highly efficient, low-power inferencing at scale for tasks like NLP and image recognition.',
-          'Custom Accelerators: Purpose-built for custom edge AI and ultra-low-latency streaming data.',
-          'Low-Precision Optimization (Int8 / Int4): Running accelerators tuned for Int8 or Int4 math sharply boosts throughput and slashes cost without sacrificing model accuracy.',
+          'CPUs and GPUs: Central Processing Units (CPUs) handle orchestration, pre-processing, and lightweight models; Graphics Processing Units (GPUs) provide flexible parallel compute for training, fine-tuning, and general serving.',
+          'Datacenter ASICs: Cloud-scale Application-Specific Integrated Circuits (ASICs) such as Google Tensor Processing Units (TPUs), AWS Trainium, or Groq Language Processing Units (LPUs) optimize high-throughput datacenter training or inference.',
+          'Edge NPUs: Neural Processing Units (NPUs) are compact, low-power accelerators built into laptops, smartphones, and edge devices for private on-device inference under strict battery and thermal limits.',
+          'Quantization Reality (FP16 to Int8 and Int4): Compressing weights from 16-bit Floating Point (FP16) to 8-bit Integer (Int8) or 4-bit Integer (Int4) cuts memory needs and raises tokens per second. Int4 is not lossless: accuracy loss varies by task and appears first on multi-step reasoning, coding, and long-context retrieval.',
+          'Product Manager Decision: Require a domain evaluation benchmark comparing FP16 against Int8 and Int4 before approving quantization cost reductions in production.',
         ],
         callout: {
-          label: 'Unit-Economics Lever',
-          text: 'Moving production inference onto Int8/Int4-optimized accelerators or NPUs is often the fastest way to cut serving costs without degrading user-facing quality.',
+          label: 'Benchmark Before Quantizing',
+          text: 'Int4 quantization can cut serving cost by 40 percent or more, yet reasoning and long-context tasks can lose several accuracy points unless verified on domain evals.',
           tone: 'lime',
         },
       },
       {
         id: 'c30-s3',
-        heading: '100GbE+ Non-Blocking Fabrics & Tiered Storage',
-        badge: 'Data Movement',
-        body: 'Fast accelerators lose value the moment they wait on slow networks or storage. Data movement must match compute velocity while keeping storage spend sustainable.',
+        heading: 'Memory Fabrics, Cluster Networks, and Tiered Storage',
+        badge: 'Data Movement & MLOps',
+        body: 'Fast accelerators waste capital whenever they stall waiting for weights or training batches. Infrastructure engineers separate ultra-fast intra-node memory interconnects from inter-node cluster fabrics, pair them with tiered storage, and wrap live systems in Machine Learning Operations (MLOps).',
         bullets: [
-          'Network Fabric Requirements: Must deliver high bandwidth (100GbE or faster), low latency, low jitter (keeping accelerators consistently busy), and a non-blocking design so concurrent jobs never choke one another.',
-          'Hot Storage (NVMe Flash): Ultra-fast tier reserved for active training and real-time datasets.',
-          'Warm Storage (Object / Scale-Out Storage): Cost-effective middle tier for ongoing projects and less frequently accessed corpora.',
-          'Cold Storage: Lowest-cost tier dedicated to long-term archival of historical data.',
-        ],
-      },
-      {
-        id: 'c30-s4',
-        heading: 'MLOps, Governance & Measurable Business ROI',
-        badge: 'Production Outcomes',
-        body: 'An AI-ready foundation continues paying dividends long after Day 1 deployment by operationalizing reliability and compliance.',
-        bullets: [
-          'MLOps: Monitors drift, maintains pipelines, and keeps deployed models running smoothly in production.',
-          'Governance: Enforces secure workflows, safeguards user privacy, and maintains compliance with technical standards.',
-          'Three ROI Pillars: Proper infrastructure directly drives lower costs (efficient hardware utilization), faster time-to-market (iteration speed), and increased trust (governed operations).',
+          'Intra-Node Memory Fabric: High Bandwidth Memory (HBM) and chip-to-chip links (such as NVLink) move model weights and KV-cache tensors inside one server at terabytes per second.',
+          'Inter-Node Cluster Network: Non-blocking 100GbE to 800GbE Ethernet or InfiniBand with Remote Direct Memory Access (RDMA) links servers across racks with low latency and low jitter so distributed GPUs stay busy.',
+          'Tiered Storage Hierarchy: Hot Non-Volatile Memory Express (NVMe) Flash serves active training datasets and checkpoints; Warm Object storage holds ongoing corpora and evaluation logs; Cold Archive stores long-term compliance records.',
+          'MLOps and Governance: Post-launch monitoring tracks latency regressions, accuracy drift, privacy compliance, and cost per 1,000 queries so hardware spend delivers measurable Return on Investment (ROI).',
+          'Product Manager Decision: Challenge any hardware budget that buys flagship GPUs without funding non-blocking cluster networking, storage tiering, and continuous MLOps telemetry.',
         ],
         callout: {
-          label: 'Idle Silicon Warning',
-          text: 'Buying top-tier GPUs on top of a congested, blocking network or slow storage turns capital expenditure into idle silicon waiting on packets.',
+          label: 'Idle Silicon Trap',
+          text: 'Placing top-tier GPUs behind a congested blocking network or slow storage turns capital spend into idle silicon waiting on packets.',
           tone: 'gold',
         },
       },
+      {
+        id: 'c30-s4',
+        heading: 'Worked Example: Translating Serving Choices Into Product SLAs',
+        badge: 'SLA Trade-Off',
+        body: 'A support copilot handles 1,000 input tokens and 100 output tokens per query with Product Manager SLA targets of TTFT under 600 ms and p99 latency under 4.0 seconds.',
+        bullets: [
+          'FP16 Baseline: Two GPUs at 6.00 dollars per hour combined serve 12 queries per second (43,200 queries per hour). Peak performance delivers 480 ms TTFT, 45 tokens per second, 3.6 s p99, and 0.14 dollars per 1,000 queries.',
+          'Int4 Quantized Option: One GPU at 3.00 dollars per hour serves 10 queries per second (36,000 queries per hour). Peak performance delivers 390 ms TTFT, 62 tokens per second, 2.9 s p99, and 0.083 dollars per 1,000 queries (40 percent cheaper).',
+          'Benchmark Split: On routine FAQ lookups, Int4 scores 94.2 percent versus 94.6 percent for FP16 (a 0.4-point gap), while on multi-step billing disputes Int4 drops from 89.0 percent to 83.2 percent (a 5.8-point loss).',
+          'Product Routing Verdict: Route routine FAQ queries to the single Int4 GPU to capture the 40 percent unit-cost savings, and route complex billing disputes to FP16 to protect resolution quality.',
+        ],
+      },
     ],
     productDecisionTakeaway: {
-      heading: 'Eliminate Bottlenecks Across the Full Stack',
-      rule: 'Match compute (CPU/GPU/NPU + Int8/Int4) to workload phase, feed it with 100GbE+ non-blocking fabric and Hot/Warm/Cold storage, and wrap production in MLOps and governance.',
+      heading: 'Tie Every Hardware Choice to Product SLAs',
+      rule: 'Define TTFT, tokens per second, p99 latency, and cost per 1,000 queries first, benchmark Int8 and Int4 accuracy per task, distinguish edge NPUs from cloud ASICs, and prevent GPU stalls with non-blocking fabrics and MLOps.',
       watchOut:
-        'Over-investing in flagship training GPUs while neglecting network bandwidth, jitter, storage tiering, or post-deployment MLOps—your accelerators will sit idle while costs soar.',
+        'Assuming Int4 quantization is lossless across complex reasoning tasks, or buying flagship GPUs without verifying cluster network bandwidth, storage tiering, and post-launch MLOps.',
     },
     quiz: {
       passingPercentage: 80,
       questions: [
         {
           id: 'ai-c30-q1',
-          category: 'conceptual',
-          prompt:
-            'How do the infrastructure priorities differ across Training, Fine-Tuning, and Inferencing workloads?',
-          options: [
-            {
-              id: 'a',
-              label: 'Training needs low latency, Fine-Tuning needs cold tape, Inference needs zero I/O',
-              explanation:
-                'Incorrect. Ultra-low latency is the hallmark of production Inferencing, while Training demands massive parallel compute and high storage throughput.',
-            },
-            {
-              id: 'b',
-              label: 'Training needs massive parallelism, Fine-Tuning balances I/O, Inference needs low latency',
-              explanation:
-                'Correct. Training demands massive parallel compute and high storage throughput; Fine-Tuning balances compute and I/O for rapid iteration; Inferencing requires ultra-low latency and high reliability.',
-            },
-            {
-              id: 'c',
-              label: 'All three AI phases place identical compute and network demands on hardware',
-              explanation:
-                'Incorrect. Panel 17 explicitly emphasizes that AI workloads are not monolithic and impose distinct hardware requirements.',
-            },
-            {
-              id: 'd',
-              label: 'Training runs best on CPUs, Fine-Tuning on cold archives, Inference on batch queues',
-              explanation:
-                'Incorrect. Heavy training relies on GPUs and Hot NVMe storage, whereas CPUs handle orchestration, pre/post-processing, and lightweight models.',
-            },
-          ],
-          correctOptionId: 'b',
-          citations: [
-            {
-              bookId: 'ai-hub',
-              bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 17 · Course 30',
-            },
-          ],
-        },
-        {
-          id: 'ai-c30-q2',
           category: 'scenario',
           prompt:
-            'A company serving high-volume NLP and image recognition models in production wants to slash inference power bills without sacrificing accuracy. Which hardware and math pairing fits best?',
+            'An engineering team proposes quantizing a customer-support model from FP16 to Int4 to cut GPU cost by 40 percent, claiming accuracy will remain identical across all workflows. What should the Product Manager require first?',
           contextBox: {
-            label: 'Inference Cost Audit',
+            label: 'Cost-Reduction Review',
             content:
-              'Full-precision training GPUs are currently serving steady, predictable production inference traffic around the clock.',
+              'The assistant handles both simple FAQ lookups and multi-step billing disputes over long account histories.',
           },
           options: [
             {
               id: 'a',
-              label: 'NPUs (Custom ASICs) paired with low-precision Int8 or Int4 math optimization',
+              label: 'Approve the Int4 switch immediately because 4-bit quantization cuts compute cost with zero accuracy loss',
               explanation:
-                'Correct. NPUs (Custom ASICs) deliver highly efficient, low-power inferencing at scale for NLP and vision, while Int8/Int4 low-precision math boosts speed and lowers cost without losing accuracy.',
+                'Incorrect. Int4 quantization is not lossless; accuracy degradation varies by task and tends to surface first on multi-step reasoning, coding, and long-context retrieval.',
             },
             {
               id: 'b',
-              label: 'General-purpose CPUs paired with Cold archival storage for live prediction calls',
+              label: 'Reject quantization permanently and move all routine FAQ traffic onto Cold archival storage disks',
               explanation:
-                'Incorrect. Cold storage is meant for long-term historical archiving, and CPUs are for orchestration and lightweight models rather than scaled deep-learning inference.',
+                'Incorrect. Int4 often matches FP16 closely on routine tasks while cutting cost sharply, and Cold storage is for compliance archives rather than live inference.',
             },
             {
               id: 'c',
-              label: 'Larger blocking networks paired with higher-precision floating-point weights',
+              label: 'Switch from GPUs to laptop edge NPUs in the datacenter so FP16 weights run at 40 percent lower power',
               explanation:
-                'Incorrect. Blocking networks choke workloads, and higher precision increases compute cost rather than optimizing efficiency.',
+                'Incorrect. NPUs are low-power accelerators built for on-device edge hardware, not high-throughput datacenter clusters. Datacenter serving uses GPUs or cloud ASICs.',
             },
             {
               id: 'd',
-              label: 'Removing MLOps monitoring so all server cycles go strictly to raw inference',
+              label: 'Run task-specific benchmarks comparing FP16 and Int4 on FAQs versus multi-step billing disputes',
               explanation:
-                'Incorrect. Removing MLOps destroys production reliability and governance without addressing compute-efficiency fundamentals.',
-            },
-          ],
-          correctOptionId: 'a',
-          citations: [
-            {
-              bookId: 'ai-hub',
-              bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 17 · Course 30',
-            },
-          ],
-        },
-        {
-          id: 'ai-c30-q3',
-          category: 'scenario',
-          prompt:
-            'Your cluster’s flagship GPUs show only 35% utilization during distributed training because nodes constantly stall waiting for data transfers. Which network fabric properties are missing?',
-          options: [
-            {
-              id: 'a',
-              label: 'Public internet routing, high jitter buffering, and blocking traffic queues',
-              explanation:
-                'Incorrect. High jitter and blocking queues directly cause accelerators to stall and choke competing workloads.',
-            },
-            {
-              id: 'b',
-              label: 'Consumer Wi-Fi links paired with manual Cold archival dataset transfers',
-              explanation:
-                'Incorrect. Slow consumer links and cold archives severely worsen data starvation during distributed training.',
-            },
-            {
-              id: 'c',
-              label: '100GbE or faster bandwidth, low latency, low jitter, and non-blocking design',
-              explanation:
-                'Correct. Preventing costly idle-accelerator bottlenecks requires 100GbE+ bandwidth, low latency, low jitter to keep silicon steadily busy, and a non-blocking fabric.',
-            },
-            {
-              id: 'd',
-              label: 'Higher API Gateway rate limits and stricter RLHF reward-model thresholds',
-              explanation:
-                'Incorrect. API Gateway rate limits and RLHF thresholds do not resolve physical cluster network congestion.',
-            },
-          ],
-          correctOptionId: 'c',
-          citations: [
-            {
-              bookId: 'ai-hub',
-              bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 17 · Course 30',
-            },
-          ],
-        },
-        {
-          id: 'ai-c30-q4',
-          category: 'conceptual',
-          prompt:
-            'How should an AI-ready storage architecture allocate active training datasets, ongoing project data, and historical compliance records?',
-          options: [
-            {
-              id: 'a',
-              label: 'Store every dataset on Cold archive disks and cache them on CPUs at runtime',
-              explanation:
-                'Incorrect. Cold storage cannot sustain the rapid real-time throughput required by active AI training pipelines.',
-            },
-            {
-              id: 'b',
-              label: 'Keep all historical archives on Hot NVMe Flash to avoid tiered management',
-              explanation:
-                'Incorrect. Storing seldom-used archives on expensive NVMe Flash wastes budget; tiering exists specifically to balance speed and cost.',
-            },
-            {
-              id: 'c',
-              label: 'Place active datasets on Warm object storage and ongoing projects on Cold tape',
-              explanation:
-                'Incorrect. Active datasets requiring real-time access belong on Hot NVMe Flash, while ongoing projects belong on Warm object/scale-out storage.',
-            },
-            {
-              id: 'd',
-              label: 'Hot NVMe Flash for active data, Warm object for ongoing, Cold for archives',
-              explanation:
-                'Correct. Tiered AI storage uses Hot (NVMe Flash) for real-time active datasets, Warm (Object/scale-out storage) for ongoing projects, and Cold for long-term historical archives.',
+                'Correct. Quantization degradation is task-dependent. Benchmarking reveals whether Int4 preserves FAQ quality while alerting the team to route complex disputes to higher precision.',
             },
           ],
           correctOptionId: 'd',
@@ -1969,39 +1870,39 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 17 · Course 30',
+              location: 'AI Knowledge Hub · Course 30',
             },
           ],
         },
         {
-          id: 'ai-c30-q5',
-          category: 'anti-pattern',
+          id: 'ai-c30-q2',
+          category: 'conceptual',
           prompt:
-            'An infrastructure team celebrates racking new GPUs and considers the AI platform complete on Day 1, skipping MLOps and Governance tooling. Which three ROI outcomes are put at risk?',
+            'How do Neural Processing Units (NPUs) differ from datacenter Application-Specific Integrated Circuits (ASICs) such as TPUs or LPUs?',
           options: [
             {
               id: 'a',
-              label: 'Lower operating costs, faster time-to-market, and increased stakeholder trust',
+              label: 'NPUs run low-power on-device inference, whereas cloud ASICs serve high-throughput datacenter scale',
               explanation:
-                'Correct. A complete AI-ready stack combining compute, fabric, storage, MLOps, and Governance drives three business ROI pillars: lower costs, faster time-to-market, and increased trust.',
+                'Correct. NPUs are compact, battery-conscious accelerators inside phones and laptops for private edge inference, whereas TPUs, Trainium, and LPUs are custom silicon built for datacenter scale.',
             },
             {
               id: 'b',
-              label: 'Higher network jitter, unversioned model weights, and blocking switch paths',
+              label: 'NPUs power multi-rack cloud pre-training clusters, whereas datacenter ASICs run inside smartphones',
               explanation:
-                'Incorrect. Jitter, unversioned weights, and blocking paths are failure modes rather than desirable business ROI outcomes.',
+                'Incorrect. That reverses the two hardware classes completely. Datacenter ASICs serve cloud racks, while NPUs target thermal-constrained edge devices.',
             },
             {
               id: 'c',
-              label: 'Elimination of CPUs, removal of Hot NVMe tiers, and zero training datasets',
+              label: 'NPUs replace non-blocking 100GbE cluster switches, whereas datacenter ASICs manage Cold archive storage',
               explanation:
-                'Incorrect. CPUs, Hot NVMe storage, and training datasets remain essential components of an AI-ready stack.',
+                'Incorrect. Both NPUs and datacenter ASICs are compute accelerators for neural network math, not network switches or archival storage tiers.',
             },
             {
               id: 'd',
-              label: 'Unlimited variable per-token fees, shadow AI adoption, and manual deployments',
+              label: 'NPUs execute only FP16 training runs, whereas datacenter ASICs support workflow orchestration like CPUs',
               explanation:
-                'Incorrect. Variable token sprawl and shadow AI are enterprise risks that proper infrastructure and governance aim to eliminate.',
+                'Incorrect. Edge NPUs focus on low-precision on-device inference rather than FP16 pre-training, and CPUs handle general workflow orchestration.',
             },
           ],
           correctOptionId: 'a',
@@ -2009,7 +1910,127 @@ export const TRACK_5_COURSES: AiCourseContent[] = [
             {
               bookId: 'ai-hub',
               bookShortTitle: 'AI Knowledge Hub',
-              location: 'Panel 17 · Course 30',
+              location: 'AI Knowledge Hub · Course 30',
+            },
+          ],
+        },
+        {
+          id: 'ai-c30-q3',
+          category: 'scenario',
+          prompt:
+            'Flagship GPUs in a distributed training cluster average only 35 percent utilization because nodes stall waiting for cross-rack gradient transfers. Which infrastructure layer is bottlenecked?',
+          options: [
+            {
+              id: 'a',
+              label: 'The on-device NPU thermal controller throttling battery usage inside client smartphones',
+              explanation:
+                'Incorrect. Client smartphone NPUs have no involvement in cross-rack datacenter training clusters. The stall is caused by inter-node network congestion.',
+            },
+            {
+              id: 'b',
+              label: 'The Cold Archive storage tier delaying compliance audits after training checkpoints complete',
+              explanation:
+                'Incorrect. Cold Archive stores long-term historical records offline and does not carry live cross-rack gradient transfers during distributed training.',
+            },
+            {
+              id: 'c',
+              label: 'The inter-node cluster network lacking non-blocking 100GbE+ RDMA bandwidth and low jitter',
+              explanation:
+                'Correct. Multi-node training stalls when servers wait on packets across racks. Non-blocking 100GbE to 800GbE Ethernet or InfiniBand with RDMA keeps distributed GPUs fed.',
+            },
+            {
+              id: 'd',
+              label: 'The intra-node CPU orchestration script refusing to launch Int4 quantization during pre-training',
+              explanation:
+                'Incorrect. Cross-rack gradient stalls stem from congested inter-node network fabric rather than CPU scripts or inference quantization settings.',
+            },
+          ],
+          correctOptionId: 'c',
+          citations: [
+            {
+              bookId: 'ai-hub',
+              bookShortTitle: 'AI Knowledge Hub',
+              location: 'AI Knowledge Hub · Course 30',
+            },
+          ],
+        },
+        {
+          id: 'ai-c30-q4',
+          category: 'conceptual',
+          prompt:
+            'How should an AI infrastructure team allocate active training datasets, ongoing evaluation corpora, and historical compliance logs across storage tiers?',
+          options: [
+            {
+              id: 'a',
+              label: 'Keep every historical compliance log on Hot NVMe Flash to avoid managing storage tier policies',
+              explanation:
+                'Incorrect. Storing rarely accessed compliance archives on expensive NVMe Flash wastes budget. Tiering exists to match storage speed to access frequency.',
+            },
+            {
+              id: 'b',
+              label: 'Hot NVMe Flash for active datasets, Warm Object for ongoing corpora, Cold Archive for compliance',
+              explanation:
+                'Correct. Hot NVMe Flash feeds high-throughput training, Warm Object storage balances cost for ongoing corpora and eval logs, and Cold Archive handles long-term retention.',
+            },
+            {
+              id: 'c',
+              label: 'Place active training datasets on Cold Archive disks and stream them through CPUs during training',
+              explanation:
+                'Incorrect. Cold Archive disks cannot sustain the real-time throughput required by GPU training pipelines, causing severe accelerator starvation.',
+            },
+            {
+              id: 'd',
+              label: 'Store active training sets on Warm Object storage and move daily evaluation logs to Hot NVMe Flash',
+              explanation:
+                'Incorrect. Active training pipelines need the fastest Hot NVMe Flash tier, whereas ongoing corpora and evaluation logs fit cost-effectively on Warm Object storage.',
+            },
+          ],
+          correctOptionId: 'b',
+          citations: [
+            {
+              bookId: 'ai-hub',
+              bookShortTitle: 'AI Knowledge Hub',
+              location: 'AI Knowledge Hub · Course 30',
+            },
+          ],
+        },
+        {
+          id: 'ai-c30-q5',
+          category: 'scenario',
+          prompt:
+            'Users complain that a live coding assistant pauses for three seconds before the first word appears, even though tokens stream quickly once output starts. Which Product Manager SLA is failing and what drives it?',
+          options: [
+            {
+              id: 'a',
+              label: 'Decode Speed is failing because Cold Archive storage cannot stream historical compliance logs quickly',
+              explanation:
+                'Incorrect. Tokens stream quickly once output starts, so Decode Speed is healthy, and Cold Archive is unrelated to live inference latency.',
+            },
+            {
+              id: 'b',
+              label: 'Time to First Token (TTFT) is failing, driven by long input prompt length and prefill compute load',
+              explanation:
+                'Correct. TTFT measures the wait before the first generated token streams. Long prompt prefixes and saturated prefill compute raise TTFT even when subsequent decode speed is fast.',
+            },
+            {
+              id: 'c',
+              label: 'Cost per 1,000 Queries is failing because intra-node High Bandwidth Memory disabled KV-cache reuse',
+              explanation:
+                'Incorrect. A three-second initial pause is a latency symptom (TTFT), not a unit-cost metric, and HBM does not disable KV-cache reuse.',
+            },
+            {
+              id: 'd',
+              label: 'MLOps governance is failing because the team forgot to run FP16 fine-tuning before launching inference',
+              explanation:
+                'Incorrect. Missing fine-tuning affects domain accuracy rather than causing a three-second prefill pause before the first streamed token.',
+            },
+          ],
+          correctOptionId: 'b',
+          citations: [
+            {
+              bookId: 'ai-hub',
+              bookShortTitle: 'AI Knowledge Hub',
+              location: 'AI Knowledge Hub · Course 30',
             },
           ],
         },

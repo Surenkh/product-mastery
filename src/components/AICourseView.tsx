@@ -59,12 +59,17 @@ type ParsedBullet =
   | { kind: 'plain'; text: string };
 
 function parseAiBullet(raw: string): ParsedBullet {
-  const arrowParts = raw.split(/\s*→\s*/);
-  if (arrowParts.length >= 3) {
-    return { kind: 'chain', steps: arrowParts };
-  }
   const colonIdx = raw.indexOf(':');
-  if (colonIdx > 1 && colonIdx <= 68) {
+  const firstArrowIdx = raw.indexOf('→');
+  const colonLeadsBullet =
+    colonIdx > 1 && colonIdx <= 68 && (firstArrowIdx === -1 || colonIdx < firstArrowIdx);
+  if (!colonLeadsBullet) {
+    const arrowParts = raw.split(/\s*→\s*/);
+    if (arrowParts.length >= 3) {
+      return { kind: 'chain', steps: arrowParts };
+    }
+  }
+  if (colonLeadsBullet) {
     const left = raw.slice(0, colonIdx).trim();
     const desc = raw.slice(colonIdx + 1).trim();
     const parenMatch = left.match(/^(.+?)\s*\(([^)]+)\)$/);

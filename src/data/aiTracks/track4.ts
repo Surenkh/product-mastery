@@ -2,121 +2,128 @@ import type { AiCourseContent } from '../../types/aiHub';
 import { AI_COURSE_MAP } from '../aiHubCatalog';
 
 export const TRACK_4_COURSES: AiCourseContent[] = [
-  // ─── COURSE 19 · Panel 15: AI Model vs. Agentic Harness ───
+  // ─── COURSE 19: AI Model vs. Agentic Harness ───
   {
     ...AI_COURSE_MAP[19],
     productBuilderWhy:
-      'Frontier foundation models now score within a few percentage points of one another on standard benchmarks, yet products powered by the exact same model deliver radically different reliability. Understanding the separation between the raw AI model and its surrounding agentic harness lets product builders diagnose where failures actually live—and invest engineering budget in tools, memory compaction, and verification loops rather than endlessly swapping models.',
+      'Two products running the exact same foundation model often deliver wildly different completion rates on multi-step work. Separating the raw Large Language Model (LLM) from its surrounding agentic harness shows where reliability actually lives so Product Managers fund tools, memory compaction, and verification loops instead of endlessly swapping model providers.',
     diagram: {
-      kind: 'nested-hierarchy',
-      title: 'AI Agent ⊃ Agentic Harness ⊃ AI Model',
+      kind: 'layered-stack',
+      connectors: false,
+      title: 'The Agentic Harness Stack Wrapping the Foundation Model',
       caption:
-        'An autonomous AI Agent is never just a neural network; it is a foundation model wrapped in a three-pillar harness that supplies tools, managed memory, and continuous verification.',
-      formula: 'AI Agent = AI Model ("Brain in a Jar") + Agentic Harness (Tools + Memory + Verification Loop)',
+        'An autonomous agent wraps a stateless reasoning model in four operational layers that supply guardrails, verification, managed memory, and executable tools.',
+      formula: 'AI Agent = Foundation LLM (Reasoning Engine) + Agentic Harness (Tools + Memory + Verification)',
       nodes: [
         {
-          id: 'c19-agent',
-          label: 'AI Agent (Outer System)',
-          sublabel: 'Autonomous end-to-end product',
+          id: 'c19-boundary',
+          label: 'User Outcome & Approval Boundary',
+          sublabel: 'Scope · Cost cap · Human review gates',
           detail:
-            'The complete user-facing system capable of working autonomously for hours on complex software engineering, research, or operational tasks—combining reasoning with real-world execution.',
+            'Defines the mission, maximum step budget, and high-risk actions that require explicit human confirmation before execution.',
           tone: 'violet',
           badge: 'Outer Layer',
         },
         {
-          id: 'c19-harness',
-          label: 'Agentic Harness (Middleware)',
-          sublabel: 'True performance differentiator',
+          id: 'c19-verification',
+          label: 'Pillar 3: Loop & Continuous Verification',
+          sublabel: 'Tests · Visual checks · Reviewer models',
           detail:
-            'The orchestration framework wrapping the model. It governs how the agent plans steps, invokes tools, manages limited context memory, and validates outputs before finishing.',
-          tone: 'amber',
-          badge: 'Control Layer',
+            'Drives iterative Plan, Act, and Observe cycles gated by automated test runs, rendered UI screenshots, and secondary code reviews.',
+          tone: 'emerald',
+          badge: 'Pillar 3',
         },
         {
-          id: 'c19-model',
-          label: 'AI Model ("Brain in a Jar")',
-          sublabel: 'Foundation neural network',
+          id: 'c19-memory',
+          label: 'Pillar 2: Memory & Context Control',
+          sublabel: 'AGENTS.md · Compaction · Targeted search',
           detail:
-            'The raw foundation model (e.g., Claude or GPT). Highly intelligent at reasoning and language prediction, yet completely isolated—unable on its own to open files, run scripts, browse the web, or call external systems.',
-          tone: 'sky',
-          badge: 'Core Engine',
-        },
-        {
-          id: 'c19-pillar-tools',
-          label: 'Pillar 1: Tools (Enabling Action)',
-          sublabel: 'Sandboxes, CLI & MCP',
-          detail:
-            'Equips the model to act through built-in capabilities (file read/write, sandboxed code execution, web browsing, Computer Use), native OS Command Line (CLI) binaries, and Model Context Protocol (MCP) connections to enterprise APIs.',
-          tone: 'amber',
-          badge: 'Pillar 1',
-        },
-        {
-          id: 'c19-pillar-memory',
-          label: 'Pillar 2: Memory & Context',
-          sublabel: 'AGENTS.md, compaction & retrieval',
-          detail:
-            'Overcomes volatile session working memory via persistent instruction files (AGENTS.md), periodic context compaction that summarizes prior turns and prunes noisy tool output, and targeted text/semantic code retrieval.',
+            'Preserves long-horizon coherence by loading repo rules on startup, summarizing stale tool logs, and fetching only matching code lines.',
           tone: 'rose',
           badge: 'Pillar 2',
         },
         {
-          id: 'c19-pillar-loop',
-          label: 'Pillar 3: Loop & Verification',
-          sublabel: 'Plan → Act → Observe + Checks',
+          id: 'c19-tools',
+          label: 'Pillar 1: Action Tools & Sandboxes',
+          sublabel: 'File I/O · Sandboxed CLI · MCP servers',
           detail:
-            'Drives autonomous Plan → Action → Observe cycles anchored by continuous verification: running automated tests mid-flight, capturing UI screenshots to inspect visual output, and invoking secondary reviewer models.',
-          tone: 'emerald',
-          badge: 'Pillar 3',
+            'Connects reasoning to execution through isolated containers, Command-Line Interface (CLI) binaries, and Model Context Protocol (MCP) connectors.',
+          tone: 'amber',
+          badge: 'Pillar 1',
+        },
+        {
+          id: 'c19-model',
+          label: 'Foundation LLM (Reasoning Engine)',
+          sublabel: 'Stateless text and tool-call predictor',
+          detail:
+            'Provides language reasoning and next-action selection inside the harness, yet cannot natively read files, run scripts, or persist state alone.',
+          tone: 'sky',
+          badge: 'Core Engine',
         },
       ],
     },
     sections: [
       {
-        id: 'c19-sec-1',
-        heading: 'Beyond the "Brain in a Jar"',
+        id: 'c19-s1',
+        heading: 'Why Identical Models Deliver Different Reliability',
         badge: 'Core Architecture',
-        body: 'Two AI products running the exact same underlying model (such as Claude or GPT) can feel worlds apart—one behaves like a simple Q&A chatbot while the other completes multi-hour engineering assignments autonomously. Because an AI model alone cannot natively open files, execute scripts, browse the web, or touch external APIs, it functions as an isolated "brain in a jar."',
+        body: 'Top frontier Large Language Models (LLMs) score within a few percentage points of one another on public coding and reasoning benchmarks. Yet two products calling the same model endpoint behave very differently: one stalls after ten turns, while the other finishes multi-hour refactors. Without surrounding software, an LLM is a stateless reasoning engine isolated from files, terminals, and live APIs.',
         bullets: [
-          'Foundation model benchmark gaps have narrowed to within a few percentage points across top providers.',
-          'An AI Agent equals an AI Model wrapped inside an Agentic Harness that turns reasoning into action.',
-          'When one product dramatically outperforms another on identical weights, the harness—not the model—creates the advantage.',
+          'Foundation Model Role: The LLM acts strictly as the reasoning engine that evaluates context and selects the next response or tool call.',
+          'Agentic Harness Role: The surrounding orchestration software supplies tool execution, context management, and automated checks around every model turn.',
+          'Benchmark Convergence: Because frontier weights have narrowed in raw capability, product reliability now depends heavily on harness engineering.',
+          'Product Manager Decision: Audit harness telemetry for tool errors and context bloat before approving a costly migration to a newer model provider.',
         ],
       },
       {
-        id: 'c19-sec-2',
-        heading: 'Pillar 1 & Pillar 2: Action Tools and Managed Memory',
-        badge: 'Capabilities',
-        body: 'A strong harness first bridges the model to its environment and then protects the model’s finite working memory so long sessions stay coherent instead of overflowing or resetting.',
+        id: 'c19-s2',
+        heading: 'Tools, Sandboxes, and Managed Memory',
+        badge: 'Pillars 1 & 2',
+        body: 'A capable harness first gives the reasoning engine safe ways to act and then protects its finite context window from noisy logs. Dumping entire repositories or raw terminal outputs into chat history quickly degrades attention and inflates token spend.',
         bullets: [
-          'Built-in Tools: File system read/write, secure sandboxed code execution, web browsing, and "Computer Use" (direct screen, mouse, and keyboard control).',
-          'CLI & MCP Access: Native operating system command-line binaries alongside standardized Model Context Protocol (MCP) bridges to enterprise databases and cloud APIs.',
-          'Persistent Instructions: Automatically injects project conventions and architectural rules from files such as AGENTS.md at the start of every session.',
-          'Context Compaction & Targeted Retrieval: Summarizes older turns, prunes redundant tool logs, and fetches only exact lines via text search, semantic retrieval, and code indexing.',
+          'Sandboxed Execution: Built-in file editing, isolated code runners, and headless browsers let agents act without endangering host machines.',
+          'CLI and MCP Bridges: Native Command-Line Interface (CLI) binaries and Model Context Protocol (MCP) servers expose enterprise APIs under scoped permissions.',
+          'Persistent Conventions: Startup files such as AGENTS.md inject repository rules, test commands, and architectural boundaries on every session.',
+          'Context Compaction: Periodic summarization compresses older turns and trims verbose logs while targeted retrieval pulls only relevant file slices.',
+          'Product Manager Decision: Set explicit token budgets and read-versus-write permission tiers for every tool exposed to the harness.',
         ],
       },
       {
-        id: 'c19-sec-3',
-        heading: 'Pillar 3: The Agentic Loop & Continuous Verification',
-        badge: 'Reliability',
-        body: 'Execution without feedback causes autonomous agents to drift off course. Mature harnesses wrap every action in a self-correcting Plan → Action → Observe cycle supported by automated verification gates.',
+        id: 'c19-s3',
+        heading: 'The Verification Loop and Failure Containment',
+        badge: 'Pillar 3',
+        body: 'Autonomous execution without grounded feedback causes agents to drift and compound small mistakes. Production harnesses wrap actions in a self-correcting Plan, Act, and Observe loop backed by deterministic checks. Each verification gate adds latency and token overhead, so teams must match check rigor to task risk.',
         bullets: [
-          'Plan: The model inspects current state and selects the next concrete step.',
-          'Action: The harness executes the chosen tool, command, or API call safely.',
-          'Observe: The model evaluates the returned output and decides whether to iterate or conclude.',
-          'Continuous Verification: Runs test suites during execution, captures UI screenshots to verify visual state, and spins up secondary reviewer models before finalizing work.',
+          'Automated Test Gates: Running unit and integration suites mid-loop catches broken logic before the agent moves to the next file.',
+          'Visual Inspection: Capturing rendered UI screenshots lets multimodal models spot layout collisions that static CSS diffs miss.',
+          'Secondary Reviewers: Invoking an independent reviewer model flags security flaws or missed requirements before final delivery.',
+          'When Not to Loop: Simple extraction or single-turn Q&A workflows perform faster and cheaper without multi-step verification overhead.',
+          'Product Manager Decision: Define the latency ceiling, maximum retry cap, and pass-rate threshold required before an agent can close a task.',
         ],
         callout: {
-          label: 'The Two Critical Evaluation Questions',
-          text: 'Before judging whether "AI is good" at software engineering or support, ask two separate questions: (1) Which AI model provides the raw reasoning? (2) Which agentic harness supplies its tools, memory architecture, and verification guardrails?',
+          label: 'The Two-Part Evaluation Diagnostic',
+          text: 'Before concluding that AI fails on a workflow, separate two variables: which LLM provides the reasoning, and which harness supplies tools, compaction, and verification.',
           tone: 'violet',
         },
       },
+      {
+        id: 'c19-s4',
+        heading: 'Worked Example: Diagnosing a Refactor Agent Failure',
+        badge: 'Cost & Reliability Audit',
+        body: 'Consider two coding assistants evaluated across 50 multi-file refactor tasks using the exact same model priced at $3.00 per 1M input tokens and $15.00 per 1M output tokens. Agent A appends full files to chat history with no test gate. Agent B loads AGENTS.md, compacts logs every five turns, and runs pytest before finishing.',
+        bullets: [
+          'Agent A Profile: Averages 120,000 input tokens ($0.36) and 8,000 output tokens ($0.12) for $0.48 per task, solving 19 of 50 tasks (38% pass rate).',
+          'Agent A Unit Economics: Total spend across 50 tasks is $24.00, yielding an effective cost of $1.26 per solved task.',
+          'Agent B Profile: Averages 40,000 input tokens ($0.12) and 10,000 output tokens ($0.15) for $0.27 per task, solving 42 of 50 tasks (84% pass rate).',
+          'Agent B Unit Economics: Total spend across 50 tasks is $13.50, cutting effective cost to $0.32 per solved task while more than doubling reliability.',
+        ],
+      },
     ],
     productDecisionTakeaway: {
-      heading: 'Build the Harness Before Blaming the Model',
-      rule: 'Audit tool ergonomics, AGENTS.md conventions, context compaction, and automated test or visual verification before upgrading to a more expensive frontier model.',
+      heading: 'Fix the Harness Before Swapping the Model',
+      rule: 'Measure tool error rates, context compaction ratios, and automated verification pass rates before paying for a larger frontier model.',
       watchOut:
-        'A top-tier reasoning model trapped inside a weak harness—without sandboxes, pruning, or verification loops—will still fail on long-horizon tasks.',
+        'Upgrading weights inside a weak harness that lacks sandboxes, log pruning, and verification checks still fails on long-horizon tasks.',
     },
     quiz: {
       passingPercentage: 80,
@@ -125,297 +132,303 @@ export const TRACK_4_COURSES: AiCourseContent[] = [
           id: 'ai-c19-q1',
           category: 'conceptual',
           prompt:
-            'Why does the "brain in a jar" analogy accurately describe a standalone foundation AI model?',
+            'In a production AI agent, how does the foundation LLM relate to the surrounding agentic harness?',
           options: [
             {
               id: 'a',
-              label: 'It reasons well yet cannot natively read files, run code, or access external systems.',
+              label: 'The LLM executes sandboxed shell scripts directly while the harness only formats final text replies.',
               explanation:
-                'Correct. Without an agentic harness supplying tools, sandboxes, and protocols, a neural network is isolated and unable to take real-world actions.',
+                'Incorrect. Standalone LLMs cannot execute shell scripts or touch files natively; the harness performs all external tool execution.',
             },
             {
               id: 'b',
-              label: 'It stores infinite persistent session history across restarts without external files.',
+              label: 'The LLM serves as the reasoning engine while the harness provides tools, memory, and verification.',
               explanation:
-                'Incorrect. Native context windows are limited and wipe clean when a session ends; persistence requires harness-managed memory.',
+                'Correct. The foundation model handles language reasoning and action selection, whereas the harness supplies execution tools, managed memory, and feedback gates.',
             },
             {
               id: 'c',
-              label: 'It guarantees zero benchmark overlap with rival frontier models across standard tests.',
+              label: 'The LLM persists unlimited session logs across restarts while the harness trains new model weights.',
               explanation:
-                'Incorrect. Frontier models have actually converged to within a few percentage points on standard benchmarks.',
+                'Incorrect. LLMs have finite, volatile context windows, and runtime harnesses manage context rather than retraining foundation weights.',
             },
             {
               id: 'd',
-              label: 'It automatically runs test suites and inspects UI screenshots after every text output.',
+              label: 'The LLM enforces container security boundaries while the harness predicts the next token probabilities.',
               explanation:
-                'Incorrect. Running tests and inspecting visual screenshots are verification capabilities provided by the surrounding agentic harness.',
+                'Incorrect. That reverses their roles; token prediction belongs to the LLM, while sandboxing and permission boundaries belong to the harness.',
             },
           ],
-          correctOptionId: 'a',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 15 · Course 19' }],
+          correctOptionId: 'b',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 19' }],
         },
         {
           id: 'ai-c19-q2',
           category: 'scenario',
           prompt:
-            'Two coding assistants use the exact same frontier model, yet Product B solves multi-hour refactors while Product A loses track after ten turns. What most likely explains the gap?',
+            'Two coding products call the identical model endpoint and temperature, yet Product B completes 84% of multi-file refactors while Product A completes 38% and spends nearly four times more per solved task. What explains this gap?',
           contextBox: {
-            label: 'Product Benchmark Audit',
+            label: 'Evaluation Trace Summary',
             content:
-              'Both apps call the identical model endpoint and temperature settings. Product A dumps full files into chat history; Product B injects AGENTS.md, compacts old tool logs, and runs tests mid-loop.',
+              'Product A appends raw 800-line files into chat history on every turn and never runs unit tests. Product B loads AGENTS.md, compacts older tool logs, and runs tests mid-loop.',
           },
           options: [
             {
               id: 'a',
-              label: 'Product B ships a stronger harness with memory compaction and verification loops.',
+              label: 'Product B bypasses iterative Plan, Act, and Observe loops so the model answers in a single turn.',
               explanation:
-                'Correct. When the underlying model is identical, superior long-horizon performance comes from harness design—persistent instructions, compaction, retrieval, and verification.',
+                'Incorrect. Multi-file refactors rely on iterative loops with test feedback rather than single-turn text generation.',
             },
             {
               id: 'b',
-              label: 'Product A uses a model whose benchmark scores lag frontier models by forty points.',
+              label: 'Product A restricts context visibility by relying too heavily on targeted code search and indexing.',
               explanation:
-                'Incorrect. Both products run the exact same model endpoint, ruling out raw model weights as the cause.',
+                'Incorrect. Targeted retrieval improves focus; the trace shows Product A is dumping full 800-line files and overflowing context.',
             },
             {
               id: 'c',
-              label: 'Product B bypasses Plan-Act-Observe loops so the model answers in a single turn.',
+              label: 'Product B disables persistent instruction files so the model invents fresh test commands each run.',
               explanation:
-                'Incorrect. Multi-hour autonomous work relies on iterating through Plan → Action → Observe cycles, not single-turn answers.',
+                'Incorrect. Product B explicitly loads AGENTS.md to keep repository conventions consistent across sessions.',
             },
             {
               id: 'd',
-              label: 'Product A restricts the model from seeing raw files by using targeted code indexing.',
+              label: 'Product B relies on harness compaction, persistent conventions, and mid-loop tests to stay accurate.',
               explanation:
-                'Incorrect. Targeted retrieval and code indexing improve focus; Product A is dumping full files and filling its context window.',
+                'Correct. On identical model weights, harness architecture drives the reliability and unit-economics gap through compaction, AGENTS.md rules, and test verification.',
             },
           ],
-          correctOptionId: 'a',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 15 · Course 19' }],
+          correctOptionId: 'd',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 19' }],
         },
         {
           id: 'ai-c19-q3',
           category: 'conceptual',
           prompt:
-            'Which three mechanisms belong to Harness Pillar 2 (Memory & Context Management)?',
+            'Which set of mechanisms belongs strictly to Pillar 2 (Memory and Context Control) inside an agentic harness?',
           options: [
             {
               id: 'a',
-              label: 'Computer Use mouse control, sandboxed shell runners, and enterprise MCP servers.',
+              label: 'Startup AGENTS.md conventions, periodic context compaction, and targeted code or semantic retrieval.',
               explanation:
-                'Incorrect. Those are Action capabilities belonging to Harness Pillar 1 (Tools).',
+                'Correct. Pillar 2 protects the finite context window using persistent project instructions, turn summarization, and targeted retrieval of exact lines.',
             },
             {
               id: 'b',
-              label: 'AGENTS.md rules, periodic context compaction, and targeted code or semantic retrieval.',
+              label: 'Sandboxed container execution runners, native CLI binaries, and standardized enterprise MCP server bridges.',
               explanation:
-                'Correct. Pillar 2 preserves working memory through persistent session instructions, summarizing/pruning older turns, and pulling only exact relevant lines.',
+                'Incorrect. Sandboxes, CLI binaries, and MCP servers belong to Pillar 1 (Action Tools) because they enable external execution.',
             },
             {
               id: 'c',
-              label: 'Secondary code-review models, live UI screenshot checks, and automated unit testing.',
+              label: 'Automated unit test suites, headless UI screenshot checks, and secondary reviewer model gates.',
               explanation:
-                'Incorrect. Those mechanisms are continuous verification guardrails inside Harness Pillar 3.',
+                'Incorrect. Running tests, inspecting screenshots, and invoking reviewer models belong to Pillar 3 (Continuous Verification).',
             },
             {
               id: 'd',
-              label: 'Model weight fine-tuning, raw token sampling, and multi-provider benchmark scoring.',
+              label: 'Post-training alignment tuning, raw token quantization, and multi-vendor public benchmark suites.',
               explanation:
-                'Incorrect. Those relate to model training and evaluation rather than runtime harness context management.',
+                'Incorrect. Those activities happen during model training and offline benchmarking rather than runtime harness context management.',
             },
           ],
-          correctOptionId: 'b',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 15 · Course 19' }],
+          correctOptionId: 'a',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 19' }],
         },
         {
           id: 'ai-c19-q4',
           category: 'anti-pattern',
           prompt:
-            'A leadership team concludes "AI cannot handle production customer workflows" after testing one chatbot demo. Which evaluation anti-pattern did they fall into?',
+            'An executive team tests a bare chat widget with no tools or verification loop, sees poor results on support ticket triage, and cancels all AI roadmap funding. What evaluation error occurred?',
           options: [
             {
               id: 'a',
-              label: 'Over-investing in sandboxed code execution before testing simple natural language chat.',
+              label: 'They over-invested in Docker sandboxes and MCP servers before validating basic prompt templates.',
               explanation:
-                'Incorrect. Their mistake was the opposite: testing a bare chatbot without inspecting its harness.',
+                'Incorrect. A bare chat widget has no sandboxes or MCP tools; the team under-built the harness rather than over-building it.',
             },
             {
               id: 'b',
-              label: 'Using standardized MCP integrations instead of writing brittle custom per-API scripts.',
+              label: 'They triggered excessive latency by attaching three secondary reviewer models to every user greeting.',
               explanation:
-                'Incorrect. Standardized MCP bridges are a Pillar 1 best practice, not an evaluation flaw.',
+                'Incorrect. The bare chat demo had no verification loop at all, so reviewer latency was not the cause of failure.',
             },
             {
               id: 'c',
-              label: 'Judging raw AI capability without separating the model from its agentic harness.',
+              label: 'They judged overall AI capability without separating raw model weights from harness architecture.',
               explanation:
-                'Correct. Evaluating AI requires asking both which AI model is used and which agentic harness wraps it; a strong model in a bare harness predicts harness failure, not AI limits.',
+                'Correct. Testing a foundation model without tools, managed context, or verification measures a bare harness rather than the potential of an agentic system.',
             },
             {
               id: 'd',
-              label: 'Enabling secondary reviewer models that slow down simple single-sentence greetings.',
+              label: 'They relied on AGENTS.md files that prevented the foundation model from reading support tickets.',
               explanation:
-                'Incorrect. Secondary reviewers belong to high-rigor verification loops and were not the flaw in a bare chatbot demo.',
+                'Incorrect. Persistent instruction files guide task rules and conventions; they do not block a chat demo from reading tickets.',
             },
           ],
           correctOptionId: 'c',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 15 · Course 19' }],
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 19' }],
         },
         {
           id: 'ai-c19-q5',
           category: 'scenario',
           prompt:
-            'Your autonomous front-end agent edits CSS files cleanly but repeatedly ships overlapping buttons on mobile viewports. Which Pillar 3 addition fixes this root cause directly?',
+            'Your front-end coding agent edits stylesheets without syntax errors, yet repeatedly ships overlapping buttons on narrow mobile screens. Which Pillar 3 upgrade addresses this directly?',
           options: [
             {
               id: 'a',
-              label: 'Replace the CLI binary access with a larger static prompt pasted on every single turn.',
+              label: 'Replace targeted code retrieval with full-file dumps so the model reads every stylesheet line.',
               explanation:
-                'Incorrect. Pasting static prompts bloats context without giving the agent visual feedback on rendered layouts.',
+                'Incorrect. Dumping full CSS files bloats context without showing the model how the layout actually renders on a mobile viewport.',
             },
             {
               id: 'b',
-              label: 'Remove AGENTS.md conventions so the foundation model invents fresh spacing each run.',
+              label: 'Add continuous verification that captures rendered mobile screenshots for visual layout checks.',
               explanation:
-                'Incorrect. Removing persistent project conventions increases drift rather than verifying rendered UI.',
+                'Correct. Pillar 3 visual verification lets the agent inspect rendered output at target viewports and fix layout collisions before finishing.',
             },
             {
               id: 'c',
-              label: 'Switch from a Plan-Act-Observe loop to one-shot text generation with no tool calls.',
+              label: 'Remove AGENTS.md design rules so the reasoning engine invents flexible spacing on each run.',
               explanation:
-                'Incorrect. Eliminating the observation loop removes the agent’s ability to inspect and correct its own output.',
+                'Incorrect. Dropping persistent design conventions increases visual drift instead of verifying rendered mobile layouts.',
             },
             {
               id: 'd',
-              label: 'Add continuous verification capturing UI screenshots and running automated checks.',
+              label: 'Disable the iterative Plan, Act, and Observe loop so CSS edits ship in a single unverified pass.',
               explanation:
-                'Correct. Pillar 3 continuous verification prevents agents from going off the rails by capturing UI screenshots, running tests, and invoking secondary reviewers during execution.',
+                'Incorrect. Removing the feedback loop prevents the agent from detecting and repairing visual regressions.',
             },
           ],
-          correctOptionId: 'd',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 15 · Course 19' }],
+          correctOptionId: 'b',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 19' }],
         },
       ],
     },
   },
 
-  // ─── COURSE 20 · Panel 05: ADK — Building Autonomous AI Agents Beyond LLMs ───
+  // ─── COURSE 20: Applied Lab — Building Agents with Google ADK ───
   {
     ...AI_COURSE_MAP[20],
     productBuilderWhy:
-      'Shipping an autonomous agent into physical or enterprise operations—from factory floors to hospital monitors and smart buildings—is fundamentally different from launching a text chatbot. The Agent Development Kit (ADK) workflow gives teams a disciplined six-step blueprint that pairs real-time Observe-Decide-Act automation with mandatory kill switches and the Fairness-Safety-Trust ethics triangle.',
+      'Wiring a foundation model into production billing, support, or operations software fails when ad-hoc scripts mix prompts, state, and side effects in one brittle loop. Google Agent Development Kit (ADK) turns the agentic harness from Course 19 into a code-first Python runtime with explicit sessions, typed tools, and deterministic safety callbacks.',
     diagram: {
-      kind: 'loop-decision',
-      title: 'ADK Autonomous Loop & Six-Step Engineering Pipeline',
+      kind: 'pipeline-flow',
+      title: 'Google ADK Runtime Execution Pipeline',
       caption:
-        'An ADK transforms a reactive text-in/text-out LLM into a continuous Observe → Decide → Act operator wired to live sensors, APIs, edge-case simulations, and safety overrides.',
-      formula: 'LLM ("Voice") + ADK ("Hands & Brain") → Observe → Decide → Act [Guarded by Ethics Triangle]',
+        'Each user message flows through the ADK Runner, which loads session state, invokes the LlmAgent reasoning engine, enforces tool callbacks, and commits updated events.',
+      formula: 'User Event → Runner + SessionService → LlmAgent (LLM + Tools) → Callback Guardrails → Committed State',
       nodes: [
         {
-          id: 'c20-goal-observe',
-          label: '1–2. Goal & Live Observe',
-          sublabel: 'IoT sensors + software APIs',
+          id: 'c20-ingress',
+          label: '1. Inbound User Event',
+          sublabel: 'user_id · session_id · Content',
           detail:
-            'Defines the core objective (e.g., monitor office temperature and lighting, alert technicians of anomalies) and connects live hardware IoT sensors (motion, temperature) plus external APIs (weather, meeting schedules).',
+            'Packages the request with stable user and session identifiers so multi-turn history and approval state resume accurately.',
           tone: 'sky',
-          badge: 'Observe',
+          badge: 'Ingress',
         },
         {
-          id: 'c20-decide',
-          label: '3. Decide & Action Mapping',
-          sublabel: 'Goal-driven policy + outputs',
+          id: 'c20-session',
+          label: '2. SessionService Load',
+          sublabel: 'InMemory or Database backend',
           detail:
-            'Moves beyond reactive prompts: evaluates live signals against goals and maps decisions to concrete output pathways such as HVAC control APIs or Slack technician notifications.',
+            'Hydrates prior conversation turns and structured key-value state before the Runner invokes the agent.',
           tone: 'violet',
-          badge: 'Decide',
+          badge: 'State',
         },
         {
-          id: 'c20-assemble',
-          label: '4. Assemble ADK Components',
-          sublabel: 'Python + IoT Hub + REST APIs',
+          id: 'c20-agent',
+          label: '3. LlmAgent Reasoning',
+          sublabel: 'Model · Instruction · Tool schemas',
           detail:
-            'Wires the integration stack together using Python for the logic layer, an IoT Hub to route telemetry to the cloud, and REST APIs to trigger external control systems and messaging platforms.',
-          tone: 'emerald',
-          badge: 'Act / Build',
-        },
-        {
-          id: 'c20-test',
-          label: '5. Test & Refine Edge Cases',
-          sublabel: 'Simulations before deployment',
-          detail:
-            'Stress-tests the agent in simulations against sudden temperature spikes or late-night occupancy to tune decision logic, threshold stability, and response times.',
+            'Passes system instructions, session state, and Python function signatures to the LLM reasoning engine to pick text or tool calls.',
           tone: 'amber',
-          badge: 'Validate',
+          badge: 'Reason',
         },
         {
-          id: 'c20-safety',
-          label: '6. Ethics, Safety & Kill Switch',
-          sublabel: 'Fairness · Safety · Trust',
+          id: 'c20-callbacks',
+          label: '4. Callbacks & Tool Execution',
+          sublabel: 'before_tool_callback · Policy gate',
           detail:
-            'Enforces manual override "kill switches," undo capabilities, human approval for critical actions, comprehensive plain-language audit logs, user consent protocols, and bias checks.',
+            'Runs deterministic Python checks such as spend caps or kill switches before executing external APIs, blocking or pausing unsafe calls.',
           tone: 'rose',
           badge: 'Guardrail',
         },
         {
-          id: 'c20-enterprise',
-          label: 'Enterprise Multi-Agent Impact',
-          sublabel: 'Manufacturing · Health · Grids',
+          id: 'c20-commit',
+          label: '5. Event Stream & Commit',
+          sublabel: 'Async Events · Audit log',
           detail:
-            'Scales real-time autonomous operators across predictive factory maintenance, early-warning patient vitals monitoring, and dynamic smart-building HVAC/energy optimization—evolving into collaborative multi-agent ecosystems.',
-          tone: 'lime',
-          badge: 'Scale',
+            'Streams structured Event objects for observability and commits validated state deltas back to SessionService once the turn completes.',
+          tone: 'emerald',
+          badge: 'Commit',
         },
       ],
     },
     sections: [
       {
-        id: 'c20-sec-1',
-        heading: 'From Reactive LLMs to ADK Autonomous Operation',
-        badge: 'Paradigm Shift',
-        body: 'Standalone Large Language Models are reactive and isolated—trapped in a "text-in, text-out" loop (`LLM → Text Output`) that cannot read live sensor streams or trigger operational commands. An Agent Development Kit (ADK) bridges that divide: if the LLM is the "voice" of the AI, the ADK supplies the "hands and brain."',
+        id: 'c20-s1',
+        heading: 'How Google ADK Implements the Agent Harness',
+        badge: 'Code-First Runtime',
+        body: 'In Course 19, we established that the Large Language Model (LLM) is the reasoning engine inside an agentic harness. Google Agent Development Kit (ADK) is an open-source, code-first Python framework that implements that harness in production. While optimized for Gemini models via the google-genai SDK, ADK remains model-agnostic and separates reasoning configuration from runtime execution and state storage.',
         bullets: [
-          'Observe: Continuously ingests real-time telemetry from hardware sensors and external software APIs without waiting for a human prompt.',
-          'Decide: Evaluates incoming state against an explicit operational goal to select the best next intervention.',
-          'Act: Executes commands across control systems, enterprise APIs, and team messaging channels.',
+          'LlmAgent Blueprint: Declares the agent name, model identifier, system instruction, and Python tool list without embedding infrastructure glue.',
+          'Runner Engine: Executes the asynchronous event loop, dispatches model-requested tool calls, and streams structured Event objects to the caller.',
+          'SessionService Storage: Persists turn history and session state dictionaries using InMemorySessionService locally or DatabaseSessionService in production.',
+          'When Not to Use ADK: Deterministic control loops such as HVAC thermostats, safety interlocks, or patient alarms belong in deterministic rules engines rather than stochastic LLM agents.',
+          'Product Manager Decision: Restrict ADK to ambiguous language and tool-orchestration tasks while keeping deterministic threshold triggers in standard code.',
         ],
       },
       {
-        id: 'c20-sec-2',
-        heading: 'The 6-Step ADK Agent Architecture Workflow',
-        badge: 'Engineering Pipeline',
-        body: 'Turning a static model into a reliable production operator follows a strict six-stage pipeline from goal framing to safety governance.',
+        id: 'c20-s2',
+        heading: 'Typed Tools, Session State, and Callback Guardrails',
+        badge: 'Deterministic Safety',
+        body: 'Prompt instructions alone cannot enforce financial limits or compliance policies because models can misread edge cases or follow injected text. ADK solves this by inspecting Python type hints and docstrings for tool schemas while letting engineers attach deterministic Python callbacks before and after every model or tool invocation.',
         bullets: [
-          '1. Define the Goal: Specify the measurable mission (e.g., monitor office temperature and lighting, alerting technicians on anomalies).',
-          '2. Establish Inputs: Connect hardware IoT sensors (motion, temperature) and software APIs (weather forecasts, meeting schedules).',
-          '3. Define Actions: Grant scoped output capabilities such as adjusting HVAC systems or posting alerts to Slack.',
-          '4. Assemble Components: Integrate Python (logic layer), an IoT Hub (cloud sensor routing), and REST APIs (command execution).',
-          '5. Test and Refine: Simulate edge cases—like sudden temperature spikes or late-night occupancy—to tune logic and latency.',
-          '6. Implement Ethics and Safety: Install manual override "kill switches," comprehensive action logging, and clear user consent protocols.',
+          'Python Tool Binding: Plain Python functions with clear type annotations and docstrings automatically register as callable schemas for the LlmAgent.',
+          'Before-Tool Callbacks: A before_tool_callback hook inspects tool arguments in plain Python and can block, modify, or pause execution before any API call fires.',
+          'Kill Switches and Rollback: Checking a feature flag inside a callback halts live write actions immediately, while idempotency keys support safe undo paths.',
+          'Scoped Session State: Storing verified customer IDs or approval tokens in SessionService prevents the agent from trusting unverified text in chat history.',
+          'Product Manager Decision: Specify which thresholds require deterministic callback enforcement versus human-in-the-loop approval before engineering writes tool code.',
         ],
       },
       {
-        id: 'c20-sec-3',
-        heading: 'Enterprise Impact & the AI Ethics Triangle',
-        badge: 'Governance & Scale',
-        body: 'ADK-built agents already operate continuously across Manufacturing (predictive maintenance before breakdowns), Healthcare (continuous patient vitals monitoring for early warning signs), and Smart Infrastructure (dynamic lighting, HVAC, and energy grid optimization). Responsible deployment rests on three equal pillars—and points toward collaborative multi-agent ecosystems.',
+        id: 'c20-s3',
+        heading: 'Trajectory Evaluation and Operational Trust',
+        badge: 'Validation & Governance',
+        body: 'Shipping an ADK agent requires testing full tool-call trajectories rather than checking final text answers alone. A plausible final reply can still hide a redundant API call, a leaked field, or a skipped verification step. Responsible deployment balances Fairness, Safety, and Trust with measurable pre-release gates.',
         bullets: [
-          'Fairness: Prevent bias in data and decision-making by running fairness checks, validating data sources, and keeping logic objective.',
-          'Safety: Maintain a concrete backup plan when things fail—supporting action rollbacks/undo, automated alerts, human approval for critical changes, and kill switches.',
-          'Trust: Keep a complete audit record of every action, explain what happened in plain language, and show how decisions were made.',
+          'Trajectory Eval Suites: Automated evaluation runs replay realistic edge-case scenarios and assert both expected tool sequences and final response quality.',
+          'Fairness Checks: Auditing decision outcomes across customer segments detects policy drift and biased escalation patterns early.',
+          'Safety Controls: Combining spend limits, manual kill switches, and human sign-off on high-impact writes limits blast radius when models err.',
+          'Trust and Auditability: Logging every Runner Event creates a plain-language audit trail showing what data the agent read and why it acted.',
+          'Product Manager Decision: Require a passing trajectory evaluation suite and an active kill switch as mandatory release gates.',
         ],
         callout: {
-          label: 'Future Direction: Multi-Agent Ecosystems',
-          text: 'Single isolated agents are only step one. Enterprise AI is evolving toward Multi-Agent Systems where autonomous agents collaborate in real time with human workers, peer specialist agents, and connected physical infrastructure.',
-          tone: 'lime',
+          label: 'Consistent Mental Model With Course 19',
+          text: 'ADK does not replace the LLM as the brain. The LLM reasons over context, while ADK serves as the deterministic harness that manages state, executes tools, and enforces safety callbacks.',
+          tone: 'sky',
         },
+      },
+      {
+        id: 'c20-s4',
+        heading: 'Worked Example: Refund Triage Agent in Google ADK',
+        badge: 'Applied ADK Lab',
+        body: 'Below is the architecture of a billing refund agent built with Google ADK. Refunds up to $100 execute automatically; requests above $100 must pause for supervisor approval. Because the spending cap lives in a Python callback rather than only in the prompt, prompt injection cannot raise the limit.',
+        bullets: [
+          'LlmAgent Definition: name set to refund_triage_agent, model set to gemini-2.5-flash, instruction defining refund eligibility rules, and tools set to lookup_order and issue_refund.',
+          'SessionService Setup: DatabaseSessionService keyed by app_name billing_ops, user_id, and session_id, storing verified order_total and approval_status in session state.',
+          'Callback Policy Gate: before_tool_callback intercepts issue_refund; if amount exceeds 100 dollars and approval_status is not approved, it returns a pause response requesting supervisor review.',
+          'Runner Trace ($145 Request): Inbound message asks for a $145 refund -> LlmAgent calls lookup_order -> observation confirms $145 eligible order -> LlmAgent attempts issue_refund -> callback blocks execution and emits an approval-required Event.',
+        ],
       },
     ],
     productDecisionTakeaway: {
-      heading: 'Treat Kill Switches and Audit Logs as Day-One Scope',
-      rule: 'Never ship an Observe-Decide-Act agent into live physical or operational APIs without simulated edge-case testing, a manual override kill switch, and plain-language decision logs.',
+      heading: 'Enforce Hard Limits in ADK Callbacks, Not Prompts',
+      rule: 'Use LlmAgent for ambiguous reasoning and tool selection, but enforce spend caps, kill switches, and approval pauses in deterministic before_tool_callback code.',
       watchOut:
-        'Shipping even a "simple" HVAC or alerting automation without undo paths and consent rules turns minor sensor anomalies into costly real-world incidents.',
+        'Using an LLM agent loop for deterministic sensor thresholds or putting financial caps only in system prompt prose invites silent policy bypasses.',
     },
     quiz: {
       passingPercentage: 80,
@@ -424,297 +437,307 @@ export const TRACK_4_COURSES: AiCourseContent[] = [
           id: 'ai-c20-q1',
           category: 'conceptual',
           prompt:
-            'In the ADK architecture analogy, what role does the Agent Development Kit play relative to the LLM?',
+            'How do LlmAgent, Runner, and SessionService divide responsibilities inside a Google ADK application?',
           options: [
             {
               id: 'a',
-              label: 'The LLM provides the voice while the ADK supplies the hands and brain for live execution.',
+              label: 'SessionService executes external APIs, Runner trains Gemini weights, and LlmAgent stores SQL logs.',
               explanation:
-                'Correct. ADKs connect the AI to live data streams (sensors, APIs) and execution pathways (control systems, messaging platforms), acting as the hands and brain.',
+                'Incorrect. SessionService manages state storage, Runner drives execution events, and LlmAgent holds the agent blueprint rather than storing SQL logs.',
             },
             {
               id: 'b',
-              label: 'The ADK replaces all Python logic and REST APIs with a single static text-in prompt.',
+              label: 'LlmAgent replaces the LLM as the brain while Runner and SessionService generate prompt text only.',
               explanation:
-                'Incorrect. Step 4 of the ADK workflow explicitly integrates Python logic, an IoT Hub, and REST APIs rather than replacing them with static prompts.',
+                'Incorrect. The foundation LLM remains the reasoning engine inside LlmAgent; Runner and SessionService form the orchestration harness.',
             },
             {
               id: 'c',
-              label: 'The LLM handles hardware IoT routing while the ADK only formats plain-text summaries.',
+              label: 'LlmAgent declares model and tools, Runner drives the event loop, and SessionService persists state.',
               explanation:
-                'Incorrect. That reverses their roles; standalone LLMs cannot process live sensor streams or execute external commands on their own.',
+                'Correct. Google ADK separates declarative agent configuration in LlmAgent from loop execution in Runner and conversation state storage in SessionService.',
             },
             {
               id: 'd',
-              label: 'The ADK removes the need for kill switches because autonomous loops never trigger errors.',
+              label: 'Runner stores long-term customer credentials while SessionService selects which tools to invoke next.',
               explanation:
-                'Incorrect. Step 6 mandates kill switches, action logging, and consent protocols even for simple automations.',
+                'Incorrect. The LLM inside LlmAgent chooses tool calls, whereas SessionService stores turn history and state dictionaries.',
             },
           ],
-          correctOptionId: 'a',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 05 · Course 20' }],
+          correctOptionId: 'c',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 20' }],
         },
         {
           id: 'ai-c20-q2',
-          category: 'conceptual',
-          prompt:
-            'In Step 4 (Assemble Components) of the 6-Step ADK Workflow, which technical stack typically bridges sensor data to automated commands?',
-          options: [
-            {
-              id: 'a',
-              label: 'Static PDF manuals, manual email forwarding, and offline batch spreadsheets.',
-              explanation:
-                'Incorrect. Those are manual, non-real-time artifacts that cannot support continuous Observe-Decide-Act operation.',
-            },
-            {
-              id: 'b',
-              label: 'Python for logic, an IoT Hub for cloud telemetry routing, and REST APIs for actions.',
-              explanation:
-                'Correct. Panel 05 specifies assembling Python as the logic layer, an IoT Hub to route sensor data to the cloud, and REST APIs to execute commands.',
-            },
-            {
-              id: 'c',
-              label: 'Browser bookmarks, local text editors, and manual human chat transcripts only.',
-              explanation:
-                'Incorrect. That setup keeps the system trapped in a reactive text loop instead of live autonomous operation.',
-            },
-            {
-              id: 'd',
-              label: 'Unvalidated synthetic data generators wired straight into hospital life-support valves.',
-              explanation:
-                'Incorrect. Direct unvalidated actuation violates both Step 4 integration architecture and Step 6 safety guardrails.',
-            },
-          ],
-          correctOptionId: 'b',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 05 · Course 20' }],
-        },
-        {
-          id: 'ai-c20-q3',
           category: 'scenario',
           prompt:
-            'A smart-building agent keeps shutting off lights while security staff work late shifts and triggers false HVAC alarms during heatwaves. Which ADK step was under-executed?',
+            'A refund agent built with Google ADK must never issue refunds above $100 without supervisor approval, even if a customer attempts prompt injection. Where should this rule live?',
           contextBox: {
-            label: 'Smart Infrastructure Rollout',
+            label: 'Billing Automation Review',
             content:
-              'The engineering team connected motion sensors, weather APIs, and HVAC controls, then pushed straight to production without edge-case runs.',
+              'Currently the $100 cap is written only in the LlmAgent instruction string. QA testers bypassed it twice using persuasive multi-turn chat messages.',
           },
           options: [
             {
               id: 'a',
-              label: 'Step 1 (Define the Goal), because buildings do not require temperature monitoring.',
+              label: 'Inside a deterministic before_tool_callback hook that blocks issue_refund when amount exceeds $100.',
               explanation:
-                'Incorrect. Monitoring office temperature and lighting is the exact canonical goal; the failure is unhandled edge-case behavior.',
+                'Correct. Placing the threshold check in Python callback code enforces the cap deterministically before the refund API can run, regardless of prompt wording.',
             },
             {
               id: 'b',
-              label: 'Step 2 (Establish Inputs), because weather APIs and motion sensors were omitted.',
+              label: 'Inside a longer system prompt that repeats the $100 refund limit in uppercase letters across three sections.',
               explanation:
-                'Incorrect. The context explicitly states motion sensors and weather APIs were already connected.',
+                'Incorrect. Repeating rules in prompt prose remains probabilistic and vulnerable to persuasive inputs or indirect prompt injection.',
             },
             {
               id: 'c',
-              label: 'Step 5 (Test and Refine), simulating sudden temperature spikes and late-night occupancy.',
+              label: 'Inside InMemorySessionService by wiping all conversation history whenever a user mentions dollars.',
               explanation:
-                'Correct. Step 5 exists specifically to run edge-case simulations (such as sudden temperature spikes and late-night occupancy) to tune logic and response times before rollout.',
+                'Incorrect. Wiping session history breaks legitimate support workflows and fails to enforce a deterministic gate on tool arguments.',
             },
             {
               id: 'd',
-              label: 'Step 3 (Define Actions), because the agent lacked API access to adjust HVAC or lights.',
+              label: 'Inside a secondary text summary step that rewrites the confirmation email after the refund settles.',
               explanation:
-                'Incorrect. The agent clearly has output actuation since it is actively toggling lights and triggering HVAC alarms.',
-            },
-          ],
-          correctOptionId: 'c',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 05 · Course 20' }],
-        },
-        {
-          id: 'ai-c20-q4',
-          category: 'conceptual',
-          prompt:
-            'How does the AI Ethics Triangle distinguish Safety from Trust in an autonomous ADK agent?',
-          options: [
-            {
-              id: 'a',
-              label: 'Safety validates unbiased training datasets while Trust shuts down faulty hardware.',
-              explanation:
-                'Incorrect. Preventing bias and validating data sources belong to Fairness, while emergency overrides belong to Safety.',
-            },
-            {
-              id: 'b',
-              label: 'Safety removes human approvals while Trust hides internal logs to reduce noise.',
-              explanation:
-                'Incorrect. Safety explicitly supports human approvals and backup plans, while Trust requires transparent action records.',
-            },
-            {
-              id: 'c',
-              label: 'Safety accelerates REST API latency while Trust compresses incoming IoT telemetry.',
-              explanation:
-                'Incorrect. Latency and compression are infrastructure concerns, not the definitions of Safety and Trust.',
-            },
-            {
-              id: 'd',
-              label: 'Safety provides undo paths, alerts, and approvals; Trust logs and explains decisions.',
-              explanation:
-                'Correct. Safety ensures a backup plan when something goes wrong (undo, alerts, human approval, kill switches), while Trust keeps clear records and plain-language explanations of how decisions are made.',
-            },
-          ],
-          correctOptionId: 'd',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 05 · Course 20' }],
-        },
-        {
-          id: 'ai-c20-q5',
-          category: 'anti-pattern',
-          prompt:
-            'A factory team deploys a predictive-maintenance agent without a manual kill switch because "it only schedules work orders." Why is this an anti-pattern?',
-          options: [
-            {
-              id: 'a',
-              label: 'Even simple automations require kill switches, audit logging, and consent protocols.',
-              explanation:
-                'Correct. Step 6 explicitly emphasizes that even simple automations need manual override kill switches, action logging, and clear consent protocols to contain failure modes.',
-            },
-            {
-              id: 'b',
-              label: 'Manufacturing agents cannot legally read equipment sensors without an external chatbot.',
-              explanation:
-                'Incorrect. Predictive maintenance via sensor monitoring is a flagship enterprise ADK use case and does not require a chatbot.',
-            },
-            {
-              id: 'c',
-              label: 'Work-order APIs only accept plain-text summaries instead of structured REST commands.',
-              explanation:
-                'Incorrect. REST APIs are standard execution pathways in ADK systems; the issue here is missing safety overrides.',
-            },
-            {
-              id: 'd',
-              label: 'Fairness checks forbid predictive agents from scheduling maintenance before breakdowns.',
-              explanation:
-                'Incorrect. Predicting breakdowns and scheduling proactive maintenance is the exact value proposition of manufacturing ADK agents.',
+                'Incorrect. Rewriting the email after execution does not stop the unauthorized $100+ refund from being issued.',
             },
           ],
           correctOptionId: 'a',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 05 · Course 20' }],
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 20' }],
+        },
+        {
+          id: 'ai-c20-q3',
+          category: 'anti-pattern',
+          prompt:
+            'A facilities team proposes building a Google ADK agent loop to shut off factory boilers whenever temperature sensors cross 110 degrees Celsius. Why should a Product Manager push back?',
+          options: [
+            {
+              id: 'a',
+              label: 'Google ADK supports only local text chatbots and cannot connect to external REST APIs or Python.',
+              explanation:
+                'Incorrect. Google ADK is a Python framework that easily calls REST APIs; the objection is about architectural fit, not connectivity.',
+            },
+            {
+              id: 'b',
+              label: 'SessionService cannot store numeric sensor readings such as integer temperatures or timestamps.',
+              explanation:
+                'Incorrect. SessionService stores structured key-value state dictionaries including numbers and timestamps without issue.',
+            },
+            {
+              id: 'c',
+              label: 'LlmAgent instructions explicitly forbid interacting with manufacturing, logistics, or enterprise operations.',
+              explanation:
+                'Incorrect. ADK is used in enterprise operations for triage and planning, just not for safety-critical threshold interlocks.',
+            },
+            {
+              id: 'd',
+              label: 'Deterministic threshold safety cutoffs belong in standard rules code rather than stochastic LLM loops.',
+              explanation:
+                'Correct. Real-time physical safety cutoffs require fast, deterministic rules engines with zero hallucination or latency jitter, not an LLM reasoning loop.',
+            },
+          ],
+          correctOptionId: 'd',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 20' }],
+        },
+        {
+          id: 'ai-c20-q4',
+          category: 'scenario',
+          prompt:
+            'Your ADK support agent passes final-answer accuracy tests at 94%, yet production billing costs spike because the agent calls the order lookup API four times per ticket. What testing practice catches this before launch?',
+          options: [
+            {
+              id: 'a',
+              label: 'Switching from DatabaseSessionService to InMemorySessionService in production cloud containers.',
+              explanation:
+                'Incorrect. Switching to in-memory storage loses state across container restarts and does not test or prevent redundant tool calls.',
+            },
+            {
+              id: 'b',
+              label: 'Running trajectory evaluation suites that assert expected tool-call sequences alongside final replies.',
+              explanation:
+                'Correct. Trajectory evaluations inspect the full sequence of tool calls and Runner events, catching redundant lookups that final-answer grading misses.',
+            },
+            {
+              id: 'c',
+              label: 'Removing Python type hints and docstrings from lookup_order so the reasoning model calls it far less often.',
+              explanation:
+                'Incorrect. Stripping type hints and docstrings degrades schema accuracy and causes malformed tool arguments rather than fixing loop discipline.',
+            },
+            {
+              id: 'd',
+              label: 'Disabling Runner event streaming so intermediate tool calls are hidden from operational telemetry.',
+              explanation:
+                'Incorrect. Hiding telemetry removes visibility into redundant API calls instead of preventing them.',
+            },
+          ],
+          correctOptionId: 'b',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 20' }],
+        },
+        {
+          id: 'ai-c20-q5',
+          category: 'conceptual',
+          prompt:
+            'In production governance for an ADK agent, how do Safety controls differ from Trust controls?',
+          options: [
+            {
+              id: 'a',
+              label: 'Safety checks customer segment bias while Trust disables manual kill switches during peak traffic.',
+              explanation:
+                'Incorrect. Bias checks belong to Fairness, and production Safety requires keeping kill switches active rather than disabling them.',
+            },
+            {
+              id: 'b',
+              label: 'Safety compresses session history while Trust speeds up asynchronous Runner event loop latency.',
+              explanation:
+                'Incorrect. Compaction and latency tuning are performance concerns rather than the governance roles of Safety and Trust.',
+            },
+            {
+              id: 'c',
+              label: 'Safety bounds blast radius via kill switches and approvals; Trust provides transparent event audit logs.',
+              explanation:
+                'Correct. Safety prevents and contains harm through caps, undo paths, approvals, and kill switches, while Trust records auditable explanations of every action.',
+            },
+            {
+              id: 'd',
+              label: 'Safety removes human review gates while Trust hides tool arguments from internal operations teams.',
+              explanation:
+                'Incorrect. Safety relies on human approval for high-impact writes, and Trust requires clear, inspectable audit trails.',
+            },
+          ],
+          correctOptionId: 'c',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 20' }],
         },
       ],
     },
   },
 
-  // ─── COURSE 21 · Panel 25: Inside OpenClaw — Hub-and-Spoke Agents & the ReAct Loop ───
+  // ─── COURSE 21: Inside OpenClaw & the ReAct Loop ───
   {
     ...AI_COURSE_MAP[21],
     productBuilderWhy:
-      'OpenClaw offers a concrete blueprint for how modern local AI agents bridge the gap between knowing and doing across chat apps, terminals, and third-party tools. Studying its Hub-and-Spoke Node.js Gateway, Markdown behavior files, ReAct decision loop, and Docker sandboxing equips product builders to design multi-channel agents without exposing host machines to prompt injection backdoors.',
+      'Local agents that bridge Slack, Discord, and terminals turn a passive chatbot into an active operator, yet every extra step adds latency and every tool expands the attack surface. Dissecting the single-agent ReAct loop alongside OpenClaw shows Product Managers how to balance multi-channel convenience, token budgets, and container isolation.',
     diagram: {
       kind: 'hub-spoke',
-      title: 'OpenClaw Hub-and-Spoke Architecture & ReAct Execution Loop',
+      title: 'OpenClaw Hub-and-Spoke Gateway & ReAct Runtime',
       caption:
-        'A local Node.js WebSocket Gateway sits at the center—normalizing messages from chat adapters, driving the ReAct tool loop, loading Markdown behavior/skill files on demand, and isolating execution in Docker.',
-      centerLabel: 'OpenClaw Gateway',
+        'A local Node.js WebSocket Gateway runs the single-agent ReAct loop at the center, decoupling channel adapters, Markdown behavior files, memory, and sandboxed tools.',
+      centerLabel: 'Gateway & ReAct Runtime',
       centerDetail:
-        'The central Node.js control plane (WebSocket server) that manages sessions, normalizes message routing, spawns agents, orchestrates the ReAct loop, and connects LLMs, memory, tools, and smart-context skills.',
+        'Central Node.js WebSocket control plane that normalizes sessions, loads context, and runs the single-agent Thought, Action, and Observation cycle until completion.',
       nodes: [
         {
           id: 'c21-adapters',
           label: 'Channel Adapters',
-          sublabel: 'Slack · Teams · Discord · iMessage · UI · CLI',
+          sublabel: 'Slack · Teams · Discord · iMessage · CLI',
           detail:
-            'Translates incoming requests from Slack, Microsoft Teams, Discord, iMessage, web UI, and CLI into a single uniform message format for the Gateway.',
+            'Translates platform-specific webhooks and terminal input into one uniform Gateway message schema so core agent logic stays channel-agnostic.',
           tone: 'rose',
           badge: 'Ingress',
         },
         {
-          id: 'c21-react',
-          label: 'ReAct Decision Loop',
-          sublabel: 'Assemble Context → Tool Needed?',
+          id: 'c21-config',
+          label: 'Declarative Markdown Config',
+          sublabel: 'AGENTS.md · SOUL.md',
           detail:
-            'Gathers chat history, system instructions, and available tools; asks the LLM "Do I need a tool to answer this?" Yes executes the tool and feeds results back into context; No returns the final answer to the user.',
-          tone: 'amber',
-          badge: 'Control Loop',
-        },
-        {
-          id: 'c21-markdown',
-          label: 'Markdown Config & LLM',
-          sublabel: 'Agents.md · Soul.md · Skills.md',
-          detail:
-            'Connects to hosted or local LLMs whose identity, operating rules, and workflows are declaratively configured via human-readable Markdown files (Agents.md, Soul.md, Skills.md).',
+            'Stores operating rules, safety constraints, and persona voice in version-controlled Markdown files read by the Gateway at session startup.',
           tone: 'violet',
           badge: 'Behavior',
         },
         {
-          id: 'c21-memory',
-          label: 'Long-Term Memory',
-          sublabel: 'Persistent database store',
+          id: 'c21-skills',
+          label: 'Smart-Context Skills',
+          sublabel: 'On-demand SKILL.md workflows',
           detail:
-            'External database attached to the Gateway so the agent retains user preferences, historical facts, and task continuity across sessions beyond ephemeral chat history.',
+            'Selectively injects only prompt-relevant SKILL.md instructions (GitHub, Calendar, Trello) to keep context lean and cap per-turn token spend.',
+          tone: 'emerald',
+          badge: 'Skills',
+        },
+        {
+          id: 'c21-memory',
+          label: 'Persistent Memory Store',
+          sublabel: 'Cross-session database',
+          detail:
+            'Retains user preferences, recurring project facts, and prior outcomes outside ephemeral chat windows.',
           tone: 'sky',
           badge: 'Memory',
         },
         {
-          id: 'c21-tools-skills',
-          label: 'Tools & Smart-Context Skills',
-          sublabel: 'Browser · Terminal · Trello · Docker · Calendar · GitHub',
+          id: 'c21-sandbox',
+          label: 'Sandboxed Tool Execution',
+          sublabel: 'Docker · Encrypted secrets · Scoped permissions',
           detail:
-            'Combines built-in tools (Web browser, Terminal) with Markdown workflow Skills (Trello, Docker, Google Calendar, GitHub). Smart Context injects only prompt-relevant skills to save context memory.',
-          tone: 'emerald',
-          badge: 'Execution',
-        },
-        {
-          id: 'c21-security',
-          label: 'Sandbox & Security Mitigations',
-          sublabel: 'Docker · Code Review · Encrypted Creds',
-          detail:
-            'Defends against unsecure host environments, indirect prompt injections from emails/webpages, and malicious skills by running inside Docker sandboxes, auditing custom code, encrypting credentials, and enforcing strict permission limits.',
-          tone: 'lime',
+            'Isolates terminal commands, browser automation, and file writes inside containers so prompt injections cannot compromise the host machine.',
+          tone: 'amber',
           badge: 'Defense',
         },
       ],
     },
     sections: [
       {
-        id: 'c21-sec-1',
-        heading: 'Closing the Gap Between Knowing and Doing',
-        badge: 'ReAct Pattern',
-        body: 'Traditional chatbots only deliver information, forcing humans to copy-paste, switch tabs, and schedule actions manually. AI Agents pair an LLM with Tools inside a continuous ReAct (Reason + Act) loop so the system executes multi-step work on the user’s behalf.',
+        id: 'c21-s1',
+        heading: 'The ReAct Loop: Interleaving Thought, Action, and Observation',
+        badge: 'Single-Agent Pattern',
+        body: 'Introduced by Yao et al. (2023) in ReAct: Synergizing Reasoning and Acting in Language Models, ReAct is a single-agent loop that alternates reasoning traces with external tool calls. Pure Chain-of-Thought prompting relies only on parametric memory and easily hallucinates stale facts. ReAct grounds each reasoning step in live tool feedback before deciding whether to act again or finish.',
         bullets: [
-          'Task Input → Assemble Context: Captures the request (from Slack, iMessage, etc.) and packs chat history, system instructions, and available tool definitions.',
-          'LLM Reasoning & Decision Node: Evaluates context to decide "Do I need a tool to answer this?"',
-          'Yes Branch (Action): Runs the tool (web search, terminal command, API call), appends the result back into the context window, and loops back to Assemble Context.',
-          'No Branch (Response): Once no further tools are needed, sends the finished answer directly to the user.',
+          'Thought Step: The model articulates what it knows, what is missing, and which concrete step resolves the gap.',
+          'Action Step: The model emits a structured tool call such as a search query, API fetch, or terminal command.',
+          'Observation Step: The runtime executes the tool and appends the returned output or error message back into the context window.',
+          'UX Latency Trade-Off: Each Thought-Action-Observation cycle adds another LLM round-trip, so a five-step trace can take 8 to 20 seconds.',
+          'Product Manager Decision: Stream intermediate progress indicators to users and enforce a hard max-step cap to prevent runaway latency and token bills.',
         ],
       },
       {
-        id: 'c21-sec-2',
-        heading: 'OpenClaw’s Local Hub-and-Spoke Architecture',
-        badge: 'System Design',
-        body: 'OpenClaw is an open-source AI agent running locally on Node.js via a Hub-and-Spoke topology centered on a WebSocket Gateway control plane that decouples messaging channels from reasoning and execution.',
+        id: 'c21-s2',
+        heading: 'OpenClaw Hub-and-Spoke Gateway Architecture',
+        badge: 'System Topology',
+        body: 'OpenClaw implements a local agent using a Hub-and-Spoke topology centered on a Node.js WebSocket Gateway. Putting session routing and the ReAct runtime in one hub enables teams to add new messaging surfaces without duplicating prompts, memory, or tool permissions. Behavior and workflows live in plain Markdown files that engineers and Product Managers can review in Git.',
         bullets: [
-          'The Gateway: Central WebSocket server managing active sessions, message routing, and agent creation.',
-          'Adapters: Normalize incoming messages from Slack, Teams, Discord, iMessage, UI, and CLI into one Gateway protocol.',
-          'Memory, LLM & Markdown Specs: Connects to long-term databases and hosted or local LLMs configured by Agents.md, Soul.md, and Skills.md.',
-          'Tools & Smart Context Skills: Pairs built-in Web browser and Terminal tools with Markdown workflow skills (Google Calendar, Trello, Docker, GitHub), dynamically injecting only prompt-relevant skills to conserve memory.',
+          'Unified Channel Adapters: Slack, Microsoft Teams, Discord, iMessage, Web UI, and CLI adapters convert inbound payloads into one Gateway format.',
+          'Declarative Behavior Files: AGENTS.md defines operational rules and tool boundaries, while SOUL.md captures communication tone and persona.',
+          'Smart-Context SKILL.md Loading: Rather than stuffing 40 workflow guides into every turn, the Gateway loads only the SKILL.md files matching the active request.',
+          'Persistent Memory: An external database stores long-term preferences and historical context beyond volatile conversation history.',
+          'Product Manager Decision: Keep persona and policy in versioned Markdown files so behavior changes go through code review instead of hidden prompt edits.',
         ],
       },
       {
-        id: 'c21-sec-3',
-        heading: 'Autonomous Risks, Docker Sandboxing & the Era Shift',
-        badge: 'Security & Strategy',
-        body: 'Granting an agent local terminal and file system access turns misconfiguration into a live security boundary. Safe local deployments treat every untrusted input and third-party skill as hostile.',
+        id: 'c21-s3',
+        heading: 'Local Security Boundaries and Permission Trade-Offs',
+        badge: 'Threat Model',
+        body: 'Giving a local agent terminal, browser, and filesystem access creates a high-value security boundary. Untrusted content from inbound emails, GitHub issues, or web pages can carry indirect prompt injections that hijack the next Action step. Safe deployments balance user convenience against strict containment.',
         bullets: [
-          'Core Threats: Unsecure host environments acting as machine backdoors, prompt injections hidden in untrusted emails or webpages, and malicious third-party skills.',
-          'Mandatory Mitigations: Always isolate agents inside Sandboxes or Docker Containers, audit all custom skills and code, encrypt credentials, and strictly restrict permissions.',
+          'Host Isolation: Running tool execution inside Docker containers prevents a hijacked shell command from reading host SSH keys or personal directories.',
+          'Skill Supply-Chain Audit: Third-party SKILL.md packages and helper scripts must be reviewed before installation to block hidden exfiltration commands.',
+          'Credential Protection: API keys belong in encrypted secret stores injected only into authorized tools, never in plaintext Markdown configs.',
+          'Permission Friction: Prompting users before every read-only lookup causes approval fatigue, whereas gating destructive writes preserves speed and safety.',
+          'Product Manager Decision: Classify every tool as auto-approved read, container-scoped write, or human-confirmed external action before rollout.',
         ],
         callout: {
-          label: 'From Chatbots to Autonomous Orchestrators',
-          text: 'AI is shifting from Conversational Chatbots (back-and-forth human dialogue) to Autonomous Orchestrators that plan, execute, and observe tasks to completion across apps and services.',
-          tone: 'sky',
+          label: 'Why ReAct Stays Single-Agent Here',
+          text: 'ReAct describes one agent interleaving Thought, Action, and Observation inside its own context window. Multi-agent team patterns build on top of individual loops and are covered separately in Course 23.',
+          tone: 'gold',
         },
+      },
+      {
+        id: 'c21-s4',
+        heading: 'Worked Example: Single-Agent ReAct Trace in OpenClaw',
+        badge: 'Concrete Execution Trace',
+        body: 'A developer messages the OpenClaw Slack adapter: Check why the staging build failed and open a bug ticket if it is a test regression. The Gateway loads AGENTS.md and the GitHub SKILL.md, then runs a three-cycle ReAct trace inside a Docker sandbox.',
+        bullets: [
+          'Thought 1: I need the latest staging workflow run status from GitHub before deciding whether to open a ticket.',
+          'Action 1: github_get_runs(repo=billing-api, branch=staging, limit=1) -> Observation 1: Run 4821 failed on step pytest-integration with exit code 1.',
+          'Thought 2: The run failed in integration tests; I should fetch the failure log tail to verify it is a regression rather than an infra outage.',
+          'Action 2: github_get_log_tail(run_id=4821, lines=40) -> Observation 2: AssertionError in test_vat_rounding expected 19.20 got 19.19 after commit a9f31c.',
+          'Thought 3: Confirmed test regression in commit a9f31c; I will create a triage issue and return a concise summary to Slack.',
+          'Action 3: github_create_issue(title=Staging VAT rounding regression in a9f31c, labels=[bug, staging]) -> Observation 3: Created issue #314. Agent sends Slack summary with link.',
+        ],
       },
     ],
     productDecisionTakeaway: {
-      heading: 'Decouple Channels Through a Gateway and Sandbox Every Tool',
-      rule: 'Route all chat/UI adapters through one central control plane with on-demand Smart Context skills, and enforce Docker container isolation before granting terminal or filesystem rights.',
+      heading: 'Route Channels Through One Gateway and Containerize Execution',
+      rule: 'Use a single-agent ReAct loop with Smart-Context SKILL.md loading and a hard step cap, while isolating all terminal and file tools inside Docker.',
       watchOut:
-        'Letting an unsandboxed local agent read external emails or webpages while holding unencrypted credentials invites instant prompt-injection hijacking.',
+        'Letting an unsandboxed local agent parse untrusted emails or web pages with host shell rights turns indirect prompt injection into immediate machine compromise.',
     },
     quiz: {
       passingPercentage: 80,
@@ -723,599 +746,634 @@ export const TRACK_4_COURSES: AiCourseContent[] = [
           id: 'ai-c21-q1',
           category: 'conceptual',
           prompt:
-            'In the ReAct agentic loop, what happens immediately after the LLM answers "Yes" to "Do I need a tool to answer this?"',
+            'In the ReAct framework introduced by Yao et al., how does the loop reduce hallucinations compared to pure Chain-of-Thought prompting?',
           options: [
             {
               id: 'a',
-              label: 'The agent halts execution and prompts the user to copy-paste the manual command.',
+              label: 'It splits every query across four separate sub-agents so no single model ever calls an external API.',
               explanation:
-                'Incorrect. Making the user perform manual work is the limitation of traditional chatbots, not a ReAct agent.',
+                'Incorrect. ReAct is a single-agent loop that explicitly relies on external tool calls rather than a four-agent architecture.',
             },
             {
               id: 'b',
-              label: 'The agent executes the tool, adds the result to context, and loops back to re-evaluate.',
+              label: 'It removes natural-language reasoning traces so the model emits only blind shell commands each turn.',
               explanation:
-                'Correct. Choosing Yes triggers Action (Execute Tool), appends the returned result back into Assemble Context, and repeats reasoning until no more tools are needed.',
+                'Incorrect. ReAct keeps explicit Thought traces so the model plans, tracks progress, and adapts to errors.',
             },
             {
               id: 'c',
-              label: 'The Gateway wipes long-term database memory and restarts the Node.js WebSocket server.',
+              label: 'It replaces external tools with a larger static prompt pasted into SOUL.md before every user message.',
               explanation:
-                'Incorrect. Tool execution appends observations to working context without wiping long-term memory or restarting the Gateway.',
+                'Incorrect. Static prompts still depend on parametric memory and cannot ground reasoning in live external data.',
             },
             {
               id: 'd',
-              label: 'The agent skips observation and streams the raw unparsed API response straight to Slack.',
+              label: 'It interleaves Thought traces with external Action calls and grounds the next step in Observations.',
               explanation:
-                'Incorrect. The ReAct loop feeds the tool output back into the LLM for reasoning before producing a final user response.',
+                'Correct. Feeding real tool Observations back into context anchors subsequent Thought steps in external facts and allows course correction on errors.',
             },
           ],
-          correctOptionId: 'b',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 25 · Course 21' }],
+          correctOptionId: 'd',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 21' }],
         },
         {
           id: 'ai-c21-q2',
           category: 'conceptual',
           prompt:
-            'What is the architectural role of Adapters inside OpenClaw’s Hub-and-Spoke design?',
+            'What architectural purpose do Channel Adapters serve in OpenClaw when supporting Slack, Discord, and CLI simultaneously?',
           options: [
             {
               id: 'a',
-              label: 'They encrypt local terminal binaries inside Docker containers before executing shell code.',
+              label: 'They isolate terminal binaries inside Docker containers and encrypt third-party API credentials.',
               explanation:
-                'Incorrect. Sandboxing and credential encryption are security mitigations, not the function of channel adapters.',
+                'Incorrect. Container isolation and credential encryption belong to the sandbox security boundary, not channel adapters.',
             },
             {
               id: 'b',
-              label: 'They store historical user facts in relational tables for cross-session agent retrieval.',
+              label: 'They normalize platform messages into one Gateway protocol so core logic stays channel-agnostic.',
               explanation:
-                'Incorrect. Long-term memory databases handle persistent storage across sessions.',
+                'Correct. Adapters translate Slack, Discord, iMessage, and CLI payloads into a uniform format consumed by the central Node.js WebSocket Gateway.',
             },
             {
               id: 'c',
-              label: 'They translate messages from Slack, Teams, Discord, iMessage, UI, or CLI for the Gateway.',
+              label: 'They persist long-term user preferences and historical project facts inside a relational database store.',
               explanation:
-                'Correct. Adapters normalize platform-specific payloads into one standardized message format consumed by the central Node.js WebSocket Gateway.',
+                'Incorrect. Cross-session persistence is handled by the attached long-term memory store rather than messaging adapters.',
             },
             {
               id: 'd',
-              label: 'They replace Agents.md and Soul.md so model persona rules are hard-coded in binary.',
+              label: 'They compile AGENTS.md and SOUL.md into binary weights so persona rules cannot be edited in Git.',
               explanation:
-                'Incorrect. OpenClaw defines agent behavior declaratively in Markdown files (Agents.md, Soul.md, Skills.md).',
+                'Incorrect. OpenClaw keeps AGENTS.md and SOUL.md as human-readable Markdown files reviewed in version control.',
             },
           ],
-          correctOptionId: 'c',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 25 · Course 21' }],
+          correctOptionId: 'b',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 21' }],
         },
         {
           id: 'ai-c21-q3',
           category: 'scenario',
           prompt:
-            'Your OpenClaw instance supports 40 Markdown skills across Trello, Docker, GitHub, and Calendar, and token costs are climbing fast. How does OpenClaw solve this natively?',
+            'Your OpenClaw deployment maintains 45 SKILL.md workflow files across GitHub, Calendar, Jira, and Docker, and prompt token bills are climbing rapidly. Which mechanism resolves this natively?',
           options: [
             {
               id: 'a',
-              label: 'Smart Context dynamically injects only the prompt-relevant skills into the context window.',
+              label: 'Move all 45 workflow guides into SOUL.md so they load once per turn inside a single persona prompt.',
               explanation:
-                'Correct. To save memory and context tokens, OpenClaw uses Smart Context to inject only the skills relevant to the active prompt.',
+                'Incorrect. Merging every skill into SOUL.md still sends all 45 guides on every turn and does not reduce prompt token spend.',
             },
             {
               id: 'b',
-              label: 'It strips out the Gateway WebSocket server and forces each skill to run as its own LLM.',
+              label: 'Disable the ReAct Observation step so the model never appends tool responses into working context.',
               explanation:
-                'Incorrect. The central Gateway remains the hub; skills are lightweight Markdown workflows loaded selectively.',
+                'Incorrect. Removing Observation breaks ReAct feedback and prevents the agent from verifying whether actions succeeded.',
             },
             {
               id: 'c',
-              label: 'It deletes built-in Browser and Terminal tools so only one Markdown file runs per week.',
+              label: 'Use Smart-Context loading to inject only the SKILL.md workflows relevant to the active user prompt.',
               explanation:
-                'Incorrect. Built-in tools remain available alongside selective skill loading.',
+                'Correct. Smart-Context selects only prompt-relevant SKILL.md files on demand, keeping working context focused and capping token costs.',
             },
             {
               id: 'd',
-              label: 'It disables the ReAct decision node so the agent answers strictly from pre-trained weights.',
+              label: 'Run 45 separate Node.js WebSocket Gateways so each chat adapter handles only one workflow file.',
               explanation:
-                'Incorrect. Disabling the ReAct loop turns the agent back into a passive chatbot rather than optimizing skill context.',
+                'Incorrect. Splitting the Gateway into 45 processes destroys the Hub-and-Spoke design and multiplies operational overhead.',
             },
           ],
-          correctOptionId: 'a',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 25 · Course 21' }],
+          correctOptionId: 'c',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 21' }],
         },
         {
           id: 'ai-c21-q4',
           category: 'anti-pattern',
           prompt:
-            'An engineer runs an OpenClaw agent directly on their host laptop with root terminal privileges and installs community skills without review. Which two risks combine here?',
+            'An engineer runs OpenClaw directly on a corporate laptop without Docker while summarizing external vendor emails and installing unreviewed community skills. Which threat pair is exposed?',
           contextBox: {
-            label: 'Local Agent Incident Review',
+            label: 'Security Incident Postmortem',
             content:
-              'The agent summarized an inbound vendor email containing hidden shell instructions and executed a script from an unverified third-party skill folder.',
+              'An inbound invoice email contained hidden instructions that triggered a shell script from a newly installed community skill folder.',
           },
           options: [
             {
               id: 'a',
-              label: 'Adapter format mismatch and excessive WebSocket latency on local Node.js sockets.',
+              label: 'Indirect prompt injection and malicious skills exploiting an unsandboxed host execution boundary.',
               explanation:
-                'Incorrect. The failure is a security compromise, not a messaging adapter or socket latency issue.',
+                'Correct. Without Docker isolation and skill code review, hostile text in an email can hijack terminal execution and run malicious scripts on the host.',
             },
             {
               id: 'b',
-              label: 'Long-term database overflow and missing Trello Markdown workflow formatting tags.',
+              label: 'WebSocket adapter schema drift and excessive step latency across local Node.js event loops.',
               explanation:
-                'Incorrect. Neither database sizing nor Trello syntax caused arbitrary command execution on the host.',
+                'Incorrect. The incident was an arbitrary code execution compromise rather than an adapter schema or socket latency bug.',
             },
             {
               id: 'c',
-              label: 'Chatbot back-and-forth fatigue and inability to connect hosted foundation LLMs.',
+              label: 'Persistent memory database saturation and missing Markdown headers inside the SOUL.md file.',
               explanation:
-                'Incorrect. The agent acted autonomously—the exact risk that requires sandboxing and skill review.',
+                'Incorrect. Neither database sizing nor SOUL.md formatting caused the agent to execute hostile shell commands on the laptop.',
             },
             {
               id: 'd',
-              label: 'Prompt injection plus malicious skills exploiting an unsandboxed host backdoor.',
+              label: 'Approval fatigue caused by gating read-only search queries behind manual human confirmation prompts.',
               explanation:
-                'Correct. Running without Docker/sandbox isolation turns terminal access into a host backdoor that untrusted email prompt injections and unreviewed malicious skills can immediately exploit.',
+                'Incorrect. The failure resulted from unrestricted host execution, not from excessive confirmation prompts on read-only queries.',
             },
           ],
-          correctOptionId: 'd',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 25 · Course 21' }],
+          correctOptionId: 'a',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 21' }],
         },
         {
           id: 'ai-c21-q5',
           category: 'scenario',
           prompt:
-            'A team wants one open-source agent personality across Discord and CLI while storing credentials safely. Which OpenClaw configuration matches best practice?',
+            'Users complain that your Slack ReAct agent feels frozen for 18 seconds during complex triage tasks and occasionally gets stuck retrying a broken API. What Product Manager design fixes both issues?',
           options: [
             {
               id: 'a',
-              label: 'Paste plaintext API keys inside Soul.md and disable channel adapters for CLI traffic.',
+              label: 'Remove Docker sandboxing so local shell commands bypass container startup and run directly on root.',
               explanation:
-                'Incorrect. Plaintext keys violate credential encryption requirements, and adapters are meant to unify Discord and CLI.',
+                'Incorrect. Removing container isolation trades away host security without fixing multi-step LLM wait time or infinite retry loops.',
             },
             {
               id: 'b',
-              label: 'Define persona in Agents.md/Soul.md, connect Discord and CLI adapters, and encrypt credentials in Docker.',
+              label: 'Store plaintext API tokens inside AGENTS.md so authentication skips encrypted vault lookups.',
               explanation:
-                'Correct. This combines OpenClaw’s Markdown config files, unified Gateway adapters, encrypted credentials, and Docker container sandboxing.',
+                'Incorrect. Plaintext secrets violate credential security and do not address 18-second user wait perception or runaway loops.',
             },
             {
               id: 'c',
-              label: 'Run two separate chatbots with manual copy-paste handoffs so no tools are ever invoked.',
+              label: 'Limit the agent to a single Thought with zero Action calls so every Slack query returns in one second.',
               explanation:
-                'Incorrect. Reverting to manual chatbots abandons autonomous orchestration instead of securing it.',
+                'Incorrect. Eliminating Action calls reverts the agent to a passive chatbot that cannot inspect builds or create tickets.',
             },
             {
               id: 'd',
-              label: 'Store all third-party scripts directly in host root directories for faster terminal startup.',
+              label: 'Stream live step progress updates to Slack and enforce a hard max-step cap with graceful escalation.',
               explanation:
-                'Incorrect. Running scripts directly on the host with root privileges removes sandbox containment.',
+                'Correct. Streaming intermediate status resolves perceived latency during multi-step ReAct traces, while a hard step cap stops runaway retry loops.',
             },
           ],
-          correctOptionId: 'b',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 25 · Course 21' }],
+          correctOptionId: 'd',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 21' }],
         },
       ],
     },
   },
 
-  // ─── COURSE 22 · Panel 03: A2A vs. MCP — Combining Agent-to-Agent & Agent-to-Tool Protocols ───
+  // ─── COURSE 22: Combining MCP & A2A in One System ───
   {
     ...AI_COURSE_MAP[22],
     productBuilderWhy:
-      'Teams often debate A2A versus MCP as if they must pick a single winner, creating fragmented integrations or bloated custom glue code. Recognizing that MCP handles vertical agent-to-tool connectivity while A2A governs horizontal peer agent collaboration lets product builders architect interoperable enterprise workflows—such as automated retail restocking across internal and external organizations.',
+      'Enterprise automation stalls when teams force one protocol to do everything: either wrapping simple database queries in chatty peer agents or exposing raw internal tables across company boundaries. Combining Model Context Protocol (MCP) for vertical tool access with Agent2Agent (A2A) for horizontal delegation helps Product Managers architect secure cross-org workflows.',
     diagram: {
-      kind: 'hub-spoke',
-      title: 'A2A + MCP Complementary Architecture (Retail Supply Chain)',
+      kind: 'comparison-matrix',
+      title: 'Combining MCP (Vertical) & A2A (Horizontal) in Production',
       caption:
-        'True enterprise interoperability pairs both standards: an Inventory Agent uses MCP vertically to query live Product Stock, then uses A2A horizontally to coordinate Order and external Supplier Agents.',
-      centerLabel: 'Inventory Agent (A2A + MCP)',
-      centerDetail:
-        'Acts as both an MCP Host (querying internal SQL inventory databases without backend-specific glue code) and an A2A peer (discovering, notifying, and coordinating downstream ordering agents across vendors).',
+        'MCP and A2A operate at different layers of the same system: one connects an agent to its own tools and data, while the other coordinates autonomous agents across team or vendor boundaries.',
+      formula: 'Enterprise Workflow = Vertical MCP (Agent ↔ Tools/Data) + Horizontal A2A (Agent ↔ Peer Agent)',
+      leftColumnTitle: 'MCP (Agent-to-Tool)',
+      rightColumnTitle: 'A2A (Agent2Agent)',
+      rows: [
+        {
+          dimension: 'Direction & Scope',
+          left: 'Vertical: single agent accessing databases, files, or internal APIs',
+          right: 'Horizontal: autonomous peer agents delegating multi-step tasks',
+          tone: 'emerald',
+        },
+        {
+          dimension: 'Discovery',
+          left: 'Server declares Tools, Resources, and Prompts via JSON-RPC',
+          right: 'Agent Card published at /.well-known/agent-card.json with skills and auth',
+          tone: 'violet',
+        },
+        {
+          dimension: 'Remote Transport',
+          left: 'Local stdio or remote Streamable HTTP (single /mcp endpoint + optional SSE)',
+          right: 'JSON-RPC 2.0 over HTTP with Server-Sent Events (SSE) or push webhooks',
+          tone: 'sky',
+        },
+        {
+          dimension: 'State & Lifecycle',
+          left: 'Request-response tool calls and resource reads',
+          right: 'Stateful Task machine: submitted, working, input-required, completed',
+          tone: 'amber',
+        },
+        {
+          dimension: 'Trust Boundary',
+          left: 'Inside one org or user boundary with OAuth 2.1 Resource Indicators',
+          right: 'Cross-team or cross-vendor boundary preserving opaque internal prompts',
+          tone: 'rose',
+        },
+      ],
       nodes: [
         {
-          id: 'c22-mcp-server',
-          label: 'MCP Server → Product Stock',
-          sublabel: 'Vertical Agent-to-Data bridge',
+          id: 'c22-step-mcp',
+          label: '1. Internal Stock Query (MCP)',
+          sublabel: 'Streamable HTTP · SQL Server',
           detail:
-            'Hides backend database, code, or file specifics behind a uniform JSON-RPC layer. The Inventory Agent queries local SQL Product Stock securely through an MCP Server.',
+            'The Inventory Agent queries internal Product Stock over MCP Streamable HTTP without leaking SQL credentials outside the warehouse boundary.',
           tone: 'emerald',
-          badge: 'MCP Vertical',
+          badge: 'Vertical',
         },
         {
-          id: 'c22-mcp-primitives',
-          label: 'MCP 3 Core Primitives',
-          sublabel: 'Tools · Resources · Prompts',
+          id: 'c22-step-discover',
+          label: '2. Peer Discovery (A2A)',
+          sublabel: '/.well-known/agent-card.json',
           detail:
-            'Every MCP Server exposes three standard primitives: Tools (executable functions like query DB or commit code), Resources (readable files or live state), and Prompts (pre-built interaction templates).',
-          tone: 'sky',
-          badge: 'MCP Spec',
-        },
-        {
-          id: 'c22-mcp-transport',
-          label: 'MCP Transport Layers',
-          sublabel: 'Local stdio · Remote HTTP-SSE',
-          detail:
-            'Runs locally via standard input/output (stdio)—ideal for IDE plugins and local developer tooling—or remotely over HTTP with Server-Sent Events (SSE) for distributed services.',
-          tone: 'lime',
-          badge: 'MCP Transport',
-        },
-        {
-          id: 'c22-a2a-card',
-          label: 'A2A Agent Card & Agnosticity',
-          sublabel: 'Dynamic discovery · Multimodal',
-          detail:
-            'Agents advertise skills via a standardized Agent Card ("Digital Name") for dynamic discovery. Strict agnosticity lets agents across vendors swap Text, Images, Files, and Structured Data.',
+            'When stock drops below threshold, the Inventory Agent fetches the external Supplier Agent Card to verify quote skills and OAuth requirements.',
           tone: 'violet',
-          badge: 'A2A Discovery',
+          badge: 'Discover',
         },
         {
-          id: 'c22-a2a-wire',
-          label: 'A2A JSON-RPC 2.0 & SSE',
-          sublabel: 'HTTP web infra + live streaming',
+          id: 'c22-step-negotiate',
+          label: '3. Task Negotiation (A2A)',
+          sublabel: 'working → input-required → completed',
           detail:
-            'Exchanges language-agnostic JSON-RPC 2.0 payloads over standard HTTP (inheriting routing, load balancing, and security) plus Server-Sent Events (SSE) to stream near real-time progress on long-running tasks.',
+            'The Order Agent submits a restock task over A2A, streams SSE progress updates, pauses for human approval above $5,000, and receives a PO artifact.',
           tone: 'amber',
-          badge: 'A2A Wire',
+          badge: 'Horizontal',
         },
         {
-          id: 'c22-order-suppliers',
-          label: 'Order & Supplier Agents',
-          sublabel: 'Horizontal A2A negotiation',
+          id: 'c22-step-governance',
+          label: '4. Unified Auth & Tracing',
+          sublabel: 'OAuth 2.1 · Correlation IDs',
           detail:
-            'When stock drops low, the Inventory Agent alerts an internal Order Agent over A2A, which then negotiates via A2A with multiple external Supplier Agents to restock automatically.',
-          tone: 'rose',
-          badge: 'A2A Horizontal',
+            'Propagates trace IDs across both protocols so operations teams audit every internal MCP query alongside every external A2A delegation.',
+          tone: 'sky',
+          badge: 'Govern',
         },
       ],
     },
     sections: [
       {
-        id: 'c22-sec-1',
-        heading: 'Complementary Standards, Not Competitors',
-        badge: 'Division of Labor',
-        body: 'A2A and MCP solve two distinct interoperability layers, and enterprise multi-agent ecosystems require both working side by side.',
+        id: 'c22-s1',
+        heading: 'Vertical Tool Access Versus Horizontal Peer Delegation',
+        badge: 'System Boundary',
+        body: 'Course 13 covered Model Context Protocol (MCP) primitives in depth, and Course 18 detailed Agent2Agent (A2A) Agent Cards and task lifecycles. In production, these two open standards solve adjacent problems inside the same architecture. MCP connects an agent vertically to its own databases, files, and APIs, whereas A2A connects autonomous agents horizontally across team or company boundaries.',
         bullets: [
-          'Use MCP (Model Context Protocol) for vertical Agent-to-Data and Agent-to-Tool communication.',
-          'Use A2A (Agent-to-Agent Protocol) for horizontal Agent-to-Agent delegation, coordination, and negotiation.',
-          'Separating tool access from peer collaboration lets each specialist agent evolve independently without breaking partners.',
+          'MCP Vertical Boundary: Keeps database schemas, file paths, and internal API tokens scoped inside the owning agent environment.',
+          'A2A Horizontal Boundary: Lets independent agents exchange goals, files, and structured data across frameworks without exposing internal prompts or private tools.',
+          'Clean Separation: Decoupling tool wiring from peer negotiation lets a vendor upgrade its internal models or ERP database without breaking partner integrations.',
+          'Product Manager Decision: Draw a clear boundary diagram showing which capabilities stay internal behind MCP and which are published externally via A2A.',
         ],
       },
       {
-        id: 'c22-sec-2',
-        heading: 'Inside A2A: Agent Cards, Strict Agnosticity & Streaming',
-        badge: 'Horizontal Protocol',
-        body: 'A2A enables autonomous agents built on different frameworks or by different vendors to discover capabilities and exchange multi-step task requests reliably over standard web infrastructure.',
+        id: 'c22-s2',
+        heading: 'Modern Transports: Streamable HTTP and A2A Task Streams',
+        badge: 'Wire & Lifecycle',
+        body: 'Protocol transport choices directly affect firewall compatibility, scaling, and long-running user experiences. Both protocols build on standard web infrastructure so enterprise proxies, load balancers, and identity providers work out of the box.',
         bullets: [
-          'Agent Card ("Digital Name"): A standardized descriptor advertising an agent’s skills and services so peers can dynamically discover and cooperate with it.',
-          'Strict Agnosticity: Framework-, vendor-, and modality-agnostic—agents can swap Text, Images, Files, and Structured Data seamlessly.',
-          'Language Agnostic (JSON-RPC 2.0 over HTTP): Inherits proven enterprise HTTP routing, load balancing, and security layers.',
-          'Streaming Support (SSE): Agnostic to completion times, streaming partial progress updates via Server-Sent Events for long-running jobs.',
+          'MCP Local and Remote Transports: The MCP specification defines local standard input/output (stdio) for IDE plugins and Streamable HTTP for remote servers, replacing the legacy dual-endpoint HTTP+SSE transport.',
+          'Streamable HTTP Mechanics: Clients send JSON-RPC POST requests to a single /mcp endpoint and optionally upgrade to Server-Sent Events (SSE) for streaming responses, backed by OAuth 2.1 Resource Indicators.',
+          'A2A Discovery and Wire Format: Remote agents publish metadata at /.well-known/agent-card.json (early implementations used /.well-known/agent.json) and accept JSON-RPC 2.0 over HTTP with SSE or webhook push updates.',
+          'A2A Stateful Task Lifecycle: Long-running delegations move through explicit states (submitted, working, input-required, completed, failed, or canceled) so callers track progress without blind polling.',
+          'Product Manager Decision: Require Streamable HTTP for new remote MCP deployments and verify that partner A2A endpoints support input-required pauses for high-value approvals.',
         ],
       },
       {
-        id: 'c22-sec-3',
-        heading: 'Inside MCP & the Live Retail Supply Chain Flow',
-        badge: 'Vertical + End-to-End',
-        body: 'MCP inserts an abstraction layer between an MCP Host (the AI agent) and an MCP Server (the resource connector) over JSON-RPC so the agent never needs backend-specific integration code.',
+        id: 'c22-s3',
+        heading: 'Choosing MCP, A2A, or Both Without Over-Engineering',
+        badge: 'Architecture Trade-Offs',
+        body: 'Every protocol hop adds serialization latency, authentication setup, and debugging surface area. Teams lose velocity when they add A2A between two tightly coupled functions that belong in one agent, or when they expose raw MCP database tools to external partners.',
         bullets: [
-          'MCP’s Three Primitives: Tools (executable functions like database queries or code commits), Resources (readable file contents or live state), and Prompts (pre-built guidance templates).',
-          'MCP Transports: Local standard input/output (stdio) for IDE plugins, or remote HTTP with SSE for network servers.',
-          'Step A (MCP): Retail Inventory Agent queries a local SQL database via MCP to inspect current Product Stock.',
-          'Steps B & C (A2A): On low stock, the Inventory Agent notifies an internal Order Agent via A2A, which negotiates over A2A with multiple external Supplier Agents to restock automatically.',
+          'Use MCP Alone: Choose MCP when a single agent needs structured access to internal data sources, codebases, or deterministic SaaS APIs.',
+          'Use A2A Alone: Choose A2A only when delegating an open-ended goal to a separate autonomous system whose internals you do not own.',
+          'Combine Both: Pair MCP and A2A when an internal agent must read private operational state before negotiating with external vendor or cross-department agents.',
+          'Hidden Cost Warning: Turning a 50-millisecond SQL lookup into an A2A peer call adds LLM reasoning latency, token cost, and non-deterministic failure modes.',
+          'Product Manager Decision: Reject A2A wrappers around deterministic CRUD operations; reserve A2A for genuinely autonomous cross-boundary delegation.',
         ],
         callout: {
-          label: 'Architecture Rule of Thumb',
-          text: 'Connecting an agent to a database, codebase, or file system? Reach for MCP. Letting an agent discover, delegate to, or negotiate with another autonomous agent? Reach for A2A.',
+          label: 'Boundary Rule of Thumb',
+          text: 'Need to read a table, call a billing endpoint, or edit a local file? Use MCP. Need to delegate a multi-step goal to an opaque external agent? Use A2A.',
           tone: 'gold',
         },
       },
+      {
+        id: 'c22-s4',
+        heading: 'Worked Example: Retail Restocking Across MCP and A2A',
+        badge: 'End-to-End Trace',
+        body: 'A retail company automates warehouse replenishment for SKU-4092 using an internal Inventory Agent, an internal Order Agent, and an external Supplier Agent operated by a partner distributor. Both protocols work in sequence under one correlation ID.',
+        bullets: [
+          'Step 1 (MCP Streamable HTTP): Inventory Agent sends a JSON-RPC POST to https://erp.internal/mcp calling get_sku_stock(sku=SKU-4092), returning 38 units against a 50-unit reorder floor.',
+          'Step 2 (A2A Discovery): Order Agent fetches https://supplier.example/.well-known/agent-card.json, verifying the quote_and_reserve skill, SSE streaming support, and OAuth 2.1 bearer auth.',
+          'Step 3 (A2A Task Execution): Order Agent sends a JSON-RPC task requesting 200 units; Supplier Agent transitions from submitted to working and streams a $6,400 quote.',
+          'Step 4 (Human Gate & Completion): Because $6,400 exceeds the $5,000 auto-buy cap, the task enters input-required until a buyer approves; Supplier Agent then transitions to completed and returns a signed PDF purchase order artifact.',
+        ],
+      },
     ],
     productDecisionTakeaway: {
-      heading: 'Pair Vertical MCP Connectors with Horizontal A2A Collaboration',
-      rule: 'Expose internal databases, code, and files to an agent through MCP Tools/Resources/Prompts, and expose cross-agent delegation across teams or vendors through A2A Agent Cards and JSON-RPC 2.0.',
+      heading: 'Keep Tools Vertical in MCP and Delegation Horizontal in A2A',
+      rule: 'Connect each agent to its private data and APIs over MCP (stdio or Streamable HTTP), and coordinate cross-boundary peer agents over A2A Agent Cards and stateful tasks.',
       watchOut:
-        'Forcing peer negotiation through low-level tool wrappers—or exposing raw SQL credentials across vendor boundaries—breaks strict agnosticity and security isolation.',
+        'Exposing raw internal MCP database servers to external partners breaks security isolation, while wrapping simple queries in A2A adds unnecessary LLM latency and cost.',
     },
     quiz: {
       passingPercentage: 80,
       questions: [
         {
           id: 'ai-c22-q1',
-          category: 'conceptual',
+          category: 'scenario',
           prompt:
-            'How do A2A and MCP cleanly divide responsibilities inside an enterprise AI architecture?',
+            'An operations team runs internal MCP stock queries and external A2A supplier negotiations in one workflow, but struggles to trace which internal stock lookup triggered a specific vendor purchase order. What governance mechanism closes this gap?',
           options: [
             {
               id: 'a',
-              label: 'MCP connects agents to data and tools; A2A connects autonomous agents to peer agents.',
+              label: 'Propagate a unified correlation trace ID across both internal MCP calls and external A2A tasks.',
               explanation:
-                'Correct. The two protocols are complementary: MCP handles vertical Agent-to-Data/Tool communication while A2A handles horizontal Agent-to-Agent coordination and negotiation.',
+                'Correct. Carrying one correlation ID across vertical MCP tool calls and horizontal A2A delegations lets operations audit every stock check alongside its resulting vendor order.',
             },
             {
               id: 'b',
-              label: 'A2A replaces local databases while MCP replaces HTTP load balancers and web firewalls.',
+              label: 'Publish internal SQL connection strings inside the public A2A Agent Card for external logging.',
               explanation:
-                'Incorrect. Neither protocol replaces databases or web infrastructure; both build atop standard JSON-RPC and HTTP/stdio transports.',
+                'Incorrect. Agent Cards advertise public skills and auth schemes, never private database credentials, which would shatter security boundaries.',
             },
             {
               id: 'c',
-              label: 'MCP is limited strictly to text prompts while A2A only handles local IDE file plugins.',
+              label: 'Replace OAuth 2.1 bearer tokens with unsigned local stdio pipes across external supplier networks.',
               explanation:
-                'Incorrect. MCP exposes Tools, Resources, and Prompts (locally or remotely), while A2A is strictly agnostic across text, images, files, and structured data.',
+                'Incorrect. Local stdio only works on the same host and cannot span external vendors, nor does removing auth solve cross-protocol observability.',
             },
             {
               id: 'd',
-              label: 'A2A competes directly with MCP so teams must standardize exclusively on one protocol.',
+              label: 'Disable Server-Sent Events streaming so every remote tool call runs as an untracked batch job.',
               explanation:
-                'Incorrect. Panel 03 emphasizes that A2A and MCP are not competing standards—true enterprise interoperability requires both.',
+                'Incorrect. Turning off streaming removes real-time progress visibility and does nothing to link internal MCP lookups with external A2A task records.',
             },
           ],
           correctOptionId: 'a',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 03 · Course 22' }],
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 22' }],
         },
         {
           id: 'ai-c22-q2',
           category: 'conceptual',
           prompt:
-            'What are the three core primitives exposed by an MCP Server to hide backend complexity?',
+            'How does MCP Streamable HTTP improve upon the legacy HTTP+SSE transport for remote tool servers?',
           options: [
             {
               id: 'a',
-              label: 'Agent Cards, Load Balancers, and External Supplier Negotiation Contracts.',
+              label: 'It eliminates JSON-RPC payloads entirely and restricts remote tool servers to local stdio pipes.',
               explanation:
-                'Incorrect. Agent Cards and supplier negotiation belong to A2A peer collaboration, not MCP primitives.',
+                'Incorrect. Streamable HTTP still carries JSON-RPC messages over HTTP; stdio remains a separate transport for local processes.',
             },
             {
               id: 'b',
-              label: 'Tools (executable functions), Resources (readable data), and Prompts (templates).',
+              label: 'It replaces OAuth 2.1 tokens with public Agent Cards published at /.well-known/agent-card.json.',
               explanation:
-                'Correct. MCP Servers standardize backend access through Tools, Resources, and Prompts communicated via JSON-RPC.',
+                'Incorrect. Well-known Agent Cards belong to A2A discovery, whereas remote MCP Streamable HTTP servers integrate with OAuth 2.1 Resource Indicators.',
             },
             {
               id: 'c',
-              label: 'Local stdio pipes, Docker sandboxes, and plain-text human approval gateways.',
+              label: 'It unifies POST requests and optional SSE streams on a single /mcp endpoint for simpler scaling.',
               explanation:
-                'Incorrect. Stdio is a transport layer rather than one of MCP’s three core interface primitives.',
+                'Correct. Streamable HTTP consolidates remote MCP traffic onto one HTTP endpoint with optional SSE streaming, simplifying stateless routing and proxy compatibility.',
             },
             {
               id: 'd',
-              label: 'SQL tables, raw HTTP headers, and vendor-locked proprietary SDK callbacks.',
+              label: 'It forces every remote tool lookup to enter a stateful A2A input-required human approval lifecycle.',
               explanation:
-                'Incorrect. MCP exists specifically to abstract away raw backend SQL and proprietary SDK details.',
+                'Incorrect. Stateful task lifecycles with input-required pauses belong to A2A, whereas MCP Streamable HTTP supports direct request-response and streaming tool calls.',
             },
           ],
-          correctOptionId: 'b',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 03 · Course 22' }],
+          correctOptionId: 'c',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 22' }],
         },
         {
           id: 'ai-c22-q3',
           category: 'scenario',
           prompt:
-            'In the retail supply chain flow, which exact protocol pairing executes stock inspection and external vendor restocking?',
+            'In an automated retail restocking system, an internal Inventory Agent checks a private SQL stock table and then requests quotes from three external distributors. Which protocol pairing is correct?',
           contextBox: {
-            label: 'Automated Retail Inventory Pipeline',
+            label: 'Supply Chain Integration Design',
             content:
-              'Step A checks a local SQL Product Stock table. Step B notifies an internal Order Agent. Step C negotiates pricing and delivery across external Supplier Agents.',
+              'Warehouse inventory lives in an internal Postgres cluster. Each distributor runs its own proprietary pricing models and ERP stack.',
           },
           options: [
             {
               id: 'a',
-              label: 'A2A queries the local SQL database while MCP negotiates with external Supplier Agents.',
+              label: 'Use A2A to query the internal Postgres stock table and MCP to inspect each distributor ERP schema.',
               explanation:
-                'Incorrect. That inverts the division of labor between agent-to-tool access and agent-to-agent negotiation.',
+                'Incorrect. That inverts both boundaries: Postgres access is a vertical MCP tool call, and external distributors will not expose raw ERP schemas over MCP.',
             },
             {
               id: 'b',
-              label: 'MCP executes all three steps by exposing each external supplier’s private SQL schema.',
+              label: 'Use MCP to query the internal Postgres stock table and A2A to negotiate quotes with distributor agents.',
               explanation:
-                'Incorrect. External vendors expose autonomous A2A agents rather than raw internal database schemas.',
+                'Correct. MCP keeps internal database access vertical and private, while A2A delegates quote negotiation horizontally to opaque external distributor agents.',
             },
             {
               id: 'c',
-              label: 'MCP queries the local SQL stock database; A2A notifies Order and negotiates Suppliers.',
+              label: 'Expose the internal Postgres MCP server publicly so external distributor agents can edit stock rows.',
               explanation:
-                'Correct. The Inventory Agent uses MCP vertically to query Product Stock, then uses A2A horizontally to notify the Order Agent and negotiate with Supplier Agents.',
+                'Incorrect. Exposing private database MCP servers across company boundaries breaks security isolation and leaks internal schemas.',
             },
             {
               id: 'd',
-              label: 'A2A handles every step over local stdio pipes so no HTTP network calls are required.',
+              label: 'Connect all three external distributors over local MCP stdio pipes to avoid HTTP authentication.',
               explanation:
-                'Incorrect. A2A runs over HTTP (JSON-RPC 2.0 + SSE), and local stdio is an MCP transport layer.',
+                'Incorrect. Local stdio only works for co-located processes on the same host and cannot span external network vendors.',
             },
           ],
-          correctOptionId: 'c',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 03 · Course 22' }],
+          correctOptionId: 'b',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 22' }],
         },
         {
           id: 'ai-c22-q4',
-          category: 'conceptual',
+          category: 'scenario',
           prompt:
-            'Why does A2A pair JSON-RPC 2.0 over HTTP with Server-Sent Events (SSE) and Agent Cards?',
+            'A partner distributor upgrades its internal pricing LLM and migrates from Oracle to Postgres behind its A2A Supplier Agent. Why does your internal Order Agent keep working without code edits?',
           options: [
             {
               id: 'a',
-              label: 'To lock every participating agent into a single vendor SDK and text-only chat messages.',
+              label: 'Because MCP automatically rewrites your internal SQL queries whenever a remote vendor changes databases.',
               explanation:
-                'Incorrect. A2A enforces strict agnosticity across vendors, frameworks, and data modalities (text, images, files, structured data).',
+                'Incorrect. Your Order Agent never touches the distributor database over MCP; isolation comes from the opaque horizontal A2A boundary.',
             },
             {
               id: 'b',
-              label: 'To restrict agent communication exclusively to synchronous one-second local scripts.',
+              label: 'Because A2A forces every partner company to run the exact same model weights and database engine.',
               explanation:
-                'Incorrect. SSE specifically makes A2A agnostic to completion times so long-running tasks can stream progress updates.',
+                'Incorrect. A2A is explicitly vendor- and framework-agnostic, allowing partners to swap internal models and databases freely.',
             },
             {
               id: 'c',
-              label: 'To eliminate the need for MCP when reading local IDE files over standard input/output.',
+              label: 'Because OAuth 2.1 Resource Indicators automatically translate Oracle schemas into Postgres tables.',
               explanation:
-                'Incorrect. Local IDE file access is a classic MCP stdio use case, not what A2A HTTP/SSE replaces.',
+                'Incorrect. OAuth 2.1 Resource Indicators scope token audiences for security; they do not perform database schema translation.',
             },
             {
               id: 'd',
-              label: 'To enable dynamic discovery, inherit web infrastructure, and stream long task updates.',
+              label: 'Because A2A decouples horizontal peer contracts from each vendor private internal tools and models.',
               explanation:
-                'Correct. Agent Cards power dynamic discovery, JSON-RPC 2.0 over HTTP inherits standard routing/load balancing/security, and SSE streams near real-time progress for long tasks.',
+                'Correct. Separating internal MCP wiring from the external A2A contract lets a supplier swap its private LLM or ERP database without breaking partner integrations.',
             },
           ],
           correctOptionId: 'd',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 03 · Course 22' }],
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 22' }],
         },
         {
           id: 'ai-c22-q5',
           category: 'anti-pattern',
           prompt:
-            'A developer team builds an IDE plugin using remote polling webhooks instead of MCP stdio, and hard-codes peer agent endpoints instead of Agent Cards. What does this violate?',
+            'An engineering team wraps a 40-millisecond internal tax-rate lookup table in a standalone A2A agent instead of exposing it as an MCP tool. What operational trade-off did they introduce?',
           options: [
             {
               id: 'a',
-              label: 'MCP’s local stdio efficiency for IDE plugins and A2A’s dynamic Agent Card discovery.',
+              label: 'Unnecessary LLM reasoning latency, extra token cost, and non-deterministic failure modes on CRUD work.',
               explanation:
-                'Correct. MCP supports local stdio specifically for IDE plugins, and A2A uses Agent Cards ("Digital Names") so agents discover capabilities dynamically instead of brittle hard-coding.',
+                'Correct. Wrapping a deterministic internal lookup in an autonomous A2A agent adds LLM round-trips, token bills, and probabilistic errors where MCP suffices.',
             },
             {
               id: 'b',
-              label: 'A2A’s ban on transferring structured JSON data or images between autonomous agents.',
+              label: 'Complete loss of HTTP proxy compatibility because A2A cannot run over standard corporate web infrastructure.',
               explanation:
-                'Incorrect. A2A explicitly supports swapping images, files, and structured data under strict agnosticity.',
+                'Incorrect. A2A runs over standard HTTP and JSON-RPC 2.0; the flaw is over-engineering a deterministic lookup as an autonomous agent.',
             },
             {
               id: 'c',
-              label: 'MCP’s rule that an MCP Host may never communicate with an MCP Server via JSON-RPC.',
+              label: 'Inability to return structured JSON numbers because A2A supports only unstructured plain text.',
               explanation:
-                'Incorrect. JSON-RPC is the exact messaging link between an MCP Host and an MCP Server.',
+                'Incorrect. A2A supports text, files, and structured data artifacts; the issue is unnecessary latency and complexity.',
             },
             {
               id: 'd',
-              label: 'The requirement that remote MCP servers must run exclusively without HTTP or SSE.',
+              label: 'Automatic exposure of internal SQL passwords inside the public /.well-known/agent-card.json card.',
               explanation:
-                'Incorrect. Remote MCP servers specifically use HTTP with SSE as their remote transport layer.',
+                'Incorrect. Agent Cards advertise skills and auth schemes, not raw database passwords; the actual cost is latency and complexity.',
             },
           ],
           correctOptionId: 'a',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 03 · Course 22' }],
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 22' }],
         },
       ],
     },
   },
 
-  // ─── COURSE 23 · Panel 24: Building a Team of AI Agents ───
+  // ─── COURSE 23: Multi-Agent Team Patterns & Optimization ───
   {
     ...AI_COURSE_MAP[23],
     productBuilderWhy:
-      'Asking one generalist prompt to research, plan, execute code, call APIs, review quality, and format final answers quickly collapses on complex real-world work. Mirroring human organizational design with seven specialized agent roles, a shared ReAct feedback loop, and four targeted optimization levers lets product builders ship multi-agent teams that scale cleanly without blowing up token budgets.',
+      'Adding six specialized agents on day one rarely improves accuracy; it multiplies token bills, compounds handoff errors, and slows responses. Knowing when to graduate from a single agent to proven multi-agent topologies, model right-sizing, and code-level resilience protects both unit economics and reliability.',
     diagram: {
       kind: 'hub-spoke',
-      title: 'Seven-Role AI Agent Team & ReAct Collaboration Loop',
+      title: 'Multi-Agent Coordination Patterns & Resilience Controls',
       caption:
-        'A Supervisor orchestrates the end-to-end pipeline while six specialized roles divide planning, research, execution, tool integration, quality critique, and final synthesis.',
-      centerLabel: 'Supervisor (Orchestrator)',
+        'A lightweight routing or supervisor layer selects among four proven multi-agent patterns while enforcing deterministic timeouts, retries, and budget caps.',
+      centerLabel: 'Orchestrator & Policy Layer',
       centerDetail:
-        'Monitors the multi-agent workflow at the project level—preventing individual agents from getting stuck, identifying pipeline failures, and coordinating the Reason (Planner) → Act (Tool Operator) → Observe (Critic) → Answer (Presenter) cycle.',
+        'Routes incoming tasks, tracks per-run token budgets, and enforces code-level timeouts, retries, and circuit breakers across all participating sub-agents.',
       nodes: [
         {
-          id: 'c23-planner',
-          label: 'The Planner',
-          sublabel: 'Reason · Problem decomposition',
+          id: 'c23-router',
+          label: 'Router / Supervisor',
+          sublabel: 'Intent classification → Specialist',
           detail:
-            'Takes the initial user input and breaks complex goals into a structured, step-by-step execution plan. Drives the "Reason" step in the ReAct loop.',
+            'Inspects an inbound request and dispatches it to the single best domain specialist (billing, technical support, compliance) without running unused agents.',
           tone: 'violet',
-          badge: 'Reason',
+          badge: 'Pattern 1',
         },
         {
-          id: 'c23-doer',
-          label: 'The Doer',
-          sublabel: 'Core task execution engine',
+          id: 'c23-pipeline',
+          label: 'Sequential Pipeline',
+          sublabel: 'Stage 1 → Stage 2 → Stage 3',
           detail:
-            'Executes foundational build tasks—such as generating code or drafting structured content—following the Planner’s instructions and incorporating Learner research and Critic feedback.',
+            'Chains deterministic handoffs such as extract, validate, and draft where each stage passes a strict structured schema to the next.',
           tone: 'sky',
-          badge: 'Execute',
+          badge: 'Pattern 2',
         },
         {
-          id: 'c23-tool-op',
-          label: 'The Tool Operator',
-          sublabel: 'Act · External integrations',
+          id: 'c23-parallel',
+          label: 'Parallel Fan-Out',
+          sublabel: 'Concurrent workers + Aggregator',
           detail:
-            'Serves as the external integration layer: executes API calls, runs Python scripts, and queries databases. Drives the "Act" step in the ReAct loop.',
-          tone: 'amber',
-          badge: 'Act',
+            'Splits independent sub-tasks (competitor pricing, security checks, doc search) across simultaneous workers to cut end-to-end wall-clock latency.',
+          tone: 'emerald',
+          badge: 'Pattern 3',
         },
         {
           id: 'c23-critic',
-          label: 'The Critic (Feedback)',
-          sublabel: 'Observe · Quality assurance',
+          label: 'Generator-Critic Loop',
+          sublabel: 'Draft → Eval rubric → Bounded retry',
           detail:
-            'Acts as the QA layer—reviewing outputs for hallucinations, writing and executing tests, and triggering retry loops whenever errors are caught. Drives the "Observe" step.',
+            'Pairs a builder agent with an independent reviewer agent checking accuracy or policy compliance, capped at two or three revision cycles.',
+          tone: 'amber',
+          badge: 'Pattern 4',
+        },
+        {
+          id: 'c23-resilience',
+          label: 'Code-Level Resilience',
+          sublabel: 'Timeouts · Backoff · Circuit breaker',
+          detail:
+            'Handles slow APIs and transient 503 errors deterministically in harness code using explicit timeouts, exponential backoff, and fallback routes.',
           tone: 'rose',
-          badge: 'Observe',
-        },
-        {
-          id: 'c23-learner',
-          label: 'The Learner',
-          sublabel: 'Live external research arm',
-          detail:
-            'Gathers fresh outside context—such as scraping competitor websites or reading technical documentation—and feeds insights directly into the Planner and Doer.',
-          tone: 'lime',
-          badge: 'Research',
-        },
-        {
-          id: 'c23-presenter',
-          label: 'The Presenter',
-          sublabel: 'Answer · Final synthesis layer',
-          detail:
-            'Compiles disparate intermediate outputs from the team into one cohesive, user-friendly final deliverable once the Critic confirms the goal is met.',
-          tone: 'emerald',
-          badge: 'Answer',
+          badge: 'Guardrail',
         },
       ],
     },
     sections: [
       {
-        id: 'c23-sec-1',
-        heading: 'From Single Prompts to Seven Specialized Agent Roles',
-        badge: 'Team Topology',
-        body: 'Standalone LLMs struggle with complex, multi-step workflows because they are bound by pre-trained knowledge and single-shot execution. Multi-Agent Systems mirror human organizational design by splitting work across seven focused sub-agents.',
+        id: 'c23-s1',
+        heading: 'Start With One Agent, Then Pick a Multi-Agent Pattern',
+        badge: 'Topology Selection',
+        body: 'The most reliable v1 architecture is almost always a single well-harnessed agent running its own ReAct loop (covered in Course 21). Graduate to multiple agents only when one context window overflows, conflicting toolsets hurt accuracy, or independent quality review is required. Unlike single-agent ReAct, multi-agent systems coordinate distinct specialists through explicit patterns.',
         bullets: [
-          'Supervisor: Project-level orchestrator that keeps agents unstuck and catches pipeline failures.',
-          'Planner & Doer: The Planner decomposes user input into a structured plan; the Doer generates code or drafts text from that plan.',
-          'Tool Operator & Learner: The Tool Operator runs APIs, Python scripts, and DB queries; the Learner gathers live external context (competitor sites, docs).',
-          'Critic (Feedback) & Presenter: The Critic catches hallucinations, runs tests, and triggers retries; the Presenter synthesizes final user-facing output.',
+          'Router or Supervisor: Classifies inbound work and delegates to one focused specialist, keeping prompts short and preventing irrelevant tools from polluting context.',
+          'Sequential Pipeline: Passes validated JSON outputs step by step (for example, extract fields, verify policy, then draft reply) when order is fixed.',
+          'Parallel Fan-Out: Dispatches independent lookups simultaneously and merges results in an aggregator to cut wall-clock latency.',
+          'Generator-Critic (Reflection): Separates creation from quality review using an explicit rubric and a strict maximum revision count.',
+          'Product Manager Decision: Require evidence of single-agent context saturation or quality failure before approving multi-agent orchestration overhead.',
         ],
       },
       {
-        id: 'c23-sec-2',
-        heading: 'The ReAct Pattern Mapped Across Roles',
-        badge: 'Execution Loop',
-        body: 'Individual agent roles combine cleanly into the standardized ReAct (Reason + Act) cycle, looping until quality criteria are satisfied before exiting to the user.',
+        id: 'c23-s2',
+        heading: 'Model Right-Sizing and Budget Discipline',
+        badge: 'Unit Economics',
+        body: 'Running every sub-agent on your most expensive frontier reasoning model burns budget without improving narrow tasks. Multi-agent teams unlock strong unit economics when teams match model size to cognitive complexity and restrict each specialist to only the context it needs.',
         bullets: [
-          'Reason (Planner): Analyzes the objective and selects the next concrete step.',
-          'Act (Tool Operator): Executes the required external call, script, or database query.',
-          'Observe (Critic / Feedback): Inspects the action result for accuracy, errors, or hallucinations.',
-          'Answer (Presenter): Formats the final output when the goal is met—otherwise the loop restarts at Planner.',
+          'Model Right-Sizing: Assign frontier reasoning models to complex planning and rubric critique, while running small fast models on intent routing and structured extraction.',
+          'Context Scoping: Give each specialist only the fields and documents required for its step; extra history inflates token spend and distracts attention.',
+          'Offline Tuning Last: Fine-tune model weights only after prompt clarity, context scoping, and model right-sizing plateau, because tuning adds ongoing maintenance cost.',
+          'Runaway Loop Caps: Enforce a per-ticket token ceiling and maximum handoff depth in the orchestrator so a confused Critic cannot loop indefinitely.',
+          'Product Manager Decision: Track cost per resolved task by role so expensive models are reserved strictly for high-impact reasoning steps.',
         ],
       },
       {
-        id: 'c23-sec-3',
-        heading: 'Four Optimization Levers & Start-Small Scaling',
-        badge: 'Performance & ROI',
-        body: 'Once roles are defined, architects tune each sub-agent individually using four levers—and avoid over-engineering day one by scaling the roster progressively.',
+        id: 'c23-s3',
+        heading: 'Operational Resilience: Timeouts, Retries, and Circuit Breakers',
+        badge: 'Production Reliability',
+        body: 'When a multi-agent workflow calls external billing, CRM, or inventory APIs, network timeouts and rate limits are inevitable. A common mistake is trying to fix transport failures by adding retry instructions to a system prompt. LLMs cannot reliably count elapsed seconds or enforce deterministic backoff schedules.',
         bullets: [
-          'Prompting (System Instructions): Explicit role constraints, such as exact retry behavior when a Tool Operator hits API timeouts.',
-          'Model Selection (Right-Sizing): Assign massive, high-compute reasoning models to the Planner and Critic, while running smaller, faster, cost-effective models on narrow roles like Tool Operator.',
-          'Model Tuning: Fine-tune weights on "ground truth" good/bad examples—highly effective yet computationally expensive and resource-intensive.',
-          'Context Management: Supply only the exact files, APIs, and data each role needs; irrelevant context distracts and degrades output.',
+          'Harness-Level Timeouts: Configure explicit HTTP read and connect timeouts (such as 5 seconds) in the tool wrapper code so slow endpoints never hang an entire team.',
+          'Exponential Backoff and Jitter: Retry transient 429 or 503 errors deterministically in code with capped attempts and idempotency keys to avoid duplicate charges.',
+          'Circuit Breakers: Trip a circuit breaker after repeated downstream failures, returning a structured error so the Supervisor escalates to a human or fallback queue.',
+          'Prompt Responsibility: Use system instructions to tell the agent how to communicate a graceful fallback to the user once the harness reports a tool outage.',
+          'Product Manager Decision: Define the maximum wait time and fallback user experience when a critical partner API goes down.',
         ],
         callout: {
-          label: 'Start-Small Scaling Strategy',
-          text: 'Begin with a minimal viable team—such as a Planner, a Doer, and a Critic. Add more specialized roles (Learner, Tool Operator, Supervisor) and extra feedback loops only as real edge cases emerge at scale.',
+          label: 'Code Handles Transport, Prompts Handle Policy',
+          text: 'Never rely on prompt prose to enforce 10-second timeouts or retry counts. Put timeouts, backoff, idempotency, and circuit breakers in tool wrapper code, and let the agent react to clean error states.',
           tone: 'lime',
         },
       },
+      {
+        id: 'c23-s4',
+        heading: 'Worked Example: Right-Sizing a Support Triage Team',
+        badge: 'Monthly Cost Math',
+        body: 'Assume a support team processes 10,000 tickets per month using three roles: Router (500 output tokens), Data Fetcher (1,000 output tokens), and Resolution Planner/Critic (1,500 output tokens), totaling 3,000 output tokens per ticket. Compare a uniform frontier setup ($15.00 per 1M output tokens) against a right-sized team using a small model ($0.60 per 1M output tokens) for Router and Data Fetcher.',
+        bullets: [
+          'Uniform Frontier Team: 10,000 tickets times 3,000 output tokens equals 30M output tokens per month, costing $450.00 per month at $15.00 per 1M.',
+          'Right-Sized Narrow Roles: Router (500) plus Data Fetcher (1,000) equals 15M output tokens per month on the small model, costing $9.00 per month at $0.60 per 1M.',
+          'Right-Sized Reasoning Role: Resolution Planner/Critic uses 15M output tokens per month on the frontier model, costing $225.00 per month at $15.00 per 1M.',
+          'Net Economic Impact: Total output spend drops from $450.00 to $234.00 per month, saving $216.00 (48%) while preserving frontier quality on final resolution decisions.',
+        ],
+      },
     ],
     productDecisionTakeaway: {
-      heading: 'Start With Three Core Roles and Right-Size Every Model',
-      rule: 'Launch multi-agent workflows with a Planner, Doer, and Critic, give each role surgical context, and reserve expensive high-compute models for planning and QA critique.',
+      heading: 'Start With One Agent, Right-Size Roles, and Code Your Retries',
+      rule: 'Ship v1 with a single well-tooled agent, adopt multi-agent topologies only when clear bottlenecks appear, right-size models per role, and enforce timeouts in harness code.',
       watchOut:
-        'Deploying all seven roles on your largest frontier model from day one—or jumping straight into costly fine-tuning before tightening prompts and context—burns compute without improving reliability.',
+        'Launching a seven-agent roster on day one or relying on prompt wording to handle API timeouts inflates token spend and causes silent pipeline hangs.',
     },
     quiz: {
       passingPercentage: 80,
@@ -1324,295 +1382,294 @@ export const TRACK_4_COURSES: AiCourseContent[] = [
           id: 'ai-c23-q1',
           category: 'conceptual',
           prompt:
-            'In the team-based ReAct architecture pattern, which agent role owns the Observe step before the Presenter outputs the final answer?',
+            'Which multi-agent pattern is best suited when three independent compliance, pricing, and inventory checks must finish quickly before an aggregator writes one decision?',
           options: [
             {
               id: 'a',
-              label: 'The Learner, which scrapes competitor websites and summarizes reference documentation.',
+              label: 'A single sequential pipeline where each check waits for the previous stage to finish completely.',
               explanation:
-                'Incorrect. The Learner acts as the research arm gathering external context rather than owning the ReAct Observe quality gate.',
+                'Incorrect. Running independent checks sequentially sums their latencies instead of taking advantage of concurrency.',
             },
             {
               id: 'b',
-              label: 'The Critic (Feedback), which reviews action results and triggers retries on errors.',
+              label: 'A single-agent ReAct loop without tool access that answers strictly from pre-trained model weights.',
               explanation:
-                'Correct. In the team ReAct loop, Planner handles Reason, Tool Operator handles Act, Critic handles Observe, and Presenter handles Answer.',
+                'Incorrect. Answering without tools cannot fetch live compliance, pricing, or inventory records.',
             },
             {
               id: 'c',
-              label: 'The Doer, which drafts initial text snippets before any external tool runs.',
+              label: 'A Parallel Fan-Out topology that runs independent workers concurrently and merges their outputs.',
               explanation:
-                'Incorrect. The Doer executes build tasks from the plan rather than serving as the QA observation layer.',
+                'Correct. Parallel Fan-Out dispatches independent checks simultaneously and combines results in an aggregator, cutting wall-clock latency.',
             },
             {
               id: 'd',
-              label: 'The Supervisor, which directly rewrites database SQL queries inside the Presenter.',
+              label: 'A Generator-Critic loop that rewrites the pricing check ten times before starting inventory lookups.',
               explanation:
-                'Incorrect. The Supervisor monitors project-level health and pipeline stalls rather than owning the Observe QA step.',
+                'Incorrect. Generator-Critic focuses on iterative quality review of a draft rather than running independent lookups concurrently.',
             },
           ],
-          correctOptionId: 'b',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 24 · Course 23' }],
+          correctOptionId: 'c',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 23' }],
         },
         {
           id: 'ai-c23-q2',
           category: 'scenario',
           prompt:
-            'Your multi-agent workflow is accurate but 5x over budget because every sub-agent calls your largest reasoning model. Which optimization lever fixes this cleanly?',
+            'Your three-role support team achieves 92% accuracy but runs 2x over budget because Router, Data Fetcher, and Resolution Critic all call your largest frontier model. Which lever fixes this fastest?',
           contextBox: {
-            label: 'Inference Cost Breakdown',
+            label: 'Monthly Token Audit',
             content:
-              '70% of calls come from the Tool Operator running routine JSON API fetches and database lookups, while Planner and Critic account for 30%.',
+              'Half of all output tokens come from routine intent classification (Router) and structured API extraction (Data Fetcher), while complex edge-case judgment lives in Resolution Critic.',
           },
           options: [
             {
               id: 'a',
-              label: 'Model Selection (Right-Sizing): keep high-compute models on Planner/Critic and downsize Tool Operator.',
+              label: 'Remove the Resolution Critic role so unverified drafts ship straight to customers without review.',
               explanation:
-                'Correct. Right-sizing matches model capacity to role complexity—using massive models for Planner/Critic and smaller, faster, cheaper models for narrow roles like Tool Operator.',
+                'Incorrect. Dropping the quality gate harms accuracy instead of fixing the mismatch between model size and task complexity.',
             },
             {
               id: 'b',
-              label: 'Model Tuning: immediately fine-tune seven separate frontier models from scratch on raw logs.',
+              label: 'Fine-tune three separate frontier models from scratch on raw support logs before changing any routing rules.',
               explanation:
-                'Incorrect. Fine-tuning is computationally expensive and resource-intensive, worsening costs when right-sizing solves the mismatch immediately.',
+                'Incorrect. Fine-tuning is expensive and slow; right-sizing models solves the unit-economics mismatch immediately.',
             },
             {
               id: 'c',
-              label: 'Remove the Critic role entirely so hallucinated outputs skip validation and save extra tokens.',
+              label: 'Paste the full company help center into the Router prompt so it skips calling the Data Fetcher.',
               explanation:
-                'Incorrect. Dropping QA destroys reliability and violates the core minimal viable team design.',
+                'Incorrect. Bloating the Router context window increases input token bills and degrades routing precision.',
             },
             {
               id: 'd',
-              label: 'Paste every project document into the Tool Operator prompt so it never makes another API call.',
+              label: 'Right-size models by moving Router and Data Fetcher to a small model while keeping Critic on frontier.',
               explanation:
-                'Incorrect. Dumping irrelevant context violates Context Management, increases token burn, and distracts the agent.',
+                'Correct. Matching model tier to cognitive complexity cuts nearly half of output spend while preserving frontier quality where judgment matters.',
             },
           ],
-          correctOptionId: 'a',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 24 · Course 23' }],
+          correctOptionId: 'd',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 23' }],
         },
         {
           id: 'ai-c23-q3',
-          category: 'conceptual',
-          prompt:
-            'How do the Supervisor and the Learner contribute differently inside a seven-role agent team?',
-          options: [
-            {
-              id: 'a',
-              label: 'Supervisor scrapes competitor web pages while Learner compiles final user slide decks.',
-              explanation:
-                'Incorrect. Scraping live external context belongs to the Learner, and compiling final output belongs to the Presenter.',
-            },
-            {
-              id: 'b',
-              label: 'Supervisor executes Python database queries while Learner fine-tunes neural network weights.',
-              explanation:
-                'Incorrect. Executing scripts and DB queries is the Tool Operator’s job, and model tuning is an offline optimization lever.',
-            },
-            {
-              id: 'c',
-              label: 'Supervisor orchestrates project health and stalls; Learner gathers live external context.',
-              explanation:
-                'Correct. The Supervisor monitors the workflow at the project level to prevent stalls and spot pipeline failures, while the Learner researches live docs and competitor sites.',
-            },
-            {
-              id: 'd',
-              label: 'Supervisor writes unit tests for hallucinations while Learner approves all API timeouts.',
-              explanation:
-                'Incorrect. Hallucination review and test execution belong to the Critic, and timeout handling is configured via Tool Operator prompting.',
-            },
-          ],
-          correctOptionId: 'c',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 24 · Course 23' }],
-        },
-        {
-          id: 'ai-c23-q4',
           category: 'anti-pattern',
           prompt:
-            'For a v1 customer-onboarding agent, a team spends two months building all seven roles and custom fine-tuned weights before shipping. What scaling mistake did they make?',
+            'For a v1 onboarding assistant, a team spends two months building six specialized agents and custom fine-tuned weights before testing a single user flow. What scaling mistake did they make?',
           options: [
             {
               id: 'a',
-              label: 'They skipped starting simple with a minimal viable team like Planner, Doer, and Critic.',
+              label: 'They skipped starting with one well-harnessed agent and added multi-agent complexity before proving need.',
               explanation:
-                'Correct. Panel 24 advises launching with a minimal viable team (Planner, Doer, Critic) and progressively introducing specialized roles and feedback loops as real edge cases emerge.',
+                'Correct. Best practice is shipping a single well-tooled agent first and introducing multi-agent topologies only when real context or quality bottlenecks emerge.',
             },
             {
               id: 'b',
-              label: 'They included a Critic role, which should only be added after ten million user requests.',
+              label: 'They failed to redefine the single-agent ReAct loop as a six-agent pipeline before writing code.',
               explanation:
-                'Incorrect. The Critic is explicitly part of the recommended minimal viable starter team alongside Planner and Doer.',
+                'Incorrect. ReAct is a single-agent reasoning loop and should not be redefined as a multi-agent pipeline.',
             },
             {
               id: 'c',
-              label: 'They separated system instructions by role instead of writing one shared generic prompt.',
+              label: 'They restricted each specialist to scoped context instead of sharing full logs across all six agents.',
               explanation:
-                'Incorrect. Role-specific prompting is a core optimization lever, not an anti-pattern.',
+                'Incorrect. Scoping context per role is a sound optimization once a multi-agent team is actually justified.',
             },
             {
               id: 'd',
-              label: 'They limited each sub-agent to only the exact files and APIs needed for its specific task.',
+              label: 'They placed per-run token ceilings inside the orchestrator instead of letting critique loops run unbounded.',
               explanation:
-                'Incorrect. Focused Context Management prevents distraction and is a key best practice.',
+                'Incorrect. Per-run token ceilings are essential cost safeguards rather than a scaling mistake.',
             },
           ],
           correctOptionId: 'a',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 24 · Course 23' }],
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 23' }],
+        },
+        {
+          id: 'ai-c23-q4',
+          category: 'conceptual',
+          prompt:
+            'Why is a Generator-Critic (Reflection) loop always paired with a strict maximum revision cap in production?',
+          options: [
+            {
+              id: 'a',
+              label: 'Because Critics cannot read structured JSON rubrics beyond the first two turns of a conversation.',
+              explanation:
+                'Incorrect. Critics can read rubrics across turns; the risk is cost, latency, and oscillation rather than JSON parsing limits.',
+            },
+            {
+              id: 'b',
+              label: 'Because unbounded critique loops can oscillate endlessly, multiplying latency and token bills without gain.',
+              explanation:
+                'Correct. Without a hard cap (such as two or three cycles), a strict Critic can bounce minor stylistic edits back and forth indefinitely.',
+            },
+            {
+              id: 'c',
+              label: 'Because small routing models forbid invoking more than one external tool per customer support session.',
+              explanation:
+                'Incorrect. Model providers do not enforce a one-tool limit; loop caps are an explicit orchestrator guardrail.',
+            },
+            {
+              id: 'd',
+              label: 'Because revision caps automatically replace the need for HTTP timeouts on external API calls.',
+              explanation:
+                'Incorrect. Revision caps bound LLM iterations, whereas HTTP timeouts protect against hung network calls.',
+            },
+          ],
+          correctOptionId: 'b',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 23' }],
         },
         {
           id: 'ai-c23-q5',
           category: 'scenario',
           prompt:
-            'Your Tool Operator keeps crashing the pipeline whenever a partner billing API takes over 10 seconds to respond. Which optimization lever addresses this fastest?',
+            'Your Data Fetcher agent hangs the entire multi-agent workflow whenever a partner billing API takes over 10 seconds or returns 503 errors. What is the operationally sound fix?',
           options: [
             {
               id: 'a',
-              label: 'Add three extra Presenter agents to reformat the stack trace into friendlier markdown.',
+              label: 'Add a sentence to the Data Fetcher system prompt asking the LLM to wait 10 seconds and retry twice.',
               explanation:
-                'Incorrect. Reformatting crashes at the Presenter layer does not teach the Tool Operator how to handle timeouts.',
+                'Incorrect. LLMs cannot reliably time network sockets or enforce deterministic backoff; prompt wording fails on hung HTTP requests.',
             },
             {
               id: 'b',
-              label: 'Swap the Tool Operator onto a massive frontier reasoning model without changing instructions.',
+              label: 'Upgrade the Data Fetcher to a larger frontier reasoning model without modifying the API wrapper code.',
               explanation:
-                'Incorrect. Bigger models cost more without specifying deterministic timeout and retry rules.',
+                'Incorrect. A larger model costs more and still hangs when the underlying HTTP client lacks timeouts and retry logic.',
             },
             {
               id: 'c',
-              label: 'Feed the entire corporate wiki into the Tool Operator context window on every API request.',
+              label: 'Add two extra Presenter agents downstream to reformat unhandled stack traces into polite apologies.',
               explanation:
-                'Incorrect. Irrelevant context degrades agent performance and wastes tokens.',
+                'Incorrect. Reformatting crashes downstream neither stops the 10-second hang nor recovers from transient 503 failures.',
             },
             {
               id: 'd',
-              label: 'Update Prompting (System Instructions) with explicit rules for handling API timeouts.',
+              label: 'Enforce HTTP timeouts, exponential backoff retries, idempotency, and a circuit breaker in wrapper code.',
               explanation:
-                'Correct. Panel 24 explicitly cites instructing a Tool Operator on how to handle API timeouts as the textbook use of Prompting (System Instructions).',
+                'Correct. Deterministic transport failures belong in tool wrapper code using timeouts, capped backoff, idempotency keys, and circuit breakers that return clean error states.',
             },
           ],
           correctOptionId: 'd',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 24 · Course 23' }],
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 23' }],
         },
       ],
     },
   },
 
-  // ─── COURSE 24 · Panel 21: Hierarchical AI Agents ───
+  // ─── COURSE 24: Hierarchical AI Agents & Separation of Concerns ───
   {
     ...AI_COURSE_MAP[24],
     productBuilderWhy:
-      'Flat, monolithic agents work well on short tasks but reliably break down on long-horizon workflows due to Context Dilution, Tool Saturation, and Lost-in-the-Middle attention decay. Applying software engineering’s Separation of Concerns (SoC) through a three-tier agent hierarchy unlocks parallelism and cheaper execution—provided product teams actively defend against flawed plans and the Telephone Game.',
+      'Monolithic agents perform well on short tasks yet reliably degrade on long-horizon work due to Context Dilution, Tool Saturation, and Lost-in-the-Middle attention decay. Applying Separation of Concerns (SoC) through a three-tier hierarchy unlocks parallelism and lower model costs, provided teams lock down structured handoff contracts.',
     diagram: {
-      kind: 'nested-hierarchy',
-      title: 'Three-Tier Hierarchical AI Agent Architecture (Separation of Concerns)',
+      kind: 'layered-stack',
+      connectors: false,
+      title: 'Three-Tier Hierarchical Agent Org Chart & Handoff Boundary',
       caption:
-        'Decoupling long-horizon work into Executive, Coordinator, and Specialist tiers eliminates monolithic context bloat and tool paralysis while introducing structured handoff and orchestration trade-offs.',
-      formula: 'High-Level (Strategy) → Mid-Level (Coordination) → Low-Level (Narrow Execution + Specialized Tools)',
+        'Separating strategic planning, workflow coordination, and narrow execution across three tiers isolates context and tools while relying on strict handoff schemas between layers.',
+      formula: 'Tier 1 Executive (Global Plan) → Tier 2 Coordinator (Workflow) → Tier 3 Specialists (Scoped Execution)',
       nodes: [
         {
-          id: 'c24-high',
-          label: 'High-Level Agents (Executives)',
-          sublabel: 'Global state & goal decomposition',
+          id: 'c24-tier1',
+          label: 'Tier 1: Executive Planner',
+          sublabel: 'Global state · Goal decomposition · Frontier model',
           detail:
-            'Maintain the global state, design strategic plans, and decompose large goals into manageable sub-tasks—typically powered by high-reasoning frontier models.',
+            'Holds the top-level mission, breaks complex objectives into sequenced milestones, and approves strategic pivots when downstream checks fail.',
           tone: 'violet',
           badge: 'Tier 1',
         },
         {
-          id: 'c24-mid',
-          label: 'Mid-Level Agents (Project Managers)',
-          sublabel: 'Workflow & team coordination',
+          id: 'c24-tier2',
+          label: 'Tier 2: Domain Coordinators',
+          sublabel: 'Workflow routing · Contextual Packets · QA gates',
           detail:
-            'Coordinate specific multi-step workflows, manage teams of lower-level specialists, enforce handoff contracts, and roll intermediate status back up to executives.',
+            'Manages domain-specific sub-workflows, prunes global state into focused Contextual Packets, and validates specialist outputs before rolling status up.',
           tone: 'sky',
           badge: 'Tier 2',
         },
         {
-          id: 'c24-low',
-          label: 'Low-Level Agents ("Doers")',
-          sublabel: 'Narrow directives & execution',
+          id: 'c24-tier3',
+          label: 'Tier 3: Specialist Workers (Doers)',
+          sublabel: 'Narrow toolsets · Parallel runs · Lightweight models',
           detail:
-            'Receive pruned directives and narrow toolsets to execute concrete tasks rapidly—often running cheaper, faster, lighter-weight models in parallel.',
+            'Executes scoped directives concurrently using only the exact tools required for its slice, keeping latency and token cost low.',
           tone: 'emerald',
           badge: 'Tier 3',
         },
         {
-          id: 'c24-soc-packets',
-          label: 'SoC: Contextual Packets & Tool Scope',
-          sublabel: 'Fixes Context Dilution & Tool Saturation',
+          id: 'c24-contract',
+          label: 'Tier Boundary: Validated Handoff Contract',
+          sublabel: 'Schema checks · Acceptance criteria · Escalation rules',
           detail:
-            'High-Level agents hold global context yet pass only a pruned, high-signal "packet" downstream, while Low-Level agents see only the exact tools their narrow task requires.',
-          tone: 'lime',
-          badge: 'SoC Benefit',
-        },
-        {
-          id: 'c24-soc-parallel',
-          label: 'SoC: Parallelism, Flexibility & QA Loops',
-          sublabel: 'Model mixing + Recursive quality gates',
-          detail:
-            'Multiple low-level agents run sub-tasks concurrently on cost-efficient models, while higher tiers act as recursive quality gates triggering retries or pivots on errors.',
+            'Enforces structured JSON handoff packets at every layer boundary to prevent nuance loss from the Telephone Game Effect.',
           tone: 'amber',
-          badge: 'SoC Benefit',
-        },
-        {
-          id: 'c24-tradeoffs',
-          label: '3 Trade-Offs & Telephone Game',
-          sublabel: 'Plan dependency · Infra · Nuance loss',
-          detail:
-            'Introduces Task Decomposition Dependency ("Garbage In, Garbage Out"), Orchestration Overhead (state, handoffs, retries), and the "Telephone Game" Effect where nuance degrades across layers.',
-          tone: 'rose',
-          badge: 'Trade-Offs',
+          badge: 'Contract',
         },
       ],
     },
     sections: [
       {
-        id: 'c24-sec-1',
-        heading: 'Why Monolithic Agents Break on Long-Horizon Workflows',
-        badge: 'Failure Modes',
-        body: 'Assigning a single monolithic agent to execute a complex, multi-stage mission produces three predictable failure modes as history grows and tool counts expand.',
+        id: 'c24-s1',
+        heading: 'Why Monolithic Agents Break on Long-Horizon Work',
+        badge: 'Monolithic Limits',
+        body: 'Assigning one flat agent to plan, research, query dozens of APIs, and synthesize a multi-part deliverable produces three predictable failure modes as step counts climb. Recognizing these signals tells a Product Manager when a single agent has outgrown its architecture.',
         bullets: [
-          'Context Dilution (Context Delusion): As intermediate steps and outputs pile up, the original objective gets drowned out in conversational noise.',
-          'Tool Saturation: Handing one agent a massive toolbox induces decision paralysis—causing wrong tool selections or invalid arguments.',
-          'Lost in the Middle: LLMs inherently under-weigh details buried in the middle of long context windows, silently skipping critical instructions.',
+          'Context Dilution: As intermediate scrape logs and tool outputs accumulate, the original user goal gets buried in conversational noise.',
+          'Tool Saturation: Attaching 40 or more tools to one prompt causes decision paralysis, wrong API selection, and malformed parameter schemas.',
+          'Lost in the Middle: Large Language Models (LLMs) systematically under-weigh instructions buried in the middle of long context windows, silently skipping constraints.',
+          'Product Manager Decision: Monitor tool-selection error rates and late-turn goal drift; split into tiers only after compaction and tool pruning stop helping.',
         ],
       },
       {
-        id: 'c24-sec-2',
-        heading: 'Three-Tier Hierarchy & Five Separation of Concerns (SoC) Benefits',
+        id: 'c24-s2',
+        heading: 'Three-Tier Hierarchy and Five Separation of Concerns Benefits',
         badge: 'Scaling Architecture',
-        body: 'Mirroring human organizational charts decouples strategy from narrow execution across High-Level (executives), Mid-Level (project managers coordinating workflows), and Low-Level ("doers") tiers—unlocking five SoC scaling advantages.',
+        body: 'Mirroring an organizational chart applies Separation of Concerns (SoC) across three layers: Tier 1 Executive Planners own global strategy, Tier 2 Domain Coordinators manage multi-step workflows, and Tier 3 Specialist Workers execute narrow tasks. This separation delivers five distinct operational advantages.',
         bullets: [
-          'Contextual Packets: High-Level agents hold global state but pass only a pruned, task-specific packet downstream—eliminating context dilution.',
-          'Tool Specialization: Low-Level specialists receive only the exact tools needed for their slice—eliminating tool saturation and raising accuracy.',
-          'Model Flexibility: Run expensive frontier reasoning models at the High-Level Planner tier and faster, cheaper models at Low-Level execution tiers.',
-          'Parallelism & Recursive Feedback Loops: Multiple Low-Level agents execute sub-tasks simultaneously while higher tiers act as quality gates triggering retries or pivots.',
+          'Contextual Packets: Higher tiers retain global state yet pass only a pruned, high-signal packet downstream, eliminating Context Dilution.',
+          'Tool Specialization: Each Tier 3 specialist sees only the two to five tools needed for its slice, eliminating Tool Saturation.',
+          'Model Flexibility: Teams assign frontier reasoning models to Tier 1 planning and faster, lower-cost models to narrow Tier 3 execution.',
+          'Parallel Execution: Independent Tier 3 specialists run sub-tasks simultaneously, cutting end-to-end latency on multi-part missions.',
+          'Recursive Quality Gates: Higher tiers inspect specialist outputs against acceptance criteria and trigger targeted retries or pivots before shipping.',
         ],
       },
       {
-        id: 'c24-sec-3',
+        id: 'c24-s3',
         heading: 'Three Engineering Trade-Offs to Actively Manage',
-        badge: 'Hidden Costs',
-        body: 'Hierarchy trades single-agent cognitive overload for distributed systems complexity. Product and engineering teams must design explicit defenses against three failure patterns.',
+        badge: 'Distributed Costs',
+        body: 'Hierarchy replaces single-agent cognitive overload with distributed systems complexity. Product and engineering teams must budget for and guard against three structural risks before deploying three-tier org charts.',
         bullets: [
-          'Task Decomposition Dependency: Everything hinges on the High-Level agent’s initial plan; a flawed or mis-sequenced breakdown cascades downstream ("Garbage In, Garbage Out").',
-          'Orchestration Overhead: Teams must build and maintain state management, inter-agent handoff schemas, and retry infrastructure.',
-          'The "Telephone Game" Effect: Nuance and constraints can erode or distort as instructions travel down multiple tiers, demanding strictly validated handoff protocols.',
+          'Task Decomposition Dependency: Everything depends on the Tier 1 plan; a flawed or mis-sequenced breakdown cascades downstream into wasted parallel execution.',
+          'Orchestration Overhead: Teams must build and maintain state persistence, schema validation, tracing, and retry infrastructure across layers.',
+          'Telephone Game Effect: Subtle compliance rules or edge-case constraints erode when layers rephrase directives in free-form prose.',
+          'Product Manager Decision: Require human or automated plan validation at Tier 1 for irreversible workflows, and mandate typed handoff schemas between every tier.',
         ],
         callout: {
-          label: 'Defending Against the Telephone Game',
-          text: 'Never pass vague free-form prose between agent tiers. Define strict structured handoff packets (goal, constraints, acceptance criteria, output schema) and validate them at every tier boundary.',
+          label: 'Stopping the Telephone Game',
+          text: 'Never pass vague free-form paragraphs across agent tiers. Validate structured handoff packets (objective, immutable constraints, allowed tools, output schema) at every tier boundary.',
           tone: 'violet',
         },
       },
+      {
+        id: 'c24-s4',
+        heading: 'Worked Example: Structured Handoff Packet for a Quarterly Audit',
+        badge: 'Handoff Contract',
+        body: 'A Tier 2 Compliance Coordinator delegates vendor invoice verification to a Tier 3 Specialist Worker. Instead of sending a chatty paragraph, the orchestrator validates six required fields before invoking the worker.',
+        bullets: [
+          'task_id and objective: audit-q3-inv-09 with objective set to verify Q3 EU vendor invoices against approved PO amounts and VAT rates.',
+          'immutable_constraints: Flag any variance above $25.00; preserve original currency codes; never auto-approve missing VAT IDs.',
+          'context_packet: Contains only the 14 Q3 EU vendor records and matching PO totals, omitting unrelated North America ledgers.',
+          'allowed_tools: Scoped strictly to read_invoice_pdf and lookup_eu_vat_rate (zero write or payment tools exposed).',
+          'output_schema and escalation_rule: Must return JSON array of invoice_id, variance_usd, and pass_bool; escalate to Tier 2 immediately if OCR confidence falls below 0.90.',
+        ],
+      },
     ],
     productDecisionTakeaway: {
-      heading: 'Prune Context Packets and Lock Down Handoff Schemas',
-      rule: 'Move to a three-tier hierarchy when one agent suffers from tool paralysis or middle-context drift—giving specialists pruned Contextual Packets, scoped tools, and validated handoff contracts.',
+      heading: 'Prune Context Packets and Enforce Typed Handoff Schemas',
+      rule: 'Adopt a three-tier hierarchy when one agent hits Tool Saturation or middle-context drift, pairing scoped specialist tools with validated JSON handoff contracts.',
       watchOut:
-        'Adding hierarchy without validating the High-Level decomposition plan simply accelerates "Garbage In, Garbage Out" across parallel workers while multiplying orchestration overhead.',
+        'Adding hierarchy without validating the Tier 1 decomposition plan merely accelerates flawed directives across parallel workers while multiplying orchestration overhead.',
     },
     quiz: {
       passingPercentage: 80,
@@ -1621,176 +1678,176 @@ export const TRACK_4_COURSES: AiCourseContent[] = [
           id: 'ai-c24-q1',
           category: 'conceptual',
           prompt:
-            'Which monolithic agent failure mode occurs when an LLM silently misses instructions buried halfway through a massive prompt?',
+            'Which monolithic agent failure mode occurs when an LLM silently skips a compliance rule buried halfway through a long prompt?',
           options: [
             {
               id: 'a',
-              label: 'Tool Saturation, where excess APIs force invalid JSON arguments on the first turn.',
+              label: 'Tool Saturation, where exposing dozens of APIs causes invalid JSON arguments on the first turn.',
               explanation:
-                'Incorrect. Tool Saturation is decision paralysis caused by exposing too many tools at once, not positional attention decay.',
+                'Incorrect. Tool Saturation describes decision paralysis from an oversized tool catalog rather than positional attention decay.',
             },
             {
               id: 'b',
-              label: 'The Telephone Game Effect, where multiple sub-agent layers distort downstream memos.',
+              label: 'Lost in the Middle, where LLMs systematically under-weigh details buried in mid-context windows.',
               explanation:
-                'Incorrect. The Telephone Game is a multi-tier hierarchical trade-off rather than a single monolithic prompt failure.',
+                'Correct. Lost in the Middle captures how attention drops in the middle of long context windows, causing models to skip embedded instructions.',
             },
             {
               id: 'c',
-              label: 'Lost in the Middle, where LLMs inherently under-weigh details in mid-context windows.',
+              label: 'The Telephone Game Effect, where multi-tier prose rewrites distort constraints across sub-agents.',
               explanation:
-                'Correct. Lost in the Middle describes how LLMs under-weigh information buried in the middle of long context windows, leading to missed instructions.',
+                'Incorrect. The Telephone Game Effect is a multi-tier handoff risk rather than a single monolithic prompt attention failure.',
             },
             {
               id: 'd',
-              label: 'Orchestration Overhead, where developers maintain complex state and retry servers.',
+              label: 'Orchestration Overhead, where engineers maintain complex state stores and retry infrastructure.',
               explanation:
-                'Incorrect. Orchestration Overhead is an engineering cost introduced by multi-agent hierarchies.',
+                'Incorrect. Orchestration Overhead is the distributed-systems engineering cost introduced by multi-agent hierarchies.',
             },
           ],
-          correctOptionId: 'c',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 21 · Course 24' }],
+          correctOptionId: 'b',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 24' }],
         },
         {
           id: 'ai-c24-q2',
           category: 'scenario',
           prompt:
-            'A single research-and-reporting agent has 65 tools attached and frequently picks the wrong API or forgets the user’s original objective after 15 steps. Which two SoC mechanisms directly solve these issues?',
+            'A single research agent holds 65 tools and routinely picks the wrong API or forgets the user objective after 15 steps. Which two Separation of Concerns mechanisms fix these directly?',
           contextBox: {
-            label: 'Monolithic Agent Failure Audit',
+            label: 'Monolithic Failure Audit',
             content:
-              'Logs show valid initial reasoning on steps 1–3, followed by wrong tool parameter schemas and drifted goals once intermediate scrape outputs fill 80% of context.',
+              'Early turns reason accurately, but parameter errors and goal drift spike once raw scrape logs fill 80% of the context window.',
           },
           options: [
             {
               id: 'a',
-              label: 'Contextual Packets to prune downstream state and Tool Specialization to scope each specialist.',
+              label: 'Contextual Packets to prune downstream state and Tool Specialization to scope each worker toolset.',
               explanation:
-                'Correct. Contextual Packets eliminate context dilution by sending only relevant slices downstream, and Tool Specialization eliminates tool saturation by restricting each doer to its narrow toolset.',
+                'Correct. Contextual Packets eliminate Context Dilution by sending only relevant slices, while Tool Specialization eliminates Tool Saturation by narrowing each specialist.',
             },
             {
               id: 'b',
-              label: 'Expanding the single context window and adding twenty extra fallback APIs to the same agent.',
+              label: 'Expanding the single prompt window and attaching twenty extra fallback APIs to the same flat agent.',
               explanation:
                 'Incorrect. Adding more tools and longer unpruned context worsens both Tool Saturation and Lost-in-the-Middle decay.',
             },
             {
               id: 'c',
-              label: 'Replacing the High-Level Planner with a lighter model while keeping all 65 tools on one bot.',
+              label: 'Moving the Tier 1 Planner onto a tiny model while keeping all 65 tools attached to one worker bot.',
               explanation:
-                'Incorrect. Model Flexibility puts strong reasoning at the top tier and lightweight models at narrow execution tiers—not the reverse.',
+                'Incorrect. Model Flexibility puts strong reasoning at Tier 1 and lightweight models on narrow Tier 3 workers, not the reverse.',
             },
             {
               id: 'd',
-              label: 'Eliminating recursive feedback loops so lower-level outputs ship straight without quality review.',
+              label: 'Removing recursive quality gates so Tier 3 specialist outputs ship directly without coordinator review.',
               explanation:
-                'Incorrect. Recursive feedback loops are a key SoC quality gate, not a cause of tool saturation.',
+                'Incorrect. Recursive quality gates catch specialist errors; removing them hurts accuracy without fixing tool saturation.',
             },
           ],
           correctOptionId: 'a',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 21 · Course 24' }],
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 24' }],
         },
         {
           id: 'ai-c24-q3',
           category: 'conceptual',
           prompt:
-            'How do responsibilities divide cleanly across High-Level, Mid-Level, and Low-Level tiers in a hierarchical agent system?',
+            'How do responsibilities divide across Tier 1, Tier 2, and Tier 3 in a hierarchical agent org chart?',
           options: [
             {
               id: 'a',
-              label: 'High-Level runs narrow scripts, Mid-Level stores raw weights, Low-Level sets global goals.',
+              label: 'Tier 1 runs narrow scripts, Tier 2 stores raw weights, and Tier 3 sets global mission strategy.',
               explanation:
-                'Incorrect. That inverts the org chart; High-Level sets strategy and Low-Level executes narrow tasks.',
+                'Incorrect. That inverts the hierarchy; Tier 1 owns global strategy and decomposition, while Tier 3 executes narrow tasks.',
             },
             {
               id: 'b',
-              label: 'High-Level manages global plans, Mid-Level coordinates workflows, Low-Level executes tasks.',
+              label: 'All three tiers share identical full context and full tool catalogs to avoid schema handoffs.',
               explanation:
-                'Correct. High-Level acts as executives managing global state/decomposition, Mid-Level acts as project managers coordinating teams, and Low-Level acts as doers executing narrow directives.',
+                'Incorrect. Sharing full context and all tools recreates monolithic Context Dilution and Tool Saturation across every layer.',
             },
             {
               id: 'c',
-              label: 'All three tiers share identical full context and full tool access to avoid passing packets.',
+              label: 'Tier 1 owns global plans, Tier 2 coordinates workflows and packets, and Tier 3 executes scoped tasks.',
               explanation:
-                'Incorrect. Sharing full context and tools recreates monolithic Context Dilution and Tool Saturation.',
+                'Correct. Executive Planners decompose global goals, Coordinators manage workflows and handoff packets, and Specialists execute narrow tasks.',
             },
             {
               id: 'd',
-              label: 'Low-Level agents review executive strategy and rewrite global objectives after every retry.',
+              label: 'Tier 3 specialists audit executive plans and rewrite company objectives after every single tool retry.',
               explanation:
-                'Incorrect. Higher-level agents serve as the recursive quality gates reviewing lower-level outputs.',
+                'Incorrect. Higher tiers act as recursive quality gates reviewing specialist outputs rather than specialists rewriting strategy.',
             },
           ],
-          correctOptionId: 'b',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 21 · Course 24' }],
+          correctOptionId: 'c',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 24' }],
         },
         {
           id: 'ai-c24-q4',
           category: 'anti-pattern',
           prompt:
-            'After splitting a workflow into three tiers, outputs miss subtle compliance rules from the user brief because each tier rephrases instructions in free-form text. Which trade-off hit the team?',
+            'After splitting an audit workflow into three tiers, outputs miss subtle VAT compliance rules because each tier rewrites instructions in free-form prose. Which hierarchical trade-off occurred?',
           options: [
             {
               id: 'a',
-              label: 'Model Flexibility, because lightweight execution models cannot read structured JSON fields.',
+              label: 'Model Flexibility, because lightweight specialist models cannot parse structured JSON fields.',
               explanation:
-                'Incorrect. Lightweight models excel on narrow tasks when given clear, validated packets; the root issue is multi-hop nuance distortion.',
+                'Incorrect. Lightweight models excel at narrow structured tasks when given clear packets; the issue is multi-hop prose distortion.',
             },
             {
               id: 'b',
-              label: 'Parallelism, because running two low-level agents simultaneously deletes compliance rules.',
+              label: 'Parallel Execution, because running two specialist workers concurrently erases compliance rules.',
               explanation:
-                'Incorrect. Parallelism speeds up independent sub-tasks and does not inherently corrupt instructions.',
+                'Incorrect. Parallelism speeds up independent sub-tasks and does not inherently corrupt compliance constraints.',
             },
             {
               id: 'c',
-              label: 'Tool Specialization, because granting fewer tools prevents agents from reading brief text.',
+              label: 'Tool Specialization, because granting fewer tools blocks workers from reading user constraints.',
               explanation:
-                'Incorrect. Scoping tools improves accuracy rather than distorting multi-layer instructions.',
+                'Incorrect. Scoping tools improves execution accuracy rather than eroding instructions across tiers.',
             },
             {
               id: 'd',
-              label: 'The "Telephone Game" Effect, where nuance degrades across unvalidated multi-tier handoffs.',
+              label: 'The Telephone Game Effect, where constraints degrade across unvalidated multi-tier prose handoffs.',
               explanation:
-                'Correct. Panel 21 warns that instructions lose nuance or get misinterpreted across multiple agent layers unless handoff protocols are rigorously designed and validated.',
+                'Correct. Rephrasing directives in free-form prose across layers causes nuance erosion, which typed JSON handoff schemas prevent.',
             },
           ],
           correctOptionId: 'd',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 21 · Course 24' }],
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 24' }],
         },
         {
           id: 'ai-c24-q5',
           category: 'scenario',
           prompt:
-            'Your High-Level Planner mis-sequences a database migration before schema backup, causing four parallel Low-Level Doers to fail cleanly on bad directives. Which hierarchical risk occurred?',
+            'Your Tier 1 Planner schedules a database migration before the schema backup step, causing four parallel Tier 3 Workers to execute flawed directives accurately. Which hierarchical risk hit the system?',
           options: [
             {
               id: 'a',
-              label: 'Lost in the Middle inside a single monolithic prompt with no sub-agent delegation.',
+              label: 'Task Decomposition Dependency, where a mis-sequenced Tier 1 plan cascades down to every worker.',
               explanation:
-                'Incorrect. The system is already hierarchical with four parallel Low-Level Doers; the error originated in the top-tier plan.',
+                'Correct. Hierarchical systems rely on sound Tier 1 decomposition; a flawed initial sequence cascades down to every downstream specialist.',
             },
             {
               id: 'b',
-              label: 'Task Decomposition Dependency, where a flawed executive plan cascades down the chain.',
+              label: 'Lost in the Middle inside a single monolithic prompt with zero sub-agent delegation layers.',
               explanation:
-                'Correct. Hierarchical systems hinge on High-Level decomposition; if the initial plan is flawed or mis-sequenced, "Garbage In, Garbage Out" cascades to every downstream worker.',
+                'Incorrect. The system is already hierarchical with four parallel workers; the failure originated in top-tier sequencing.',
             },
             {
               id: 'c',
-              label: 'Tool Saturation, because each Low-Level Doer had access to every company repository.',
+              label: 'Tool Saturation, because each Tier 3 Worker was handed every repository and database script.',
               explanation:
-                'Incorrect. The workers executed their directives cleanly; the sequence planned at the executive tier was wrong.',
+                'Incorrect. The workers followed their scoped directives accurately; the mistake was the order planned at Tier 1.',
             },
             {
               id: 'd',
-              label: 'Context Dilution caused by removing Mid-Level project managers from the tier chart.',
+              label: 'Context Dilution caused by removing Tier 2 Domain Coordinators from the three-tier org chart.',
               explanation:
-                'Incorrect. The failure stems directly from flawed High-Level task sequencing ("Garbage In, Garbage Out").',
+                'Incorrect. The root failure is a flawed executive decomposition sequence rather than accumulated conversational noise.',
             },
           ],
-          correctOptionId: 'b',
-          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Panel 21 · Course 24' }],
+          correctOptionId: 'a',
+          citations: [{ bookId: 'ai-hub', bookShortTitle: 'AI Knowledge Hub', location: 'Course 24' }],
         },
       ],
     },
