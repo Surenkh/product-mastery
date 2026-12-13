@@ -33,8 +33,14 @@ const OkrCadenceBoardVisual = lazy(() =>
 const PmfPyramidSpaceVisual = lazy(() =>
   import('./CustomerDiscoveryVisuals').then((m) => ({ default: m.PmfPyramidSpaceVisual }))
 );
+const ProductDeathSpiralVsCustDevVisual = lazy(() =>
+  import('./CustomerDiscoveryVisuals').then((m) => ({ default: m.ProductDeathSpiralVsCustDevVisual }))
+);
 const CustomerDevEarlyvangelistVisual = lazy(() =>
   import('./CustomerDiscoveryVisuals').then((m) => ({ default: m.CustomerDevEarlyvangelistVisual }))
+);
+const EnterpriseSixRoleMapVisual = lazy(() =>
+  import('./CustomerDiscoveryVisuals').then((m) => ({ default: m.EnterpriseSixRoleMapVisual }))
 );
 const MaslowWebHierarchyVisual = lazy(() =>
   import('./CustomerDiscoveryVisuals').then((m) => ({ default: m.MaslowWebHierarchyVisual }))
@@ -47,6 +53,12 @@ const ImportanceSatisfactionVisual = lazy(() =>
 );
 const KanoFramingVisual = lazy(() =>
   import('./CustomerDiscoveryVisuals').then((m) => ({ default: m.KanoFramingVisual }))
+);
+const OpportunityFramingCanvasVisual = lazy(() =>
+  import('./CustomerDiscoveryVisuals').then((m) => ({ default: m.OpportunityFramingCanvasVisual }))
+);
+const DiscoveryRecruitingCohortsVisual = lazy(() =>
+  import('./CustomerDiscoveryVisuals').then((m) => ({ default: m.DiscoveryRecruitingCohortsVisual }))
 );
 const DiscoveryInterviewAnatomyVisual = lazy(() =>
   import('./CustomerDiscoveryVisuals').then((m) => ({ default: m.DiscoveryInterviewAnatomyVisual }))
@@ -70,13 +82,17 @@ const VISUAL_MAP: Record<string, ComponentType> = {
   'commitment-timing-shift': CommitmentTimingVisual,
   'vision-strategy-principles': StrategicContextStackVisual,
   'okr-outcome-cadence': OkrCadenceBoardVisual,
-  // Pillar 2
+  // Pillar 2 (12/12 chapter visual parity)
   'pmf-pyramid-space-split': PmfPyramidSpaceVisual,
+  'product-death-spiral-vs-custdev': ProductDeathSpiralVsCustDevVisual,
   'customer-dev-earlyvangelist-loop': CustomerDevEarlyvangelistVisual,
+  'enterprise-six-role-map': EnterpriseSixRoleMapVisual,
   'maslow-and-web-hierarchy': MaslowWebHierarchyVisual,
   'blank-market-type-selector': BlankMarketTypeVisual,
   'importance-satisfaction-explorer': ImportanceSatisfactionVisual,
   'kano-value-prop-framing': KanoFramingVisual,
+  'opportunity-framing-canvas': OpportunityFramingCanvasVisual,
+  'discovery-recruiting-cohorts': DiscoveryRecruitingCohortsVisual,
   'discovery-interview-anatomy': DiscoveryInterviewAnatomyVisual,
   'evidence-and-reference-ladder': EvidenceReferenceLadderVisual,
 };

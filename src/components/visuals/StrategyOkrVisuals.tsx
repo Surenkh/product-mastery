@@ -28,13 +28,12 @@ function toneVars(tone: ToneKey) {
 
 function DiagramFigure({
   label,
-  hint,
   caption,
   selectedNode,
   children,
 }: {
   label: string;
-  hint: string;
+  hint?: string;
   caption: string;
   selectedNode: DiagramNode;
   children: ReactNode;
@@ -50,7 +49,6 @@ function DiagramFigure({
     <figure className="inline-visual-figure">
       <div className="inline-visual-bar">
         <span className="inline-visual-label">{label}</span>
-        <span className="lab-hint">{hint}</span>
       </div>
 
       <div className="visual-stage">{children}</div>
@@ -58,7 +56,6 @@ function DiagramFigure({
       <div className="visual-inspector" style={inspectorStyle} aria-live="polite">
         <div className="visual-inspector-head">
           <span className="visual-inspector-title">{selectedNode.title}</span>
-          <span className="visual-inspector-metric">{selectedNode.metric}</span>
         </div>
         <p className="visual-inspector-body">{selectedNode.detail}</p>
         <CitationList citations={selectedNode.citations} />
@@ -105,7 +102,7 @@ const COMMITMENT_NODES: DiagramNode[] = [
     sublabel: '50% starting conf.',
     title: 'Step 1 · Assign Business Objective & Starting Confidence',
     detail:
-      'Leadership assigns a prioritized business problem (e.g., cut onboarding from 30 days to <3 hours) instead of a feature list. Mkrtchyan sets initial confidence at 50%—challenging yet realistic—using Outcome = Objective + Measure + Deadline.',
+      'Leadership assigns a prioritized business problem (e.g., cut onboarding from 30 days to <3 hours) instead of a feature list. Mkrtchyan sets initial confidence at 50% (challenging yet realistic) using Outcome = Objective + Measure + Deadline.',
     metric: '50% start · ≤3 goals',
     tone: 'p1',
     citations: [
@@ -133,7 +130,7 @@ const COMMITMENT_NODES: DiagramNode[] = [
     sublabel: 'Binary commitment',
     title: 'Step 3 · High-Integrity Commitment (With Delivery Manager)',
     detail:
-      'Only after discovery validates the solution—and a Delivery Manager checks team capacity and cross-team dependencies—does the team commit to a hard launch date. Minimize these commitments, and treat them as binary promises.',
+      'Only after discovery validates the solution, and a Delivery Manager checks team capacity and cross-team dependencies, does the team commit to a hard launch date. Minimize these commitments, and treat them as binary promises.',
     metric: 'Rare & dependable',
     tone: 'p6',
     citations: [
@@ -167,7 +164,7 @@ export function CommitmentTimingVisual() {
     <DiagramFigure
       label="Interactive diagram · Commitment Timing"
       hint="Click any stage to compare"
-      caption="Figure 1.7 — Why conventional roadmaps fail: commitments are made before discovery instead of after validating the four product risks."
+      caption="Figure 1.7 · Why conventional roadmaps fail: commitments are made before discovery instead of after validating the four product risks."
       selectedNode={selected}
     >
       <svg
@@ -404,7 +401,7 @@ const CONTEXT_LAYERS: DiagramNode[] = [
     id: 'vision',
     label: 'Product Vision',
     sublabel: '2–5 yrs (5–10 hardware) · Persuasive storyboard / visiontype',
-    title: 'Layer 1 · Product Vision (Inspires Direction — Leadership)',
+    title: 'Layer 1 · Product Vision (Inspires Direction · Leadership)',
     detail:
       'Describes the future you want to create 2–5 years out (5–10 years for hardware). Unlike a broad mission statement, vision shows how you plan to get there via storyboards, narratives, or visiontypes. One shared vision aligns all teams; stay stubborn on vision, flexible on details.',
     metric: 'Inspires missionaries',
@@ -417,9 +414,9 @@ const CONTEXT_LAYERS: DiagramNode[] = [
     id: 'strategy',
     label: 'Product Strategy',
     sublabel: 'Focused sequence of Product/Market Fits · Prioritized by TAM, GTM & TTM',
-    title: 'Layer 2 · Product Strategy (Focused Path — Management)',
+    title: 'Layer 2 · Product Strategy (Focused Path · Management)',
     detail:
-      'Trying to please everybody at once pleases nobody. Sequence one target market, vertical, persona, or region at a time—prioritizing with TAM (market size), GTM (existing sales channels), and TTM (time to market). Obsess over customers, never competitor panic.',
+      'Trying to please everybody at once pleases nobody. Sequence one target market, vertical, persona, or region at a time, prioritizing with Total Addressable Market (TAM), Go-to-Market (GTM) channels, and Time to Market (TTM). Obsess over customers, never competitor panic.',
     metric: '1 target market at a time',
     tone: 'p1',
     citations: [
@@ -432,7 +429,7 @@ const CONTEXT_LAYERS: DiagramNode[] = [
     sublabel: 'Standing trade-off rules across the entire product line (e.g., eBay Buyers > Sellers)',
     title: 'Layer 3 · Product Principles (Nature of the Product)',
     detail:
-      'Not features and not tied to one release—principles capture what your teams believe matters most when values collide. At eBay, prioritizing buyers whenever buyer and seller needs conflicted resolved hundreds of marketplace debates fast.',
+      'Principles are standing beliefs rather than single-release features, capturing what your teams value most when trade-offs collide. At eBay, prioritizing buyers whenever buyer and seller needs conflicted resolved hundreds of marketplace debates fast.',
     metric: 'Resolves trade-offs',
     tone: 'p6',
     citations: [
@@ -462,7 +459,7 @@ export function StrategicContextStackVisual() {
     <DiagramFigure
       label="Interactive diagram · Strategic Context Stack"
       hint="Click any layer to inspect"
-      caption="Figure 1.8 — How Vision, Strategy, Principles, and Team OKRs cascade from multi-year inspiration down to quarterly decisions."
+      caption="Figure 1.8 · How Vision, Strategy, Principles, and Team OKRs cascade from multi-year inspiration down to quarterly decisions."
       selectedNode={selected}
     >
       <svg
@@ -610,7 +607,7 @@ const OKR_BOARD_NODES: DiagramNode[] = [
   {
     id: 'out-engage',
     label: 'Engagement',
-    sublabel: 'Activity · CVR · Retention',
+    sublabel: 'Activity · Conversion · Retention',
     title: 'Outcome Type 2 · Engagement-Oriented Outcomes',
     detail:
       'Split into three groups: Activity (core actions, sessions/user, scroll depth, loyal rate), Conversion (visitor-to-user, demo creation, user-to-buyer), and Retention (retention rate, visit frequency, recency, repeat purchase rate).',
@@ -626,7 +623,7 @@ const OKR_BOARD_NODES: DiagramNode[] = [
     sublabel: 'Revenue & Boolean gates',
     title: 'Outcome Type 3 · Operational & Boolean Outcomes',
     detail:
-      'Drives financial health and efficiency (MRR, referral sales, CAC, CLV, gross margin, revenue churn, DSO, onboarding time) plus binary Boolean gates such as passing regional licensing, security certification, or payment integrations.',
+      'Drives financial health and efficiency (Monthly Recurring Revenue, referral sales, Customer Acquisition Cost, Customer Lifetime Value, gross margin, revenue churn, Days Sales Outstanding, and onboarding time) plus binary Boolean gates such as passing regional licensing, security certification, or payment integrations.',
     metric: 'Scaled or binary',
     tone: 'p4',
     citations: [
@@ -652,7 +649,7 @@ const OKR_BOARD_NODES: DiagramNode[] = [
     sublabel: 'Max 3 P1 items + P2/P3',
     title: 'Monday Quadrant 1 · Priorities of the Week',
     detail:
-      'Teams align around the whiteboard on exact weekly focus ranked P1, P2, and P3—strictly capping P1 at a maximum of three top priorities so urgent noise cannot derail discovery.',
+      'Teams align around the whiteboard on exact weekly focus ranked P1, P2, and P3, strictly capping P1 at a maximum of three top priorities so urgent noise cannot derail discovery.',
     metric: 'Cap at 3 P1s',
     tone: 'p5',
     citations: [
@@ -679,7 +676,7 @@ const OKR_BOARD_NODES: DiagramNode[] = [
     sublabel: 'Upcoming milestones',
     title: 'Monday Quadrant 3 · Rolling 4-Week Horizon',
     detail:
-      'Looks four weeks ahead so designers, engineers, security, and legal prepare upcoming dependencies (e.g., licensing checks, pentests, customer discovery sessions) before blockers stall a sprint.',
+      'Looks four weeks ahead so designers, engineers, security, and legal prepare upcoming dependencies (such as licensing checks, security penetration tests, and customer discovery sessions) before blockers stall a sprint.',
     metric: 'Proactive lookahead',
     tone: 'p6',
     citations: [
@@ -690,9 +687,9 @@ const OKR_BOARD_NODES: DiagramNode[] = [
     id: 'mon-health',
     label: 'Health Metrics',
     sublabel: 'R / Y / G guardrails',
-    title: 'Monday Quadrant 4 · Non-Negotiable Health Metrics',
+    title: 'Monday Quadrant 4 · Team & System Health Metrics',
     detail:
-      'Guardrails the team refuses to sacrifice while chasing targets—such as Team Mood, Customer Satisfaction, and Code Health—scored Red (danger), Yellow (concern), or Green (healthy) every Monday.',
+      'Guardrails the team refuses to sacrifice while chasing targets (such as Team Mood, Customer Satisfaction, and Code Health), scored Red (danger), Yellow (concern), or Green (healthy) every Monday.',
     metric: 'Protect what matters',
     tone: 'p3',
     citations: [
@@ -712,7 +709,7 @@ export function OkrCadenceBoardVisual() {
     <DiagramFigure
       label="Interactive diagram · Outcomes & Monday Commitments"
       hint="Click any outcome type or weekly quadrant"
-      caption="Figure 1.9 — Mkrtchyan’s 4 Outcome Types paired with the 4-quadrant Monday Commitments weekly tracking rhythm."
+      caption="Figure 1.9 · Mkrtchyan’s 4 Outcome Types paired with the 4-quadrant Monday Commitments weekly tracking rhythm."
       selectedNode={selected}
     >
       <svg

@@ -28,13 +28,12 @@ function toneVars(tone: ToneKey) {
 
 function DiagramFigure({
   label,
-  hint,
   caption,
   selectedNode,
   children,
 }: {
   label: string;
-  hint: string;
+  hint?: string;
   caption: string;
   selectedNode: DiagramNode;
   children: ReactNode;
@@ -50,7 +49,6 @@ function DiagramFigure({
     <figure className="inline-visual-figure">
       <div className="inline-visual-bar">
         <span className="inline-visual-label">{label}</span>
-        <span className="lab-hint">{hint}</span>
       </div>
 
       <div className="visual-stage">{children}</div>
@@ -58,7 +56,6 @@ function DiagramFigure({
       <div className="visual-inspector" style={inspectorStyle} aria-live="polite">
         <div className="visual-inspector-head">
           <span className="visual-inspector-title">{selectedNode.title}</span>
-          <span className="visual-inspector-metric">{selectedNode.metric}</span>
         </div>
         <p className="visual-inspector-body">{selectedNode.detail}</p>
         <CitationList citations={selectedNode.citations} />
@@ -76,7 +73,7 @@ const TIMELINE_NODES: DiagramNode[] = [
     id: 't-1911',
     label: '1911',
     sublabel: 'Taylorism',
-    title: '1911 · Frederick Taylor — Scientific Management',
+    title: '1911 · Frederick Taylor: Scientific Management',
     detail:
       'Moved ALL planning out of the shop floor into a management planning room issuing daily written task cards specifying what, how, and exact time allowed. Built for deterministic physical work, it seeded the "thinkers vs. doers" split that breaks in uncertain software.',
     metric: 'Planner ≠ Executor',
@@ -105,7 +102,7 @@ const TIMELINE_NODES: DiagramNode[] = [
     sublabel: 'HP & Toyota',
     title: '1940s HP Way & 1950s Toyota Production System',
     detail:
-      'Bill Hewlett & Dave Packard (advised by McElroy) made customer value central and split autonomous divisions once groups grew past 500 people. Toyota’s Taiichi Ohno & Eiji Toyoda pioneered Kaizen (PDCA), Genchi Genbutsu ("go and see"), and Kanban pull control.',
+      'Bill Hewlett & Dave Packard (advised by McElroy) made customer value central and split autonomous divisions once groups grew past 500 people. Toyota’s Taiichi Ohno & Eiji Toyoda pioneered Kaizen (Plan-Do-Check-Act), Genchi Genbutsu ("go and see"), and Kanban pull control.',
     metric: 'Go & see + pull flow',
     tone: 'p6',
     citations: [
@@ -118,7 +115,7 @@ const TIMELINE_NODES: DiagramNode[] = [
     sublabel: 'Waterfall / Spiral',
     title: '1970 Waterfall (Royce) & 1986–88 Spiral Model (Boehm)',
     detail:
-      'Early software copied linear factory phases—even though Winston Royce warned pure sequential Waterfall "is risky and invites failure." Barry Boehm’s Spiral Model introduced early iterative Risk Analysis and prototyping before coding.',
+      'Early software copied linear factory phases, even though Winston Royce warned pure sequential Waterfall "is risky and invites failure." Barry Boehm’s Spiral Model introduced early iterative Risk Analysis and prototyping before coding.',
     metric: 'Risk analysis upfront',
     tone: 'p3',
     citations: [
@@ -149,7 +146,7 @@ const TIMELINE_NODES: DiagramNode[] = [
     tone: 'p2',
     citations: [
       { bookId: 'empower-c', bookShortTitle: 'Empower Part C', location: 'pp. 11–17' },
-      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 7–9, pp. 43–60' },
+      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 7–9, pp. 23–40' },
     ],
   },
 ];
@@ -167,7 +164,7 @@ export function EvolutionTimelineVisual() {
     <DiagramFigure
       label="Interactive Timeline · 1911–Present"
       hint="Click any era to explore how product ownership evolved"
-      caption="Figure 1.1 — Product management grew out of firsthand customer ownership (P&G, HP, Toyota, Intuit), not factory planning rooms."
+      caption="Figure 1.1 · Product management grew out of firsthand customer ownership (P&G, HP, Toyota, Intuit), not factory planning rooms."
       selectedNode={selectedNode}
     >
       <svg
@@ -280,7 +277,7 @@ const FACTORY_NODES: DiagramNode[] = [
     metric: '63/84 firms "serve the business"',
     tone: 'p7',
     citations: [
-      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, pp. 37–38' },
+      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, pp. 17–18' },
       { bookId: 'empower-a', bookShortTitle: 'Empower Part A', location: 'pp. 6–7, 36' },
     ],
   },
@@ -290,11 +287,11 @@ const FACTORY_NODES: DiagramNode[] = [
     sublabel: 'Unknowable ROI',
     title: 'Root Cause #2: Upfront Business-Case Theater',
     detail:
-      'Leadership demands projected revenue and build cost before any solution exists. Both numbers are unknowable at ideation—many shipped features generate literally $0.',
+      'Leadership demands projected revenue and build cost before any solution exists. Both numbers are unknowable at ideation, and many shipped features generate literally $0.',
     metric: 'Two unknowable inputs',
     tone: 'p7',
     citations: [
-      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, p. 38' },
+      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, p. 18' },
       { bookId: 'empower-a', bookShortTitle: 'Empower Part A', location: 'pp. 31–32' },
     ],
   },
@@ -308,7 +305,7 @@ const FACTORY_NODES: DiagramNode[] = [
     metric: '50%–80% ideas fail to deliver',
     tone: 'p4',
     citations: [
-      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, pp. 38–39' },
+      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, pp. 18–19' },
       { bookId: 'empower-a', bookShortTitle: 'Empower Part A', location: 'pp. 4–5, 8' },
     ],
   },
@@ -322,7 +319,7 @@ const FACTORY_NODES: DiagramNode[] = [
     metric: '52/84 conflate role with Project Mgmt',
     tone: 'p4',
     citations: [
-      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, pp. 39–40' },
+      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, pp. 19–20' },
       { bookId: 'empower-a', bookShortTitle: 'Empower Part A', location: 'pp. 4–5, 36' },
     ],
   },
@@ -336,8 +333,7 @@ const FACTORY_NODES: DiagramNode[] = [
     metric: '~20% of Agile value captured',
     tone: 'p3',
     citations: [
-      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, p. 40' },
-      { bookId: 'empower-c', bookShortTitle: 'Empower Part C', location: 'p. 15' },
+      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, p. 20' },
     ],
   },
   {
@@ -346,11 +342,11 @@ const FACTORY_NODES: DiagramNode[] = [
     sublabel: 'First user test!',
     title: 'Root Causes #8, #9 & #10: Late Validation, Orphaned Projects & Opportunity Cost',
     detail:
-      'Real customers touch the product only AFTER months of coding and QA. Value and usability failures emerge at maximum sunk cost—and the team disbands to the next roadmap item, burning permanent opportunity cost.',
+      'Real customers touch the product only AFTER months of coding and QA. Value and usability failures emerge at maximum sunk cost, and the team disbands to the next roadmap item, burning permanent opportunity cost.',
     metric: 'Peak risk at maximum sunk cost',
     tone: 'p3',
     citations: [
-      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, pp. 40–41' },
+      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, pp. 20–21' },
       { bookId: 'empower-a', bookShortTitle: 'Empower Part A', location: 'pp. 5, 8' },
     ],
   },
@@ -369,7 +365,7 @@ export function FeatureFactoryVisual() {
     <DiagramFigure
       label="Interactive Cascade · Inspired Fig. 6.1"
       hint="Click any stage to inspect Cagan’s 10 root causes"
-      caption="Figure 1.2 — In a Feature Factory, risk compounds across six sequential stages until customers finally see the software at maximum sunk cost."
+      caption="Figure 1.2 · In a Feature Factory, risk compounds across six sequential stages until customers finally see the software at maximum sunk cost."
       selectedNode={selectedNode}
     >
       <svg
@@ -488,7 +484,7 @@ export function FeatureFactoryVisual() {
           fontWeight="400"
           fontFamily="var(--font-display)"
         >
-          Customer validation happens ONLY at Stage 06 — after 100% of time &amp; money is spent
+          Customer validation happens ONLY at Stage 06, after 100% of time &amp; money is spent
         </text>
       </svg>
     </DiagramFigure>
@@ -504,11 +500,11 @@ const EMPOWERED_NODES: DiagramNode[] = [
     sublabel: 'Assigned problem',
     title: 'Assigned Problem & Desired Outcome',
     detail:
-      'Leadership assigns a concrete business or customer problem and strategic context—never a mandated feature list. The durable product team chooses the best solution and owns the result.',
+      'Leadership assigns a concrete business or customer problem and strategic context instead of a mandated feature list. The durable product team chooses the best solution and owns the result.',
     metric: 'Outcomes over output',
     tone: 'p1',
     citations: [
-      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 7, p. 44; Ch. 9, pp. 54, 59' },
+      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 7, p. 24; Ch. 9, pp. 34, 39' },
     ],
   },
   {
@@ -521,7 +517,7 @@ const EMPOWERED_NODES: DiagramNode[] = [
     metric: '10–20 prototype tests / week',
     tone: 'p1',
     citations: [
-      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 8, pp. 47–48' },
+      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 8, pp. 27–28' },
     ],
   },
   {
@@ -530,11 +526,11 @@ const EMPOWERED_NODES: DiagramNode[] = [
     sublabel: 'Designer · User prototypes',
     title: 'Continuous Discovery: Usability Risk (Side-by-Side)',
     detail:
-      'The Product Designer collaborates daily from Day 1—never handed finished specs late. Interactive user prototypes expose workflow friction in hours instead of months.',
+      'The Product Designer collaborates daily from Day 1 rather than receiving finished specs late. Interactive user prototypes expose workflow friction in hours instead of months.',
     metric: '10x cheaper than production rework',
     tone: 'p3',
     citations: [
-      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, p. 40; Ch. 8, p. 47' },
+      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, p. 20; Ch. 8, p. 27' },
     ],
   },
   {
@@ -543,11 +539,11 @@ const EMPOWERED_NODES: DiagramNode[] = [
     sublabel: 'Tech Lead · Spikes & tech',
     title: 'Continuous Discovery: Feasibility & Engineering Innovation',
     detail:
-      'Engineers participate daily in discovery via quick feasibility spikes and architecture exploration. Cagan stresses engineers are usually the single greatest source of product innovation—excluding them wastes ~50% of their value.',
+      'Engineers participate daily in discovery via quick feasibility spikes and architecture exploration. Cagan stresses engineers are usually the single greatest source of product innovation, so excluding them wastes ~50% of their value.',
     metric: '100% engineering creative value',
     tone: 'p5',
     citations: [
-      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, p. 40; Ch. 8, pp. 46–47' },
+      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, p. 20; Ch. 8, pp. 26–27' },
     ],
   },
   {
@@ -560,7 +556,7 @@ const EMPOWERED_NODES: DiagramNode[] = [
     metric: 'Production-grade software',
     tone: 'p6',
     citations: [
-      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 8, p. 48' },
+      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 8, p. 28' },
     ],
   },
   {
@@ -573,7 +569,7 @@ const EMPOWERED_NODES: DiagramNode[] = [
     metric: 'Durable post-launch ownership',
     tone: 'p2',
     citations: [
-      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, p. 39; Ch. 9, pp. 58–59' },
+      { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6, p. 19; Ch. 9, pp. 38–39' },
     ],
   },
 ];
@@ -591,7 +587,7 @@ export function DualTrackVisual() {
     <DiagramFigure
       label="Interactive Architecture · Dual-Track Model"
       hint="Click any role or stage to inspect risk ownership"
-      caption="Figure 1.3 — Empowered teams tackle Value, Usability, Feasibility, and Business Viability risks in Continuous Discovery before investing in production Delivery."
+      caption="Figure 1.3 · Empowered teams tackle Value, Usability, Feasibility, and Business Viability risks in Continuous Discovery before investing in production Delivery."
       selectedNode={selectedNode}
     >
       <svg

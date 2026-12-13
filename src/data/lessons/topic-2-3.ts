@@ -3,17 +3,17 @@ import type { LessonContent } from '../../types/course';
 export const TOPIC_2_3: LessonContent = {
   topicId: '2.3',
   tagline:
-    'Score underserved opportunities quantitatively with Importance vs. Satisfaction, anticipate Kano Drift across Must-Haves, Performance, and Delighters, and frame bets cleanly via Opportunity Assessments, Customer Letters, and Startup Canvases.',
+    'Score underserved opportunities quantitatively with Importance vs. Satisfaction, anticipate how Kano categories shift over time, and frame bets with Opportunity Assessments, Customer Letters, and Startup Canvases.',
   readingTimeMinutes: 22,
 
   hook: {
-    heading: 'Why "Me-Too" Feature Parity Never Makes Customers Switch—and How to Spot 10× Opportunities',
+    heading: 'Why "Me-Too" Feature Parity Never Makes Customers Switch, and How to Spot High-Value Opportunities',
     problem:
-      'Even after uncovering real customer pain, most product teams spread engineering thinly across low-impact gaps, chase shiny delighters while trailing rivals on table stakes, or polish business-model canvases while ignoring Value Risk. Dan Olsen and Marty Cagan pair rigorous quantitative opportunity math with focused strategic framing so every sprint targets demonstrably superior customer value.',
+      'Even after finding a focused segment and understanding human motives, product teams often spread engineering across minor complaints, chase shiny delighters while trailing rivals on basic performance, or polish business-model canvases while dodging Value Risk. Dan Olsen and Marty Cagan combine quantitative opportunity scoring with right-sized framing so every discovery cycle targets demonstrably superior customer value.',
     outcomes: [
-      'Quantify customer value delivered and opportunity headroom using Olsen’s Importance × (1 − Satisfaction) area math and Ulwick’s JTBD Opportunity Score.',
-      'Build a differentiated Value Proposition Matrix across Must-Haves, Performance Benefits, and Delighters—projecting Kano Drift and future competitors ("Now" vs. "In 1 Year").',
-      'Select the right discovery framing artifact—Opportunity Assessment, Customer Letter, or Startup Canvas—while attacking Value Risk first.',
+      'Quantify customer value delivered and opportunity headroom using Olsen’s Importance × (1 − Satisfaction) area formula and Anthony Ulwick’s Jobs to Be Done (JTBD) Opportunity Score.',
+      'Build a differentiated Value Proposition Matrix across Must-Haves, Performance Benefits, and Delighters while projecting competitive shifts ("Now" vs. "In 1 Year").',
+      'Select the right framing document (Opportunity Assessment, Customer Letter, or Startup Canvas) and test Value Risk before optimizing secondary business-model boxes.',
     ],
     citations: [
       { bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4–5, pp. 45–76' },
@@ -30,7 +30,8 @@ export const TOPIC_2_3: LessonContent = {
       number: '01',
       shortNavLabel: 'Opportunity Math',
       title: 'Scoring Underserved Needs: Importance vs. Satisfaction & Opportunity Math',
-      lead: 'Not all customer complaints deserve engineering sprints. Quantifying Importance against current Satisfaction separates high-value upper-left goldmines from low-importance traps.',
+      lead:
+        'In Lesson 2.2, you narrowed onto a target segment and climbed Benefit Ladders to uncover what customers truly want. Yet customers will hand you dozens of valid needs. Quantifying Importance against current Satisfaction separates high-headroom opportunities from noisy low-importance distractions.',
       blocks: [
         {
           type: 'quote',
@@ -46,51 +47,51 @@ export const TOPIC_2_3: LessonContent = {
         {
           type: 'concept',
           label: 'Separating problem & solution axes',
-          heading: 'The Importance vs. Satisfaction 2×2 & Disruptive Satisfaction Shifts',
+          heading: 'The Importance vs. Satisfaction 2×2 & Disruptive Shifts',
           body:
-            'Built by Dan Olsen while leading Quicken, the Importance vs. Satisfaction 2×2 separates Problem Space (how important a need is on a 5-point unipolar scale) from Solution Space (how satisfied customers feel today on a 7-point bipolar scale).\n\nImportance stays steady for decades, whereas 10× disruptions (Walkman → iPod → iPhone) push old leaders leftward overnight. You do not need 1,000 surveys to begin—plot hypotheses on Day 1 ("Sample Size of Zero") and quantify 15–25 interviews ("Quant on Qual"):',
+            'Developed by Dan Olsen while leading Quicken, the Importance vs. Satisfaction 2×2 separates Problem Space from Solution Space using two distinct rating scales (Ch. 4, p. 53). You rate Importance on a 5-point unipolar scale (measuring 0% to 100% of an attribute) and current Satisfaction on a 7-point bipolar scale (running from very dissatisfied to very satisfied).\n\nUnderlying importance stays steady for decades, whereas major product disruptions (such as Walkman to iPod to iPhone) push legacy satisfaction far to the left overnight. You do not need 1,000 survey respondents to begin: plot initial hypotheses on Day 1 ("Sample Size of Zero"), then quantify qualitative interview patterns as you talk with customers:',
           bullets: [
-            'Upper Left (High Importance, Low Satisfaction): Underserved goldmine (Uber disrupting unreliable taxis).',
-            'Upper Right (High Importance, High Satisfaction): Crowded mature market (Excel spreadsheets).',
-            'Bottom Half (Low Importance): Ignore regardless of how unhappy users look.',
+            'Upper Left (High Importance, Low Satisfaction): underserved high-upside zone where breakthrough challengers like Uber disrupt unreliable incumbents.',
+            'Upper Right (High Importance, High Satisfaction): competitive mature market where switching requires a steep leap in value.',
+            'Bottom Half (Low Importance): skip these complaints even when satisfaction scores look terrible.',
           ],
           takeaway:
-            'Hunt in the Upper-Left quadrant (High Importance, Low Satisfaction)—and never wait for 1,000 survey responses before plotting and testing your initial hypotheses.',
+            'Focus discovery in the Upper-Left quadrant (High Importance, Low Satisfaction), and plot your initial hypotheses on Day 1 instead of waiting for massive survey samples.',
           citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 45–56' }],
           practicalExample: {
             artifactKind: 'matrix-score',
-            title: 'Ranking Four Expense-App Ideas After 24 Customer Interviews',
+            title: 'Ranking Four Expense-App Needs After Customer Interviews',
             context:
-              'A small business expense app scores patterns from 24 controller interviews so engineering builds what matters most first.',
+              'A small-business expense app quantifies recurring patterns from controller interviews to decide which need deserves Q3 discovery first.',
             columns: ['Customer Need', 'Importance', 'Current Satisfaction', 'Opportunity Score & Plan'],
             rows: [
               {
                 label: 'Spot broken policy receipts automatically',
                 badge: 'Pick #1',
-                cells: ['9/10', '3/10', '63% opportunity — Upper-left goldmine; main Q3 focus.'],
+                cells: ['9/10', '3/10', '63% opportunity: top upper-left priority for Q3 discovery.'],
                 tone: 'green',
               },
               {
-                label: 'Submit travel receipts in under 60 sec',
+                label: 'Submit travel receipts in under 60 seconds',
                 badge: 'Pick #2',
-                cells: ['8.2/10', '5.5/10', '37% opportunity — Strong next upgrade once #1 lands.'],
+                cells: ['8/10', '4.5/10', '44% opportunity: strong follow-on bet once #1 lands.'],
                 tone: 'green',
               },
               {
-                label: 'Custom colors on PDF reports',
-                cells: ['5.3/10', '4.1/10', '31% opportunity — Defer; noisy low-importance trap.'],
+                label: 'Custom color themes on exported PDF reports',
+                cells: ['4/10', '2/10', '32% opportunity: defer; loud low-importance complaint.'],
                 tone: 'yellow',
               },
               {
-                label: 'Approve standard payouts reliably',
-                cells: ['10/10', '9.8/10', '2% opportunity — Protect reliability; already won.'],
+                label: 'Approve standard reimbursements reliably',
+                cells: ['9.5/10', '9/10', '10% opportunity: protect reliability; already well-served.'],
                 tone: 'neutral',
               },
             ],
             whatThisPrevents:
-              'Stops the team from fixing the lowest satisfaction bar (PDF themes) when buyers barely care about it.',
+              'Prevents the squad from chasing the lowest satisfaction score (PDF themes) when controllers barely care about report colors.',
             takeaway:
-              'Multiply Importance by room-to-improve so high-value pain beats loud minor complaints.',
+              'Multiply Importance by remaining room to improve so high-value pain always outranks loud minor complaints.',
             citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 54–62' }],
           },
         },
@@ -101,48 +102,48 @@ export const TOPIC_2_3: LessonContent = {
         {
           type: 'concept',
           label: 'Breaking equal-gap ties',
-          heading: 'Comparing Gap Analysis, Ulwick’s JTBD Score & Olsen’s Visual Area Math',
+          heading: 'Gap Analysis vs. Ulwick’s JTBD Score & Olsen’s Visual Area Math',
           body:
-            'Three simple math rules turn Importance and Satisfaction into a clear priority list—and show why naive subtraction tricks teams into building the wrong work.\n\nWeighting Importance breaks equal-gap ties cleanly: when Need A scores Importance 10 / Satisfaction 5 and Need B scores Importance 6 / Satisfaction 1, both subtract to 5—yet Need A matters nearly twice as much to buyers:',
+            'Three simple formulas turn Importance and Satisfaction into a ranked backlog, revealing why naive subtraction misleads product teams.\n\nWeighting Importance breaks equal-gap ties properly. When Idea A scores Importance 10 and Satisfaction 5 while Idea B scores Importance 6 and Satisfaction 1, simple subtraction gives both a gap of 5 even though Idea A matters far more to customers:',
           bullets: [
-            'Simple Gap (Importance − Satisfaction): Flawed because 10 − 5 = 5 ties 6 − 1 = 5 despite huge importance differences.',
-            'Ulwick’s JTBD Score (Importance + Max(I − S, 0) on 0–10, max 20): Breaks the tie cleanly (15 beats 11; scores >15 shine).',
-            'Olsen’s Visual Area Math (0.0–1.0): Customer Value = I × S; Opportunity = I × (1 − S); Added Value = I × (Sat_after − Sat_before).',
+            'Simple Gap (Importance − Satisfaction): flawed because 10 − 5 = 5 ties 6 − 1 = 5 despite starkly different importance.',
+            'Ulwick’s Jobs to Be Done (JTBD) Score: Importance + Max(Importance − Satisfaction, 0) on a 0–10 scale (max 20). Scores above 15 are very attractive and below 10 are unattractive; here Idea A scores 15 versus Idea B’s 11.',
+            'Olsen’s Visual Area Math (0.0 to 1.0): Customer Value = I × S; Opportunity = I × (1 − S); Value Added = I × (Sat_after − Sat_before).',
           ],
           takeaway:
-            'Use Olsen’s rectangle area formula—Importance × (1 − Satisfaction)—or Ulwick’s JTBD Opportunity Score so high-importance gaps always beat noisy low-importance complaints.',
+            'Use Olsen’s rectangle area formula (Importance × (1 − Satisfaction)) or Ulwick’s JTBD Opportunity Score so high-importance needs beat equal-gap low-importance complaints.',
           citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 56–63' }],
           practicalExample: {
             artifactKind: 'comparison-table',
-            title: 'Why Plain Subtraction (I − S) Mis-Ranks Two Candidate Features',
+            title: 'Why Plain Subtraction (I − S) Mis-Ranks Two Candidate Needs',
             context:
-              'A team compares Idea A (Importance 10, Satisfaction 5) against Idea B (Importance 6, Satisfaction 1) on a 0–10 scale.',
-            columns: ['Scoring Formula', 'Idea A (Imp 10, Sat 5)', 'Idea B (Imp 6, Sat 1) & Winner'],
+              'A team compares Need A (Importance 10, Satisfaction 5) against Need B (Importance 6, Satisfaction 1) on a 0–10 scale.',
+            columns: ['Scoring Formula', 'Need A (Imp 10, Sat 5)', 'Need B (Imp 6, Sat 1) & Winner'],
             rows: [
               {
                 label: 'Simple Gap (I − S)',
-                cells: ['10 − 5 = 5', '6 − 1 = 5 (Broken tie—hides that Idea A matters far more)'],
+                cells: ['10 − 5 = 5', '6 − 1 = 5 (Broken tie that hides Need A’s far higher importance).'],
                 tone: 'red',
               },
               {
                 label: 'Ulwick JTBD Score',
                 badge: 'Clear Winner',
-                cells: ['10 + 5 = 15 (Very Attractive)', '6 + 5 = 11 (Moderate — Idea A wins clearly)'],
+                cells: ['10 + 5 = 15 (Right at Ulwick’s >15 top tier)', '6 + 5 = 11 (Moderate; Need A wins by 4 points).'],
                 tone: 'green',
               },
               {
                 label: 'Olsen Visual Area Math',
                 cells: [
-                  'Ceiling I = 1.0 · Room left = 50% · Moving Sat to 9/10 adds 0.40 value',
-                  'Ceiling I = 0.6 · Compare realistic Sat lift against Idea A’s higher ceiling',
+                  'Ceiling I = 1.0 · Max room = 0.50 · Raising Sat +4 pts adds Value = 1.0 × 0.40 = 0.40.',
+                  'Ceiling I = 0.6 · Max room = 0.54 (wider raw box), yet the same +4 Sat lift adds only 0.6 × 0.40 = 0.24.',
                 ],
                 tone: 'yellow',
               },
             ],
             whatThisPrevents:
-              'Stops equal-gap math tricks from letting medium-importance wishes bump aside high-stakes customer pain.',
+              'Eliminates equal-gap math distortions that let medium-importance wishes crowd out mission-critical customer pain.',
             takeaway:
-              'Weight Importance via Ulwick’s formula or Olsen’s rectangle area instead of raw subtraction.',
+              'Always weight Importance via Ulwick’s formula or Olsen’s rectangle area instead of raw subtraction.',
             citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 56–63' }],
           },
         },
@@ -150,25 +151,25 @@ export const TOPIC_2_3: LessonContent = {
           type: 'stories',
           items: [
             {
-              title: 'Uber’s Upper-Left Goldmine & Portable Music’s 50-Year Axis Shift',
-              organization: 'Uber vs. Taxis & Sony Walkman → Apple iPod → iPhone',
+              title: 'Uber’s Upper-Left Breakthrough & Portable Music’s 50-Year Shift',
+              organization: 'Uber vs. Taxis & Sony Walkman to Apple iPhone',
               context:
-                'Getting reliably from Point A to Point B was high importance for decades, yet taxi satisfaction was dismal (late arrivals, uncertain fares, payment friction).',
+                'Getting reliably from Point A to Point B stayed highly important for decades, yet taxi satisfaction remained low because of unpredictable arrivals, opaque fares, and payment friction.',
               mechanism:
-                'Uber attacked that upper-left gap with live GPS ETAs, upfront estimates, two-way ratings, and card-on-file exit—reaching >$1B gross run-rate and $40B valuation by 2014. Similarly, portable music shifted from Transistor Radio → Walkman (disruptive) → Discman (incremental) → iPod (70%+ share, disruptive) → iPhone.',
+                'Uber targeted that upper-left gap with live GPS arrival times, upfront fare estimates, mutual ratings, and card-on-file checkout, reaching over $1B gross run-rate and a $40B valuation by 2014. Portable music followed the same pattern from Transistor Radio to Walkman, Discman, iPod (70%+ share), and iPhone.',
               outcome:
-                'Customer importance barely budges across decades while 10× disruptions repeatedly shove incumbent satisfaction scores far to the left.',
+                'Customer importance barely moves across decades while disruptive entrants push legacy satisfaction sharply to the left.',
               citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 48–52' }],
             },
             {
               title: 'Olsen’s Real 13-Feature Survey: Why 55% Beat 41%',
               organization: 'Dan Olsen Live Product Survey',
               context:
-                'Surveying real users across 13 product features revealed a star feature at 100% Importance / 98% Satisfaction alongside several weaker bars.',
+                'Surveying real users across 13 features of a product Olsen worked on revealed one star feature at 100% Importance and 98% Satisfaction alongside several weaker bars.',
               mechanism:
-                'Rather than jumping on the single lowest satisfaction bar (41% Sat, only 53% Imp → 0.31 Opp), Olsen multiplied by Importance and targeted Feature X (82% Imp, 55% Sat → 0.37 Opp).',
+                'Instead of jumping on the lowest satisfaction score (41% Satisfaction with only 53% Importance, yielding 0.31 Opportunity), Olsen weighted by Importance and prioritized a feature at 82% Importance and 55% Satisfaction (0.37 Opportunity).',
               outcome:
-                'Engineering capacity went to the largest net customer-value opportunity instead of the loudest low-importance flaw.',
+                'Engineering went toward the largest net customer-value upside rather than the loudest lower-importance flaw.',
               citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 54–55, 61–62' }],
             },
           ],
@@ -177,13 +178,13 @@ export const TOPIC_2_3: LessonContent = {
           type: 'mistakes',
           items: [
             {
-              name: 'Chasing the Lowest Satisfaction Bar—or Waiting for 1,000 Survey Responses',
+              name: 'Sorting Backlogs by Lowest Satisfaction Bar, or Waiting for 1,000 Surveys',
               symptom:
-                'Teams sort backlogs purely by lowest CSAT bar regardless of Importance, or stall v1 discovery waiting for statistically significant survey sample sizes.',
+                'Teams sort ideas strictly by lowest Customer Satisfaction (CSAT) score regardless of Importance, or pause discovery waiting for massive survey sample sizes.',
               spotIt:
-                'Prioritization spreadsheets lack an Importance multiplier, or nobody plots hypotheses before recruiting hundreds of respondents.',
+                'Prioritization sheets omit an Importance multiplier, or nobody plots a hypothesis chart until hundreds of survey replies arrive.',
               fixIt:
-                'Compute Importance × (1 − Satisfaction), start with a Sample Size of Zero hypothesis plot, and run Quant on Qual across 15–25 interviews.',
+                'Compute Importance × (1 − Satisfaction), open with a Sample Size of Zero hypothesis plot, and quantify qualitative interviews as evidence accumulates.',
               citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 54–56, 61–62' }],
             },
           ],
@@ -192,28 +193,29 @@ export const TOPIC_2_3: LessonContent = {
       quickCheck: {
         id: 'qc-2-3-1',
         prompt:
-          'Using Dan Olsen’s Opportunity formula (Importance × (1 − Satisfaction)), which customer need represents the largest opportunity to add customer value?',
+          'Using Dan Olsen’s Opportunity formula (Importance × (1 − Satisfaction)), which customer need offers the largest headroom to create customer value?',
         options: [
-          { id: 'a', label: 'Need A: 100% Importance, 95% Satisfaction (0.05).' },
-          { id: 'b', label: 'Need B: 70% Importance, 70% Satisfaction (0.21).' },
-          { id: 'c', label: 'Need C: 90% Importance, 30% Satisfaction (0.63 — 3× Need B’s opportunity headroom).' },
+          { id: 'a', label: 'Need A: 100% Importance paired with 95% current Customer Satisfaction.' },
+          { id: 'b', label: 'Need B: 70% Importance paired with 70% current Customer Satisfaction.' },
+          { id: 'c', label: 'Need C: 90% Importance paired with 30% current Customer Satisfaction.' },
         ],
         correctOptionId: 'c',
         explanation:
-          'Need C yields 0.90 × (1 − 0.30) = 0.63, creating three times the opportunity headroom of Need B (0.21) and over twelve times Need A (0.05).',
+          'Computing Importance × (1 − Satisfaction) gives Need C 0.90 × 0.70 = 0.63, three times the opportunity headroom of Need B (0.70 × 0.30 = 0.21) and over twelve times Need A (1.00 × 0.05 = 0.05).',
         citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 60–61' }],
       },
     },
 
     /* ═══════════════════════════════════════════════════════════
-       CHAPTER 02 — Kano Drift & Differentiated Value Propositions
+       CHAPTER 02 — Kano Model & Differentiated Value Propositions
        ═══════════════════════════════════════════════════════════ */
     {
       id: 'ch-2',
       number: '02',
       shortNavLabel: 'Kano & Value Prop',
-      title: 'Kano Drift & Designing a Differentiated, Future-Proof Value Proposition',
-      lead: 'Adding every good idea creates a bloated Swiss Army knife nobody wants. Use the Kano Model to separate table stakes from real differentiators—and skate to where the competitive puck will be in 12 months.',
+      title: 'The Kano Model & Designing a Differentiated, Future-Proof Value Proposition',
+      lead:
+        'Opportunity math tells you which customer needs hold the biggest headroom. Yet building every promising idea still produces a bloated Swiss Army knife. Next, use Noriaki Kano’s Model and Olsen’s Value Proposition Matrix to separate table stakes from real differentiators and plan for where rivals will be in 12 months.',
       blocks: [
         {
           type: 'quote',
@@ -228,99 +230,103 @@ export const TOPIC_2_3: LessonContent = {
         },
         {
           type: 'concept',
-          label: 'Three curves & two laws',
-          heading: 'The Kano Model’s Three Benefit Categories, Hierarchy & Inevitable Drift',
+          label: 'Three curves & downward migration',
+          heading: 'Kano’s Three Benefit Categories & How Delighters Commoditize Over Time',
           body:
-            'Noriaki Kano’s Model maps how well you meet a customer need against how delighted or frustrated users feel. Two practical laws govern every product strategy: Kano Hierarchy (never sacrifice basic Must-Haves or core speed to ship shiny Delighters) and Kano Drift (yesterday’s delighters become expected table stakes tomorrow):\n\nNotice how quickly features slide down those curves—minivan cup holders and in-car GPS started as magic Delighters and ended up mandatory checkboxes:',
+            'Noriaki Kano’s Model maps how fully a product meets a customer need against how satisfied or dissatisfied buyers feel. Olsen highlights two practical realities from Kano’s curves: basic table stakes and core performance must come before novelty, and yesterday’s wow features steadily migrate downward into expected baselines as rivals copy them.\n\nConsider how minivan cup holders and in-car GPS navigation began as exciting differentiators and eventually became mandatory checkboxes:',
           bullets: [
-            'Must-Haves (Table Stakes): Missing car seat belts kills the deal; adding 100 seat belts adds zero extra delight.',
-            'Performance ("More Is Better"): Satisfaction climbs steadily with speed, accuracy, or battery life.',
-            'Delighters ("Unexpected Wow"): Zero frustration if missing, massive buzz if present—until rivals copy them.',
+            'Must-Haves (Table Stakes): missing car seat belts kills the sale, while adding 100 seat belts creates zero extra delight.',
+            'Performance Benefits ("More Is Better"): customer satisfaction rises directly with speed, accuracy, or battery life.',
+            'Delighters ("Unexpected Wow"): zero frustration when absent, strong differentiation when present, until competitors copy them down the curve.',
           ],
           takeaway:
-            'Never trade away a Must-Have or core Performance baseline to ship a clever Delighter—and continuously replenish your delighter pipeline as Kano Drift commoditizes yesterday’s magic.',
+            'Never sacrifice a Must-Have or core Performance baseline to ship a flashy Delighter, and keep replenishing your delighter pipeline before competitors commoditize Version 1.',
           citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 63–66' }],
           practicalExample: {
             artifactKind: 'comparison-table',
-            title: 'Watching Video-Call Features Slide Down the Kano Drift Clock',
+            title: 'Tracking Video-Call Features as Expectations Shift Over 24 Months',
             context:
-              'A remote-meeting team compares where each capability sits today versus where competitor copying will push it in two years.',
-            columns: ['Capability', 'Kano Role Today (+24 Months)', 'What to Do Now'],
+              'A remote-meeting team compares where each capability sits today versus where competitor copying will push it within two years.',
+            columns: ['Capability', 'Kano Category Today vs. +24 Months', 'Strategic Action Now'],
             rows: [
               {
                 label: 'Clear audio & 1-click join',
-                cells: ['Must-Have today → Must-Have later', 'Deliver rock-solid basics; never waste extra sprints polishing past table stakes.'],
+                cells: ['Must-Have today; still Must-Have later', 'Maintain reliable basics; do not over-invest past table stakes.'],
                 tone: 'neutral',
               },
               {
-                label: 'Background noise removal & weak-Wi-Fi call clarity',
-                cells: ['Performance today → Must-Have later', 'Keep pushing best-in-class quality since customers feel lag immediately.'],
+                label: 'Background noise removal & weak-Wi-Fi clarity',
+                cells: ['Performance today; shifting to Must-Have', 'Keep pushing best-in-class quality since users notice lag immediately.'],
                 tone: 'yellow',
               },
               {
-                label: 'Auto follow-up notes + calendar next steps',
-                badge: 'Drifting Fast',
-                cells: ['Delighter today → Performance later', 'Use to win switchers now while prototyping next year’s wow moment.'],
+                label: 'Auto follow-up notes & calendar next steps',
+                badge: 'Commoditizing',
+                cells: ['Delighter today; shifting to Performance', 'Use to win switchers now while prototyping next year’s differentiator.'],
                 tone: 'green',
               },
             ],
             whatThisPrevents:
-              'Stops the team from getting caught flat-footed when big suites add today’s signature delighter for free.',
+              'Protects the roadmap from getting caught flat-footed when large suites bundle today’s signature delighter for free.',
             takeaway:
-              'Put every delighter on an 18-month drift clock so your next standout benefit is already in testing.',
+              'Treat every delighter as temporary so your next differentiator is already in discovery before rivals catch up.',
             citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 63–66' }],
           },
         },
         {
+          type: 'visual',
+          visualId: 'kano-value-prop-framing',
+        },
+        {
           type: 'concept',
           label: 'Strategy means saying no',
-          heading: 'Building a Focused Value Proposition Matrix & "Skating to Where the Puck Will Be"',
+          heading: 'Building a Focused Value Proposition Matrix & Forecasting Converging Rivals',
           body:
-            'Real strategy means choosing what you will NOT build—avoiding the bloated Swiss Army knife trap. Olsen’s Value Proposition Matrix lines up your product against every major rival (including pen and paper) across Must-Haves, Performance Benefits, and Delighters.\n\nMatch every Must-Have, pick just one or two Performance dimensions where you aim to be the clear best while deliberately conceding less vital rows, and add "Now" vs. "In 1 Year" columns so converging platforms never blindside you:',
+            'Real product strategy requires deciding what you will NOT build so you avoid creating a bloated Swiss Army knife. Olsen’s Value Proposition Matrix compares your product against every real alternative (including pen and paper) across Must-Haves, Performance Benefits, and Delighters.\n\nDeliver every Must-Have, pick just one or two Performance dimensions where you aim to lead while deliberately conceding secondary rows, and add an "In 1 Year" column so converging platforms never blindside you:',
           bullets: [
-            'Must-Haves: Hit Yes across every table stake buyers refuse to give up.',
-            'Performance Benefits: Play offense on 1–2 rows (High) and intentionally leave non-core rows Low.',
-            'Future Column ("In 1 Year"): Forecast rivals and converging platforms like smartphones before they absorb your wedge.',
+            'Must-Haves: hit Yes across every table stake buyers refuse to compromise.',
+            'Performance Benefits: play offense on 1 to 2 core rows (High) and intentionally leave non-core rows Low.',
+            'Future Column ("In 1 Year"): project both direct rivals and adjacent platforms like smartphones before they absorb your wedge.',
           ],
           takeaway:
-            'A real value proposition names both where you will play offense (1–2 best-in-class Performance Benefits + unique Delighters) and which rival dimensions you will deliberately cede.',
+            'A real value proposition names where you will play offense (1 to 2 standout Performance Benefits plus unique Delighters) and which rival dimensions you deliberately concede.',
           citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 5, pp. 67–76' }],
           practicalExample: {
-            artifactKind: 'matrix-score',
-            title: 'Focused Value Proposition Grid: Restaurant Checkout App ("Now → 1 Year")',
+            artifactKind: 'comparison-table',
+            title: 'Focused Value Proposition Grid: Restaurant Checkout App ("Now vs. 1 Year")',
             context:
-              'A nimble café register app decides where to outshine clunky legacy registers—and which complex features to deliberately skip.',
-            columns: ['Benefit (Kano)', 'Legacy Register (Now → 1 Yr)', 'Our App (Now → 1 Yr)', 'Strategic Decision'],
+              'A café point-of-sale app decides where to outshine bulky legacy registers and which complex features to deliberately skip.',
+            columns: ['Benefit (Kano)', 'Legacy Register (Now / 1 Yr)', 'Our App (Now / 1 Yr)', 'Strategic Call'],
             rows: [
               {
                 label: 'Card payments & printed receipts',
                 badge: 'Must-Have',
-                cells: ['Yes → Yes', 'Yes → Yes', '9/10 — Match reliably as basic table stakes.'],
+                cells: ['Yes / Yes', 'Yes / Yes', 'Match reliably as table stakes; zero over-engineering.'],
                 tone: 'neutral',
               },
               {
                 label: 'Table-turn checkout speed',
                 badge: 'Offense #1',
-                cells: ['Medium → Medium', 'High → High', '10/10 — Beat legacy speed decisively (primary wedge).'],
+                cells: ['Medium / Medium', 'High / High', 'Primary wedge: beat legacy registers on every lunch rush.'],
                 tone: 'green',
               },
               {
-                label: 'Multi-city warehouse catering ERP',
+                label: 'Multi-city warehouse catering Enterprise Resource Planning (ERP)',
                 badge: 'Say No',
-                cells: ['High → High', 'Low → Low', '2/10 — Intentionally cede to keep small cafés fast.'],
+                cells: ['High / High', 'Low / Low', 'Intentionally cede so small cafés stay fast and simple.'],
                 tone: 'yellow',
               },
               {
-                label: '1-tap phone split-bill + tip prompt',
+                label: '1-tap phone split-bill & tip prompt',
                 badge: 'Delighter',
-                cells: ['No → Yes (copied)', 'Yes → Instant Shift Payouts', '8/10 — Next delighter planned before rivals copy QR split.'],
+                cells: ['No / Yes (copied)', 'Yes / Instant Shift Payouts', 'Ship QR split now while preparing next year’s delighter.'],
                 tone: 'green',
               },
             ],
             whatThisPrevents:
-              'Stops the "High on every single row" fantasy and prepares the next delighter before legacy rivals copy Version 1.',
+              'Curbs the "High on every single row" fantasy and prepares the next delighter before legacy rivals copy Version 1.',
             takeaway:
-              'If your competitor chart marks "High" on every benefit, you have a wish list instead of a strategy.',
+              'If your competitive grid marks "High" on every benefit, you have a wish list rather than a strategy.',
             citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 5, pp. 72–76' }],
           },
         },
@@ -331,22 +337,22 @@ export const TOPIC_2_3: LessonContent = {
               title: 'Google vs. "Not So Cuil" (2008–2010)',
               organization: 'Google Search & Cuil (Dan Olsen Case Study)',
               context:
-                'Google dominated web search on PageRank Relevance plus speed Delighters (Google Suggest and Google Instant, saving 2–5 seconds/search since humans read at 30ms vs. typing at 300ms).',
+                'Google led web search on PageRank Relevance plus speed delighters like Google Suggest and Google Instant, saving 2 to 5 seconds per query because people read in 30 milliseconds versus typing at 300 milliseconds.',
               mechanism:
-                'In 2008, Cuil launched boasting a 120-billion-page index (3× Google), magazine layout, and privacy—yet delivered poor relevance and slow response times.',
+                'In 2008, Cuil launched touting a 120-billion-page index (3× Google), a magazine layout, and privacy promises, yet delivered weak search relevance and sluggish response times.',
               outcome:
-                'Because losing core Performance Benefits in an Upper-Right market renders novelty useless, Cuil shut down within two years.',
+                'Losing on core Performance Benefits in an upper-right category made stylistic novelty irrelevant, and Cuil shut down within two years.',
               citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 5, pp. 68–72' }],
             },
             {
               title: 'Cisco’s $590M Flip Video Camera Blindside',
               organization: 'Pure Digital Flip & Cisco vs. Apple iPhone 3GS',
               context:
-                'Pure Digital’s compact Flip Video Camera earned huge Product-Market Fit in 2006 against bulky camcorders, leading Cisco to acquire it for $590M in 2009.',
+                'Pure Digital’s pocket Flip Video Camera won rapid Product-Market Fit in 2006 against bulky camcorders, leading Cisco to acquire it for $590M in 2009.',
               mechanism:
-                'That exact year Apple launched the iPhone 3GS with built-in video recording and instant wireless sharing—eliminating the need to carry a second camera.',
+                'That same year Apple shipped the iPhone 3GS with built-in video recording and instant wireless sharing, removing the need to carry a dedicated pocket camcorder.',
               outcome:
-                'Cisco shut down the Flip division just two years later—proving why every Value Proposition needs "In 1 Year" converging-platform forecasts.',
+                'Cisco shuttered the Flip division two years later, proving why every Value Proposition needs an "In 1 Year" converging-platform forecast.',
               citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 5, p. 75' }],
             },
           ],
@@ -355,13 +361,13 @@ export const TOPIC_2_3: LessonContent = {
           type: 'mistakes',
           items: [
             {
-              name: 'The Cuil & Flip Traps — Trailing Core Performance or Ignoring Converging Platforms',
+              name: 'The Cuil & Flip Traps: Trailing Core Performance or Ignoring Converging Platforms',
               symptom:
-                'A challenger trumpets secondary vanity specs ("3× index") while lagging core performance, or builds a static matrix ignoring adjacent platform shifts.',
+                'A challenger trumpets secondary specs ("3× index") while trailing core performance, or draws a static grid ignoring adjacent platform convergence.',
               spotIt:
-                'Your competitive grid only shows "Today," avoids honest scores on the leader’s main performance driver, or claims "High" on every single row.',
+                'Your competitive matrix shows only "Today," hides weak scores on the leader’s main performance axis, or claims "High" on every row.',
               fixIt:
-                'Match Must-Haves and core Performance baselines honestly, focus offense on 1–2 upper-left differentiators, and project "In 1 Year" platform convergence.',
+                'Match Must-Haves and core Performance baselines honestly, focus offense on 1 to 2 upper-left differentiators, and project "In 1 Year" platform convergence.',
               citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 5, pp. 71–76' }],
             },
           ],
@@ -370,27 +376,27 @@ export const TOPIC_2_3: LessonContent = {
       quickCheck: {
         id: 'qc-2-3-2',
         prompt:
-          'Why did the search engine Cuil fail within two years despite boasting an index three times larger than Google’s, a magazine-style display, and stronger privacy promises?',
+          'Why did the search engine Cuil fail within two years despite boasting an index three times larger than Google’s, a magazine-style layout, and privacy promises?',
         options: [
           {
             id: 'a',
             label:
-              'Because Google quickly matched Bing’s daily homepage photography and kept default search settings inside popular web browsers.',
+              'Because Cuil trailed Google on core Performance Benefits (relevance and speed), making novelty styling irrelevant.',
           },
           {
             id: 'b',
             label:
-              'Because Cuil trailed Google on core Performance Benefits (search relevance and speed), making novelty magazine styling irrelevant.',
+              'Because Google quickly copied Bing’s daily homepage photography and locked default browser search agreements.',
           },
           {
             id: 'c',
             label:
-              'Because web search engines operate in an exception category where Kano Must-Haves and Performance curves rarely apply.',
+              'Because consumer web search sits in a unique exception category where Kano Must-Haves and Performance rarely apply.',
           },
         ],
-        correctOptionId: 'b',
+        correctOptionId: 'a',
         explanation:
-          'Olsen (Ch. 5, pp. 71–72) shows Cuil violated core Performance expectations: nobody switches search engines for a magazine layout when results are slow and irrelevant.',
+          'Olsen (Ch. 5, pp. 71–72) shows Cuil broke the core Performance hierarchy: users will not switch search engines for a magazine layout or bigger index claim when results are slow and less relevant.',
         citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 5, pp. 71–72' }],
       },
     },
@@ -403,7 +409,8 @@ export const TOPIC_2_3: LessonContent = {
       number: '03',
       shortNavLabel: 'Framing Bets',
       title: 'Framing Bets Before Building: Opportunity Assessments, Customer Letters & Startup Canvases',
-      lead: 'Before your squad writes specs or prototypes, frame the bet at the right altitude—and beware the subtle trap of polishing business-model boxes while postponing Value Risk.',
+      lead:
+        'Once opportunity math and your Value Proposition Matrix identify a sharp wedge, your squad still needs shared clarity before sketching screens. Marty Cagan provides three lightweight framing artifacts sized to the bet, plus one urgent rule: test Value Risk before optimizing pricing and channel boxes.',
       blocks: [
         {
           type: 'quote',
@@ -421,86 +428,86 @@ export const TOPIC_2_3: LessonContent = {
           label: 'Right-sized framing',
           heading: 'Opportunity Assessment, Customer Letter & Startup Canvas',
           body:
-            'Marty Cagan matches the size of your framing document to the size of your bet so squads align fast without writing 40-page requirements binders.\n\nEach of Cagan’s three lightweight tools prevents teams from jumping straight into UI feature lists before naming the target customer and measurable outcome:',
+            'Marty Cagan matches the weight of your framing document to the size of your bet so product trios align quickly without writing 40-page specifications.\n\nEach lightweight tool keeps teams focused on the target customer and measurable outcome before slipping into UI feature lists:',
           bullets: [
-            'Opportunity Assessment (Typical work, 15 minutes): Answers just 4 questions—Business Objective, Key Results, Customer Problem, Target Market.',
-            'Customer Letter (Major redesigns, Nordstrom style): Imagined thankful letter from a persona to the CEO plus the CEO’s metrics reply.',
-            'Startup Canvas (Brand-new product/startup): Lightweight 1-page map covering value, channels, pricing, and costs—redundant for routine product updates.',
+            'Opportunity Assessment (standard features and optimizations; takes a few minutes to draft): answers four questions: Business Objective, Key Results, Customer Problem, and Target Market (Ch. 35, pp. 179–181).',
+            'Customer Letter (major multi-objective redesigns, popularized at Nordstrom): an imagined thank-you letter from a persona to the CEO paired with the CEO’s metrics reply (Ch. 36, pp. 183–185).',
+            'Startup Canvas (brand-new products or ventures): a one-page business map spanning value, channels, pricing, and costs; mostly redundant inside an established product where channels and costs are already fixed (Ch. 37, pp. 187–188).',
           ],
           takeaway:
-            'Match framing weight to risk: 4-question Opportunity Assessment for normal initiatives, persona Customer Letter for major redesigns, and Startup Canvas for brand-new businesses.',
+            'Match framing weight to risk: a four-question Opportunity Assessment for standard work, a persona Customer Letter for major redesigns, and a Startup Canvas for brand-new ventures.',
           citations: [{ bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 35–37, pp. 179–188' }],
           practicalExample: {
             artifactKind: 'decision-memo',
-            title: '20-Minute Payroll Redesign Brief (4 Questions + Customer Letter)',
+            title: 'Payroll Redesign Brief (4 Questions + Customer Letter)',
             context:
               'A payroll squad frames a self-serve tax filing upgrade before sketching a single wireframe.',
             sections: [
               {
                 heading: 'Goal & Key Results (Opportunity Assessment Questions 1–2)',
-                body: 'Goal: Cut seasonal support tickets while boosting self-serve retention.\nTargets: Cut tax tickets per 1,000 accounts by 45%; raise clean filing completion from 68% to 88%.',
+                body: 'Goal: Cut seasonal support tickets while boosting self-serve retention.\nTargets: Cut tax tickets per 1,000 accounts by 45%; lift error-free filing completion from 68% to 88%.',
               },
               {
                 heading: 'Customer Problem & Target Group (Questions 3–4)',
                 body: 'Problem: First-time small-business owners worry about mistyping state tax IDs and facing $500+ penalties.\nTarget: US 2–25 person firms running payroll without a dedicated HR manager.',
               },
               {
-                heading: 'Imagined Customer Letter (Maya → CEO)',
+                heading: 'Imagined Customer Letter (Maya to CEO)',
                 body: '"Last year I spent three panicked evenings double-checking state tax codes. Yesterday your guided pre-check verified my numbers in 4 minutes, caught a missing form, and gave me my Sunday back."',
               },
               {
                 heading: 'Imagined CEO Note Back to the Squad',
-                body: '"Tax-season support calls dropped 48% and saved $640K in temp help—more importantly, owners actually feel safe hitting Submit."',
+                body: '"Tax-season support calls dropped 48% and saved $640K in temp help. More importantly, owners actually feel safe hitting Submit."',
               },
             ],
             whatThisPrevents:
-              'Gets Design, Engineering, and Leadership aligned on real human stakes in 20 minutes instead of writing a bloated spec.',
+              'Aligns Design, Engineering, and Leadership around real human stakes in minutes instead of writing a bloated specification.',
             takeaway:
-              'Lead with the human change and measurable business targets before touching a design tool.',
+              'Lead with the customer change and measurable business targets before touching a design tool.',
             citations: [{ bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 35–36, pp. 179–185' }],
           },
         },
         {
           type: 'visual',
-          visualId: 'kano-value-prop-framing',
+          visualId: 'opportunity-framing-canvas',
         },
         {
           type: 'concept',
           label: 'Conquer #1 risk first',
           heading: 'Cagan’s "Biggest Risk" Warning: Attack Value Risk Before Secondary Canvas Boxes',
           body:
-            'Even with a clean 1-page Startup Canvas, Cagan spots a dangerous habit—especially among business-trained founders: spending weeks polishing familiar boxes (pricing tiers, ad channels, unit cost models) while leaving the tiny "Solution" box as "something the engineers will figure out."\n\nFor nearly every new product, the real killer is Value Risk: nobody switches from an existing habit for look-alike feature parity. Your Customer Letter or Canvas aligns coworkers internally—only putting rough prototypes in real customers’ hands tests Value Risk:',
+            'Even with a one-page Startup Canvas, Cagan sees a recurring mistake, especially among business-trained founders. People gravitate toward boxes they already feel comfortable modeling (pricing tiers, channels, Cost of Goods Sold (COGS)), while leaving the tiny "Solution" box for engineers to sort out later.\n\nCagan warns that while business viability risks are real, they remain "largely academic at this stage" (Ch. 37, p. 189). For nearly every new product, the dominant killer is Value Risk: nobody abandons an entrenched habit for look-alike feature parity:',
           bullets: [
-            'Substantially Better > Parity: Customers switch only when value beats their current habit decisively.',
-            'Alignment ≠ Proof: Colleagues nodding at a Customer Letter never proves strangers will buy.',
-            'Attack Value First: Clear Value Risk with prototypes before spending weeks optimizing pricing sheets.',
+            'Substantially Better Beats Parity: customers switch only when your solution outperforms their current habit by a clear margin.',
+            'Alignment Is Not Proof: colleagues nodding at a Customer Letter or Canvas never proves strangers will buy.',
+            'Attack Value First: test rough prototypes with target users to clear Value Risk before spending weeks refining pricing spreadsheets.',
           ],
           takeaway:
-            'A polished Startup Canvas or inspiring Customer Letter is an alignment tool, not demand validation—never spend weeks optimizing pricing and channels before proving customers love your solution.',
+            'A Startup Canvas or Customer Letter aligns your team internally rather than proving demand. Clear Value Risk with prototypes before optimizing pricing and channels.',
           citations: [{ bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 36, p. 184; Ch. 37, pp. 187–190' }],
           practicalExample: {
             artifactKind: 'checklist-audit',
             title: 'Week-1 Reality Check: Are We Dodging Value Risk?',
             context:
-              'A product lead reviews a new product squad’s kickoff plan to make sure secondary spreadsheets aren’t hiding core customer risk.',
+              'A product lead reviews a new squad’s kickoff plan to ensure comfortable spreadsheets are not hiding core customer risk.',
             sections: [
               {
-                heading: 'Check: Smallest Right-Sized Document',
-                body: 'Rule: Did we pick a 4-question Assessment, Customer Letter, or Startup Canvas proportional to bet size instead of filling redundant boxes?',
+                heading: 'Check: Right-Sized Framing Artifact',
+                body: 'Rule: Did we pick a 4-question Assessment, Customer Letter, or Startup Canvas matched to bet size instead of filling redundant boxes?',
               },
               {
-                heading: 'Check: 70%+ of Weeks 1–3 on Customer Switch Proof',
-                body: 'Rule: Are we putting rough mockups in front of real buyers to prove they prefer this over today’s habit—instead of tuning pricing sheets in spreadsheets?',
+                heading: 'Check: 70%+ of Weeks 1–3 Spent on Customer Switch Proof',
+                body: 'Rule: Are we putting rough mockups in front of real buyers to prove they prefer this over today’s habit instead of tuning pricing sheets in spreadsheets?',
               },
               {
                 heading: 'Check: Internal Applause Never Triggers Coding',
-                body: 'Rule: Everyone agrees that loving our internal Customer Letter only creates team clarity—engineering holds production code until real users prove demand.',
+                body: 'Rule: Everyone agrees that loving our internal Customer Letter creates team alignment only; engineering holds production code until real users prove demand.',
               },
             ],
             whatThisPrevents:
-              'Prevents spending six comfortable weeks modeling pricing and sales channels on a look-alike idea users ignore.',
+              'Prevents spending six comfortable weeks modeling pricing and sales channels on a look-alike concept users ignore.',
             takeaway:
-              'Put Value Risk first on Day 1: if buyers won’t switch from their current workaround, pricing tweaks cannot save the product.',
+              'Put Value Risk first on Day 1: if buyers will not switch from their current workaround, pricing tweaks cannot save the product.',
             citations: [{ bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 36, p. 184; Ch. 37, pp. 187–190' }],
           },
         },
@@ -508,25 +515,25 @@ export const TOPIC_2_3: LessonContent = {
           type: 'stories',
           items: [
             {
-              title: 'Amazon’s Working Backward → Nordstrom’s Customer Letter',
+              title: 'Amazon’s Working Backward to Nordstrom’s Customer Letter',
               organization: 'Amazon & Nordstrom (Walker Lockhart / Marty Cagan)',
               context:
-                'Large multi-objective redesigns routinely degenerate into disconnected feature checklists.',
+                'Large multi-objective redesigns often collapse into disconnected lists of requested widgets.',
               mechanism:
-                'Walker Lockhart brought Amazon’s Working Backward press release to Nordstrom and upgraded it into a persona-authored Customer Letter plus CEO reply.',
+                'Walker Lockhart adapted Amazon’s Working Backward imagined press release at Nordstrom into a persona-authored Customer Letter paired with the CEO’s metrics response.',
               outcome:
-                'Teams stayed focused on vivid human outcomes across multiple business metrics without prematurely dictating UI widgets.',
+                'Squads stayed centered on vivid customer outcomes across multiple business goals without locking premature UI layouts.',
               citations: [{ bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 36, pp. 183–185' }],
             },
             {
               title: 'The MBA Founder’s Canvas Trap',
               organization: 'Startup Advisory Pattern (Marty Cagan)',
               context:
-                'Business-trained founders frequently embrace 1-page Lean/Startup Canvases with enthusiasm.',
+                'Business-trained founders frequently adopt one-page Startup Canvases with enthusiasm.',
               mechanism:
-                'Cagan observes founders perfecting channel math, pricing simulations, and COGS boxes while dismissing the tiny Solution box as "an exercise for engineers."',
+                'Cagan observes founders perfecting channel math, pricing simulations, and Cost of Goods Sold (COGS) boxes while treating the tiny Solution box as a detail for the engineering team to figure out later.',
               outcome:
-                'Without a substantially better solution clearing Value Risk, every pricing and channel assumption collapses at launch.',
+                'Without a substantially better solution clearing Value Risk, every pricing and channel spreadsheet proves academic at launch.',
               citations: [{ bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 37, pp. 188–190' }],
             },
           ],
@@ -537,11 +544,11 @@ export const TOPIC_2_3: LessonContent = {
             {
               name: 'Treating an Internal Press Release or Filled-In Canvas as Demand Validation',
               symptom:
-                'Executives applaud a sharp Customer Letter or Startup Canvas in a boardroom and greenlight a 4-month production build plus pricing optimization.',
+                'Executives applaud a vivid Customer Letter or Startup Canvas in a boardroom and greenlight a four-month production build plus pricing models.',
               spotIt:
-                'A squad moves straight from framing doc sign-off into production sprints without testing Value Risk with real target users.',
+                'A squad jumps straight from framing-doc sign-off into production sprints without testing Value Risk with real target buyers.',
               fixIt:
-                'Use framing artifacts strictly for team alignment, then immediately test prototypes with target customers to prove demonstrably superior value over alternatives.',
+                'Use framing artifacts strictly for team alignment, then immediately test prototypes with target customers to prove substantially better value over current alternatives.',
               citations: [{ bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 36, p. 184; Ch. 37, pp. 188–190' }],
             },
           ],
@@ -550,27 +557,27 @@ export const TOPIC_2_3: LessonContent = {
       quickCheck: {
         id: 'qc-2-3-3',
         prompt:
-          'A startup founder with an MBA background spends four weeks perfecting pricing tiers, distribution margins, and cost projections on a Startup Canvas while delegating the "Solution" box to engineers. What primary warning from Marty Cagan (Ch. 37) applies?',
+          'A startup founder with an MBA background spends four weeks refining pricing tiers, channel margins, and cost projections on a Startup Canvas while leaving the "Solution" box to engineers. What warning from Marty Cagan (Ch. 37) applies?',
         options: [
           {
             id: 'a',
             label:
-              'Startup Canvases work best when pricing tiers and cost assumptions are removed until Version 2 reaches scale.',
+              'Startup Canvases work best when pricing tiers and cost assumptions are deleted until Version 2 reaches scale.',
           },
           {
             id: 'b',
             label:
-              'Founders avoid Value Risk by polishing familiar pricing boxes—yet without a far better solution, canvas math fails.',
+              'Founders dodge Value Risk by polishing familiar business boxes, yet without a far better solution canvas math fails.',
           },
           {
             id: 'c',
             label:
-              'New-product founders should replace the Startup Canvas with a 4-question Opportunity Assessment before validating pricing.',
+              'New-product founders should replace Startup Canvases with 4-question Opportunity Assessments before modeling costs.',
           },
         ],
         correctOptionId: 'b',
         explanation:
-          'Cagan warns in Ch. 37 (pp. 188–190) that Value Risk is the dominant existential threat: business-model optimization is academic until you prove a solution substantially better than feature parity.',
+          'Cagan warns in Ch. 37 (pp. 188–190) that Value Risk is the dominant existential threat: pricing and channel math stay academic until you prove a solution substantially better than feature parity.',
         citations: [{ bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 37, pp. 188–190' }],
       },
     },
@@ -578,62 +585,62 @@ export const TOPIC_2_3: LessonContent = {
 
   authorComparison: {
     intro:
-      'Olsen and Ulwick supply quantitative opportunity scoring and competitive Kano strategy, while Cagan adds right-sized discovery framing and ruthless Value-Risk discipline.',
+      'Olsen and Ulwick supply quantitative opportunity scoring and competitive Kano positioning, while Cagan adds right-sized discovery framing and strict Value-Risk discipline.',
     perspectives: [
       {
         bookShortTitle: 'Lean Product Playbook',
         author: 'Dan Olsen',
         location: 'Ch. 4–5, pp. 45–76',
         coreStance:
-          'Quantitative prioritization via Importance × (1 − Satisfaction), Kano classification & drift, and competitive Value Proposition matrices projected "Now" vs. "In 1 Year."',
+          'Quantitative prioritization via Importance × (1 − Satisfaction), Kano classification and downward migration, and competitive Value Proposition matrices projected "Now" vs. "In 1 Year."',
         bestAppliedWhen:
-          'Ranking competing customer needs, avoiding Cuil-style core-performance blindness, and forecasting converging tech shifts.',
+          'Ranking competing customer needs, avoiding Cuil-style core-performance blindness, and forecasting converging platform shifts.',
         blindSpotOrLimit:
-          'Focuses less on lightweight narrative alignment tools (Opportunity Assessments / Customer Letters) for large cross-team redesigns.',
+          'Focuses less on lightweight narrative alignment tools (Opportunity Assessments and Customer Letters) for large cross-team redesigns.',
       },
       {
         bookShortTitle: 'Ulwick JTBD (via Olsen)',
         author: 'Anthony Ulwick',
         location: 'Lean Product Playbook Ch. 4, pp. 57–58',
         coreStance:
-          'Outcome-Driven Innovation scoring Importance + Max(Importance − Satisfaction, 0) (0–20 scale; >15 very attractive) across 50–150 finely articulated desired outcomes.',
+          'Outcome-Driven Innovation scoring Importance + Max(Importance − Satisfaction, 0) (0–20 scale; >15 very attractive) across 50 to 150 finely stated desired outcomes.',
         bestAppliedWhen:
-          'Running large quantitative market surveys needing exact equal-gap tie-breaking math.',
+          'Running quantitative customer surveys that need clear equal-gap tie-breaking math.',
         blindSpotOrLimit:
-          'Heavy survey rigor can slow early v1 startups compared to Olsen’s Sample-Size-of-Zero / Quant-on-Qual posture.',
+          'Heavy survey rigor can slow early startups compared to Olsen’s Sample-Size-of-Zero hypothesis posture.',
       },
       {
         bookShortTitle: 'Inspired',
         author: 'Marty Cagan',
         location: 'Ch. 35–37, pp. 179–190',
         coreStance:
-          'Right-sized narrative/visual framing (Opportunity Assessment, Customer Letter, Startup Canvas) paired with conquering Value Risk (substantially better than parity) before polishing business-model boxes.',
+          'Right-sized narrative and visual framing (Opportunity Assessment, Customer Letter, Startup Canvas) paired with clearing Value Risk before polishing business-model boxes.',
         bestAppliedWhen:
-          'Aligning empowered product trios and stakeholders before discovery starts and curbing business-model procrastination.',
+          'Aligning empowered trios and stakeholders before discovery begins and curbing business-model procrastination.',
         blindSpotOrLimit:
-          'Does not supply a quantitative Importance/Satisfaction scoring formula or Kano matrix.',
+          'Does not provide a quantitative Importance/Satisfaction scoring formula or Kano matrix.',
       },
     ],
     decisionRule:
-      'Score competing customer needs quantitatively with Importance × (1 − Satisfaction) and Kano projection ("Now" vs. "In 1 Year") to pick where to play offense (Olsen); then frame the chosen bet for your squad using Cagan’s right-sized artifact—4-Question Opportunity Assessment, Customer Letter, or Startup Canvas—and attack Value Risk before polishing secondary boxes.',
+      'Score competing customer needs quantitatively with Importance × (1 − Satisfaction) and Kano projection ("Now" vs. "In 1 Year") to pick where to play offense (Olsen). Then frame the chosen bet using Cagan’s right-sized tool (Opportunity Assessment, Customer Letter, or Startup Canvas) and validate Value Risk before polishing secondary boxes.',
   },
 
   actionChecklist: {
-    intro: 'Run these five prioritization and framing steps before kicking off your next discovery cycle.',
+    intro: 'Run these five prioritization and framing checks before kicking off your next discovery cycle.',
     items: [
       {
         id: 'pb-2-3-1',
         phase: 'Score Plot',
         action:
-          'Plot your top 8–10 customer needs on Importance vs. Satisfaction (even starting at Sample Size of Zero), compute I × (1 − S) for each, and cut low-importance distractions.',
-        verification: 'Every prioritized discovery bet sits clearly in the high-importance upper zone.',
+          'Plot your top 8 to 10 customer needs on Importance vs. Satisfaction (starting at Sample Size of Zero if needed), compute I × (1 − S) for each, and cut low-importance distractions.',
+        verification: 'Every prioritized discovery bet sits firmly in the high-importance upper zone.',
         citation: { bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 55–62' },
       },
       {
         id: 'pb-2-3-2',
         phase: 'Kano Clock',
         action:
-          'Tag every category capability as Must-Have, Performance, or Delighter—and flag any current Delighter likely to drift into Performance/Must-Have within 18 months.',
+          'Tag every category capability as Must-Have, Performance, or Delighter, and flag any current Delighter likely to commoditize within 18 months.',
         verification: 'Zero Must-Haves are sacrificed to fund novelty delighters.',
         citation: { bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 63–66' },
       },
@@ -641,7 +648,7 @@ export const TOPIC_2_3: LessonContent = {
         id: 'pb-2-3-3',
         phase: 'Future Grid',
         action:
-          'Build a competitor Value Proposition Matrix (including non-software workarounds) with "Now" and "In 1 Year" columns, bolding 1–2 Performance winners and explicitly naming axes you cede.',
+          'Build a competitor Value Proposition Matrix (including non-software workarounds) with "Now" and "In 1 Year" columns, bolding 1 to 2 Performance winners and naming axes you cede.',
         verification: 'At least one low-priority performance row is explicitly marked "Low / Cede."',
         citation: { bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 5, pp. 72–76' },
       },
@@ -649,7 +656,7 @@ export const TOPIC_2_3: LessonContent = {
         id: 'pb-2-3-4',
         phase: 'Right-Size Frame',
         action:
-          'Write a 4-question Opportunity Assessment before every standard discovery effort, or a persona Customer Letter + CEO response for any major redesign.',
+          'Write a 4-question Opportunity Assessment before every standard discovery effort, or a persona Customer Letter plus CEO reply for any major redesign.',
         verification: 'Shared with Designer, Tech Lead, and stakeholders before wireframing starts.',
         citation: { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 35–37, pp. 179–188' },
       },
@@ -657,8 +664,8 @@ export const TOPIC_2_3: LessonContent = {
         id: 'pb-2-3-5',
         phase: 'Value First',
         action:
-          'Audit your next 2 weeks of discovery work to verify Value Risk (proving substantially better customer value than feature parity) gets tested before pricing/channel optimization.',
-        verification: 'At least 70% of early discovery tasks test core customer value with real target users.',
+          'Audit your next two weeks of discovery tasks to ensure Value Risk (proving substantially better customer value than feature parity) gets tested before pricing or channel tuning.',
+        verification: 'At least 70% of early discovery work tests core customer value with real target users.',
         citation: { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 37, pp. 188–190' },
       },
     ],
@@ -667,75 +674,79 @@ export const TOPIC_2_3: LessonContent = {
   nextTopicId: '2.4',
 
   masteryCheck: {
-    passingPercentage: 75,
+    passingPercentage: 80,
     questions: [
       {
         id: 'q-2-3-1',
         category: 'conceptual',
         prompt:
-          'Why does Dan Olsen say simple Gap Analysis (Importance − Satisfaction) is inferior to Anthony Ulwick’s JTBD Opportunity Score (Importance + Max(Importance − Satisfaction, 0)) and Olsen’s Area Formula (Importance × (1 − Satisfaction))?',
+          'Why does Dan Olsen say simple Gap Analysis (Importance − Satisfaction) is inferior to Anthony Ulwick’s JTBD Opportunity Score and Olsen’s Area Formula (Importance × (1 − Satisfaction))?',
         options: [
           {
             id: 'a',
             label:
-              'Because Gap Analysis demands statistically huge surveys of ten thousand or more customer respondents to calibrate scores.',
-            explanation: 'Why this fails: Sample size is identical across all three formulas; the flaw is mathematical.',
+              'Because Gap Analysis demands huge statistical surveys of thousands of users before scores can be compared.',
+            explanation:
+              'Incorrect. Sample size requirements are identical across all three formulas; the flaw in simple Gap Analysis is mathematical weighting, not survey volume.',
           },
           {
             id: 'b',
             label:
-              'Because Gap Analysis treats equal subtractions identically—hiding that Importance 10 beats Importance 6—whereas Ulwick and Olsen weight Importance.',
-            explanation: 'Why this works: Directly verified in Olsen Ch. 4 (pp. 56–62).',
+              'Because Gap Analysis produces invalid errors whenever customer Satisfaction rises above rated Importance.',
+            explanation:
+              'Incorrect. Negative subtraction values can occur, yet Olsen’s primary critique is that equal gaps (like 10 − 5 and 6 − 1) tie despite dramatically different importance.',
           },
           {
             id: 'c',
             label:
-              'Because Gap Analysis produces invalid math errors whenever current customer Satisfaction scores sit above Importance ratings.',
+              'Because Gap Analysis scores equal subtractions as ties (10−5 vs. 6−1), hiding higher Importance weights.',
             explanation:
-              'Why this fails: Gap Analysis can produce negative values; the decisive defect Olsen flags is equal-gap blindness to Importance.',
+              'Correct. In Ch. 4 (pp. 56–62), Olsen shows that 10 − 5 = 5 ties 6 − 1 = 5 under simple subtraction, whereas Ulwick (15 vs. 11) and Olsen’s area formula properly weight higher Importance.',
           },
           {
             id: 'd',
             label:
-              'Because Gap Analysis tracks Solution-Space interface defects while ignoring Problem-Space desired customer outcomes altogether.',
-            explanation: 'Why this fails: Gap Analysis uses the exact same Importance and Satisfaction inputs.',
+              'Because Gap Analysis scores Solution-Space UI bugs while ignoring Problem-Space user outcomes.',
+            explanation:
+              'Incorrect. Simple Gap Analysis uses the exact same Importance (Problem Space) and Satisfaction (Solution Space) inputs as Olsen and Ulwick.',
           },
         ],
-        correctOptionId: 'b',
+        correctOptionId: 'c',
         citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 56–62' }],
       },
       {
         id: 'q-2-3-2',
         category: 'conceptual',
         prompt:
-          'In the Kano Model, what are the two critical structural laws every Product Manager must remember when crafting a Value Proposition?',
+          'In the Kano Model taught by Dan Olsen, what are the two structural rules every Product Manager must track when shaping a Value Proposition?',
         options: [
           {
             id: 'a',
             label:
-              'Strong Delighters let teams safely skip Must-Haves, and once established they stay differentiating permanently.',
-            explanation: 'Why this fails: Violates both Kano Hierarchy and Kano Drift.',
+              'Strong Delighters let teams safely defer Must-Haves, and once shipped they stay differentiating indefinitely.',
+            explanation:
+              'Incorrect. Missing Must-Haves triggers immediate rejection no matter how clever a Delighter is, and competitors steadily copy Delighters downward over time.',
           },
           {
             id: 'b',
             label:
-              'Must-Haves and core Performance come first (Hierarchy), and Delighters steadily turn into expected Performance and Must-Haves (Drift).',
+              'Satisfy Must-Haves and core Performance first, and expect yesterday’s Delighters to shift down into basics.',
             explanation:
-              'Why this works: Directly from Olsen Ch. 4 (pp. 64–66)—seat belts vs. GPS and Chrysler minivan cup holders.',
+              'Correct. Olsen (Ch. 4, pp. 64–66) illustrates both rules using car seat belts, fuel economy, and GPS navigation: satisfy table stakes first, and keep innovating as Delighters commoditize.',
           },
           {
             id: 'c',
             label:
-              'Extra Must-Have reliability features boost customer satisfaction linearly forever, while Performance scores stop at neutral.',
+              'Extra Must-Have reliability features raise delight linearly forever, whereas Performance gains cap at neutral.',
             explanation:
-              'Why this fails: Reverses Must-Have and Performance curves—100 seat belts is not 20× better than 5.',
+              'Incorrect. This flips the two curves: Performance scales linearly ("more is better"), while Must-Haves plateau once basic expectations are met (100 seat belts adds zero extra joy).',
           },
           {
             id: 'd',
             label:
-              'Kano tier sorting replaces Importance vs. Satisfaction because all Must-Have features share identical market headroom.',
+              'Kano tier sorting replaces Importance vs. Satisfaction since all Must-Have features share equal room.',
             explanation:
-              'Why this fails: Olsen explicitly combines Importance vs. Satisfaction (Ch. 4) with Kano inside the Value Proposition Matrix (Ch. 5).',
+              'Incorrect. Olsen combines Importance vs. Satisfaction (Ch. 4) with Kano categories inside the Value Proposition Matrix (Ch. 5) rather than replacing one with the other.',
           },
         ],
         correctOptionId: 'b',
@@ -745,68 +756,73 @@ export const TOPIC_2_3: LessonContent = {
         id: 'q-2-3-3',
         category: 'conceptual',
         prompt:
-          'Why does Marty Cagan prefer Nordstrom’s Customer Letter technique over an old-fashioned press release for framing major redesigns—yet warn that neither technique validates customer demand?',
+          'Why does Marty Cagan prefer Nordstrom’s Customer Letter over a traditional press release for framing major redesigns, yet warn that neither technique validates customer demand?',
         options: [
           {
             id: 'a',
             label:
-              'Because signed Customer Letters act as formal purchase pre-orders from pilot enterprise buyers before design starts.',
-            explanation: 'Why this fails: The Customer Letter is completely imagined, authored by the Product Manager.',
+              'Because signed Customer Letters act as formal purchase pre-orders from pilot enterprise buyers before build starts.',
+            explanation:
+              'Incorrect. The Customer Letter is completely imagined and drafted by the Product Manager; no real customer signs or commits budget to it.',
           },
           {
             id: 'b',
             label:
-              'Because imagining a customer note to the CEO builds empathy without locking UI specs—yet remains internal alignment only.',
-            explanation: 'Why this works: Directly matches Cagan Ch. 36 (pp. 183–185).',
+              'Because Customer Letters replace four-question Opportunity Assessments even on minor bug fixes and copy tweaks.',
+            explanation:
+              'Incorrect. Cagan reserves Customer Letters for larger multi-objective initiatives such as major redesigns, keeping Opportunity Assessments for standard features.',
           },
           {
             id: 'c',
             label:
-              'Because Amazon officially retired Working Backward press releases shortly after cloud infrastructure scaled globally.',
-            explanation: 'Why this fails: Cagan praises Amazon’s ongoing practice; he simply prefers the Customer Letter format.',
+              'Because press releases belong solely to PR agencies and cannot describe quantitative Key Results or objectives.',
+            explanation:
+              'Incorrect. Cagan praises Amazon’s internal Working Backward press release strongly; he simply prefers the Customer Letter format for vivid personal empathy.',
           },
           {
             id: 'd',
             label:
-              'Because Customer Letters replace lightweight Opportunity Assessments even on routine two-day bug fixes and copy tweaks.',
+              'Because imagining a customer note to the CEO builds empathy without locking UI specs, yet stays internal only.',
             explanation:
-              'Why this fails: Cagan reserves Customer Letters for medium-to-large multi-objective initiatives like redesigns; Opportunity Assessments suffice for smaller efforts.',
+              'Correct. In Inspired Ch. 36 (pp. 183–185), Cagan highlights how the imagined customer letter plus CEO reply aligns multi-objective teams around human value, while still requiring real prototype testing to prove demand.',
           },
         ],
-        correctOptionId: 'b',
+        correctOptionId: 'd',
         citations: [{ bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 35–36, pp. 179–185' }],
       },
       {
         id: 'q-2-3-4',
         category: 'scenario',
         prompt:
-          'Your B2B analytics survey returns three candidate improvement areas on a 0–100% scale: Need X (Importance 85%, Satisfaction 50%), Need Y (Importance 45%, Satisfaction 20%), and Need Z (Importance 95%, Satisfaction 92%). Using Olsen’s Opportunity formula (I × (1 − S)), which need should your squad prioritize first?',
+          'Your B2B analytics survey returns three candidate needs on a 0–100% scale: Need X (Importance 85%, Satisfaction 50%), Need Y (Importance 45%, Satisfaction 20%), and Need Z (Importance 95%, Satisfaction 92%). Using Olsen’s Opportunity formula (I × (1 − S)), which choice is strongest?',
         options: [
           {
             id: 'a',
             label:
-              'Need X (0.85 × 0.50 = 0.425 headroom), delivering top upside while focusing on genuinely high importance.',
-            explanation: 'Why this works: Mirrors Olsen’s real 13-feature survey trade-off in Ch. 4 (pp. 54–55, 61–62).',
+              'Prioritize Need X first because weighting high Importance against moderate Satisfaction yields the top headroom.',
+            explanation:
+              'Correct. Computing I × (1 − S) yields Need X = 0.85 × 0.50 = 0.425, beating Need Y (0.45 × 0.80 = 0.36) and Need Z (0.95 × 0.08 = 0.076), mirroring Olsen’s real 13-feature survey trade-off.',
           },
           {
             id: 'b',
             label:
-              'Need Y (20% satisfaction), because fixing your single lowest score automatically produces the biggest net customer lift.',
+              'Prioritize Need Y first because fixing your lowest satisfaction score automatically produces the biggest net lift.',
             explanation:
-              'Why this fails: Lowest-satisfaction trap—at 45% Importance, Need Y sits in the low-importance zone with smaller total opportunity than Need X.',
+              'Incorrect. That is the lowest-satisfaction trap: because Need Y carries only 45% Importance, its total opportunity (0.36) trails Need X (0.425) despite looking worse on CSAT alone.',
           },
           {
             id: 'c',
             label:
-              'Need Z (95% importance), because your highest-importance pillar must reach 100% perfection before touching side flows.',
+              'Prioritize Need Z first because your highest-importance pillar must reach 100% satisfaction before other work.',
             explanation:
-              'Why this fails: With 92% satisfaction, Need Z sits deep in the Upper-Right corner—Olsen warns against burning engineering on already-won features.',
+              'Incorrect. At 92% Satisfaction, Need Z sits deep in the Upper-Right corner (0.076 headroom). Olsen warns against burning engineering sprints on features customers already love.',
           },
           {
             id: 'd',
             label:
-              'Divide engineering sprints evenly (33% each) across Needs X, Y, and Z so every segment sees steady progress.',
-            explanation: 'Why this fails: Violates Olsen Ch. 5’s "Strategy means saying no" focus principle.',
+              'Split engineering evenly across Needs X, Y, and Z so every customer segment sees incremental quarterly progress.',
+            explanation:
+              'Incorrect. Spreading capacity equally violates Olsen Ch. 5’s focus rule ("Strategy means saying no") and starves your strongest value wedge.',
           },
         ],
         correctOptionId: 'a',
@@ -818,69 +834,73 @@ export const TOPIC_2_3: LessonContent = {
         id: 'q-2-3-5',
         category: 'scenario',
         prompt:
-          'Your hardware startup built a pocket AI voice-memo recorder that is 3× lighter than old dictation devices and achieved solid early Product-Market Fit. You just heard that iOS and Android are adding native lock-screen AI voice transcription directly into next year’s smartphones. What strategic exercise from Olsen Ch. 5 should your leadership run immediately?',
+          'Your hardware startup built a pocket AI voice-memo recorder that is 3× lighter than old dictation devices and achieved solid early Product-Market Fit. You learn iOS and Android are adding native lock-screen AI voice transcription to next year’s phones. What strategic exercise from Olsen Ch. 5 should leadership run now?',
         options: [
           {
             id: 'a',
             label:
-              'Keep scoring strictly against dedicated dictation-hardware brands because mobile phones belong to a different hardware category.',
+              'Keep scoring strictly against dedicated dictation hardware brands since phones belong to a different category.',
             explanation:
-              'Why this fails: Repeats Cisco’s exact $590M Flip Video Camera blindside when iPhone 3GS added built-in video.',
+              'Incorrect. Ignoring adjacent converging devices repeats Cisco’s exact $590M Flip Video Camera blindside when the iPhone 3GS added native video.',
           },
           {
             id: 'b',
             label:
-              'Add "In 1 Year" columns with smartphones included on your Value Proposition Matrix and pivot toward where buyers go.',
+              'Add five extra physical shortcut buttons so the pocket device offers richer manual controls than phone apps.',
             explanation:
-              'Why this works: Directly applies Olsen’s Flip Video Camera case and future-state Value Proposition matrix (Ch. 5, pp. 75–76).',
+              'Incorrect. Adding hardware buttons creates Swiss Army knife bloat without overcoming the everyday convenience of a phone already in the customer’s pocket.',
           },
           {
             id: 'c',
             label:
-              'Add five more dedicated shortcut hardware buttons so the recorder offers richer manual controls than phone apps.',
-            explanation: 'Why this fails: Classic Swiss Army knife bloat that cannot overcome smartphone convenience.',
+              'Add "In 1 Year" columns with phones on your Value Proposition Matrix and pivot before phones absorb your wedge.',
+            explanation:
+              'Correct. This directly applies Olsen’s Flip Video Camera lesson and future-state Value Proposition Matrix (Ch. 5, pp. 75–76) so teams "skate to where the puck will be."',
           },
           {
             id: 'd',
             label:
-              'Cut your hardware sticker price by 10% and buy broader consumer brand ads before phones launch the update.',
-            explanation: 'Why this fails: A 10% discount cannot overcome customers already carrying a phone in their pocket.',
+              'Cut your hardware sticker price by 10% and boost consumer brand ads before phones release the OS update.',
+            explanation:
+              'Incorrect. A modest price cut cannot defend a standalone pocket device once smartphones bundle good-enough transcription at zero extra hardware cost.',
           },
         ],
-        correctOptionId: 'b',
+        correctOptionId: 'c',
         citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 2, p. 15; Ch. 5, pp. 75–76' }],
       },
       {
         id: 'q-2-3-6',
         category: 'scenario',
         prompt:
-          'Your team is launching a major multi-quarter redesign of your B2B customer portal intended to reduce onboarding drop-off for new clients AND slash renewal-prep time for account managers. Which discovery framing artifact fits Marty Cagan’s guidance best?',
+          'Your team is starting a major multi-quarter redesign of an established B2B customer portal meant to cut onboarding drop-off for new clients AND slash renewal-prep time for account managers. Which framing artifact fits Marty Cagan’s guidance best?',
         options: [
           {
             id: 'a',
             label:
-              'A 9-box Startup Canvas, since major portal updates always require rethinking distribution channels and cost models.',
+              'A 9-box Startup Canvas, because major portal updates always require rebuilding channel and cost structures.',
             explanation:
-              'Why this fails: Cagan (Ch. 37, p. 188) notes that inside an existing business, most canvas boxes are already fixed and simply duplicated.',
+              'Incorrect. Cagan (Ch. 37, p. 188) notes that inside an established business, most Startup Canvas boxes are already fixed and merely duplicate known company context.',
           },
           {
             id: 'b',
             label:
-              'A Customer Letter plus CEO reply, giving multi-objective redesigns vivid persona empathy without dictating screen widgets.',
+              'A Customer Letter plus CEO reply, aligning multi-objective redesigns around empathy without locking UI specs.',
             explanation:
-              'Why this works: Matches Cagan Ch. 36 (pp. 183–185) verbatim—he specifically uses a multi-objective redesign as his canonical Customer Letter example.',
+              'Correct. In Inspired Ch. 36 (pp. 183–185), Cagan specifically uses a multi-objective product redesign as the ideal case for a Customer Letter rather than a brief 4-question assessment.',
           },
           {
             id: 'c',
             label:
-              'Skip framing documents completely and jump straight into Figma layouts to save three discovery kickoff days.',
-            explanation: 'Why this fails: Skipping shared outcome framing invites premature feature lists and misalignment.',
+              'Skip written framing artifacts and jump straight into Figma layouts to save three discovery kickoff days.',
+            explanation:
+              'Incorrect. Skipping shared outcome framing invites teams to argue over premature UI screens without agreeing on the target customer change or success metrics.',
           },
           {
             id: 'd',
             label:
-              'A comprehensive 40-page Waterfall Marketing Requirements Document locking all portal screens ahead of discovery.',
-            explanation: 'Why this fails: Cagan explicitly rejects thick upfront MRDs and business plans.',
+              'A detailed Marketing Requirements Document (MRD) listing every portal screen and filter ahead of discovery.',
+            explanation:
+              'Incorrect. Cagan rejects heavy upfront Marketing Requirements Documents because they lock unvalidated Solution-Space specs before discovery begins.',
           },
         ],
         correctOptionId: 'b',
@@ -890,7 +910,7 @@ export const TOPIC_2_3: LessonContent = {
         id: 'q-2-3-7',
         category: 'anti-pattern',
         prompt:
-          'Audit this challenger startup’s Value Proposition Matrix for a new team-chat product competing against Slack and Teams. Which fatal strategic errors from Olsen Ch. 5 are embedded here?',
+          'Audit this challenger startup’s Value Proposition Matrix for a new team-chat product competing against Slack and Microsoft Teams. Which strategic errors from Olsen Ch. 5 appear here?',
         contextBox: {
           label: 'Draft Value Proposition — SparkChat',
           content:
@@ -900,30 +920,33 @@ export const TOPIC_2_3: LessonContent = {
           {
             id: 'a',
             label:
-              'Placing an experimental Delighter row directly inside the same Value Proposition Matrix beside core Performance features.',
-            explanation: 'Why this fails: Delighters belong in Olsen’s matrix—the errors are missing Must-Haves and claiming "High" on everything.',
+              'Skipping Must-Haves, claiming "High" on every Performance row, and relying on 3D avatars over core basics.',
+            explanation:
+              'Correct. This catches all three Olsen Ch. 4–5 errors: violating Kano’s Must-Have baseline, refusing to make strategic trade-offs ("High" everywhere), and repeating Cuil’s novelty-over-core trap.',
           },
           {
             id: 'b',
             label:
-              'Skipping Must-Haves, claiming "High" on every Performance row, and banking on 3D avatars over core reliability.',
+              'Mixing a Delighter inside the same matrix, omitting sprint dates, and leaving out engineering headcount.',
             explanation:
-              'Why this works: Catches all three Olsen Ch. 4–5 rules: Kano hierarchy, Strategy = saying "no", and avoiding Cuil’s core-performance failure.',
+              'Incorrect. Delighters explicitly belong in Olsen’s Value Proposition Matrix, while sprint schedules and headcount live in delivery planning rather than Problem-Space positioning.',
           },
           {
             id: 'c',
             label:
-              'Listing Slack and Microsoft Teams explicitly by name instead of keeping the competitive comparison table anonymous.',
-            explanation: 'Why this fails: Naming real incumbents and non-software alternatives is required.',
+              'Naming Slack and Teams directly, testing only two incumbents, and skipping a 3-year revenue forecast.',
+            explanation:
+              'Incorrect. Olsen requires naming real incumbents and non-software alternatives explicitly so trade-offs stay honest and concrete.',
           },
           {
             id: 'd',
             label:
-              'Leaving engineering release dates and an 18-month Waterfall milestone timeline out of the competitive matrix.',
-            explanation: 'Why this fails: Value Proposition matrices live in Problem Space, not delivery Gantt charts.',
+              'Listing five Performance rows instead of ten, hiding brand colors, and deferring pricing tiers to v2.',
+            explanation:
+              'Incorrect. The problem is not too few Performance rows; the fatal errors are missing Must-Haves, claiming "High" everywhere without trade-offs, and banking on 3D avatars over core basics.',
           },
         ],
-        correctOptionId: 'b',
+        correctOptionId: 'a',
         citations: [{ bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 64–66; Ch. 5, pp. 67–74' }],
       },
       {
@@ -940,29 +963,33 @@ export const TOPIC_2_3: LessonContent = {
           {
             id: 'a',
             label:
-              'Spending too many early weeks testing prototype value with hiring managers before modeling unit economics.',
-            explanation: 'Why this fails: They have spent 5 weeks ignoring Value Risk completely.',
+              'Choosing a Startup Canvas for a new venture, modeling pricing early, and undercutting Greenhouse by 10%.',
+            explanation:
+              'Incorrect. A Startup Canvas actually fits a brand-new venture well; the failure is spending five weeks polishing business spreadsheets while deferring Value Risk and aiming for mere parity.',
           },
           {
             id: 'b',
             label:
-              'Polishing comfortable secondary boxes while delegating the Solution box to engineers and targeting weak parity.',
-            explanation: 'Why this works: Directly mirrors Cagan’s exact warning in Inspired Ch. 37 (pp. 188–190).',
+              'Drafting a 2-sentence Solution summary before locking partner channel margins and a five-year hiring plan.',
+            explanation:
+              'Incorrect. Channel margins and multi-year hiring models are exactly the secondary business boxes Cagan warns stay academic until prototypes prove switch-worthy customer value.',
           },
           {
             id: 'c',
             label:
-              'Choosing a 1-page Startup Canvas instead of a Customer Letter to align a brand-new recruiting venture.',
-            explanation: 'Why this fails: A Startup Canvas fits a brand-new venture—the error is misordering risks inside it.',
+              'Skipping a formal Customer Letter to the CEO, writing too few pricing models, and targeting B2B recruiters.',
+            explanation:
+              'Incorrect. Customer Letters target major redesigns rather than new ventures, and the team already over-invested in pricing models while skipping prototype Value Risk testing.',
           },
           {
             id: 'd',
             label:
-              'Spending too much engineering time on throwaway usability tests during Weeks 1–5 before finishing contracts.',
-            explanation: 'Why this fails: Zero live customer or prototype value tests were conducted.',
+              'Polishing business boxes first, delegating Solution to engineers, and settling for weak feature parity.',
+            explanation:
+              'Correct. This mirrors Cagan’s warning in Inspired Ch. 37 (pp. 188–190): pricing and channel math stay academic until you prove a solution substantially better than incumbents.',
           },
         ],
-        correctOptionId: 'b',
+        correctOptionId: 'd',
         citations: [{ bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 37, pp. 188–190' }],
       },
     ],

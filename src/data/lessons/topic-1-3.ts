@@ -4,17 +4,17 @@ import { PILLAR_1_PRACTICAL_EXAMPLES } from './pillar1PracticalExamples';
 export const TOPIC_1_3: LessonContent = {
   topicId: '1.3',
   tagline:
-    'Replace feature-factory roadmaps with High-Integrity Commitments, align empowered squads through Vision, Strategy, and Principles, and run weekly Outcome-Driven OKRs without sandbagging or functional silos.',
+    'Replace feature-factory roadmaps with High-Integrity Commitments, align empowered squads through Vision, Strategy, and Principles, and run weekly Outcome-Driven Objectives and Key Results (OKRs) without sandbagging or functional silos.',
   readingTimeMinutes: 22,
 
   hook: {
-    heading: 'Why shipping every feature on the roadmap still produces failed products',
+    heading: 'Why Shipping Every Feature on the Roadmap Still Produces Failed Products',
     problem:
-      'Management asks for product roadmaps for two legitimate reasons: they want teams focused on the highest-value work first, and they need reliable dates to coordinate sales, marketing, and partnerships. Yet Marty Cagan calls conventional roadmaps the single biggest source of waste in technology companies—because locking features and dates before discovery forces teams to ship outputs even when those features fail to solve the customer problem. Both Cagan and Rafayel Mkrtchyan show how to satisfy both executive needs through business context (Vision, Strategy, Principles) and outcome-driven OKRs.',
+      'Executives ask for product roadmaps for two legitimate reasons. They want teams focused on the highest-value work first, and they need dependable dates to coordinate sales, marketing, and partnerships. Yet Marty Cagan calls conventional roadmaps the single biggest source of waste in technology companies. Locking features and dates before discovery forces teams to ship outputs even when those features fail to solve the customer problem. Cagan and Rafayel Mkrtchyan show how to meet both executive needs through shared business context and outcome-driven Objectives and Key Results (OKRs).',
     outcomes: [
-      'Replace premature feature-roadmap promises with High-Integrity Commitments made after discovery validates the four product risks, and wean legacy organizations off roadmaps over 6–12 months.',
-      'Separate Product Vision (2–5 year future), Product Strategy (focused sequence of Product/Market Fits prioritized by TAM, GTM, and TTM), and Product Principles (standing trade-off rules).',
-      'Design team-level OKRs and Desired Outcomes across all four outcome types—tracked weekly through Monday Commitments—while avoiding output KRs, functional-silo conflicts, and sandbagging.',
+      'Replace premature feature-roadmap promises with High-Integrity Commitments made after discovery validates all four product risks, and wean legacy organizations off roadmaps over 6 to 12 months.',
+      'Separate Product Vision (2 to 5 year future), Product Strategy (focused sequence of Product/Market Fits), and Product Principles (standing trade-off rules).',
+      'Design team-level Objectives and Key Results (OKRs) across all four outcome families, tracked weekly through Monday Commitments without output checklists, functional silos, or sandbagging.',
     ],
     citations: [
       { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Part III Overview & Ch. 22–23, pp. 108–120' },
@@ -31,7 +31,8 @@ export const TOPIC_1_3: LessonContent = {
       number: '01',
       shortNavLabel: 'Roadmaps & Dates',
       title: 'From Premature Roadmaps to High-Integrity Commitments',
-      lead: 'Commitments are not the enemy—making commitments before discovery is. Here is how strong product teams give executives dependable dates without trapping squads into building unvalidated features.',
+      lead:
+        'In Lesson 1.2, you defined clear boundaries for an empowered Product Manager. Yet even the strongest trio fails when handed a fixed-date feature list. Here is how top product teams give executives dependable launch dates without trapping squads in unvalidated work.',
       blocks: [
         {
           type: 'quote',
@@ -47,8 +48,14 @@ export const TOPIC_1_3: LessonContent = {
         {
           type: 'concept',
           label: 'The root failure of roadmaps',
-          heading: 'Why feature lists collide with the Two Inconvenient Truths',
-          body: 'A conventional product roadmap is a prioritized list of features and projects paired with quarterly or annual due dates. Even with good intentions, it breaks against Cagan’s Two Inconvenient Truths: first, at least half of product ideas fail on value, usability, feasibility, or business viability; second, even winning ideas typically require several iterations ("time to money") before moving business metrics. Weak teams plod down the assigned list anyway—shipping outputs, blaming the stakeholder when revenue fails to move, and scheduling a redesign onto the next roadmap. Strong teams replace feature lists with prioritized Business Objectives (such as cutting customer onboarding from 30 days to under 3 hours) and measure success by solving the problem, not closing tickets.',
+          heading: 'Why Feature Lists Collide With the Two Inconvenient Truths',
+          body:
+            'A conventional product roadmap lists prioritized features and projects beside quarterly or annual due dates. Even with good intentions, that format breaks immediately against Cagan’s Two Inconvenient Truths.\n\nFirst, at least half of product ideas fail on value, usability, feasibility, or business viability. Second, even winning ideas usually take several post-launch iterations ("time to money") before moving real business metrics.',
+          bullets: [
+            'Weak teams follow the assigned list anyway: they ship outputs on time, blame stakeholders when metrics stay flat, and schedule a redesign on next year’s roadmap.',
+            'Strong teams replace feature rows with prioritized Business Objectives (such as cutting customer onboarding from 30 days to under 3 hours).',
+            'Progress shifts from Definition of Done (DoD: code shipped) to Definition of Success (DoS: the customer problem is measurably solved).',
+          ],
           takeaway:
             'Shipping a release is only an output (Definition of Done). Solving a customer problem that moves business performance is an outcome (Definition of Success).',
           citations: [
@@ -64,10 +71,17 @@ export const TOPIC_1_3: LessonContent = {
         {
           type: 'concept',
           label: 'The give-and-take on dates',
-          heading: 'High-Integrity Commitments, Confidence Thresholds & Roadmap Weaning',
-          body: 'Real businesses still have hard external dates—conferences, partner contracts, regulatory deadlines, or hiring plans. Cagan resolves the standoff between executives and Agile squads with High-Integrity Commitments: ask leadership for a short upfront window in product discovery to test value, usability, feasibility, and viability before naming a date, then partner with Delivery Managers (who account for cross-team queues and dependencies) to issue a rare, dependable delivery promise. Mkrtchyan pairs this with an explicit confidence gate inside every discovery sprint: write each Desired Outcome as Qualitative Objective + Quantitative Measure + Deadline starting at 50% confidence, adjust confidence by ±5% or ±10% on major learnings, cancel the sprint if confidence drops below 30%, and advance to delivery once confidence exceeds 80%—carrying the outcome into delivery as your written Definition of Success (DoS).',
+          heading: 'High-Integrity Commitments, Confidence Gates & Roadmap Weaning',
+          body:
+            'Real businesses still face hard external dates: trade conferences, commercial partner contracts, and regulatory deadlines. Cagan resolves the friction between executives and product squads using High-Integrity Commitments.\n\nInstead of guessing a date on Day 1, ask leadership for a brief discovery window to validate value, usability, feasibility, and viability. Once discovery proves the approach, check cross-team capacity with Delivery Managers and issue a rare, dependable date promise. Mkrtchyan formalizes that discovery gate with explicit confidence thresholds:',
+          bullets: [
+            'Write each Desired Outcome as Qualitative Objective + Quantitative Measure + Deadline, opening at 50% starting confidence.',
+            'Adjust confidence up or down by 5% or 10% after major discovery learnings rather than guessing by intuition.',
+            'Cancel or pivot the discovery sprint if confidence drops below 30%.',
+            'Advance into Delivery once confidence exceeds 80%, carrying that outcome forward as your written Definition of Success (DoS).',
+          ],
           takeaway:
-            'If your company is addicted to quarterly roadmaps, do not fight a day-one battle: keep the roadmap format for 6–12 months while attaching the target business metric to every feature—and reporting the post-launch outcome honestly.',
+            'If your company depends heavily on quarterly roadmaps, do not fight a Day-1 battle. Keep the roadmap format for 6 to 12 months while pairing every feature with its target business metric and reporting post-launch impact honestly.',
           citations: [
             { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 23, pp. 118–120; Ch. 60, pp. 293–294' },
             { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'pp. 9–11' },
@@ -81,11 +95,11 @@ export const TOPIC_1_3: LessonContent = {
               title: 'Turning an Output Roadmap Into an Outcome Conversation',
               organization: 'Cagan’s PayPal Conversion Weaning Play',
               context:
-                'Legacy stakeholders often distrust sudden attempts to delete the quarterly roadmap because they lose visibility into priorities and launch timing.',
+                'Legacy stakeholders often distrust sudden attempts to delete the quarterly roadmap because they fear losing visibility into priorities and launch timing.',
               mechanism:
-                'In Chapter 60, Cagan advises keeping the existing roadmap format for 6 to 12 months while pairing every feature with the exact business outcome it is meant to move—for example, showing the current checkout conversion rate and target lift every time "Add PayPal as a payment method" is discussed.',
+                'In Chapter 60, Cagan advises keeping the existing roadmap format for 6 to 12 months while attaching the target business metric to every feature. Whenever "Add PayPal as a payment method" is discussed, the team displays the current checkout conversion rate alongside the target lift.',
               outcome:
-                'After launch, if PayPal ships on time yet conversion does not move, the team declares the result unsuccessful, shares what was learned, and pitches a better approach—gradually shifting company focus from launch dates to business results.',
+                'After launch, if PayPal ships on time yet conversion stays flat, the team marks the result unsuccessful, shares what users actually did, and proposes a stronger approach. Over two quarters, leadership starts managing outcomes rather than launch dates.',
               citations: [
                 { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 60, pp. 293–294' },
               ],
@@ -94,11 +108,11 @@ export const TOPIC_1_3: LessonContent = {
               title: 'From 30-Day Onboarding to Under 3 Hours',
               organization: 'Cagan’s Business-Objective Reframe',
               context:
-                'Instead of handing a product team a pre-specified list of setup wizards and admin screens, leadership needed the onboarding bottleneck solved to scale the business.',
+                'Rather than handing a product team a pre-specified list of setup wizards and admin screens, leadership needed an enterprise onboarding bottleneck solved to scale growth.',
               mechanism:
-                'Management framed a clear qualitative objective ("Dramatically reduce the time it takes for a new customer to go live") paired with one crisp measurable key result ("Average new customer onboarding time less than three hours").',
+                'Management framed a clear qualitative objective ("Dramatically reduce the time it takes for a new customer to go live") paired with one concrete measurable key result ("Average new customer onboarding time less than three hours").',
               outcome:
-                'The empowered team stayed accountable until the 3-hour metric was actually hit—rather than declaring victory after shipping an arbitrary first feature.',
+                'The empowered team stayed accountable across multiple iterations until average onboarding dropped below 3 hours, instead of celebrating an arbitrary Version 1 screen.',
               citations: [
                 { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 23, pp. 116–117' },
               ],
@@ -111,11 +125,11 @@ export const TOPIC_1_3: LessonContent = {
             {
               name: 'Slapping Arbitrary Dates on Every Row of an Outcome-Based Roadmap',
               symptom:
-                'A team converts its roadmap items from features into customer problems, but leadership still attaches a rigid delivery date to every single row.',
+                'A team converts its roadmap rows from features into customer problems, yet leadership still attaches a hard delivery date to every single row.',
               spotIt:
-                'Every problem statement on your quarterly board has a calendar deadline even when no external partner, legal, or launch constraint requires one.',
+                'Every problem statement on your quarterly board carries a calendar deadline even when no external partner, legal, or launch constraint demands one.',
               fixIt:
-                'Reserve date commitments strictly for true High-Integrity Commitments validated after discovery; track ordinary objectives on quarterly outcome cycles so teams have room to iterate.',
+                'Reserve date commitments strictly for genuine High-Integrity Commitments validated after discovery. Track ordinary objectives on quarterly outcome cycles so squads have room to iterate.',
               citations: [
                 { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 23, pp. 118–120' },
               ],
@@ -126,11 +140,11 @@ export const TOPIC_1_3: LessonContent = {
       quickCheck: {
         id: 'qc-1-3-1',
         prompt:
-          'Your VP of Sales needs a firm launch date for a major partner integration before signing a commercial contract. According to Cagan’s High-Integrity Commitment model, when should your product team commit to that date?',
+          'Your VP of Sales needs a firm launch date for a major partner integration before signing a commercial contract. Under Cagan’s High-Integrity Commitment model, when should your product team commit to that date?',
         options: [
           {
             id: 'a',
-            label: 'Immediately during quarterly roadmap planning, with a footer disclaimer that target launch dates may slip.',
+            label: 'Immediately during quarterly roadmap planning, adding a slide footer warning that target launch dates may slip.',
           },
           {
             id: 'b',
@@ -138,12 +152,12 @@ export const TOPIC_1_3: LessonContent = {
           },
           {
             id: 'c',
-            label: 'Never commit upfront—empowered Agile product teams should refuse every date-based commercial partnership promise.',
+            label: 'Right after Engineering completes a two-day story-point sizing pass, before running customer or legal validation.',
           },
         ],
         correctOptionId: 'b',
         explanation:
-          'In Inspired Ch. 23 (pp. 118–120), Cagan explains that the grief around commitments comes from making them too early. Teams should ask for a brief discovery window to validate the solution across all four risks, verify dependencies with Delivery Managers, and then give a dependable High-Integrity Commitment.',
+          'In Inspired Ch. 23 (pp. 118–120), Cagan explains that the pain around date commitments comes from making them too early. Ask for a brief discovery window to validate the solution across all four risks, verify dependencies with Delivery Managers, and then make a dependable High-Integrity Commitment.',
         citations: [
           { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 23, pp. 118–120' },
         ],
@@ -158,7 +172,8 @@ export const TOPIC_1_3: LessonContent = {
       number: '02',
       shortNavLabel: 'Vision & Strategy',
       title: 'Product Vision, Focused Strategy & Product Principles',
-      lead: 'Autonomy without shared context creates chaos. Empowered product teams make smart daily trade-offs only when leadership equips them with an inspiring Vision, a sharply focused Strategy, and standing Product Principles.',
+      lead:
+        'Removing top-down feature lists raises an immediate question: how do independent squads stay aligned without executives dictating every sprint? Leadership replaces micromanagement with three layers of shared business context: Vision, Strategy, and Product Principles.',
       blocks: [
         {
           type: 'quote',
@@ -174,10 +189,16 @@ export const TOPIC_1_3: LessonContent = {
         {
           type: 'concept',
           label: 'Direction vs. sequence',
-          heading: 'Vision inspires missionaries; Strategy picks one market at a time',
-          body: 'Cagan draws a crisp analogy: Vision is to Strategy as leadership is to management—Vision inspires and sets direction, while Strategy gets you there. A Product Vision looks 2 to 5 years out (5 to 10 years for hardware), goes deeper than a company mission statement by showing how you will fulfill it, and takes persuasive forms such as storyboards, narratives, or visiontypes—never a specification document. Good vision demands thinking big, embracing enabling trends, taking a leap of faith, evangelizing relentlessly, and honoring Jeff Bezos’s rule: be stubborn on vision (avoid premature "vision pivots") while staying flexible on details ("discovery pivots"). Product Strategy then sequences the journey into focused Product/Market Fits—one vertical (e.g., financial services → manufacturing), one user persona (high school → college → working learners), one region, or one logical data milestone at a time—because trying to please everybody in one release pleases nobody.',
+          heading: 'Vision Inspires Missionaries; Strategy Picks One Market at a Time',
+          body:
+            'Cagan draws a direct analogy: Vision is to Strategy as leadership is to management. Vision inspires and sets the multi-year direction, while Strategy maps the step-by-step path to get there.\n\nBecause trying to please every customer segment in one release pleases nobody, Product Strategy sequences the journey into focused Product/Market Fits one step at a time:',
+          bullets: [
+            'Product Vision (2 to 5 years out, or 5 to 10 years for hardware): goes beyond a broad mission statement by showing how you plan to create that future through storyboards, narratives, or visual prototypes ("visiontypes"), never a spec.',
+            'Stubborn on vision, flexible on details: following Jeff Bezos’s rule, resist premature "vision pivots" while embracing frequent "discovery pivots" as prototypes reveal what works.',
+            'Sequenced Product Strategy: focus on one vertical, one persona, one region, or one milestone at a time. Prioritize markets jointly across Product, Technology, and Product Marketing using Total Addressable Market (TAM), Go-To-Market (GTM) channel fit, and Time to Market (TTM).',
+          ],
           takeaway:
-            'Prioritize target markets jointly across Head of Product, Head of Technology, and Head of Product Marketing using three inputs: TAM (market size), GTM (leverage of existing sales channels), and TTM (time to market).',
+            'One unifying Vision rallies every squad behind a shared destination; focused Strategy chooses which single target market to win first based on TAM, GTM leverage, and TTM.',
           citations: [
             { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 24–26, pp. 123–134' },
           ],
@@ -191,9 +212,10 @@ export const TOPIC_1_3: LessonContent = {
           type: 'concept',
           label: 'Standing trade-off rules',
           heading: 'Product Principles and Customer-First Focus',
-          body: 'Even with a strong vision and market sequence, teams still face recurring value tensions every sprint—such as speed vs. polish, privacy vs. personalization, or buyer trust vs. seller revenue. Product Principles are not feature lists tied to a single release; they articulate enduring beliefs for an entire product line so teams resolve recurring conflicts consistently without escalating every call to executives. Alongside principles, Cagan’s Strategy rules demand tight alignment with business monetization and go-to-market channels, transparent communication across sales, finance, and support, and relentless discipline to obsess over customers rather than panicking over competitors.',
+          body:
+            'Even with a strong vision and clear market sequence, squads still hit recurring value tensions every week: speed versus polish, privacy versus personalization, or buyer trust versus short-term seller revenue.\n\nProduct Principles articulate enduring beliefs for an entire product line (rather than one-off release specs) so teams settle recurring trade-offs consistently without escalating every call to executives. Paired with tight alignment to monetization and sales channels, good principles keep teams obsessed with serving customers rather than reacting to competitor press releases.',
           takeaway:
-            'Customers rarely leave you because a rival launched a flashy feature; they leave when you stop taking care of them.',
+            'Customers rarely leave you because a rival announced a flashy feature; they leave when you stop solving their real problems.',
           citations: [
             { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 26–27, pp. 133–136' },
           ],
@@ -206,26 +228,26 @@ export const TOPIC_1_3: LessonContent = {
               title: 'How One Sentence Resolved Hundreds of Marketplace Debates',
               organization: 'eBay (Early Marketplace Design)',
               context:
-                'Early at eBay, most revenue came directly from sellers—creating strong internal pressure to favor seller requests whenever buyer and seller interests collided.',
+                'Early at eBay, most revenue came directly from sellers, creating constant internal pressure to favor seller requests whenever buyer and seller interests collided.',
               mechanism:
-                'Leadership recognized that sellers only stayed on eBay because eBay delivered enthusiastic buyers, so they established an explicit Product Principle: “In cases where the needs of the buyers and the sellers conflict, we will prioritize the needs of the buyer, because that’s actually the most important thing we can do for sellers.”',
+                'Leadership saw that sellers stayed on eBay only because the site brought enthusiastic buyers. They set one explicit Product Principle: “In cases where the needs of the buyers and the sellers conflict, we will prioritize the needs of the buyer, because that’s actually the most important thing we can do for sellers.”',
               outcome:
-                'Every product squad could resolve marketplace trade-offs quickly and consistently without waiting for executive tie-breakers.',
+                'Every product squad could resolve marketplace conflicts quickly and consistently without waiting for executive tie-breakers.',
               citations: [
                 { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 27, pp. 135–136' },
               ],
             },
             {
-              title: 'When a Smaller Market Beats a Huge TAM',
-              organization: 'Cagan’s TAM / GTM / TTM Prioritization Rule',
+              title: 'Sequencing Personas and Balancing Market Size Against Speed',
+              organization: 'Cagan’s Single-Target-Market Strategy (Inspired Ch. 24)',
               context:
-                'Executives naturally gravitate toward the market segment with the largest Total Addressable Market (TAM) on paper.',
+                'Leadership teams instinctively gravitate toward the largest Total Addressable Market (TAM) on paper or try to serve three customer segments in parallel.',
               mechanism:
-                'Cagan contrasts a giant market requiring two years of engineering work and a brand-new sales channel against a somewhat smaller—yet still meaningful—market that leverages existing GTM channels with far shorter Time to Market (TTM).',
+                'Cagan illustrates sequenced consumer strategy with an education service that wins high school students first, expands to college students second, and tackles working professionals third. On B2B market selection, he notes a clear executive trade-off. If the largest TAM demands two years of build time and a new sales channel, leaders rightly favor a substantial smaller market with faster Time to Market (TTM) and existing Go-To-Market (GTM) reach.',
               outcome:
-                'Sequencing the reachable market first builds reference customers and cash flow faster, funding the larger vertical next.',
+                'Winning one focused segment at a time builds real reference customers and revenue faster, funding the larger expansion next.',
               citations: [
-                { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 24, pp. 126–127' },
+                { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 24, pp. 125–127' },
               ],
             },
           ],
@@ -238,9 +260,9 @@ export const TOPIC_1_3: LessonContent = {
               symptom:
                 'Each squad drafts an independent vision deck so its corner of the product looks ambitious in isolation.',
               spotIt:
-                'Buyer, seller, payments, and mobile squads pursue contradictory multi-year narratives that never add up to a coherent customer experience.',
+                'Buyer, seller, payments, and mobile squads pursue contradictory multi-year narratives that never add up to a coherent customer journey.',
               fixIt:
-                'Maintain one unifying Product Vision for the organization (or per business unit in large enterprises) so every squad sees clearly how its piece contributes to the whole.',
+                'Maintain one unifying Product Vision for the organization (or per business unit in large enterprises) so every squad sees how its work fits the whole.',
               citations: [
                 { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 24, p. 126' },
               ],
@@ -248,11 +270,11 @@ export const TOPIC_1_3: LessonContent = {
             {
               name: 'Abandoning Product Strategy Out of Competitor Panic',
               symptom:
-                'A rival announces a new feature and leadership immediately yanks teams off their target customer segment to copy the competitor.',
+                'A rival announces a new feature and leadership immediately pulls teams off their target customer segment to copy the competitor.',
               spotIt:
-                'Your sprint backlog shifts every time a competitor publishes a press release rather than responding to verified customer pain.',
+                'Your sprint backlog shifts whenever a rival publishes a press release rather than responding to verified customer pain.',
               fixIt:
-                'Monitor the market, but anchor decisions to your chosen target persona and customer outcomes—staying stubborn on vision while adapting details through discovery.',
+                'Monitor the industry, yet anchor product bets to your chosen target persona and customer outcomes, staying stubborn on vision while adapting solutions through discovery.',
               citations: [
                 { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 25, p. 130; Ch. 26, p. 134' },
               ],
@@ -263,24 +285,24 @@ export const TOPIC_1_3: LessonContent = {
       quickCheck: {
         id: 'qc-1-3-2',
         prompt:
-          'Leadership is debating which vertical to target next. Vertical A has the largest TAM ($4B) but requires 24 months of build time and a brand-new enterprise sales channel. Vertical B is $800M, fits your current sales team, and can ship in 4 months. What does Cagan’s market-prioritization framework advise?',
+          'Leadership is choosing which vertical to target next. Vertical A has a $4B Total Addressable Market (TAM) but needs 24 months of build time and a new enterprise sales team. Vertical B is $800M, fits your current sales channel, and can ship in 4 months. What does Cagan advise?',
         options: [
           {
             id: 'a',
-            label: 'Always pick Vertical A first because Total Addressable Market (TAM) outweighs go-to-market channel fit and speed.',
+            label: 'Always pick Vertical A first because raw Total Addressable Market (TAM) outweighs channel fit and launch speed.',
           },
           {
             id: 'b',
-            label: 'Target both verticals simultaneously in one combined launch so neither revenue stream experiences roadmap delays.',
+            label: 'Target both verticals together in one combined release so neither revenue segment faces a roadmap delay.',
           },
           {
             id: 'c',
-            label: 'Pick Vertical B first—balancing TAM against existing sales-channel fit and faster Time to Market sequentially.',
+            label: 'Pick Vertical B first, balancing market size against existing Go-To-Market fit and faster Time to Market.',
           },
         ],
         correctOptionId: 'c',
         explanation:
-          'In Inspired Ch. 24 (pp. 124–127) and Ch. 26 (p. 133), Cagan explicitly notes that even when a market has a larger TAM, leadership usually prioritizes a substantial smaller market first when it leverages existing GTM sales channels and reaches customers far faster (TTM)—and warns against trying to please multiple markets in one release.',
+          'In Inspired Ch. 24 (pp. 124–127) and Ch. 26 (p. 133), Cagan notes that raw TAM alone rarely decides sequence. Leadership usually targets a substantial reachable market first when it fits existing Go-To-Market channels and ships faster (Time to Market), while avoiding parallel multi-market bets.',
         citations: [
           { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 24, pp. 124–127; Ch. 26, p. 133' },
         ],
@@ -295,15 +317,24 @@ export const TOPIC_1_3: LessonContent = {
       number: '03',
       shortNavLabel: 'OKRs & Cadence',
       title: 'Team-Level OKRs, Four Outcome Types & Monday Commitments',
-      lead: 'Strategy stays theoretical until teams translate it into measurable quarterly objectives, protect non-negotiable health guardrails, and review confidence every Monday.',
+      lead:
+        'A sharp multi-year direction only drives daily engineering choices once teams turn it into measurable quarterly targets. Cross-functional Objectives and Key Results (OKRs), four outcome families, and a weekly Monday Commitments board bridge strategy to real sprint execution.',
       blocks: [
         {
           type: 'concept',
           label: 'Origin & core rules',
-          heading: 'How Team-Level OKRs work—and how they scale past 20+ teams',
-          body: 'Tracing from Dave Packard’s Management by Objectives (MBO) at HP ("the antithesis of management by control") through Andy Grove at Intel and John Doerr at Google, OKRs rest on two timeless ideas: empower teams on *what* to accomplish (not *how*), and measure performance by *results*. Cagan sets clear rules for product organizations: keep Objectives qualitative and Key Results quantitative business results (never task checklists); set company OKRs annually and team OKRs quarterly (1–3 Objectives, 1–3 KRs each); track weekly; and assign OKRs at the cross-functional product-team level—never splitting Engineering, Design, and QA onto competing functional department OKRs. Score standard stretch KRs on a 0.0–1.0 scale where 0.3 is bare minimum, 0.7 is the ambitious sweet spot, and 1.0 is extraordinary—while flagging High-Integrity Commitments clearly as binary (delivered or not). At enterprise scale (25+ teams), leadership reconciles coverage gaps across squads, aligns indirect platform/shared-services teams, and leans on Delivery Managers to track cross-team commitments.',
+          heading: 'How Team-Level OKRs Work, and How They Scale Past 20+ Teams',
+          body:
+            'OKRs trace from Dave Packard’s Management by Objectives (MBO) at HP ("the antithesis of management by control") through Andy Grove at Intel and John Doerr at Google. The system rests on two enduring rules: tell teams what to accomplish (never how), and judge performance by real results.\n\nCagan lays out five operating rules that separate high-performing OKRs from disguised task lists:',
+          bullets: [
+            'Keep Objectives qualitative and Key Results (KRs) quantitative business results, never feature checklists. Run company OKRs annually and team OKRs quarterly (1 to 3 Objectives, 1 to 3 KRs each).',
+            'Assign OKRs strictly at the cross-functional product-team level. Never split Engineering, Design, and Quality Assurance (QA) onto competing department OKRs.',
+            'Grade stretch KRs on a 0.0 to 1.0 scale where 0.3 is the bare minimum, 0.7 is the ambitious sweet spot, and 1.0 is extraordinary.',
+            'Flag High-Integrity Commitments explicitly as binary (pass or fail) rather than grading them on the 0.7 stretch curve.',
+            'At scale (25+ teams), leadership checks coverage gaps across squads, links shared platform teams to customer-team goals, and relies on Delivery Managers for cross-team commitments.',
+          ],
           takeaway:
-            'If a team hits 1.0 (100%) on every Key Result quarter after quarter, you are probably seeing sandbagging—setting safe targets instead of pushing for real innovation.',
+            'When a squad scores 1.0 (100%) on every Key Result quarter after quarter, you are usually seeing sandbagging: picking safe goals instead of pushing for genuine innovation.',
           citations: [
             { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 28–30, pp. 137–149' },
             { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'pp. 23–25' },
@@ -317,12 +348,37 @@ export const TOPIC_1_3: LessonContent = {
         {
           type: 'concept',
           label: 'Operationalizing outcomes weekly',
-          heading: 'Four Outcome Types, Guardrail Pairs & The Monday Commitments Ritual',
-          body: 'Mkrtchyan makes outcome-setting concrete for day-to-day discovery sprints by ensuring every outcome is Measurable, Focused, Time-bound, and Difficult-but-Achievable (≤3 outcomes per sprint, aligned on exact metric definitions like what counts as a Monthly Active User). He classifies product outcomes into four families: (1) Growth-oriented (acquisition, discovery recruits, paid conversions), (2) Engagement-oriented (Activity, Conversion, and Retention), (3) Operational-oriented (MRR, CAC, CLV, gross margin, onboarding time—plus binary Boolean gates like regional licensing or security certification), and (4) Technology-oriented (load speed, uptime, transactions per second). To stop OKRs from being forgotten until quarter-end, experienced teams run a weekly Monday Commitments whiteboard covering four quadrants: Priorities of the Week (maximum 3 P1s, plus P2/P3), OKR Confidence (tracked per KR from a 5/10 start), a rolling 4-Week Plan, and Red/Yellow/Green Health Metrics (Team Mood, Customer Satisfaction, Code Health) that the team refuses to sacrifice.',
+          heading: 'Four Outcome Families & Guardrail Pairs',
+          body:
+            'Mkrtchyan translates quarterly strategy into day-to-day sprint discipline. Every Desired Outcome must be Measurable, Focused, Time-bound, and Difficult-but-Achievable (at most three outcomes per sprint), with everyone aligned on exact metric definitions such as what counts as a Monthly Active User (MAU).\n\nHe groups product outcomes into four distinct families so squads pick the exact lever that fits their product stage:',
+          bullets: [
+            'Growth outcomes: customer acquisition, discovery recruits, and paid conversions.',
+            'Engagement outcomes: ongoing Activity, funnel Conversion, and cohort Retention.',
+            'Operational outcomes: Monthly Recurring Revenue (MRR), Customer Acquisition Cost (CAC), Customer Lifetime Value (CLV), gross margin, onboarding time, plus binary Boolean gates such as licensing or security certification.',
+            'Technology outcomes: page load speed, uptime, and transactions per second.',
+          ],
           takeaway:
-            'Never chase a single metric blindly: pair interconnected outcomes and weekly Red/Yellow/Green health metrics so lifting one number cannot silently damage revenue, UX, or code quality.',
+            'Never optimize one metric in isolation. Pair interconnected outcomes so lifting one activity number cannot silently damage revenue, User Experience (UX), or code quality.',
           citations: [
-            { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'pp. 12–26' },
+            { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'pp. 12–20' },
+          ],
+        },
+        {
+          type: 'concept',
+          label: 'Weekly alignment rhythm',
+          heading: 'Keeping OKRs Alive With the Monday Commitments Whiteboard',
+          body:
+            'Quarterly goals fail fast when teams write them in Week 1 and forget them until Week 12. Mkrtchyan keeps outcomes active every week with a brief weekly Monday Commitments whiteboard split into four quadrants:',
+          bullets: [
+            'Priorities of the Week: ranked Priority 1 (P1), P2, and P3 tasks, capped strictly at 3 P1 items so urgent noise never hijacks discovery.',
+            'OKR Confidence Score: live per-KR confidence starting at 5/10 and updated weekly so slipping bets trigger early pivots.',
+            'Rolling 4-Week Plan: upcoming milestones so Design, Legal, Security, and Engineering clear dependencies before sprints stall.',
+            'Health Metrics (R/Y/G): Red, Yellow, and Green guardrails protecting Team Mood, Customer Satisfaction, and Code Health.',
+          ],
+          takeaway:
+            'Reviewing all four quadrants every Monday catches sliding Key Results in Week 4 while there is still runway to adjust without burning out the team.',
+          citations: [
+            { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'pp. 25–26' },
           ],
           practicalExample: PILLAR_1_PRACTICAL_EXAMPLES['1.3-c6'],
         },
@@ -333,11 +389,11 @@ export const TOPIC_1_3: LessonContent = {
               title: 'When Boosting Engagement Quietly Hurts Revenue',
               organization: 'Sports Betting Product Example (Mkrtchyan)',
               context:
-                'A product team at a sports betting company shipped an advanced statistical search feature to deepen user engagement.',
+                'A product team at a sports betting company shipped an advanced statistical search feature aimed at deepening user engagement.',
               mechanism:
-                'Post-release analytics confirmed that average searches for advanced match statistics surged—yet players began making more educated guesses, reducing lost bets and threatening long-term business revenue.',
+                'Post-release analytics showed average searches for match statistics surged. Yet players started making far more accurate picks, reducing lost wagers and threatening long-term business revenue.',
               outcome:
-                'Mkrtchyan uses this case to prove why teams need interconnected, complementary outcomes (and prioritized actionable metrics) rather than optimizing one isolated activity number.',
+                'Mkrtchyan uses this case to prove why squads need interconnected, complementary outcomes (and prioritized actionable metrics) rather than chasing one isolated activity metric.',
               citations: [
                 { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'p. 12' },
               ],
@@ -346,11 +402,11 @@ export const TOPIC_1_3: LessonContent = {
               title: 'Spotting Sandbagging Before It Erodes Leadership Trust',
               organization: '30 → 33 Monthly Customers Example (Mkrtchyan)',
               context:
-                'Teams worried about missing quarterly targets often lower their quantitative bar so success looks guaranteed.',
+                'Teams worried about missing quarterly targets often lower their quantitative bar so a 100% score looks safe.',
               mechanism:
-                'When a product already acquires ~30 customers per month, setting a quarterly Desired Outcome to reach 33 customers per month is classic sandbagging—a lift luck alone could produce without real discovery.',
+                'When a product already acquires roughly 30 customers per month, setting a quarterly Desired Outcome of 33 customers per month is classic sandbagging: natural luck alone could hit that lift without real discovery.',
               outcome:
-                'Playing it safe kills innovation and destroys executive trust once leadership realizes targets carry zero stretch; honest 50%-confidence targets aiming for Google’s 60%–70% (0.7) sweet spot keep both ambition and trust high.',
+                'Playing it safe stalls innovation and breaks executive trust once leaders spot easy targets. Honest 50%-confidence stretch goals aiming for Google’s 60% to 70% (0.7) sweet spot preserve both ambition and credibility.',
               citations: [
                 { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'pp. 14, 23–24' },
               ],
@@ -363,23 +419,23 @@ export const TOPIC_1_3: LessonContent = {
             {
               name: 'Assigning Competing Functional OKRs to Engineers, Designers, and QA',
               symptom:
-                'Engineering leadership sets a re-platforming OKR, Design leadership sets a responsive-migration OKR, and QA sets a retooling OKR—all cascading directly onto members of the same product squad.',
+                'Engineering leadership sets a re-platforming OKR, Design sets a responsive-grid OKR, and QA sets a retooling OKR, all cascading separately onto members of the same squad.',
               spotIt:
-                'Teammates sitting in the same squad pull in opposite directions each sprint because their functional managers grade them on different goals than the squad’s business objective.',
+                'Teammates on the same squad pull in opposite directions each sprint because their functional managers grade them on different targets than the squad’s customer goal.',
               fixIt:
-                'Focus OKRs at the cross-functional product-team level. Negotiate larger technical or design initiatives at the leadership level and weave them into the relevant squad’s unified OKRs.',
+                'Set OKRs at the cross-functional product-team level. Negotiate major technical or design initiatives at the leadership level and integrate them into the relevant squad’s shared OKRs.',
               citations: [
                 { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 29, pp. 143–145' },
               ],
             },
             {
-              name: 'Writing Output Checklists Disguised as Key Results—Then Ignoring Them Until Quarter-End',
+              name: 'Writing Output Checklists as Key Results, Then Ignoring Them Until Week 12',
               symptom:
-                'A team writes "KR1: Ship v2 dashboard" or sets vague goals like "Improve UX by Q3," then never looks at the OKRs again until week 12.',
+                'A squad writes "KR1: Ship v2 dashboard" or sets vague goals like "Improve UX by Q3," then ignores the OKRs until quarter-end.',
               spotIt:
-                'Your Key Results can be checked off with zero customer behavior change, or nobody knows their current confidence score on a random Monday morning.',
+                'Your Key Results can be checked off with zero change in user behavior, or nobody can state current confidence on a random Monday morning.',
               fixIt:
-                'Rewrite every KR as a measurable business or customer result (except true Boolean regulatory/partnership gates), and inspect OKR confidence, ≤3 P1 priorities, and R/Y/G health metrics every Monday.',
+                'Rewrite every Key Result as a measurable customer or business outcome (aside from binary regulatory or partnership gates), and review confidence, at most 3 P1 priorities, and R/Y/G health metrics every Monday.',
               citations: [
                 { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 28, pp. 139–140' },
                 { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'pp. 13, 18–19, 25–26' },
@@ -391,24 +447,24 @@ export const TOPIC_1_3: LessonContent = {
       quickCheck: {
         id: 'qc-1-3-3',
         prompt:
-          'At a 12-squad company rolling out OKRs, the Head of Design gives every designer a department OKR to migrate screens to a new responsive grid, while the VP of Engineering gives engineers a separate OKR to re-platform the backend. Meanwhile, the Checkout squad has a business OKR to cut drop-off by 20%. What breaks here according to Cagan?',
+          'At a 12-squad company adopting OKRs, the Head of Design assigns every designer a department OKR to migrate screens to a new grid, while the VP of Engineering gives engineers a separate backend re-platforming OKR. Meanwhile, the Checkout squad has a business OKR to cut drop-off by 20%. What breaks here according to Cagan?',
         options: [
           {
             id: 'a',
-            label: 'Separate department OKRs split squad focus; center OKRs at squad level and align big migrations upward.',
+            label: 'Competing department OKRs split squad focus; center OKRs on squads and align large migrations upward.',
           },
           {
             id: 'b',
-            label: 'Checkout squads should pause business OKRs completely until Engineering and Design finish their functional migrations.',
+            label: 'Checkout squads should pause business OKRs completely until Design and Engineering finish migrations.',
           },
           {
             id: 'c',
-            label: 'Each contributor should add five personal functional OKRs so every specialty metric receives tracked priority.',
+            label: 'Each contributor should carry five personal functional OKRs so every craft metric stays independently tracked.',
           },
         ],
         correctOptionId: 'a',
         explanation:
-          'In Inspired Ch. 29 (pp. 143–145), Cagan uses this exact responsive-design vs. re-platforming example to show why functional department OKRs create confusion and mediocre results. Functional heads can own departmental strategy, but squad members must align around unified product-team OKRs.',
+          'In Inspired Ch. 29 (pp. 143–145), Cagan uses this exact responsive-design vs. re-platforming example to show why functional department OKRs create conflict and mediocre results. Functional heads can own departmental strategy, yet squad members must unite around shared product-team OKRs.',
         citations: [
           { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 29, pp. 143–145' },
         ],
@@ -421,46 +477,46 @@ export const TOPIC_1_3: LessonContent = {
      ═══════════════════════════════════════════════════════════ */
   authorComparison: {
     intro:
-      'Marty Cagan and Rafayel Mkrtchyan both champion outcome-driven teams over output roadmaps, complementing each other from multi-year organizational alignment down to Monday-morning sprint execution.',
+      'Marty Cagan and Rafayel Mkrtchyan both champion outcome-driven teams over output roadmaps, complementing each other from multi-year strategic context down to Monday-morning sprint execution.',
     perspectives: [
       {
         bookShortTitle: 'Inspired',
         author: 'Marty Cagan',
         location: 'Ch. 22–30, Ch. 60',
         coreStance:
-          'Builds the organizational context architecture—Vision (2–5 yrs), focused Strategy (TAM/GTM/TTM), standing Product Principles, High-Integrity Commitments, team-level OKRs, and 6–12 month roadmap weaning.',
+          'Builds the organizational context stack: Product Vision (2 to 5 years), focused Strategy (TAM, GTM, TTM), standing Product Principles, High-Integrity Commitments, team-level OKRs, and 6 to 12 month roadmap weaning.',
         bestAppliedWhen:
-          'Weaning an executive team off feature roadmaps, aligning 5–50 product teams (including platform squads), setting up market sequencing, or resolving recurring product-line trade-offs via Principles.',
+          'Weaning executives off feature roadmaps, aligning 5 to 50 squads (including platform teams), sequencing target markets, or resolving recurring product-line trade-offs with Principles.',
         blindSpotOrLimit:
-          'Covers OKR mechanics at the quarterly/organizational level without detailing a lightweight weekly ritual template or a full taxonomy of sprint-level metric types.',
+          'Covers OKR mechanics at the quarterly organizational level without detailing a weekly ritual template or a full taxonomy of sprint-level metric types.',
       },
       {
         bookShortTitle: 'Empower Part E',
         author: 'Rafayel Mkrtchyan',
         location: 'pp. 9–26',
         coreStance:
-          'Operationalizes outcomes inside every discovery sprint via the Desired Outcome formula, 50%→80% confidence gates, Definition of Success (DoS), 4 Outcome Types (including Boolean gates), and Monday Commitments.',
+          'Operationalizes outcomes inside every discovery sprint via the Desired Outcome formula, 50% to 80% confidence gates, Definition of Success (DoS), four outcome families (including Boolean gates), and Monday Commitments.',
         bestAppliedWhen:
-          'Running weekly sprint cadences, catching sandbagging early, pairing counter-metrics to prevent unintended business harm, and keeping teams outcome-focused during delivery.',
+          'Running weekly sprint cadences, spotting sandbagging early, pairing guardrail metrics to stop unintended harm, and keeping teams outcome-focused during delivery.',
         blindSpotOrLimit:
-          'Focuses primarily on sprint- and squad-level outcome execution rather than multi-year Vision, TAM/GTM/TTM market sequencing, or enterprise-scale platform-team OKR reconciliation.',
+          'Focuses primarily on sprint and squad execution rather than multi-year Vision, market sequencing, or enterprise-scale platform-team OKR alignment.',
       },
     ],
     decisionRule:
-      'Use Cagan’s Vision, Strategy, Principles, High-Integrity Commitments, and team-level OKRs to set multi-quarter direction across your company; use Mkrtchyan’s 4 Outcome Types, confidence thresholds (30%/50%/80%), DoS, and Monday Commitments whiteboard to run weekly discovery and delivery discipline.',
+      'Use Cagan’s Vision, Strategy, Principles, High-Integrity Commitments, and team-level OKRs to set multi-quarter company direction. Use Mkrtchyan’s four outcome families, 30%/50%/80% confidence gates, Definition of Success, and Monday Commitments whiteboard to enforce weekly squad discipline.',
   },
 
   actionChecklist: {
     intro:
-      'Apply these five concrete upgrades this week to shift your team from shipping roadmap outputs to owning measurable outcomes.',
+      'Apply these five upgrades this week to shift your team from shipping roadmap outputs to owning measurable customer and business outcomes.',
     items: [
       {
         id: 'act-1-3-1',
         phase: 'Roadmap Weaning',
         action:
-          'Attach the target business metric (baseline + goal) to every item currently sitting on your team’s roadmap, and schedule a post-launch outcome readout for your last release.',
+          'Attach the target business metric (baseline and goal) to every item currently sitting on your team’s roadmap, and schedule a post-launch outcome readout for your last release.',
         verification:
-          'Every stakeholder review opens with current vs. target metric movement—not just launch dates.',
+          'Every stakeholder review opens with current vs. target metric movement rather than launch dates alone.',
         citation: {
           bookId: 'inspired',
           bookShortTitle: 'Inspired',
@@ -471,9 +527,9 @@ export const TOPIC_1_3: LessonContent = {
         id: 'act-1-3-2',
         phase: 'Date Hygiene',
         action:
-          'Flag which upcoming deliverables are true High-Integrity Commitments (hard external date) and refuse to promise delivery dates on unvalidated ideas until discovery passes >80% confidence.',
+          'Flag which upcoming deliverables are true High-Integrity Commitments (hard external date) and refuse to promise delivery dates on unvalidated ideas until discovery passes 80% confidence.',
         verification:
-          'Date commitments are rare, checked with your Delivery Manager, and explicitly separated from 0.7 stretch KRs.',
+          'Date commitments are rare, verified with your Delivery Manager, and explicitly separated from 0.7 stretch Key Results.',
         citation: {
           bookId: 'inspired',
           bookShortTitle: 'Inspired',
@@ -484,9 +540,9 @@ export const TOPIC_1_3: LessonContent = {
         id: 'act-1-3-3',
         phase: 'Strategic Clarity',
         action:
-          'Write down your product line’s 3–5 standing Product Principles that state which side wins when real user or business values conflict.',
+          'Write down your product line’s 3 to 5 standing Product Principles specifying which side wins when real user or business values collide.',
         verification:
-          'Every principle takes a genuine stand (like eBay’s Buyer > Seller rule) rather than a generic platitude.',
+          'Every principle takes a clear stand (like eBay’s Buyer > Seller rule) instead of repeating generic slogans.',
         citation: {
           bookId: 'inspired',
           bookShortTitle: 'Inspired',
@@ -497,9 +553,9 @@ export const TOPIC_1_3: LessonContent = {
         id: 'act-1-3-4',
         phase: 'Outcome Hygiene',
         action:
-          'Audit your current quarterly OKRs: rewrite any task/feature KR into a measurable business or customer result, verify exact metric definitions (e.g., MAU), and pair at least one guardrail metric.',
+          'Audit your quarterly OKRs: rewrite any feature checklist into a measurable business or customer result, verify exact metric definitions (such as Monthly Active Users), and pair at least one guardrail metric.',
         verification:
-          'Each squad has 1–3 team-level Objectives (zero competing functional-silo OKRs) starting at ~50% confidence.',
+          'Each squad holds 1 to 3 team-level Objectives (zero competing department OKRs) starting near 50% confidence.',
         citation: {
           bookId: 'empower-e',
           bookShortTitle: 'Empower Part E',
@@ -510,9 +566,9 @@ export const TOPIC_1_3: LessonContent = {
         id: 'act-1-3-5',
         phase: 'Weekly Ritual',
         action:
-          'Run a 15-minute Monday Commitments check covering ≤3 P1 priorities, per-KR confidence scores, a rolling 4-week lookahead, and Red/Yellow/Green Health Metrics (Team Mood, Customer Satisfaction, Code Health).',
+          'Run a brief weekly Monday Commitments check covering at most 3 Priority 1 items, per-KR confidence scores, a rolling 4-week lookahead, and Red/Yellow/Green Health Metrics (Team Mood, Customer Satisfaction, Code Health).',
         verification:
-          'Every teammate can name this week’s top 3 P1s and any Yellow/Red guardrail without checking a slide deck.',
+          'Every teammate can name this week’s top 3 priorities and any Yellow or Red guardrail without checking a slide deck.',
         citation: {
           bookId: 'empower-e',
           bookShortTitle: 'Empower Part E',
@@ -539,27 +595,27 @@ export const TOPIC_1_3: LessonContent = {
         options: [
           {
             id: 'a',
-            label: 'Because disclaimers are legally unenforceable in commercial customer contracts when engineering misses delivery windows.',
+            label: 'Because disclaimers are legally unenforceable in commercial customer contracts when engineering misses delivery dates.',
             explanation:
-              'Incorrect. The issue is organizational behavior inside your own company, not legal enforceability.',
+              'Incorrect. The breakdown happens inside your own company’s operating behavior and stakeholder expectations, not in courtroom contract law.',
           },
           {
             id: 'b',
-            label: 'Because people still treat every "roadmap" row as a binding commitment—forcing teams to ship failing features.',
+            label: 'Because people still treat every "roadmap" row as a firm commitment, pushing teams to ship underperforming features.',
             explanation:
-              'Correct. In Inspired Ch. 22 (pp. 112–113), Cagan emphasizes that stakeholders inevitably treat roadmap rows as commitments, colliding directly with the Two Inconvenient Truths.',
+              'Correct. In Inspired Ch. 22 (pp. 112–113), Cagan stresses that stakeholders inevitably interpret roadmap rows as commitments, colliding head-on with the Two Inconvenient Truths.',
           },
           {
             id: 'c',
-            label: 'Because engineers refuse to provide high-level story point estimates whenever disclaimers appear on quarterly slides.',
+            label: 'Because engineers refuse to supply high-level story point estimates whenever disclaimers appear on quarterly slides.',
             explanation:
-              'Incorrect. Engineers struggle with roadmaps because they are forced to estimate unvalidated ideas before discovery, not because of disclaimers.',
+              'Incorrect. Engineers struggle with roadmaps because they are asked to estimate unvalidated solutions before discovery, not because of disclaimer footnotes.',
           },
           {
             id: 'd',
-            label: 'Because disclaimers prevent product squads from tracking weekly confidence ratings inside Monday Commitments rituals.',
+            label: 'Because disclaimers stop product squads from updating weekly confidence ratings inside Monday Commitments rituals.',
             explanation:
-              'Incorrect. Monday Commitments track weekly OKR confidence, priorities, and health metrics independently of roadmap disclaimers.',
+              'Incorrect. Monday Commitments track weekly OKR confidence, priorities, and health guardrails regardless of what disclaimers sit on a roadmap slide.',
           },
         ],
         correctOptionId: 'b',
@@ -575,27 +631,27 @@ export const TOPIC_1_3: LessonContent = {
         options: [
           {
             id: 'a',
-            label: 'Vision paints the 2–5 year customer future, Strategy picks the sequence of markets, and Principles state enduring trade-off beliefs.',
+            label: 'Vision paints the 2–5 year customer future, Strategy sequences markets, and Principles state enduring trade-off beliefs.',
             explanation:
-              'Correct. Cagan summarizes this exact distinction in Inspired Ch. 24 (pp. 123–126) and Ch. 27 (pp. 135–136).',
+              'Correct. Cagan draws this exact three-layer distinction in Inspired Ch. 24 (pp. 123–126) and Ch. 27 (pp. 135–136) so autonomous teams share one coherent context.',
           },
           {
             id: 'b',
-            label: 'Vision is a quarterly feature specification, Strategy is your annual acquisition spend, and Principles are Scrum velocity ground rules.',
+            label: 'Vision is a quarterly feature specification, Strategy is annual marketing spend, and Principles are sprint Scrum rules.',
             explanation:
-              'Incorrect. Cagan explicitly says Vision is never a spec (and spans 2–5 years, or 5–10 for hardware), while Principles are enduring product-line beliefs rather than process rules.',
+              'Incorrect. Cagan emphasizes that Vision is never a spec (spanning 2 to 5 years, or 5 to 10 for hardware), and Principles are enduring product beliefs rather than Agile ceremony rules.',
           },
           {
             id: 'c',
-            label: 'Vision copies the broad company mission statement, Strategy sets backend technical architecture, and Principles serve as weekly KR metrics.',
+            label: 'Vision repeats the broad company mission, Strategy sets backend architecture, and Principles set weekly Key Performance Indicators.',
             explanation:
-              'Incorrect. Mission states broad purpose without explaining how; Vision shows how you plan to create that future, and KPIs belong in Objectives/Key Results.',
+              'Incorrect. Mission states broad purpose without explaining how to get there; Vision illustrates the concrete future, while numeric targets belong in Key Results.',
           },
           {
             id: 'd',
-            label: 'Each squad creates its own standalone Vision statement, while company executives author all Product Principles and user stories.',
+            label: 'Each squad authors its own standalone Vision statement, while company executives dictate all Principles and stories.',
             explanation:
-              'Incorrect. Cagan warns against each squad creating its own separate vision—one unifying vision aligns the entire organization (or business unit).',
+              'Incorrect. Cagan warns against letting every squad write an independent vision; one unifying Vision aligns the whole company or business unit.',
           },
         ],
         correctOptionId: 'a',
@@ -607,31 +663,31 @@ export const TOPIC_1_3: LessonContent = {
         id: 'q-1-3-3',
         category: 'conceptual',
         prompt:
-          'On the 0.0–1.0 OKR scoring scale discussed by both Cagan and Mkrtchyan, what does hitting 0.7 versus consistently hitting 1.0 signal—and how are High-Integrity Commitments scored differently?',
+          'On the 0.0 to 1.0 OKR scoring scale used by Cagan and Mkrtchyan, what does hitting 0.7 versus consistently hitting 1.0 signal, and how are High-Integrity Commitments graded differently?',
         options: [
           {
             id: 'a',
-            label: '0.7 signals squad underperformance requiring root-cause escalation, whereas 1.0 represents the healthy target for all stretch Key Results.',
+            label: '0.7 flags squad underperformance requiring escalation, while 1.0 is the expected target for stretch Key Results.',
             explanation:
-              'Incorrect. Expecting 1.0 on stretch OKRs encourages safe, timid targets (sandbagging).',
+              'Incorrect. Demanding 1.0 on every stretch OKR trains teams to set timid, guaranteed targets (sandbagging) instead of pursuing meaningful innovation.',
           },
           {
             id: 'b',
-            label: '0.3 represents the healthy stretch sweet spot, whereas High-Integrity Commitments are evaluated using a flexible 0.5–0.7 scoring curve.',
+            label: '0.3 represents the healthy stretch sweet spot, while High-Integrity Commitments use a flexible 0.5–0.7 scale.',
             explanation:
-              'Incorrect. Cagan defines 0.3 as the bare minimum you already knew you could achieve, and High-Integrity Commitments are binary.',
+              'Incorrect. Cagan defines 0.3 as the bare minimum a team already knew it could achieve, and insists High-Integrity Commitments are graded strictly pass or fail.',
           },
           {
             id: 'c',
-            label: '0.7 is the stretch sweet spot, steady 1.0 scores flag sandbagging, and High-Integrity Commitments are strictly binary.',
+            label: '0.7 is the stretch sweet spot, steady 1.0 scores flag sandbagging, and High-Integrity Commitments stay binary.',
             explanation:
-              'Correct. Cagan (Ch. 28, p. 140) defines 0.7 as accomplishing ambitious goals and marks High-Integrity Commitments as binary; Mkrtchyan (Part E, pp. 14, 23–24) cites Google’s 60%–70% sweet spot and warns that constant 1.0 scores signal sandbagging.',
+              'Correct. Cagan (Ch. 28, p. 140) sets 0.7 as the target for ambitious stretch goals and marks High-Integrity Commitments binary; Mkrtchyan (Part E, pp. 14, 23–24) cites Google’s 60%–70% sweet spot and warns against sandbagging.',
           },
           {
             id: 'd',
-            label: 'OKRs should never receive numeric scores because quantitative grading turns empowered squads straight back into feature factories.',
+            label: 'OKRs should never receive numeric scores because quantitative grading turns empowered teams back into factories.',
             explanation:
-              'Incorrect. Both authors insist on consistent quantitative scoring and weekly confidence tracking.',
+              'Incorrect. Both authors require clear quantitative grading and weekly confidence updates so squads learn honestly from every quarterly cycle.',
           },
         ],
         correctOptionId: 'c',
@@ -644,31 +700,31 @@ export const TOPIC_1_3: LessonContent = {
         id: 'q-1-3-4',
         category: 'conceptual',
         prompt:
-          'In Mkrtchyan’s discovery sprint confidence model, what are the three numerical thresholds for starting an outcome, cancelling a failing sprint, and moving confidently into delivery?',
+          'A squad opens a discovery sprint at 50% confidence on a new Desired Outcome. After three rounds of customer prototype tests fail to clear Value Risk, confidence drops in 10% steps down to 25%. Under Mkrtchyan’s confidence gate model, what should the squad do next?',
         options: [
           {
             id: 'a',
-            label: 'Start at 90% confidence, cancel below 70%, and ship only at 100% certainty.',
+            label: 'Move straight into Delivery sprints anyway because live production traffic is the only way to raise confidence.',
             explanation:
-              'Incorrect. Starting above 50% means the goal is not challenging enough, and 100% certainty is rarely achievable before actual release.',
+              'Incorrect. Mkrtchyan sets >80% confidence as the gate to enter Delivery. Shipping production code at 25% confidence wastes months of engineering on an idea users already rejected.',
           },
           {
             id: 'b',
-            label: 'Start at 20% confidence, cancel below 10%, and move to delivery at 50%.',
+            label: 'Keep running the same prototype script unchanged until confidence somehow climbs back to a 100% guarantee.',
             explanation:
-              'Incorrect. Starting below 50% signals an unrealistic target, and shipping at 50% leaves too much unvalidated risk.',
+              'Incorrect. Reaching 100% certainty before release is unrealistic, and repeating a failing concept wastes discovery time instead of pivoting.',
           },
           {
             id: 'c',
-            label: 'Confidence levels are only assessed once after the product has shipped to production.',
+            label: 'Lower the quantitative target to guarantee a 90% starting confidence score so the sprint appears successful.',
             explanation:
-              'Incorrect. Mkrtchyan updates confidence by ±5% or ±10% at each discovery step before writing production code.',
+              'Incorrect. Artificially lowering the target to inflate starting confidence is classic sandbagging and violates the 50% starting balance.',
           },
           {
             id: 'd',
-            label: 'Start at 50% confidence (challenging yet realistic), cancel and readjust below 30%, and advance to delivery once confidence exceeds 80%.',
+            label: 'Cancel or readjust the discovery sprint below 30% confidence, saving Delivery until a new bet exceeds 80%.',
             explanation:
-              'Correct. In Empower Part E (pp. 10–11), Mkrtchyan sets 50% as the ideal starting balance, <30% as the pivot/cancel trigger, and >80% as the safe threshold to move into delivery with a written Definition of Success (DoS).',
+              'Correct. In Empower Part E (pp. 10–11), Mkrtchyan opens outcomes at 50% confidence, adjusts by ±5% or ±10% on key learnings, cancels and pivots below 30%, and enters Delivery only above 80% with a written Definition of Success.',
           },
         ],
         correctOptionId: 'd',
@@ -682,7 +738,7 @@ export const TOPIC_1_3: LessonContent = {
         id: 'q-1-3-5',
         category: 'scenario',
         prompt:
-          'You just joined a 400-person fintech company whose executives love their annual feature roadmap. Your team wants to abandon roadmaps next Monday, but the COO refuses because Marketing and Legal rely on it to plan launches. What transition strategy does Cagan recommend?',
+          'You join a 400-person fintech company whose executives rely on an annual feature roadmap. Your team wants to delete roadmaps next Monday, yet the COO refuses because Marketing and Legal depend on it for launch coordination. What transition strategy does Cagan recommend?',
         contextBox: {
           label: 'Legacy Roadmap Transition',
           content:
@@ -691,27 +747,27 @@ export const TOPIC_1_3: LessonContent = {
         options: [
           {
             id: 'a',
-            label: 'Keep the roadmap 6–12 months, attach target outcomes to items, track post-launch impact, and use High-Integrity Commitments.',
+            label: 'Keep the roadmap 6–12 months, attach target outcomes, report actual post-launch impact, and use High-Integrity dates.',
             explanation:
-              'Correct. In Inspired Ch. 60 (pp. 293–294), Cagan prescribes this exact 6–12 month weaning path so stakeholders see that outcomes + High-Integrity Commitments solve their visibility and planning needs better than dates on unvalidated features.',
+              'Correct. In Inspired Ch. 60 (pp. 293–294), Cagan recommends this 6 to 12 month weaning period so executives see that outcomes paired with High-Integrity Commitments satisfy planning needs far better than premature dates.',
           },
           {
             id: 'b',
-            label: 'Delete the roadmap immediately and withhold all launch estimates from Marketing and Legal until OKRs mature.',
+            label: 'Delete the roadmap immediately and withhold launch forecasts from Marketing and Legal until team OKRs mature.',
             explanation:
-              'Incorrect. Cutting off visibility ignores management’s two legitimate business needs and destroys cross-functional trust.',
+              'Incorrect. Cutting off coordination ignores management’s legitimate business planning needs and quickly destroys executive trust.',
           },
           {
             id: 'c',
-            label: 'Preserve the feature roadmap permanently and measure engineering success exclusively by on-time Definition of Done shipping.',
+            label: 'Keep the feature roadmap permanently and grade product teams strictly on on-time Definition of Done shipping.',
             explanation:
-              'Incorrect. Treating on-time output as success locks the company permanently in feature-factory waste.',
+              'Incorrect. Measuring success purely by on-time feature shipping locks the organization permanently inside feature-factory waste.',
           },
           {
             id: 'd',
-            label: 'Publish independent squad-level five-year Product Visions so each team can override the COO’s quarterly roadmap dates.',
+            label: 'Replace annual dates with separate Engineering, Design, and Legal department OKRs tracked by each VP.',
             explanation:
-              'Incorrect. Separate squad visions create fragmentation rather than weaning leadership off output roadmaps.',
+              'Incorrect. Splitting functional department OKRs pulls cross-functional squad members in opposite directions rather than weaning leadership from outputs to team outcomes.',
           },
         ],
         correctOptionId: 'a',
@@ -723,31 +779,31 @@ export const TOPIC_1_3: LessonContent = {
         id: 'q-1-3-6',
         category: 'scenario',
         prompt:
-          'Your marketplace squad notices that promoting sponsored listings boosts short-term ad revenue by 18%, but buyer search satisfaction and repeat purchases begin dropping sharply. Which combination of concepts from Cagan and Mkrtchyan should guide the team’s next move?',
+          'Your marketplace squad sees that boosting sponsored listings lifts short-term ad revenue by 18%, yet buyer search satisfaction and repeat orders start falling sharply. Which combination of concepts from Cagan and Mkrtchyan should guide the next decision?',
         options: [
           {
             id: 'a',
-            label: 'Trigger a complete Product Vision Pivot immediately and shut down marketplace sponsored-listing monetization permanently.',
+            label: 'Trigger a full Product Vision Pivot immediately and shut down marketplace sponsored-listing ads permanently.',
             explanation:
-              'Incorrect. Cagan warns against premature vision pivots; this is a product trade-off and guardrail problem, not a reason to scrap the vision.',
+              'Incorrect. Cagan warns against premature vision pivots; this is a recurring trade-off and counter-metric issue, not a reason to scrap the company vision.',
           },
           {
             id: 'b',
-            label: 'Enforce a clear Product Principle (Buyer > Seller) alongside guardrail Key Results and Red/Yellow/Green Health Metrics.',
+            label: 'Apply a standing Product Principle (Buyer > Seller) alongside guardrail Key Results and R/Y/G Health Metrics.',
             explanation:
-              'Correct. Cagan’s eBay principle (Ch. 27, pp. 135–136) resolves buyer-vs.-monetization conflict cleanly, while Mkrtchyan’s interconnected outcomes (sports-betting lesson, p. 12) and R/Y/G Health Metrics (p. 25) stop teams from sacrificing customer satisfaction for one narrow metric.',
+              'Correct. Cagan’s eBay principle (Ch. 27, pp. 135–136) resolves buyer-versus-monetization friction directly, while Mkrtchyan’s interconnected outcomes (p. 12) and Red/Yellow/Green Health Metrics (p. 25) stop squads from harming customer trust for one narrow lift.',
           },
           {
             id: 'c',
-            label: 'Hide buyer Customer Satisfaction from weekly executive reviews so the squad hits 1.0 on ad-revenue Key Results.',
+            label: 'Remove buyer satisfaction from weekly reviews so the squad secures a 1.0 score on its ad-revenue Key Result.',
             explanation:
-              'Incorrect. Hiding negative counter-metrics repeats the exact single-metric failure Mkrtchyan warns against.',
+              'Incorrect. Hiding negative counter-metrics repeats the exact isolated-metric trap Mkrtchyan illustrates with the sports betting case.',
           },
           {
             id: 'd',
-            label: 'Transfer search quality ownership to an external Design department OKR operating independently outside the marketplace squad.',
+            label: 'Move search quality ownership into a separate Design department OKR running independently outside the squad.',
             explanation:
-              'Incorrect. Splitting functional OKRs away from the product squad creates conflicting incentives rather than solving the trade-off.',
+              'Incorrect. Splitting functional department OKRs away from the product squad breeds competing goals instead of fixing the trade-off.',
           },
         ],
         correctOptionId: 'b',
@@ -764,27 +820,27 @@ export const TOPIC_1_3: LessonContent = {
         options: [
           {
             id: 'a',
-            label: 'An Engagement stretch Key Result where completing 70% of EU security paperwork counts as an on-target 0.7 score.',
+            label: 'An Engagement stretch Key Result where completing 70% of EU security paperwork earns a healthy 0.7 grade.',
             explanation:
-              'Incorrect. Licensing compliance cannot be partially passed at 0.7—either you pass and can legally operate, or you cannot.',
+              'Incorrect. Regulatory licensing cannot be partially passed at 0.7: either you earn certification and can operate legally, or you cannot launch.',
           },
           {
             id: 'b',
-            label: 'A background technical compliance errand that Product Managers should keep completely separate from product team OKRs.',
+            label: 'A background compliance chore that Product Managers should keep completely separate from product team OKRs.',
             explanation:
-              'Incorrect. Regional licensing directly enables market expansion and belongs visibly in team objectives and the 4-week plan.',
+              'Incorrect. Regional licensing unlocks market access directly and belongs visibly inside team objectives and the rolling 4-week plan.',
           },
           {
             id: 'c',
-            label: 'A Boolean operational outcome and High-Integrity Commitment—flagged binary (pass/fail) rather than curved at 0.7.',
+            label: 'A Boolean operational outcome and High-Integrity Commitment graded binary (pass/fail) instead of at 0.7.',
             explanation:
-              'Correct. Mkrtchyan (Empower Part E, pp. 18–19) specifically classifies regional licensing and security certification as Boolean operational outcomes, and Cagan (Inspired Ch. 28, p. 140) instructs teams to flag High-Integrity Commitments as binary.',
+              'Correct. Mkrtchyan (Empower Part E, pp. 18–19) classifies regional licensing and security certification as Boolean operational outcomes, and Cagan (Inspired Ch. 28, p. 140) marks High-Integrity Commitments binary.',
           },
           {
             id: 'd',
-            label: 'An obvious symptom of sandbagging simply because the legal certification deadline was set by regulators upfront.',
+            label: 'A Technology latency goal graded on a rolling 50% starting confidence scale until EU launch day arrives.',
             explanation:
-              'Incorrect. Regulatory deadlines are real external constraints, not artificially lowered targets.',
+              'Incorrect. Payment licensing is a legal market-access gate (Operational Boolean outcome) rather than a system-speed Technology metric, and it must pass or fail outright.',
           },
         ],
         correctOptionId: 'c',
@@ -799,39 +855,39 @@ export const TOPIC_1_3: LessonContent = {
         id: 'q-1-3-8',
         category: 'anti-pattern',
         prompt:
-          'Audit the quarterly OKR draft below written by a B2B SaaS product squad. Which bundle of OKR anti-patterns from Inspired Ch. 28 and Empower Part E is present?',
+          'Audit the quarterly OKR draft below written by a B2B SaaS product squad. Which bundle of OKR anti-patterns from Inspired Ch. 28 and Empower Part E appears here?',
         contextBox: {
           label: 'Draft Q3 Squad OKR — Onboarding Team',
           content:
-            'Objective: Improve the user experience by the end of Q3.\nKR1: Ship the redesigned onboarding wizard.\nKR2: Launch 4 new tooltips and an FAQ page.\nKR3: Increase monthly new signups from 30 to 32 so we guarantee a 100% score.',
+            'Objective: Improve the user experience by the end of Q3.\nKR1: Ship the redesigned onboarding wizard.\nKR2: Launch 4 new tooltips and an FAQ page.\nKR3: Increase monthly new signups from 30 to 33 (current baseline: 30/month).',
         },
         options: [
           {
             id: 'a',
-            label: 'Targeting only three Key Results per Objective while tying engineering success to binary compliance gates.',
+            label: 'Capping the Objective at three Key Results while leaving out separate Engineering and Design sub-OKRs.',
             explanation:
-              'Incorrect. Three KRs per Objective is actually the recommended count, and none of these are regulatory Boolean gates.',
+              'Incorrect. One to three Key Results per Objective is the recommended ceiling, and Cagan explicitly warns against splitting squads into functional department sub-OKRs.',
           },
           {
             id: 'b',
-            label: 'Omitting a ten-year hardware strategy narrative and skipping top-down total addressable market sizing formulas.',
+            label: 'Focusing one squad strictly on onboarding signups instead of spanning every growth and revenue family.',
             explanation:
-              'Incorrect. Those belong to multi-year Vision/Strategy, not the structural errors inside this quarterly OKR draft.',
+              'Incorrect. Focusing a squad on one clear onboarding funnel is healthy; the real defects are unmeasurable wording, output task KRs, and a timid 30→33 sandbagged target.',
           },
           {
             id: 'c',
-            label: 'Overloading quarterly targets with paired guardrail metrics and opening Key Result confidence ratings below 30%.',
+            label: 'Vague unmeasurable phrasing ("Improve UX"), shipping checklists as Key Results, and timid sandbagging.',
             explanation:
-              'Incorrect. This draft has zero guardrail metrics and is guaranteed to pass (nearly 100% starting confidence), not below 30%.',
+              'Correct. Mkrtchyan flags "Improve the user experience by Q3" as unmeasurable (p. 13) and 30→33 signups as sandbagging (p. 23), while Cagan insists Key Results measure business results rather than shipped tasks (Ch. 28, p. 139).',
           },
           {
             id: 'd',
-            label: 'Vague unmeasurable phrasing ("Improve UX"), shipping checklists disguised as Key Results, and obvious target sandbagging.',
+            label: 'Setting KR3 as a numeric signup target instead of framing onboarding purely as a binary pass/fail gate.',
             explanation:
-              'Correct. Mkrtchyan specifically calls out "Improve the user experience by Q3" as unmeasurable (p. 13) and 30→33 signups as sandbagging (p. 23), while Cagan insists KRs must measure business results, never shipped tasks or outputs (Ch. 28, p. 139).',
+              'Incorrect. Growth signups are scaled quantitative Key Results (not binary regulatory gates); the issue with KR3 is that 30 to 33 is a safe sandbagged lift achievable by noise alone.',
           },
         ],
-        correctOptionId: 'd',
+        correctOptionId: 'c',
         citations: [
           { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 28, pp. 139–140' },
           { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'pp. 13, 23–24' },
@@ -841,39 +897,39 @@ export const TOPIC_1_3: LessonContent = {
         id: 'q-1-3-9',
         category: 'anti-pattern',
         prompt:
-          'Inspect this Monday Commitments board from a growth-stage squad. What critical structural mistakes from Empower Part E (pp. 25–26) will cause this weekly ritual to fail?',
+          'Inspect this Monday Commitments board from a growth-stage squad. Which structural mistakes from Empower Part E (pp. 25–26) will cause this weekly ritual to break down?',
         contextBox: {
           label: 'Monday Commitments Whiteboard Snapshot',
           content:
-            'Priorities of the Week: 7 P1 items listed for this week.\nOKR Confidence: "We’ll check scores at the end of the quarter."\n4-Week Plan: Blank.\nHealth Metrics: None tracked ("speed is all that matters right now").',
+            'Priorities of the Week: 7 P1 items listed (one per engineer).\nOKR Confidence: "We’ll grade scores together at the end of the quarter."\n4-Week Plan: Blank.\nHealth Metrics: Skipped this month to protect delivery speed.',
         },
         options: [
           {
             id: 'a',
-            label: 'Breaks the 3-P1 cap, skips weekly OKR confidence updates, omits the 4-week plan, and drops Health Metrics.',
+            label: 'Keeping all squad priorities visible on one board instead of splitting work into private functional backlogs.',
             explanation:
-              'Correct. In Empower Part E (pp. 25–26), Mkrtchyan requires ≤3 P1 priorities, weekly confidence updates per KR, a 4-week lookahead plan, and non-negotiable R/Y/G Health Metrics (Team Mood, Customer Satisfaction, Code Health).',
+              'Incorrect. Shared visibility on one cross-functional board is the right foundation; the flaws are exceeding 3 P1s, deferring confidence checks, leaving 4 weeks blank, and dropping health guardrails.',
           },
           {
             id: 'b',
-            label: 'Caps the board too tightly instead of assigning ten distinct P1 priorities so every engineer works independently.',
+            label: 'Breaks the 3-P1 cap, skips weekly OKR confidence updates, omits the 4-week plan, and drops Health Metrics.',
             explanation:
-              'Incorrect. Mkrtchyan caps P1 priorities at a strict maximum of three so the squad stays aligned on what matters most.',
+              'Correct. In Empower Part E (pp. 25–26), Mkrtchyan specifies at most 3 Priority 1 items, weekly per-KR confidence tracking, a rolling 4-week plan, and Red/Yellow/Green Health Metrics (Team Mood, Customer Satisfaction, Code Health).',
           },
           {
             id: 'c',
-            label: 'Recommends checking OKR confidence every Monday instead of waiting cleanly until the quarter’s final review.',
+            label: 'Assigns one P1 per engineer without separating quarterly stretch OKRs from annual company Vision slides.',
             explanation:
-              'Incorrect. Mkrtchyan explicitly criticizes companies that set OKRs in week 1 and ignore them until the deadline approaches.',
+              'Incorrect. Putting one P1 per engineer breaks the strict 3-P1 focus limit, and the missing elements here are weekly confidence tracking, the 4-week lookahead, and health guardrails rather than Vision slides.',
           },
           {
             id: 'd',
-            label: 'Tracks velocity without realizing Health Metrics apply solely to scaled enterprises with twenty-five product squads.',
+            label: 'Tracks weekly priorities without realizing Health Metrics apply only to enterprises past twenty-five squads.',
             explanation:
-              'Incorrect. Health Metrics protect every squad—startup through enterprise—from burning out teammates or wrecking code and customer trust.',
+              'Incorrect. Health Metrics protect every squad, from early startups to large enterprises, against burnout, quality collapse, and falling customer trust.',
           },
         ],
-        correctOptionId: 'a',
+        correctOptionId: 'b',
         citations: [
           { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'pp. 25–26' },
         ],

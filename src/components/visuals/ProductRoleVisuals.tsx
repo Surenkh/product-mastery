@@ -28,13 +28,12 @@ function toneVars(tone: ToneKey) {
 
 function DiagramFigure({
   label,
-  hint,
   caption,
   selectedNode,
   children,
 }: {
   label: string;
-  hint: string;
+  hint?: string;
   caption: string;
   selectedNode: DiagramNode;
   children: ReactNode;
@@ -50,7 +49,6 @@ function DiagramFigure({
     <figure className="inline-visual-figure">
       <div className="inline-visual-bar">
         <span className="inline-visual-label">{label}</span>
-        <span className="lab-hint">{hint}</span>
       </div>
 
       <div className="visual-stage">{children}</div>
@@ -58,7 +56,6 @@ function DiagramFigure({
       <div className="visual-inspector" style={inspectorStyle} aria-live="polite">
         <div className="visual-inspector-head">
           <span className="visual-inspector-title">{selectedNode.title}</span>
-          <span className="visual-inspector-metric">{selectedNode.metric}</span>
         </div>
         <p className="visual-inspector-body">{selectedNode.detail}</p>
         <CitationList citations={selectedNode.citations} />
@@ -78,7 +75,7 @@ const COMPETENCY_NODES: DiagramNode[] = [
     sublabel: 'Leads without authority',
     title: 'Core Accountability · Value & Business Viability',
     detail:
-      'Unlike a CEO, the Product Manager is not anyone’s boss. You earn influence with designers, engineers, and executives by becoming the team’s undisputed expert across these domains—ramping up in 2–3 months and sharing learnings openly.',
+      'Unlike a CEO, the Product Manager is not anyone’s boss. You earn influence with designers, engineers, and executives by becoming the team’s undisputed expert across these domains, ramping up in 2–3 months and sharing learnings openly.',
     metric: '2–3 mo ramp-up',
     tone: 'p1',
     citations: [
@@ -92,7 +89,7 @@ const COMPETENCY_NODES: DiagramNode[] = [
     sublabel: 'Pain, desires & buying',
     title: 'Deep Knowledge of the Customer (Qualitative + Product)',
     detail:
-      'Become the company’s go-to expert on actual users and customers: their pains, desires, mental models, and—for B2B—how they work and decide to buy. Combines qualitative interviews ("why") with undisputed expertise in your own product.',
+      'Become the company’s go-to expert on actual users and customers: their pains, desires, mental models, and (for B2B) how they work and decide to buy. Combines qualitative interviews ("why") with undisputed expertise in your own product.',
     metric: 'Why users behave',
     tone: 'p2',
     citations: [
@@ -120,7 +117,7 @@ const COMPETENCY_NODES: DiagramNode[] = [
     sublabel: 'Stakeholders & legal',
     title: 'Deep Knowledge of the Business & Stakeholder Constraints',
     detail:
-      'Often the hardest domain: understand finance (LTV, CAC, ARPU, margins), sales, marketing, legal, and operations. Convince key stakeholders you know their constraints and will only bring solutions that work within them—avoiding failures like YouTube’s $170M COPPA fine.',
+      'Often the hardest domain: understand finance (LTV, CAC, ARPU, margins), sales, marketing, legal, and operations. Convince key stakeholders you know their constraints and will only bring solutions that work within them, avoiding failures like YouTube’s $170M COPPA fine.',
     metric: 'Works for business',
     tone: 'p3',
     citations: [
@@ -132,7 +129,7 @@ const COMPETENCY_NODES: DiagramNode[] = [
     id: 'market',
     label: '4a. Market',
     sublabel: 'Demand side & sizing',
-    title: 'Market Knowledge (Demand Side — Mkrtchyan Split)',
+    title: 'Market Knowledge (Demand Side · Mkrtchyan Split)',
     detail:
       'Cagan groups Market & Industry together; Mkrtchyan splits them so teams do not confuse demand with supply. Market represents the demand side: customer segments, market size, willingness to pay, and macro behavioral shifts.',
     metric: 'Demand side',
@@ -148,7 +145,7 @@ const COMPETENCY_NODES: DiagramNode[] = [
     sublabel: 'Supply, rivals & tech',
     title: 'Industry Knowledge (Supply Side, Ecosystems & Tech Trends)',
     detail:
-      'Industry represents the supply side: competitors in crowded Red Oceans vs. untouched Blue Oceans, ecosystem compatibility, and enabling tech shifts (like AI/ML). Because sticky products resist switching, feature parity is never enough—build for tomorrow’s market.',
+      'Industry represents the supply side: competitors in crowded Red Oceans vs. untouched Blue Oceans, ecosystem compatibility, and enabling tech shifts (like AI/ML). Because sticky products resist switching, feature parity is never enough; build for tomorrow’s market.',
     metric: 'Supply & tech shifts',
     tone: 'p7',
     citations: [
@@ -188,7 +185,7 @@ export function FourDeepCompetenciesVisual() {
     <DiagramFigure
       label="Interactive diagram · 4+1 Deep Competencies"
       hint="Click any domain to inspect"
-      caption="Figure 1.4 — Cagan’s 4 non-delegable knowledges (with Mkrtchyan’s Market vs. Industry demand/supply split)."
+      caption="Figure 1.4 · Cagan’s 4 non-delegable knowledges (with Mkrtchyan’s Market vs. Industry demand/supply split)."
       selectedNode={selected}
     >
       <svg
@@ -377,7 +374,7 @@ const BOUNDARY_NODES: DiagramNode[] = [
     sublabel: 'Holistic UX & prototypes',
     title: 'Partner · Product Designer (Sit Side-by-Side, Never Agency)',
     detail:
-      'A full discovery partner measured on product success—not design output. Owns holistic UX (end-to-end touchpoints), prototyping, weekly user testing, and interaction + visual design. Never draw high-fidelity wireframes yourself or treat design as an internal service studio.',
+      'A full discovery partner measured on product success rather than design output. Owns holistic User Experience (UX) across end-to-end touchpoints, prototyping, weekly user testing, and interaction + visual design. Never draw high-fidelity wireframes yourself or treat design as an internal service studio.',
     metric: 'Co-owns Discovery',
     tone: 'p5',
     citations: [
@@ -402,10 +399,10 @@ const BOUNDARY_NODES: DiagramNode[] = [
   {
     id: 'pmm',
     label: 'Product Marketing',
-    sublabel: 'Positioning & GTM',
+    sublabel: 'Positioning & Go-to-Market',
     title: 'Partner · Product Marketing Manager (Market → Team)',
     detail:
-      'Usually shared across multiple teams. Represents the market to the team—owning positioning, messaging, sales enablement, and the go-to-market plan. In modern companies, Product Marketing partners in discovery and GTM rather than handing specs to Product.',
+      'Usually shared across multiple teams. Represents the market to the team by owning positioning, messaging, sales enablement, and the Go-to-Market (GTM) plan. In modern companies, Product Marketing partners in discovery and launch rather than handing specs to Product.',
     metric: 'Positioning & sales',
     tone: 'p6',
     citations: [
@@ -432,7 +429,7 @@ const BOUNDARY_NODES: DiagramNode[] = [
     sublabel: 'Backlog clerk (≤10%)',
     title: 'Anti-Role Trap · Backlog Manager / Split Product Owner',
     detail:
-      'Splitting "Discovery Product Manager" from "Delivery Product Owner" creates bureaucracy and kills innovation. Backlog administration is at most 10% of the job—in real product companies, the Product Manager must also be the Product Owner.',
+      'Splitting "Discovery Product Manager" from "Delivery Product Owner" creates bureaucracy and kills innovation. Backlog administration is at most 10% of the job; in real product companies, the Product Manager must also be the Product Owner.',
     metric: 'Never split role',
     tone: 'p4',
     citations: [
@@ -446,7 +443,7 @@ const BOUNDARY_NODES: DiagramNode[] = [
     sublabel: 'Mini Steve Jobs myth',
     title: 'Anti-Role Trap · Solo Idea Generator ("Mini Steve Jobs")',
     detail:
-      'Great Product Managers do not invent every idea in isolation. Some of the strongest product breakthroughs come from engineers, designers, or customer-facing teammates—your job is to evaluate opportunities with evidence, not hoard credit for ideas.',
+      'Great Product Managers do not invent every idea in isolation. Some of the strongest product breakthroughs come from engineers, designers, or customer-facing teammates; your job is to evaluate opportunities with evidence, not hoard credit for ideas.',
     metric: 'Curate, don’t solo',
     tone: 'p4',
     citations: [
@@ -481,7 +478,7 @@ export function RoleBoundaryMapVisual() {
     <DiagramFigure
       label="Interactive diagram · Role Boundaries & Anti-Roles"
       hint="Click any partner or trap"
-      caption="Figure 1.5 — Strong Product Managers partner deeply with adjacent specialists while refusing to collapse into backlog, project, or solo-idea traps."
+      caption="Figure 1.5 · Strong Product Managers partner deeply with adjacent specialists while refusing to collapse into backlog, project, or solo-idea traps."
       selectedNode={selected}
     >
       <svg
@@ -682,10 +679,10 @@ const STAGE_LADDER_NODES: DiagramNode[] = [
   {
     id: 'stage-startup',
     label: 'Startup',
-    sublabel: '<25 eng · Race to PMF',
+    sublabel: '<25 eng · Race to fit',
     title: 'Company Stage 1 · Early-Stage Startup (Pre-Seed to Series A)',
     detail:
-      'Usually 1–3 (up to 5) product teams and fewer than 25 engineers. A co-founder (often the CEO) covers the Product Manager role. The sole priority is achieving Product/Market Fit before cash runs out—low bureaucracy, fast cheap discovery.',
+      'Usually 1–3 (up to 5) product teams and fewer than 25 engineers. A co-founder (often the CEO) covers the Product Manager role. The sole priority is achieving Product/Market Fit (PMF) before cash runs out, with low bureaucracy and fast, cheap discovery.',
     metric: '1–5 teams · Cash clock',
     tone: 'p3',
     citations: [
@@ -699,7 +696,7 @@ const STAGE_LADDER_NODES: DiagramNode[] = [
     sublabel: '25–100s eng · Scale',
     title: 'Company Stage 2 · Emerging / Growth-Stage (Series B+)',
     detail:
-      '25 to several hundred engineers. Product/Market Fit is reached, but org stress erupts: teams lose the big picture, early GTM stops fitting adjacent products, tech debt piles up, and leadership must hire a VP of Product and balance big bets with safer medium bets.',
+      '25 to several hundred engineers. Product/Market Fit is reached, but org stress erupts: teams lose the big picture, early Go-to-Market (GTM) stops fitting adjacent products, tech debt piles up, and leadership must hire a VP of Product and balance big bets with safer medium bets.',
     metric: 'Replicate & scale',
     tone: 'p1',
     citations: [
@@ -727,7 +724,7 @@ const STAGE_LADDER_NODES: DiagramNode[] = [
     sublabel: '1–2 yrs · Feature scope',
     title: 'Career Level · Associate Product Manager (Rotational)',
     detail:
-      '1–2 years of experience, often rotating across teams. In Mkrtchyan’s referral-program example, the APM evaluates a bounded question: should we add Twitter as a sharing option inside an existing referral flow?',
+      '1–2 years of experience, often rotating across teams. In Mkrtchyan’s referral-program example, the Associate Product Manager (APM) evaluates a bounded question: should we add Twitter as a sharing option inside an existing referral flow?',
     metric: 'Bounded feature bet',
     tone: 'p7',
     citations: [
@@ -763,11 +760,11 @@ const STAGE_LADDER_NODES: DiagramNode[] = [
   {
     id: 'lvl-lead',
     label: 'Group / Director',
-    sublabel: 'Dual IC vs. People',
+    sublabel: 'Dual Track · Specialist vs. People',
     title: 'Career Level · Dual Track: Group Product Manager vs. Director of Product',
     detail:
-      'The ladder forks: Group Product Managers stay hands-on as domain gurus mentoring 2–3 Product Managers; Directors of Product shift to people management, hiring, and multi-team product-line strategy—reporting into VP of Product / CPO.',
-    metric: 'IC guru or people lead',
+      'The ladder forks: Group Product Managers stay hands-on as Individual Contributor (IC) domain specialists mentoring peers across their product line; Directors of Product shift to people management, hiring, and multi-team strategy, reporting to the VP of Product or Chief Product Officer (CPO).',
+    metric: 'Domain mentor or people lead',
     tone: 'p1',
     citations: [
       { bookId: 'empower-b', bookShortTitle: 'Empower Part B', location: 'pp. 34–36' },
@@ -786,7 +783,7 @@ export function StageAndLadderVisual() {
     <DiagramFigure
       label="Interactive diagram · Company Stages & Career Ladder"
       hint="Click any stage or career level"
-      caption="Figure 1.6 — How the Product Manager’s core challenge shifts from Startup to Enterprise, and how decision scope widens from APM to Director/VP."
+      caption="Figure 1.6 · How the Product Manager’s core challenge shifts from Startup to Enterprise, and how decision scope widens from Associate to Director and VP."
       selectedNode={selected}
     >
       <svg

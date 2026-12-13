@@ -9,43 +9,52 @@ export const PILLAR_CAPSTONES: Record<string, PillarCapstone> = {
     pillarId: 'pillar-1',
     title: 'Product Foundations, Operating Models & Strategy Synthesis',
     tagline:
-      'Six integrated leadership scenarios combining Empowered Operating Models (1.1), Product Manager Competencies & Boundaries (1.2), and Vision, Strategy & Outcome-Driven OKRs (1.3).',
+      'Six integrated leadership scenarios combining Empowered Operating Models, Product Manager Competencies & Boundaries, and Vision, Strategy & Outcome-Driven Objectives and Key Results (OKRs).',
     passingPercentage: 80,
     questions: [
       {
         id: 'cap-1-1',
         category: 'scenario',
         prompt:
-          'A 120-engineer growth-stage company runs two-week Scrum sprints, but executives hand down an annual feature roadmap, Product Managers are split from Product Owners, and engineers spend zero time with customers. Which structural diagnosis connects Lessons 1.1, 1.2, and 1.3?',
+          'Review this executive steering memo from a 120-engineer growth-stage software company. Which systemic diagnosis integrates Marty Cagan and Rafayel Mkrtchyan across operating models, roles, and roadmaps?',
+        contextBox: {
+          label: 'Q2 Steering Memo — PulsePay Engineering & Product',
+          content:
+            '“Our squads hit 94% on-time Scrum completion! To scale further, executives will lock next year’s quarterly feature roadmap by ROI score. Strategy Product Managers will draft specs upfront and hand them to dedicated Delivery Product Owners who write Jira stories so engineers stay 100% focused on coding.”',
+        },
         options: [
           {
             id: 'a',
-            label: 'They are running Agile delivery on top of a Taylorist feature factory—missing dual-track discovery (1.1), splitting Product Manager and Product Owner ownership (1.2), and locking output roadmaps instead of team-level business objectives (1.3).',
+            label:
+              'Upfront ROI models need tighter finance sign-off, while two-week sprints run too short for enterprise specs.',
             explanation:
-              'Correct. Cagan and Mkrtchyan show that Agile delivery alone only solves execution (~20% of value); real transformation requires unified empowered squads, unified Product Manager and Product Owner ownership, and outcome-based objectives.',
+              'Incorrect. Cagan warns that upfront feature ROI spreadsheets manufacture false certainty before discovery. Longer release cycles delay customer validation even further.',
           },
           {
             id: 'b',
-            label: 'They should add stricter upfront ROI business cases and lengthen sprints to six weeks.',
+            label:
+              'Agile stays trapped in coding, split Product Owners break context, and annual roadmaps lock unproven outputs.',
             explanation:
-              'Incorrect. Upfront business cases rely on guesswork before discovery, and longer sprints worsen feedback loops.',
+              'Correct. Delivery-only Scrum captures roughly 20% of Agile’s value (Inspired Ch. 6, p. 20), and splitting Product Manager from Product Owner breeds bureaucracy (Empower Part B, pp. 26–27). Output roadmaps collide directly with the Two Inconvenient Truths.',
           },
           {
             id: 'c',
-            label: 'They need separate Engineering, Design, and QA department OKRs to keep each function accountable.',
+            label:
+              'Engineering, Design, and QA lack separate department OKRs to keep each craft accountable for quarterly velocity.',
             explanation:
-              'Incorrect. Functional department OKRs tear cross-functional product teams apart (Inspired Ch. 29).',
+              'Incorrect. Cagan explicitly warns (Inspired Ch. 29, pp. 143–145) that competing functional department OKRs pull teammates on the same squad in opposite directions.',
           },
           {
             id: 'd',
-            label: 'They should hire an isolated Innovation Lab while keeping core squads on the annual roadmap.',
+            label:
+              'Core product teams lack a separate six-person Innovation Lab to run risky bets outside the annual roadmap.',
             explanation:
-              'Incorrect. Cagan warns that isolated innovation centers rarely fix a core value-capture trap (Inspired Ch. 5).',
+              'Incorrect. Cagan notes (Inspired Ch. 5, pp. 13–14) that isolated innovation labs rarely rescue a core product organization trapped in value-capture feature delivery.',
           },
         ],
-        correctOptionId: 'a',
+        correctOptionId: 'b',
         citations: [
-          { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6–10, Ch. 22–23, Ch. 29' },
+          { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 6–10, pp. 15–50; Ch. 22–23, pp. 111–120' },
           { bookId: 'empower-b', bookShortTitle: 'Empower Part B', location: 'pp. 26–27' },
         ],
       },
@@ -53,36 +62,40 @@ export const PILLAR_CAPSTONES: Record<string, PillarCapstone> = {
         id: 'cap-1-2',
         category: 'scenario',
         prompt:
-          'You lead a squad at a 9-team B2B company. Sales demands a firm launch date for a major regulated healthcare integration, your designer sits in an isolated studio taking Jira tickets, and you spend 65% of your week chasing cross-team sign-offs. What three fixes address all three root causes?',
+          'You lead a squad at a 9-team B2B company. Sales demands a firm launch date for a regulated healthcare integration, your designer works in an isolated studio taking Jira tickets, and you spend 65% of your week chasing cross-team sign-offs. Which three moves fix all three root causes?',
         options: [
           {
             id: 'a',
-            label: 'Draft wireframes yourself over the weekend, lock the date on the quarterly roadmap today, and drop customer interviews.',
+            label:
+              'Co-locate Design early, add a Delivery Manager for sign-offs, and grade the regulated date on a 0.7 stretch curve.',
             explanation:
-              'Incorrect. Product-Manager-authored wireframes, premature roadmap dates, and skipping discovery break core rules from 1.1–1.3.',
+              'Incorrect. Co-locating Design and enlisting a Delivery Manager are right, yet regulatory integration deadlines are binary High-Integrity Commitments (pass/fail) rather than 0.7 stretch goals (Inspired Ch. 28, p. 140).',
           },
           {
             id: 'b',
-            label: 'Sit your Product Designer side-by-side from day one (1.2), partner with a Delivery Manager to clear cross-team impediments (1.2), and run discovery to validate all four risks before issuing a binary High-Integrity Commitment date (1.3).',
+            label:
+              'Have a UX Researcher run user calls, hire a Split Product Owner for blockers, and lock the launch date upfront.',
             explanation:
-              'Correct. This resolves design agency isolation (Ch. 11), 5–10+ team coordination overload (Ch. 19), and premature date commitments on regulated Boolean outcomes (Ch. 23 & Empower Part E).',
+              'Incorrect. Qualitative learning must be witnessed firsthand by the trio (Inspired Ch. 14, pp. 68–69). Splitting Product Owner from Product Manager breeds bureaucracy, and locking dates before discovery triggers roadmap failure.',
           },
           {
             id: 'c',
-            label: 'Delegate customer research to a User Researcher for a slide report and commit to a 0.7 stretch score on the regulatory launch.',
+            label:
+              'Co-locate Design early, enlist a Delivery Manager for blockers, and clear four risks before setting a binary date.',
             explanation:
-              'Incorrect. Qualitative learning must be shared firsthand (Ch. 14), and regulatory launches are binary, not 0.7 stretch targets (Ch. 28).',
+              'Correct. Pairing Design side-by-side eliminates studio handoffs (Ch. 11), while Delivery Managers clear 5–10+ team coordination drag (Ch. 19, pp. 91–92). High-Integrity Commitments wait until discovery clears all four risks for a binary regulatory outcome.',
           },
           {
             id: 'd',
-            label: 'Transfer ownership of the healthcare integration to Product Marketing so Product focuses strictly on backlog grooming.',
+            label:
+              'Sketch wireframes yourself to unblock Design, track cross-team sign-offs in Jira, and give Sales a target date.',
             explanation:
-              'Incorrect. Backlog grooming is ≤10% of the job, and modern Product Marketing partners on positioning/GTM rather than owning product definition.',
+              'Incorrect. Product-Manager wireframes reduce designers to visual decorators (Ch. 11, pp. 56–58). Tracking dependencies solo starves discovery, and premature roadmap dates collapse before discovery clears risk.',
           },
         ],
-        correctOptionId: 'b',
+        correctOptionId: 'c',
         citations: [
-          { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 11, Ch. 19, Ch. 23, Ch. 28' },
+          { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 11, pp. 56–58; Ch. 19, pp. 91–92; Ch. 23, pp. 118–120; Ch. 28, p. 140' },
           { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'pp. 18–19' },
         ],
       },
@@ -90,105 +103,123 @@ export const PILLAR_CAPSTONES: Record<string, PillarCapstone> = {
         id: 'cap-1-3',
         category: 'anti-pattern',
         prompt:
-          'A Senior Product Manager celebrates shipping a flashy social feature on schedule (100% Definition of Done) that boosted daily clicks by 25%, even though retention stayed flat and a child-privacy compliance issue emerged post-launch. Which three Pillar 1 principles were violated?',
+          'Audit this post-launch sprint summary from a consumer video app. Which three Pillar 1 principles were violated during discovery and delivery?',
+        contextBox: {
+          label: 'Post-Launch Summary — KidStream Social Feed',
+          content:
+            '“Huge win: our squad hit 100% Definition of Done and launched two days ahead of schedule! Daily button clicks jumped 25% in Week 1. Day-30 retention stayed completely flat, and Legal just flagged unverified data collection from users under age 13 requiring an emergency rollback.”',
+        },
         options: [
           {
             id: 'a',
-            label: 'Confusing Definition of Done with Definition of Success (1.3), optimizing a vanity/isolated click metric without guardrail outcomes (1.2 & 1.3), and failing to validate Business Viability / legal constraints during discovery (1.1 & 1.2).',
+            label:
+              'Confusing Done with Success, chasing one isolated click metric without guardrails, and skipping legal viability.',
             explanation:
-              'Correct. Shipping on time is DoD, not DoS (Empower Part E, p. 11); single metrics can mask harm without complementary guardrails (p. 12); and legal/viability risk must be tested upfront to avoid disasters like YouTube’s $170M COPPA fine (Empower Part B, p. 16).',
+              'Correct. Shipping on time satisfies Definition of Done, not Definition of Success (Empower Part E, p. 11), and isolated click lifts can hide flat retention (p. 12). Skipping legal constraints invites penalties like YouTube’s $170M COPPA fine (Part B, p. 16).',
           },
           {
             id: 'b',
-            label: 'Starting discovery below 50% confidence, letting engineers design the UI, and running too many customer interviews.',
+            label:
+              'Over-investing in five-day feasibility spikes, missing a hard date, and setting an overly timid click target.',
             explanation:
-              'Incorrect. None of those match the compliance failure, vanity-click optimization, and DoD-vs.-DoS confusion shown here.',
+              'Incorrect. The summary shows the team shipped two days early with zero evidence of feasibility spikes or legal checks. The core failures are output celebration, isolated vanity clicks, and skipped Business Viability.',
           },
           {
             id: 'c',
-            label: 'Focusing on one target persona at a time, using a Delivery Manager, and scoring OKRs at 0.7.',
+            label:
+              'Failing to add a centralized QA sign-off gate, skipping a three-year ROI model, and omitting an Innovation Lab.',
             explanation:
-              'Incorrect. All three of those are healthy best practices, not violations.',
+              'Incorrect. Centralized QA gates, speculative three-year ROI sheets, and isolated innovation labs are Feature-Factory anti-patterns that would not have caught flat retention or COPPA viability risk.',
           },
           {
             id: 'd',
-            label: 'Having the CEO cover the Product Manager role at pre-seed stage and building cheap prototypes.',
+            label:
+              'Running two-week Scrum sprints instead of Kanban, delegating button copy to Design, and measuring Day-30 cohorts.',
             explanation:
-              'Incorrect. Both are recommended practices for early startups.',
+              'Incorrect. Scrum cadence, Design craft ownership, and tracking Day-30 retention are healthy practices. The breakdown was celebrating Definition of Done while ignoring retention and legal viability.',
           },
         ],
         correctOptionId: 'a',
         citations: [
-          { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 8, Ch. 10, pp. 44–45' },
+          { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 8, pp. 26–28; Ch. 10, pp. 44–45' },
           { bookId: 'empower-b', bookShortTitle: 'Empower Part B', location: 'pp. 16, 19' },
           { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'pp. 11–12' },
         ],
       },
       {
         id: 'cap-1-4',
-        category: 'conceptual',
+        category: 'scenario',
         prompt:
-          'How do Cagan’s Four Product Risks (1.1), Four Deep Knowledges (1.2), and Product Vision / Strategy / OKRs (1.3) work together inside an empowered squad?',
+          'You join a Series C company with 14 product squads as VP of Product. Each squad writes its own separate Product Vision, Design works from Product Manager wireframes, and Engineering leadership grades developers on an independent platform OKR. What unified Pillar 1 reset aligns the entire organization?',
         options: [
           {
             id: 'a',
-            label: 'Executives handle all four risks, Product Managers write code, and OKRs list the exact Jira tickets for each sprint.',
+            label:
+              'Set one shared Vision and team OKRs while keeping designers inside a central studio receiving detailed wireframes.',
             explanation:
-              'Incorrect. Product teams tackle the four risks directly during discovery, and OKRs measure business results, never Jira ticket lists.',
+              'Incorrect. Unifying Vision and team OKRs helps, yet leaving Design in a central studio executing Product Manager wireframes keeps teams trapped in agency handoffs (Inspired Ch. 11, pp. 56–58).',
           },
           {
             id: 'b',
-            label: 'Vision, Strategy, and OKRs provide shared business context and measurable outcomes (1.3); the Product Manager brings deep Customer, Data, Business, and Market/Industry knowledge (1.2) to lead Value & Viability while Design owns Usability and Engineering owns Feasibility (1.1).',
+            label:
+              'Let squads keep separate Visions for autonomy while adding Delivery Managers to enforce weekly sprint burn-down.',
             explanation:
-              'Correct. That is the complete Pillar 1 operating loop uniting organizational context, role ownership, and continuous four-risk discovery.',
+              'Incorrect. Delivery Managers help coordinate dependencies, yet Cagan warns (Inspired Ch. 24, p. 126) that 14 contradictory squad visions guarantee a fragmented product experience.',
           },
           {
             id: 'c',
-            label: 'Only Enterprise companies use Product Vision and OKRs, while Startups skip all four risks until Series B.',
+            label:
+              'Keep functional department OKRs intact for craft excellence while moving Product Managers onto executive reporting.',
             explanation:
-              'Incorrect. Startups race to Product/Market Fit specifically by tackling value, usability, feasibility, and viability rapidly before cash runs out.',
+              'Incorrect. Keeping separate department OKRs leaves engineers, designers, and product managers pulling in conflicting directions every sprint (Inspired Ch. 29, pp. 143–145).',
           },
           {
             id: 'd',
-            label: 'Product Principles replace the need for Customer Interviews and daily analytics reviews.',
+            label:
+              'Set one shared Vision and team-level OKRs, pair Design from Day 1, and align four-risk ownership inside durable trios.',
             explanation:
-              'Incorrect. Principles resolve recurring trade-offs; they never substitute for direct customer and data evidence.',
+              'Correct. Uniting the org under one Product Vision (Ch. 24) and squad-level OKRs (Ch. 29) gives shared context, while flat trios tackle Value and Viability (Product Manager), Usability (Designer), and Feasibility (Engineering) together.',
           },
         ],
-        correctOptionId: 'b',
+        correctOptionId: 'd',
         citations: [
-          { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 8–12, Ch. 23–28' },
+          { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 8–12, pp. 25–62; Ch. 24, pp. 123–126; Ch. 29, pp. 143–145' },
+          { bookId: 'empower-b', bookShortTitle: 'Empower Part B', location: 'pp. 29–31' },
         ],
       },
       {
         id: 'cap-1-5',
         category: 'scenario',
         prompt:
-          'An executive team wants to enter three verticals at once in a single massive 18-month release after a rival launches a competing feature. Which Pillar 1 playbook counter-move aligns with Inspired Ch. 24–26?',
+          'After a rival announces a flashy new feature, your executive team wants to target three new verticals simultaneously in one massive 18-month release. Which strategic counter-move best reflects Pillar 1 principles?',
         options: [
           {
             id: 'a',
-            label: 'Copy the competitor’s exact feature list immediately across all three verticals to achieve feature parity.',
+            label:
+              'Match the competitor’s exact checklist across all three verticals right away so enterprise prospects see feature parity.',
             explanation:
-              'Incorrect. Feature parity rarely overcomes switching costs on sticky products (Ch. 10), and trying to please everybody at once pleases nobody (Ch. 24).',
+              'Incorrect. Cagan notes that sticky software resists switching on mere parity (Ch. 10, p. 45), and chasing three verticals in one release pleases nobody (Ch. 24, p. 125).',
           },
           {
             id: 'b',
-            label: 'Ask each squad to pick whichever vertical it prefers and write its own separate 5-year Product Vision.',
+            label:
+              'Assign each squad its own vertical and independent five-year Vision so every market moves forward in parallel.',
             explanation:
-              'Incorrect. Independent squad visions destroy alignment across sales, marketing, and product.',
+              'Incorrect. Splitting squads onto separate visions fragments sales, marketing, and architecture rather than winning one coherent market sequentially.',
           },
           {
             id: 'c',
-            label: 'Obsess over customers rather than competitor panic: sequence one target vertical at a time prioritized jointly by TAM, existing GTM channel fit, and TTM, building something substantially better than parity.',
+            label:
+              'Focus on customers over rival panic: sequence one vertical by TAM, GTM fit, and TTM, building far better than parity.',
             explanation:
-              'Correct. Combines Cagan’s sticky-switching rule (Ch. 10, p. 45), focused single-market sequencing via TAM/GTM/TTM (Ch. 24, pp. 124–127), and customer obsession over competitor reaction (Ch. 26, p. 134).',
+              'Correct. This unites Cagan’s switching-cost rule (Ch. 10, p. 45), focused single-market sequencing via Total Addressable Market, Go-To-Market fit, and Time to Market (Ch. 24, pp. 125–127), and customer obsession (Ch. 26, p. 134).',
           },
           {
             id: 'd',
-            label: 'Execute an immediate Vision Pivot and pause all customer discovery until the rival’s launch settles.',
+            label:
+              'Trigger an immediate Product Vision Pivot and freeze customer discovery until the rival’s launch numbers stabilize.',
             explanation:
-              'Incorrect. Premature vision pivots signal weak product leadership (Ch. 25, p. 130).',
+              'Incorrect. Premature vision pivots undermine leadership trust (Ch. 25, p. 130), and pausing discovery blinds teams to real customer needs.',
           },
         ],
         correctOptionId: 'c',
@@ -200,37 +231,46 @@ export const PILLAR_CAPSTONES: Record<string, PillarCapstone> = {
         id: 'cap-1-6',
         category: 'anti-pattern',
         prompt:
-          'During a discovery sprint, a squad’s confidence in hitting its Desired Outcome drops from 50% to 20% after prototype tests show users don’t care about the proposed solution. Meanwhile, the team’s quarterly KR is at risk of scoring below 1.0, so the Product Manager suggests quietly lowering the target metric so they can still ship on schedule. What should happen instead?',
+          'Inspect this Week-4 Monday Commitments snapshot from a growth squad. Confidence just fell from 50% to 20% after prototype tests failed Value Risk, so the Product Manager suggests lowering the target to ship anyway. What should happen instead?',
+        contextBox: {
+          label: 'Monday Commitments Snapshot — Activation Squad (Week 4)',
+          content:
+            'OKR Confidence: KR1 dropped 50% → 40% → 30% → 20% (5 of 6 prototype testers ignored the new flow).\nProposed Action: “Revise KR1 target from +30% to +5% to stay on track and ship the coded screens Friday.”\nHealth Guardrails: Team Mood RED (two straight weekend crunches).',
+        },
         options: [
           {
             id: 'a',
-            label: 'Treat the low-confidence prototype test as cheap validated learning, cancel/readjust the sprint below 30% confidence instead of shipping a post-release failure, and reject sandbagging the target metric.',
+            label:
+              'Keep the +30% KR1 target intact, run one extra week of UI polish to test again, and trim P2s to aid Team Mood.',
             explanation:
-              'Correct. Combines Mkrtchyan’s discovery-vs.-release failure distinction (Empower Part B, pp. 39–40), the <30% sprint cancellation rule (Empower Part E, p. 11), and anti-sandbagging transparency (pp. 22–24).',
+              'Incorrect. Polishing UI when Value Risk failed 5 of 6 tests and confidence hit 20% violates Mkrtchyan’s <30% cancellation gate (Empower Part E, p. 11). Cancel and rethink the bet before spending another sprint.',
           },
           {
             id: 'b',
-            label: 'Ship the prototype to production anyway so engineering effort is not wasted, and lower the target metric quietly.',
+            label:
+              'Treat 20% as cheap learning, cancel the sprint below 30% confidence, reject sandbagging, and fix RED team mood.',
             explanation:
-              'Incorrect. Shipping an unvalidated release wastes Marketing, Sales, and Support, and sandbagging destroys executive trust.',
+              'Correct. This applies Mkrtchyan’s discovery-vs.-release failure rule (Empower Part B, pp. 39–40), the <30% sprint cancellation gate (Part E, p. 11), anti-sandbagging honesty (pp. 23–24), and Monday Health Guardrails (p. 25).',
           },
           {
             id: 'c',
-            label: 'Hide the prototype failure from leadership and blame the Product Designer during the quarterly retrospective.',
+            label:
+              'Ship the coded screens Friday to gather live production traffic, while logging the 20% drop in a quarterly retro.',
             explanation:
-              'Incorrect. Violates Cagan’s core accountability rule ("when a product fails, it’s the product manager’s fault") and mutual transparency.',
+              'Incorrect. Shipping an unvalidated release turns a cheap discovery miss into an expensive post-release failure (Empower Part B, pp. 39–40) and ignores the RED Team Mood guardrail.',
           },
           {
             id: 'd',
-            label: 'Switch from OKRs back to a Waterfall specification document with fixed task cards.',
+            label:
+              'Accept the +5% KR1 adjustment as a realistic mid-quarter reset and move the squad straight into Delivery sprints.',
             explanation:
-              'Incorrect. Deterministic task cards fail under market uncertainty (Lesson 1.1).',
+              'Incorrect. Lowering KR1 from +30% to +5% after failing prototype validation is sandbagging (Empower Part E, pp. 23–24), and Delivery should never begin below >80% confidence.',
           },
         ],
-        correctOptionId: 'a',
+        correctOptionId: 'b',
         citations: [
           { bookId: 'empower-b', bookShortTitle: 'Empower Part B', location: 'pp. 39–40' },
-          { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'pp. 10–11, 22–24' },
+          { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'pp. 10–11, 23–26' },
           { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 10, p. 43' },
         ],
       },
@@ -241,42 +281,42 @@ export const PILLAR_CAPSTONES: Record<string, PillarCapstone> = {
     pillarId: 'pillar-2',
     title: 'Customer Discovery, Problem Space & Value Proposition Synthesis',
     tagline:
-      'Six integrated discovery scenarios combining Problem Space & Earlyvangelists (2.1), Segmentation, Maslow & Market Types (2.2), Opportunity Math & Kano Framing (2.3), and Unbiased Interviews & Reference Customers (2.4).',
+      'Six integrated discovery scenarios combining Problem Space & Earlyvangelists, Segmentation, Maslow & Market Types, Opportunity Math & Kano Framing, and Unbiased Interviews & Reference Customers.',
     passingPercentage: 80,
     questions: [
       {
         id: 'cap-2-1',
         category: 'scenario',
         prompt:
-          'A seed-stage startup built an AI legal-intake tool after 15 polite Zoom demos ("Looks cool—put me on the free beta!"), hired 4 account executives timed to First Customer Ship, and targeted solo lawyers, Fortune 500 general counsels, and university clinics simultaneously. Which cross-topic diagnosis connects Lessons 2.1, 2.2, and 2.4?',
+          'A seed-stage startup built an AI legal-intake tool after 15 polite Zoom demos ("Looks cool, add me to the free beta!"), hired 4 account executives timed to First Customer Ship, and targeted solo lawyers, Fortune 500 general counsels, and university clinics together. Which cross-topic diagnosis fits best?',
         options: [
           {
             id: 'a',
             label:
-              'They mistook polite beta praise for Level 4–5 demand, scaled hiring on ship dates, and diluted target-market focus.',
+              'They mistook polite praise for Level 4–5 demand, scaled on ship dates, and diluted focus across three groups.',
             explanation:
-              'Why this works: Connects Blank’s Earlyvangelist pain scale and Premature Scaling Death Spiral (2.1), Cagan’s Single Target Market rule (2.2), and Olsen’s polite-bias warning (2.4).',
+              'Correct. This connects Blank’s Earlyvangelist scale and Premature Scaling Death Spiral (Four Steps Ch. 1, pp. 5–12; Ch. 3, pp. 34–35), Cagan’s Single Target Market rule (Inspired Ch. 39, p. 198), and Olsen’s polite-bias warning (Ch. 9, p. 160).',
           },
           {
             id: 'b',
             label:
-              'They should invite all three buyer types into 12-person focus groups together and raise subscription prices 40%.',
+              'They tested on Zoom instead of 10-person focus groups, ran free betas too cheaply, and hired only four reps.',
             explanation:
-              'Why this fails: Focus groups worsen groupthink bias (Olsen Ch. 9) and multi-vertical sprawl destroys referenceability.',
+              'Incorrect. Focus groups amplify social conformity and groupthink (Olsen Ch. 9, p. 144), and hiring any sales team before Customer Validation ignites Premature Scaling.',
           },
           {
             id: 'c',
             label:
-              'They skipped drafting a comprehensive 50-page Marketing Requirements Document before onboarding the four new reps.',
+              'They skipped a Startup Canvas cost model, waited until ship day to run ads, and ignored law clinics.',
             explanation:
-              'Why this fails: Thick business plans never survive customer contact—they needed recursive Customer Discovery and 6 paid Reference Customers in one vertical.',
+              'Incorrect. Cagan warns pricing and cost spreadsheets stay academic until Value Risk clears, and running paid ads before Customer Validation compounds premature burn.',
           },
           {
             id: 'd',
             label:
-              'They failed to polish enough Layer 5 Delighter animations inside the beta interface before First Customer Ship.',
+              'They launched without Layer 5 UX polish, omitted 500 demographic surveys, and priced below enterprise norms.',
             explanation:
-              'Why this fails: Layer 5 UX polish cannot rescue missing Problem-Space pain and premature sales hiring.',
+              'Incorrect. On Olsen’s Product-Market Fit Pyramid (Ch. 1, pp. 4–10), Layer 5 UX polish and demographic surveys can never rescue unvalidated Layer 1–2 customer pain.',
           },
         ],
         correctOptionId: 'a',
@@ -290,38 +330,38 @@ export const PILLAR_CAPSTONES: Record<string, PillarCapstone> = {
         id: 'cap-2-2',
         category: 'scenario',
         prompt:
-          'You enter a B2B freight-audit market where one legacy vendor owns 85% share. Your pilot tool wins 90% praise from Logistics Coordinators (End Users), yet deals stall whenever IT Directors join, AND your app suffers 5-second page loads while you debate shipping gamified "Audit Champion" badges. Which unified playbook from Lessons 2.2 and 2.3 rescues the launch?',
+          'You enter a B2B freight-audit market where one legacy vendor owns 85% share. Your pilot tool wins 90% praise from Logistics Coordinators (End Users), yet deals stall whenever IT Directors join, AND your app suffers 5-second page loads while you debate shipping gamified "Audit Champion" badges. Which unified playbook rescues the launch?',
         options: [
           {
             id: 'a',
             label:
-              'Compete head-on against the 85% incumbent with a 30-row feature grid and launch Champion badges right away.',
+              'Fix the 5-second page loads and address the IT Saboteur early, while fighting the 85% giant head-on on features.',
             explanation:
-              'Why this fails: Breaks Blank’s >80% monopolist rule, ignores the IT Saboteur, and polishes Tier 5 UX while Tier 2 Performance is broken.',
+              'Incorrect. Fixing lag and neutralizing the IT Saboteur are right, yet fighting an >80% monopolist head-on breaks Blank’s Market-Type threshold (Four Steps Ch. 3, p. 57).',
           },
           {
             id: 'b',
             label:
-              'Niche-resegment away from the 85% giant, win over the IT Saboteur early, and fix 5-second speed first.',
+              'Niche-resegment away from the 85% giant and fix slow loads first, while bypassing IT straight to the CFO.',
             explanation:
-              'Why this works: Integrates Blank’s >80% Resegmentation and 6-role Saboteur map (2.2) with Olsen’s Web User Needs dip-down rule and Kano Hierarchy (2.2/2.3).',
+              'Incorrect. Resegmenting and fixing Tier 2 Performance are right, yet bypassing an enterprise IT Saboteur guarantees a late-stage contract veto (Four Steps Ch. 3, pp. 44–45).',
           },
           {
             id: 'c',
             label:
-              'Treat freight auditing as a brand-new unserved market and raise 5+ years of category education capital.',
+              'Niche-resegment away from the 85% giant, address the IT Saboteur early, and fix 5-second page loads first.',
             explanation:
-              'Why this fails: A market with an 85% incumbent is an entrenched existing market requiring Resegmentation, not a New Market.',
+              'Correct. This unites Blank’s >80% Resegmentation rule and six-role Saboteur mitigation (Ch. 3, pp. 44–45, 57) with Olsen’s Web User Needs dip-down rule (Ch. 4, pp. 44–45) and Kano priority.',
           },
           {
             id: 'd',
             label:
-              'Pause direct user interviews and launch a wide 5-year firmographic market survey across logistics buyers.',
+              'Niche-resegment past the 85% giant and align the IT Saboteur early, while shipping Champion badges before lag.',
             explanation:
-              'Why this fails: Demographics cannot solve IT Saboteur vetoes or 5-second page latency.',
+              'Incorrect. Resegmenting and aligning IT are right, yet shipping Tier 5 UX badges on top of 5-second Tier 2 Performance lag repeats Friendster’s collapse (Olsen Ch. 4, pp. 44–45).',
           },
         ],
-        correctOptionId: 'b',
+        correctOptionId: 'c',
         citations: [
           { bookId: 'four-steps', bookShortTitle: 'Four Steps', location: 'Ch. 3, pp. 44–45, 57' },
           { bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 44–45, 64–66' },
@@ -331,38 +371,43 @@ export const PILLAR_CAPSTONES: Record<string, PillarCapstone> = {
         id: 'cap-2-3',
         category: 'scenario',
         prompt:
-          'Quant-on-Qual synthesis across 22 interviews yields: Need 1 (Must-Have audit trail: currently missing), Need 2 (Automated reconciliation: Imp 90%, Rival Sat 25%, Opp 0.675), Need 3 (Custom dashboard colors: Imp 40%, Rival Sat 15%, Opp 0.34). Meanwhile, Support flags that 28% of existing users are stuffing contract renewal dates into your "Notes" box. How do Lessons 2.3 and 2.4 guide your Q4 roadmap?',
+          'Review this Q4 Discovery Synthesis from a cold-chain medical logistics platform. Applying Olsen’s opportunity math, Kano rules, and Cagan’s Customer Misbehavior, how should your squad prioritize Q4?',
+        contextBox: {
+          label: 'Q4 Discovery Synthesis — MedSupply Logistics (22 Clinic Interviews)',
+          content:
+            'Need 1 (Temperature Breach Alerts): Industry Must-Have, currently missing.\nNeed 2 (Automated Customs Docs): 90% Importance, 25% Current Satisfaction.\nNeed 3 (Custom Branded PDF Fonts): 40% Importance, 15% Current Satisfaction.\nSupport Alert: 26% of active clinics are pasting fridge-sensor CSV logs into the "Delivery Address Line 2" field.',
+        },
         options: [
           {
             id: 'a',
             label:
-              'Lock down the Notes box, chase Custom Colors (lowest 15% satisfaction score), and push Audit Trail out.',
+              'Ship Must-Have Need 1 and interview sensor-log hackers, while prioritizing Need 3 for its 15% satisfaction.',
             explanation:
-              'Why this fails: Violates Kano Hierarchy (skipping a Must-Have), falls for the lowest-satisfaction trap, and destroys Customer Misbehavior gold.',
+              'Incorrect. Shipping Need 1 and exploring the misbehavior are right, yet picking Need 3 falls for Olsen’s lowest-satisfaction trap (0.34 opportunity vs. Need 2’s 0.675).',
           },
           {
             id: 'b',
             label:
-              'Deliver Must-Have Need 1, focus Q4 on Need 2 (0.675), drop Need 3, and interview Notes "misbehavers."',
+              'Prioritize Need 2 for top opportunity and interview sensor-log hackers, while deferring Must-Have Need 1.',
             explanation:
-              'Why this works: Synthesizes Kano Hierarchy + Olsen’s I×(1−S) opportunity math + Focus = saying "No" (2.3) with Cagan’s Power of Customer Misbehavior (2.4).',
+              'Incorrect. Prioritizing Need 2 and interviewing clinics are right, yet deferring a missing Must-Have violates Kano table-stakes priority and risks immediate rejection.',
           },
           {
             id: 'c',
             label:
-              'Spend Q4 refining a 9-box Startup Canvas pricing simulation before ranking Need 2 against Need 3.',
+              'Ship Must-Have Need 1 and prioritize Need 2 for Q4, while locking down Address Line 2 to stop CSV log hacks.',
             explanation:
-              'Why this fails: Repeats Cagan’s MBA Canvas Trap—procrastinating on clear Value-Risk opportunities.',
+              'Incorrect. Shipping Need 1 and focusing on Need 2 are right, yet blocking Address Line 2 destroys unprompted Customer Misbehavior evidence (Inspired Ch. 43, pp. 217–219).',
           },
           {
             id: 'd',
             label:
-              'Divide Q4 equally across Needs 1, 2, 3, and contract alerts so every vocal group gets represented.',
+              'Ship Must-Have Need 1, focus Q4 on Need 2, cut Need 3, and interview clinics hacking Address Line 2 logs.',
             explanation:
-              'Why this fails: Dilutes engineering across low-importance work and violates strategic focus.',
+              'Correct. Delivering the missing Must-Have protects table stakes, Need 2 yields the top headroom (0.90 × 0.75 = 0.675 vs. Need 3’s 0.34), and the 26% Address Line 2 hack is high-signal Customer Misbehavior (Inspired Ch. 43, pp. 217–219).',
           },
         ],
-        correctOptionId: 'b',
+        correctOptionId: 'd',
         citations: [
           { bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 60–66; Ch. 5, p. 68' },
           { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 43, pp. 217–219' },
@@ -372,40 +417,40 @@ export const PILLAR_CAPSTONES: Record<string, PillarCapstone> = {
         id: 'cap-2-4',
         category: 'conceptual',
         prompt:
-          'How do Abraham Maslow’s Benefit-Ladder roots (2.2), Dan Olsen’s Kano Drift (2.3), and Marty Cagan’s Value-Risk principle (2.3) reinforce each other over a 24-month product horizon?',
+          'How do Abraham Maslow’s motivation rules, Dan Olsen’s Kano curve shifts, and Marty Cagan’s Value-Risk bar reinforce one another across a 24-month product horizon?',
         options: [
           {
             id: 'a',
             label:
-              'Once a team ships one breakthrough Delighter, users stay locked in permanently and stop looking at alternatives.',
+              'Once a squad ships one standout Delighter, buyers stay locked in permanently and ignore rival launches.',
             explanation:
-              'Why this fails: Violates both Maslow ("a satisfied need stops motivating") and Kano Drift (yesterday’s delighters become tomorrow’s must-haves).',
+              'Incorrect. Both Maslow ("a satisfied want stops motivating", p. 375) and Olsen’s Kano downward shift (Ch. 4, pp. 64–66) show that yesterday’s breakthrough turns into tomorrow’s baseline expectation.',
           },
           {
             id: 'b',
             label:
-              'Gratified wants fade (Maslow) and rivals copy Delighters (Kano Drift)—so beating Value Risk requires continuous "In 1 Year" discovery.',
+              'Satisfied needs stop motivating and rivals copy Delighters, so Value Risk demands fresh "In 1 Year" bets.',
             explanation:
-              'Why this works: Connects Maslow’s gratification principle, Olsen’s Kano Drift and Gretzky "In 1 Year" Value Proposition matrix, and Cagan’s bar for demonstrably superior value.',
+              'Correct. Maslow’s gratification principle, Olsen’s Kano commoditization and "In 1 Year" Value Proposition Matrix (Ch. 5, pp. 75–76), and Cagan’s substantially-better bar (Ch. 37, p. 190) all require ongoing discovery.',
           },
           {
             id: 'c',
             label:
-              'Maslow’s ladder shows only basic uptime motivates business buyers, making ongoing Kano Drift forecasts unnecessary.',
+              'Maslow’s paper proves only basic uptime drives B2B buyers, making future Kano forecasting unnecessary.',
             explanation:
-              'Why this fails: B2B buyers experience Safety (avoiding penalties/downtime), Belonging, and Esteem (competence/reputation) continuously.',
+              'Incorrect. Business buyers experience layered Safety (avoiding penalties), Belonging, and Esteem (professional mastery) continuously alongside technical uptime.',
           },
           {
             id: 'd',
             label:
-              'Matching competitor feature parity clears Value Risk cleanly once executives endorse your internal Customer Letter.',
+              'Matching competitor feature parity resolves Value Risk once executives approve your internal Customer Letter.',
             explanation:
-              'Why this fails: Cagan explicitly warns feature parity never triggers switching and internal Customer Letters never prove market demand.',
+              'Incorrect. Cagan warns that feature parity rarely makes customers switch (Ch. 37, p. 190) and internal Customer Letters align teams without proving market demand (Ch. 36, p. 184).',
           },
         ],
         correctOptionId: 'b',
         citations: [
-          { bookId: 'maslow', bookShortTitle: 'Maslow', location: 'Section II–III, pp. 375, 388–393' },
+          { bookId: 'maslow', bookShortTitle: 'Maslow', location: 'Sections II–III, pp. 375, 388–393' },
           { bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 4, pp. 64–66; Ch. 5, pp. 75–76' },
           { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 36–37, pp. 184, 190' },
         ],
@@ -414,86 +459,90 @@ export const PILLAR_CAPSTONES: Record<string, PillarCapstone> = {
         id: 'cap-2-5',
         category: 'anti-pattern',
         prompt:
-          'Read this Discovery Exit Summary from a B2B SaaS squad ready to start Sprint 1 coding. Which three Pillar 2 gates did they fail?',
+          'Audit this Discovery Exit Review from a B2B fleet-dispatch startup planning to launch paid acquisition ads Monday. Which diagnosis best explains why these Pillar 2 gates failed?',
         contextBox: {
-          label: 'Discovery Sign-Off Memo — ComplianceFlow',
+          label: 'Discovery Exit Review — FleetDock Dispatch',
           content:
-            'Our Research Intern ran 4 solo calls on our office MacBook (asking "Would an AI policy drawer save you hours?"). All 4 said "Sounds super helpful!" though 0 of 4 checked "Notify me at launch." Left Hand top pains: (1) Slow audit evidence gathering, (2) Missing vendor alerts, (3) Manual PDF signing. Right Hand v1 features: (1) AI Policy Drawer, (2) Custom Brand Themes, (3) Audit Evidence Collector. Ready to turn on paid ads!',
+            'Our Sales Manager ran one 9-person focus group pitching 12 roadmap slides ("Wouldn’t automated driver badges save hours?"). Everyone nodded politely, yet 0 of 9 joined our paid pilot waitlist. Left Hand top pains: (1) Late dock-bay handoffs, (2) Unverified fuel receipts, (3) Missed Department of Transportation (DOT) safety alerts. Right Hand v1 build: (1) Driver Gamification Badges, (2) Custom Fleet Wallpapers, (3) Dock-Bay Handoff Alerts. Launching $120K ad campaign Monday!',
         },
         options: [
           {
             id: 'a',
             label:
-              'They stopped after only 4 qualitative interviews instead of 400 surveys and skipped an upfront Gantt roadmap.',
-            explanation: 'Why this fails: Waves of 5–8 work for qualitative testing—the failures are far deeper than raw count.',
+              'They interviewed only 9 buyers instead of 500 surveys, skipped a Gantt chart, and set ad spend too low.',
+            explanation:
+              'Incorrect. Qualitative sessions belong early in discovery (Olsen Ch. 4 & 9), Gantt timelines belong to Waterfall delivery, and $120K in premature ads burns runway.',
           },
           {
             id: 'b',
             label:
-              'Biased solo MacBook testing with 0/4 wrap-up opt-ins, a 1-of-3 Two-Hand mismatch, and premature ad spend.',
+              'They used a Left-Hand list over a Startup Canvas, skipped a pricing model, and omitted custom deals.',
             explanation:
-              'Why this works: Spots every interlocking Pillar 2 failure across Olsen Ch. 9, Blank Ch. 2–3, and Cagan Ch. 39 & 41.',
+              'Incorrect. Blank’s Left-Hand / Right-Hand check is precisely what exposed their 1-of-3 feature mismatch, and custom one-off deals break general-product focus.',
           },
           {
             id: 'c',
             label:
-              'They summarized top user pains on paper instead of filling out a 9-box Startup Canvas first.',
-            explanation: 'Why this fails: The Left-Hand/Right-Hand check is actually what exposed their mismatch—they just ignored its red verdict.',
+              'They pitched slides in a focus group (0/9 opt-ins), failed Two-Hand (1/3), and launched early paid ads.',
+            explanation:
+              'Correct. This catches Olsen’s focus-group and polite-bias warnings (Ch. 9, pp. 144, 160), Blank’s zero-pitch and Two-Hand exit gate (Ch. 3, pp. 61, 73), and spending Customer Creation ad dollars before Customer Validation (Ch. 2, pp. 19–22).',
           },
           {
             id: 'd',
             label:
-              'They neglected to bill the four test interviewees upfront custom-development fees before opening engineering sprints.',
-            explanation: 'Why this fails: Cagan explicitly warns against upfront custom-dev fees during discovery.',
+              'They showed only 12 roadmap slides, left out regional fleet demographics, and forgot a formal MRD.',
+            explanation:
+              'Incorrect. Zero slides should be pitched during discovery, demographics predict pain poorly, and heavy upfront Marketing Requirements Documents lock unvalidated assumptions.',
           },
         ],
-        correctOptionId: 'b',
+        correctOptionId: 'c',
         citations: [
-          { bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 9, pp. 153–161' },
-          { bookId: 'four-steps', bookShortTitle: 'Four Steps', location: 'Ch. 2, pp. 19–22; Ch. 3, p. 73' },
-          { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 39, pp. 196–204; Ch. 41, pp. 211–213' },
+          { bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 9, pp. 144, 157–161' },
+          { bookId: 'four-steps', bookShortTitle: 'Four Steps', location: 'Ch. 2, pp. 19–22; Ch. 3, pp. 61, 73' },
+          { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 39, pp. 196–201' },
         ],
       },
       {
         id: 'cap-2-6',
         category: 'scenario',
         prompt:
-          'Your B2B squad wants to launch a brand-new vertical workflow product cleanly from Day 0 to repeatable sales without falling into either Inside-Out building or custom-shop bloat. Which end-to-end Pillar 2 sequence aligns Olsen, Blank, Mkrtchyan, and Cagan?',
+          'Your B2B squad wants to take a brand-new vertical workflow product from Day 0 to repeatable sales without falling into Inside-Out building or custom-agency bloat. Which end-to-end Pillar 2 sequence integrates Olsen, Blank, Mkrtchyan, and Cagan?',
         options: [
           {
             id: 'a',
             label:
-              'Draft 40-page specs → code six months → hire eight sales reps on ship day → ask why deals stall.',
-            explanation: 'Why this fails: Textbook linear Product Development Death Spiral.',
+              'Pick 1 market, finalize a Startup Canvas pricing sheet, build v1, run focus groups, and hire reps at ship.',
+            explanation:
+              'Incorrect. Polishing pricing before Value Risk, relying on focus groups, and timing sales hiring to First Customer Ship trigger Premature Scaling and Blank’s Death Spiral.',
           },
           {
             id: 'b',
             label:
-              'Pick 1 market → test Earlyvangelists 1-on-1 → score Value Prop → pass Two-Hand & earn 6 Reference Customers.',
+              'Sign 6 custom retainers across industries, build v1, score Value Prop, launch ads, and run interviews.',
             explanation:
-              'Why this works: Weaves all four Pillar 2 lessons into one seamless, primary-source discovery operating loop.',
+              'Incorrect. Accepting upfront custom-dev money across unrelated verticals breaks Single Target Market focus and Cagan’s general-product Customer Discovery Program (Inspired Ch. 39, pp. 198–201).',
           },
           {
             id: 'c',
             label:
-              'Collect $50K custom-feature retainers from six unrelated industries in Month 1 to bootstrap revenue immediately.',
+              'Pick 1 market, run 1-on-1 calls, launch Customer Creation ads early, pass Two-Hand, and seek 6 references.',
             explanation:
-              'Why this fails: Violates both Single Target Market focus and Cagan’s general-product Customer Discovery Program rule.',
+              'Incorrect. Launching Customer Creation ads before passing the Two-Hand gate and proving repeatable paid orders in Customer Validation burns cash prematurely (Four Steps Ch. 2, pp. 19–22).',
           },
           {
             id: 'd',
             label:
-              'Run 1,000-person demographic questionnaires for four months before sketching prototypes or running 1-on-1 calls.',
+              'Pick 1 target market, run 1-on-1 Earlyvangelist calls, score Value Prop, pass Two-Hand, and earn 6 References.',
             explanation:
-              'Why this fails: Delays validated learning needlessly—Olsen’s Sample Size of Zero and Quant-on-Qual weekly waves move orders of magnitude faster.',
+              'Correct. This unites all four Pillar 2 disciplines into one disciplined discovery loop: Single Target Market focus (2.2), unbiased 1-on-1 Earlyvangelist discovery (2.1/2.4), quantitative Value Proposition focus (2.3), and Two-Hand plus 6 paid Reference Customers before scaling (2.4).',
           },
         ],
-        correctOptionId: 'b',
+        correctOptionId: 'd',
         citations: [
-          { bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 1–5, Ch. 9' },
-          { bookId: 'four-steps', bookShortTitle: 'Four Steps', location: 'Ch. 1–3' },
+          { bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 1–5, pp. 4–76; Ch. 9, pp. 143–161' },
+          { bookId: 'four-steps', bookShortTitle: 'Four Steps', location: 'Ch. 1–3, pp. 5–75' },
           { bookId: 'empower-e', bookShortTitle: 'Empower Part E', location: 'pp. 1–5, 27–39' },
-          { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 35–39, 41, 43' },
+          { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 35–39, pp. 179–204; Ch. 41 & 43, pp. 211–219' },
         ],
       },
     ],
