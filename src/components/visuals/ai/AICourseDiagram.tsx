@@ -372,7 +372,8 @@ export function AICourseDiagram({
         const activeTone = getTone(activeNode.tone);
         return (
           <div
-            className="ai-poster-inspector"
+            key={activeNode.id}
+            className="ai-poster-inspector tab-panel-enter"
             aria-live="polite"
             style={{
               background: activeTone.bg,

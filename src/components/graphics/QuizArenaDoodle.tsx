@@ -21,16 +21,18 @@ const DEFAULT_ARIA_LABELS: Record<QuizArenaDoodleId, string> = {
   'death-spiral-loop': 'Hand-inked circular Discover and Validate loop with an orbiting dot beside a crossed-out straight crash arrow.',
   'maslow-preconditions': 'Hand-inked layered 85, 70, 50, 40, and 10 percent partial-satisfaction staircase guarded by a pulsing Fairness and Safety shield.',
   'kano-drift-clock': 'Hand-inked ticking clock beside a sweeping curve sliding a gold Delighter star downward into Must-Have expectations.',
-  'misbehavior-radar': 'Hand-inked sweeping sonar radar lighting up a 28 percent off-label user spark beside a 3 of 3 Left and Right match checklist.',
+  'misbehavior-radar': 'Hand-inked sweeping sonar radar lighting up an off-label user signal spark beside a 3 of 3 Left and Right match checklist.',
   'waterfall-vs-loop': 'Hand-inked Waterfall staircase landing late beside a continuous cycling Dual-Track discovery loop.',
   'trio-sketch-bridge': 'Hand-inked Product, Design, and Engineering trio nodes co-sketching live across one shared wireframe pad.',
   'roadmap-wean-scale': 'Hand-inked balance beam weighing a rigid Q3 feature date brick against paired outcome and guardrail sticky notes.',
   'six-role-map': 'Hand-inked six-role enterprise buying web showing End User, Influencer, Recommender, Decision Maker, Economic Buyer, and Saboteur.',
   'opportunity-lens': 'Hand-inked Opportunity Assessment sheet with an animated magnifying lens highlighting Value Risk #1 before solution canvas boxes.',
+  'benefit-ladder': 'Hand-inked Benefit Ladder climbing from a surface feature request up through functional outcomes to a deeper user goal.',
+  'hiring-scorecard': 'Hand-inked Product Manager hiring scorecard comparing passive domain pedigree against high-curiosity discovery hustle.',
 };
 
 /**
- * Twelve theme-aware animated hand-inked notebook doodles (`184x92`) for Quiz Arena & Pillar 2 cards.
+ * Nineteen theme-aware animated hand-inked notebook doodles (`184x92`) for Quiz Arena & Pillar 2 cards.
  */
 export function QuizArenaDoodle({ variant, className, ariaLabel }: QuizArenaDoodleProps) {
   const uid = useId().replace(/:/g, '');
@@ -397,12 +399,12 @@ export function QuizArenaDoodle({ variant, className, ariaLabel }: QuizArenaDood
           <line x1="23.8" y1="66" x2="34.2" y2="66" stroke="var(--color-ink-border)" strokeWidth="1.7" />
           <line x1="105.8" y1="66" x2="116.2" y2="66" stroke="var(--color-ink-border)" strokeWidth="1.7" />
 
-          {/* 80% Green Delivery Gate Pin & Pill */}
+          {/* Neutral Confidence Threshold Pin */}
           <line x1="99" y1="45" x2="112" y2="35.5" stroke="var(--p1-main)" strokeWidth="2.4" strokeLinecap="round" />
           <circle cx="103.2" cy="41.9" r="4" fill="var(--p1-main)" stroke="var(--color-ink-border)" strokeWidth="1.4" className="bfn-qd-gate-glow" />
-          <rect x="93" y="9" width="29" height="14" rx="4" fill="var(--note-lime)" stroke="var(--color-ink-border)" strokeWidth="1.4" />
-          <text x="107.5" y="18.6" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="7.4" fontWeight="700">
-            80%
+          <rect x="89" y="9" width="38" height="14" rx="4" fill="var(--note-yellow)" stroke="var(--color-ink-border)" strokeWidth="1.4" />
+          <text x="108" y="18.6" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.8" fontWeight="700">
+            CONF %
           </text>
 
           {/* Scale Labels */}
@@ -410,7 +412,7 @@ export function QuizArenaDoodle({ variant, className, ariaLabel }: QuizArenaDood
             0%
           </text>
           <text x="70" y="83" textAnchor="middle" fill="var(--color-ink-secondary)" fontFamily="var(--font-mono)" fontSize="6.8" fontWeight="700">
-            DELIVERY GATE
+            CONFIDENCE
           </text>
           <text x="114" y="77.5" textAnchor="middle" fill="var(--color-ink-muted)" fontFamily="var(--font-mono)" fontSize="6.8" fontWeight="700">
             100%
@@ -439,8 +441,8 @@ export function QuizArenaDoodle({ variant, className, ariaLabel }: QuizArenaDood
               <text x="0" y="5" textAnchor="middle" fill="var(--p1-ink)" fontFamily="var(--font-display)" fontSize="11.5" fontWeight="400">
                 OCT 18
               </text>
-              <text x="0" y="15.5" textAnchor="middle" fill="var(--color-success)" fontFamily="var(--font-mono)" fontSize="6.2" fontWeight="700">
-                ✓ LOCKED
+              <text x="0" y="15.5" textAnchor="middle" fill="var(--color-ink-muted)" fontFamily="var(--font-mono)" fontSize="6.2" fontWeight="700">
+                TARGET
               </text>
             </g>
           </g>
@@ -654,10 +656,10 @@ export function QuizArenaDoodle({ variant, className, ariaLabel }: QuizArenaDood
             />
           </g>
 
-          {/* 28% Off-Label Callout Sticker */}
-          <rect x="57" y="7" width="32" height="14" rx="4" fill="var(--note-yellow)" stroke="var(--color-ink-border)" strokeWidth="1.4" />
-          <text x="73" y="16.6" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="7.4" fontWeight="700">
-            28%
+          {/* Off-Label Signal Callout Sticker */}
+          <rect x="52" y="7" width="40" height="14" rx="4" fill="var(--note-yellow)" stroke="var(--color-ink-border)" strokeWidth="1.4" />
+          <text x="72" y="16.6" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.8" fontWeight="700">
+            SIGNAL
           </text>
 
           {/* Right: 3/3 Left/Right Match Checklist Card */}
@@ -770,22 +772,22 @@ export function QuizArenaDoodle({ variant, className, ariaLabel }: QuizArenaDood
               <line x1="-58" y1="0" x2="58" y2="0" stroke="var(--color-ink-border)" strokeWidth="2.6" strokeLinecap="round" />
               <circle cx="0" cy="0" r="4" fill="var(--note-yellow)" stroke="var(--color-ink-border)" strokeWidth="1.5" />
 
-              {/* Left Pan: Heavy Dated Feature Spec */}
+              {/* Left Pan: Schedule Block */}
               <line x1="-46" y1="0" x2="-46" y2="-11" stroke="var(--color-ink-border)" strokeWidth="1.6" />
-              <rect x="-71" y="-33" width="50" height="22" rx="4" fill="var(--slab-blush-bg)" stroke="var(--color-error)" strokeWidth="1.7" />
-              <text x="-46" y="-19.5" textAnchor="middle" fill="var(--color-error-ink)" fontFamily="var(--font-mono)" fontSize="6.7" fontWeight="700">
-                DATE LIST
+              <rect x="-71" y="-33" width="50" height="22" rx="4" fill="var(--note-sky)" stroke="var(--color-ink-border)" strokeWidth="1.5" />
+              <text x="-46" y="-19.5" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.7" fontWeight="700">
+                ROADMAP
               </text>
 
-              {/* Right Pan: Paired Outcome + Guardrail */}
+              {/* Right Pan: Goals & Metrics */}
               <line x1="46" y1="0" x2="46" y2="-11" stroke="var(--color-ink-border)" strokeWidth="1.6" />
-              <rect x="20" y="-39" width="52" height="14" rx="4" fill="var(--note-lime)" stroke="var(--color-ink-border)" strokeWidth="1.5" />
+              <rect x="20" y="-39" width="52" height="14" rx="4" fill="var(--note-yellow)" stroke="var(--color-ink-border)" strokeWidth="1.5" />
               <text x="46" y="-29.5" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.5" fontWeight="700">
-                OUTCOME
+                GOALS
               </text>
-              <rect x="20" y="-23" width="52" height="13" rx="4" fill="var(--note-yellow)" stroke="var(--color-ink-border)" strokeWidth="1.5" />
-              <text x="46" y="-14" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.4" fontWeight="700">
-                GUARDRAIL
+              <rect x="20" y="-23" width="52" height="13" rx="4" fill="var(--color-surface)" stroke="var(--color-ink-border)" strokeWidth="1.5" />
+              <text x="46" y="-14" textAnchor="middle" fill="var(--color-ink)" fontFamily="var(--font-mono)" fontSize="6.4" fontWeight="700">
+                METRICS
               </text>
             </g>
           </g>
@@ -819,10 +821,8 @@ export function QuizArenaDoodle({ variant, className, ariaLabel }: QuizArenaDood
           <rect x="70" y="55" width="44" height="22" rx="5" fill="var(--color-surface)" stroke="var(--color-ink-border)" strokeWidth="1.5" />
           <text x="92" y="68.8" textAnchor="middle" fill="var(--color-ink)" fontFamily="var(--font-mono)" fontSize="6.8" fontWeight="700">DECIDE</text>
 
-          <g className="bfn-qd-spark-glow">
-            <rect x="126" y="55" width="46" height="22" rx="5" fill="var(--slab-blush-bg)" stroke="var(--color-error)" strokeWidth="1.7" />
-            <text x="149" y="68.8" textAnchor="middle" fill="var(--color-error-ink)" fontFamily="var(--font-mono)" fontSize="6.8" fontWeight="700">SABO!</text>
-          </g>
+          <rect x="126" y="55" width="46" height="22" rx="5" fill="var(--color-surface)" stroke="var(--color-ink-border)" strokeWidth="1.5" />
+          <text x="149" y="68.8" textAnchor="middle" fill="var(--color-ink)" fontFamily="var(--font-mono)" fontSize="6.8" fontWeight="700">ROLE 6</text>
         </g>
       )}
 
@@ -833,11 +833,11 @@ export function QuizArenaDoodle({ variant, className, ariaLabel }: QuizArenaDood
           <rect x="14" y="10" width="96" height="70" rx="7" fill="var(--color-surface)" stroke="var(--color-ink-border)" strokeWidth="1.8" />
           <rect x="21" y="17" width="82" height="14" rx="4" fill="var(--note-yellow)" stroke="var(--color-ink-border)" strokeWidth="1.3" />
           <text x="62" y="26.5" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.6" fontWeight="700">
-            OPP ASSESSMENT
+            DISCOVERY DOC
           </text>
-          <rect x="21" y="36" width="82" height="16" rx="4" fill="var(--note-lime)" stroke="var(--color-ink-border)" strokeWidth="1.3" className="bfn-qd-pulse" />
+          <rect x="21" y="36" width="82" height="16" rx="4" fill="var(--note-sky)" stroke="var(--color-ink-border)" strokeWidth="1.3" />
           <text x="62" y="46.5" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.5" fontWeight="700">
-            1. VALUE PROOF
+            HYPOTHESIS #1
           </text>
           <rect x="21" y="57" width="60" height="7" rx="3" fill="var(--color-surface-sunk)" stroke="var(--color-border-card)" strokeWidth="1" />
           <rect x="21" y="68" width="46" height="6" rx="3" fill="var(--color-surface-sunk)" stroke="var(--color-border-card)" strokeWidth="1" />
@@ -850,6 +850,51 @@ export function QuizArenaDoodle({ variant, className, ariaLabel }: QuizArenaDood
               <path d="M -8 -6 Q -2 -11, 5 -6" fill="none" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
             </g>
           </g>
+        </g>
+      )}
+      {variant === 'benefit-ladder' && (
+        <g>
+          {/* Ladder Rails */}
+          <line x1="36" y1="12" x2="36" y2="82" stroke="var(--color-ink-border)" strokeWidth="2.4" strokeLinecap="round" />
+          <line x1="148" y1="12" x2="148" y2="82" stroke="var(--color-ink-border)" strokeWidth="2.4" strokeLinecap="round" />
+          {/* Three Neutral Ladder Rungs */}
+          <rect x="44" y="64" width="96" height="15" rx="4" fill="var(--color-surface)" stroke="var(--color-ink-border)" strokeWidth="1.5" />
+          <text x="92" y="74.2" textAnchor="middle" fill="var(--color-ink-muted)" fontFamily="var(--font-mono)" fontSize="6.8" fontWeight="700">
+            RUNG 1 · FEATURE
+          </text>
+          <rect x="44" y="40" width="96" height="15" rx="4" fill="var(--note-sky)" stroke="var(--color-ink-border)" strokeWidth="1.5" />
+          <text x="92" y="50.2" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.8" fontWeight="700">
+            RUNG 2 · BENEFIT
+          </text>
+          <rect x="44" y="16" width="96" height="15" rx="4" fill="var(--note-yellow)" stroke="var(--color-ink-border)" strokeWidth="1.6" />
+          <text x="92" y="26.2" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.8" fontWeight="700">
+            RUNG 3 · ROOT NEED
+          </text>
+        </g>
+      )}
+
+      {variant === 'hiring-scorecard' && (
+        <g>
+          {/* Left Card: Candidate A */}
+          <rect x="14" y="14" width="72" height="66" rx="7" fill="var(--color-surface)" stroke="var(--color-ink-border)" strokeWidth="1.6" />
+          <rect x="20" y="20" width="60" height="13" rx="3.5" fill="var(--note-sky)" stroke="var(--color-ink-border)" strokeWidth="1.2" />
+          <text x="50" y="29" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.4" fontWeight="700">
+            CANDIDATE A
+          </text>
+          <rect x="22" y="40" width="44" height="6" rx="2.5" fill="var(--color-surface-sunk)" />
+          <rect x="22" y="51" width="36" height="6" rx="2.5" fill="var(--color-surface-sunk)" />
+          <rect x="22" y="62" width="50" height="6" rx="2.5" fill="var(--color-surface-sunk)" />
+
+          {/* Right Card: Candidate B */}
+          <rect x="101" y="15" width="72" height="66" rx="7" fill="var(--color-ink-shadow)" />
+          <rect x="98" y="12" width="72" height="66" rx="7" fill="var(--color-surface)" stroke="var(--color-ink-border)" strokeWidth="1.8" />
+          <rect x="104" y="18" width="60" height="13" rx="3.5" fill="var(--note-yellow)" stroke="var(--color-ink-border)" strokeWidth="1.3" />
+          <text x="134" y="27" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.4" fontWeight="700">
+            CANDIDATE B
+          </text>
+          <rect x="106" y="38" width="48" height="6" rx="2.5" fill="var(--color-surface-sunk)" />
+          <rect x="106" y="49" width="40" height="6" rx="2.5" fill="var(--color-surface-sunk)" />
+          <rect x="106" y="60" width="52" height="6" rx="2.5" fill="var(--color-surface-sunk)" />
         </g>
       )}
     </svg>

@@ -24,8 +24,6 @@ import {
 import type { AuthMode, AuthUser, BillingCycle } from '../types/auth';
 import { getUserDisplayName } from '../utils/avatarImage';
 import { playPageFlip } from '../utils/soundEngine';
-import { LandingAnimatedShowcaseSvg } from './graphics/LandingAnimatedShowcaseSvg';
-import { LandingAiHubMotionSvg } from './graphics/LandingAiHubMotionSvg';
 import { UserAvatar } from './UserAvatar';
 
 interface LandingPageProps {
@@ -35,7 +33,6 @@ interface LandingPageProps {
   onToggleTheme: () => void;
   onToggleSound: () => void;
   onStartLesson: (topicId: string) => void;
-  onOpenHub: () => void;
   onOpenOverview: () => void;
   onOpenAiHub: () => void;
   onOpenAiCourse: (courseNumber: number) => void;
@@ -87,7 +84,7 @@ const LANDING_FAQS: Array<{ question: string; answer: string }> = [
   {
     question: 'What is free today, and how do the monthly and yearly subscription plans work?',
     answer:
-      'Without signing up, anyone can complete Product Lesson 1.1, AI Knowledge Hub Course 01, and 5 starter Quiz Arena drills free. Creating a free account unlocks all 7 Open Beta product lessons and 30 live drills right now. Early launch subscriptions offer 50% off monthly ($4.99/month vs. $9.99 regular for Product Course; $7.99/month vs. $13.99 regular for Product Mastery Pro with all 30 AI courses) plus an extra 20% off when billed yearly ($3.99/month billed $47.88/year and $6.39/month billed $76.68/year), and you can upgrade or downgrade anytime in My Account.',
+      'Without signing up, anyone can complete Product Lesson 1.1, AI Knowledge Hub Course 01, and 5 starter Quiz Arena drills free. Creating a free account unlocks all 7 Open Beta product lessons and 101 live drills (shuffled in fast 10-question sets) right now. Early launch subscriptions offer 50% off monthly ($4.99/month vs. $9.99 regular for Product Course; $7.99/month vs. $13.99 regular for Product Mastery Pro with all 30 AI courses) plus an extra 20% off when billed yearly ($3.99/month billed $47.88/year and $6.39/month billed $76.68/year), and you can upgrade or downgrade anytime in My Account.',
   },
   {
     question: 'How is this different from generic video courses or blog summaries?',
@@ -102,28 +99,13 @@ function scrollToAnchor(id: string) {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-export function LandingPage({
-  theme,
-  soundEnabled,
-  currentUser,
-  onToggleTheme,
-  onToggleSound,
-  onStartLesson,
-  onOpenHub,
-  onOpenOverview,
-  onOpenAiHub,
-  onOpenAiCourse,
-  onOpenArena,
-  onOpenAuth,
-  onOpenAccount,
-}: LandingPageProps) {
-  const [activePreviewTab, setActivePreviewTab] = useState<PreviewTabId>('ai');
-  const [billingCycle, setBillingCycle] = useState<BillingCycle>('yearly');
+function OfferCountdownTimer() {
   const [deadlineMs, setDeadlineMs] = useState<number>(() => getOrCreateOfferDeadline());
   const [msLeft, setMsLeft] = useState<number>(() => Math.max(0, deadlineMs - Date.now()));
 
   useEffect(() => {
     const id = window.setInterval(() => {
+      if (document.hidden) return;
       const now = Date.now();
       let diff = deadlineMs - now;
       if (diff <= 0) {
@@ -137,6 +119,38 @@ export function LandingPage({
   }, [deadlineMs]);
 
   const timer = splitRemainingTime(msLeft);
+
+  return (
+    <div className="landing-countdown" aria-live="off" aria-label="Launch offer countdown timer">
+      <span className="landing-countdown-prefix">Ends in</span>
+      <span className="landing-timer-chip">{timer.days}d</span>
+      <span className="landing-timer-sep" aria-hidden="true">:</span>
+      <span className="landing-timer-chip">{timer.hours}h</span>
+      <span className="landing-timer-sep" aria-hidden="true">:</span>
+      <span className="landing-timer-chip">{timer.mins}m</span>
+      <span className="landing-timer-sep" aria-hidden="true">:</span>
+      <span className="landing-timer-chip">{timer.secs}s</span>
+    </div>
+  );
+}
+
+export function LandingPage({
+  theme,
+  soundEnabled,
+  currentUser,
+  onToggleTheme,
+  onToggleSound,
+  onStartLesson,
+  onOpenOverview,
+  onOpenAiHub,
+  onOpenAiCourse,
+  onOpenArena,
+  onOpenAuth,
+  onOpenAccount,
+}: LandingPageProps) {
+  const [activePreviewTab, setActivePreviewTab] = useState<PreviewTabId>('ai');
+  const [billingCycle, setBillingCycle] = useState<BillingCycle>('yearly');
+
   const displayName = currentUser ? getUserDisplayName(currentUser) : '';
   const coursePricing = getPriceSummary('course', billingCycle);
   const bundlePricing = getPriceSummary('bundle', billingCycle);
@@ -242,9 +256,9 @@ export function LandingPage({
                 <button
                   type="button"
                   className="btn-primary"
-                  onClick={onOpenHub}
+                  onClick={onOpenOverview}
                 >
-                  <span>Learning Hub</span>
+                  <span>Product Course</span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </button>
               </>
@@ -292,8 +306,8 @@ export function LandingPage({
             </p>
 
             <div className="landing-hero-ctas">
-              <button type="button" className="btn-primary" onClick={onOpenHub}>
-                <span>{currentUser ? 'Open Learning Hub' : 'Explore All 3 Paths Free'}</span>
+              <button type="button" className="btn-primary" onClick={onOpenOverview}>
+                <span>{currentUser ? 'Open Product Course' : 'Explore Product Course Free'}</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </button>
               <button type="button" className="btn-secondary" onClick={() => onOpenAiCourse(1)}>
@@ -308,8 +322,14 @@ export function LandingPage({
           </div>
 
           <div className="landing-preview-stage">
-            <div className="landing-preview-frame">
-              <LandingAnimatedShowcaseSvg />
+            <div className="landing-preview-frame" style={{ padding: 0, overflow: 'hidden' }}>
+              <img
+                src={`${import.meta.env.BASE_URL}product-mastery-banner.jpg`}
+                alt="Product Mastery — Big Fat Product Notes"
+                style={{ width: '100%', height: 'auto', display: 'block' }}
+                loading="eager"
+                decoding="async"
+              />
             </div>
 
             <div className="landing-preview-tabs" role="tablist" aria-label="Three learning paths">
@@ -431,8 +451,6 @@ export function LandingPage({
             </p>
           </div>
 
-          <LandingAiHubMotionSvg />
-
           <div className="landing-ai-tracks-grid">
             {AI_TRACKS.map((track) => (
               <article key={track.id} className="landing-ai-track-card">
@@ -553,16 +571,7 @@ export function LandingPage({
               <span>Up to 50% off monthly + extra 20% off yearly</span>
             </div>
 
-            <div className="landing-countdown" aria-live="off" aria-label="Launch offer countdown timer">
-              <span className="landing-countdown-prefix">Ends in</span>
-              <span className="landing-timer-chip">{timer.days}d</span>
-              <span className="landing-timer-sep" aria-hidden="true">:</span>
-              <span className="landing-timer-chip">{timer.hours}h</span>
-              <span className="landing-timer-sep" aria-hidden="true">:</span>
-              <span className="landing-timer-chip">{timer.mins}m</span>
-              <span className="landing-timer-sep" aria-hidden="true">:</span>
-              <span className="landing-timer-chip">{timer.secs}s</span>
-            </div>
+            <OfferCountdownTimer />
           </div>
 
           {/* Monthly / Yearly (+ Extra 20% Off) Segmented Billing Toggle */}
@@ -738,9 +747,9 @@ export function LandingPage({
               <button
                 type="button"
                 className="btn-primary"
-                onClick={() => (currentUser ? onOpenHub() : onOpenAuth('signup'))}
+                onClick={() => (currentUser ? onOpenOverview() : onOpenAuth('signup'))}
               >
-                <span>{currentUser ? 'Open Learning Hub' : 'Create Free Account'}</span>
+                <span>{currentUser ? 'Open Product Course' : 'Create Free Account'}</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </button>
               <button

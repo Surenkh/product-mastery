@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, Check, ChevronDown, Lock, Sparkles, Zap } from 'lucide-react';
-import { STARTER_ARENA_DRILLS } from '../data/arena/starterDrills';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, BookOpen, Check, ChevronDown, Lock, Shuffle, Sparkles, Zap } from 'lucide-react';
+import { ALL_ARENA_DRILLS } from '../data/arena/courseQuizPool';
 import { TOPIC_MAP } from '../data/curriculum';
 import type { AuthUser } from '../types/auth';
 import type { QuizQuestion, StandaloneQuizDrill, TopicQuizProgress } from '../types/course';
@@ -10,6 +10,46 @@ import { QuizArenaDoodle } from './graphics/QuizArenaDoodle';
 import { NotebookQuizRunner } from './NotebookQuizRunner';
 
 type ArenaFilter = 'all' | 'pillar-1' | 'pillar-2';
+
+const ARENA_SESSION_SIZE = 10;
+
+function shuffleArray<T>(items: readonly T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/**
+ * Draws a fast, randomly shuffled 10-question set from the active pool.
+ * Prioritizes unsolved drills first so learners naturally cover the full bank,
+ * backfilling randomly from solved drills only if fewer than 10 unsolved remain.
+ */
+function drawRandomSessionDrills(
+  pool: readonly StandaloneQuizDrill[],
+  progress: TopicQuizProgress | undefined,
+  size: number = ARENA_SESSION_SIZE
+): StandaloneQuizDrill[] {
+  if (pool.length <= size) {
+    return shuffleArray(pool);
+  }
+  const unsolved: StandaloneQuizDrill[] = [];
+  const solved: StandaloneQuizDrill[] = [];
+  for (const drill of pool) {
+    const isSolved =
+      Boolean(progress?.checkedQuestions[drill.id]) &&
+      progress?.selectedAnswers[drill.id] === drill.correctOptionId;
+    if (isSolved) {
+      solved.push(drill);
+    } else {
+      unsolved.push(drill);
+    }
+  }
+  const ordered = [...shuffleArray(unsolved), ...shuffleArray(solved)];
+  return ordered.slice(0, size);
+}
 
 interface QuizArenaViewProps {
   currentUser: AuthUser | null;
@@ -25,7 +65,7 @@ interface QuizArenaViewProps {
 }
 
 const DRILL_BY_ID: Record<string, StandaloneQuizDrill> = Object.fromEntries(
-  STARTER_ARENA_DRILLS.map((d) => [d.id, d])
+  ALL_ARENA_DRILLS.map((d) => [d.id, d])
 );
 
 export function QuizArenaView({
@@ -42,7 +82,10 @@ export function QuizArenaView({
 }: QuizArenaViewProps) {
   const [filter, setFilter] = useState<ArenaFilter>('all');
   const [filterMenuOpen, setFilterMenuOpen] = useState(false);
+  const [sessionSeed, setSessionSeed] = useState(0);
   const filterWrapRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<TopicQuizProgress | undefined>(progress);
+  progressRef.current = progress;
   const isGuest = !currentUser;
 
   useEffect(() => {
@@ -64,26 +107,39 @@ export function QuizArenaView({
   }, [filterMenuOpen]);
 
   const baseVisibleDrills = useMemo(
-    () => getVisibleArenaDrills(currentUser, STARTER_ARENA_DRILLS),
+    () => getVisibleArenaDrills(currentUser, ALL_ARENA_DRILLS),
     [currentUser]
   );
 
-  const filteredDrills = useMemo(() => {
+  const filteredPool = useMemo(() => {
     if (isGuest || filter === 'all') return baseVisibleDrills;
     return baseVisibleDrills.filter((d) => d.pillarId === filter);
   }, [baseVisibleDrills, filter, isGuest]);
 
-  const filteredIds = useMemo(() => filteredDrills.map((d) => d.id), [filteredDrills]);
+  const sessionDrills = useMemo(() => {
+    if (isGuest) return filteredPool;
+    // Reference sessionSeed so clicking "New 10-Drill Set" draws a fresh random set
+    void sessionSeed;
+    return drawRandomSessionDrills(filteredPool, progressRef.current, ARENA_SESSION_SIZE);
+  }, [filteredPool, isGuest, sessionSeed]);
+
+  const sessionIds = useMemo(() => sessionDrills.map((d) => d.id), [sessionDrills]);
 
   const pillar1Count = baseVisibleDrills.filter((d) => d.pillarId === 'pillar-1').length;
   const pillar2Count = baseVisibleDrills.filter((d) => d.pillarId === 'pillar-2').length;
-  const estMinutes = Math.max(3, Math.round(filteredDrills.length * 0.45));
+  const estMinutes = Math.max(3, Math.round(sessionDrills.length * 0.45));
+
+  const handleDealNewSession = useCallback(() => {
+    playPageFlip();
+    setSessionSeed((s) => s + 1);
+  }, []);
 
   function selectFilter(next: ArenaFilter) {
     setFilterMenuOpen(false);
     if (next === filter) return;
     playPageFlip();
     setFilter(next);
+    setSessionSeed((s) => s + 1);
   }
 
   const filterOptions: Array<{ id: ArenaFilter; label: string }> = [
@@ -116,7 +172,7 @@ export function QuizArenaView({
             <span>
               {isGuest
                 ? `${baseVisibleDrills.length} Starter Sample`
-                : `${STARTER_ARENA_DRILLS.length} Drills Live`}
+                : `${ALL_ARENA_DRILLS.length} Drills Live`}
             </span>
           </span>
         </div>
@@ -126,9 +182,9 @@ export function QuizArenaView({
             <div className="arena-guest-copy">
               <Lock size={15} aria-hidden="true" />
               <span>
-                Practice these <strong>{baseVisibleDrills.length} free starter drills</strong> now —
-                after finishing Question {baseVisibleDrills.length}, create a free account to unlock
-                all <strong>{STARTER_ARENA_DRILLS.length} drills</strong>.
+                Practice these <strong>{baseVisibleDrills.length} free starter drills</strong> now.
+                After finishing Question {baseVisibleDrills.length}, create a free account to unlock
+                all <strong>{ALL_ARENA_DRILLS.length} drills</strong> in fast 10-question sets.
               </span>
             </div>
             <button
@@ -139,7 +195,7 @@ export function QuizArenaView({
                 onRequireSignup();
               }}
             >
-              <span>Unlock all {STARTER_ARENA_DRILLS.length} drills</span>
+              <span>Unlock all {ALL_ARENA_DRILLS.length} drills</span>
               <ArrowRight size={14} aria-hidden="true" />
             </button>
           </div>
@@ -187,18 +243,32 @@ export function QuizArenaView({
             </div>
 
             <span className="arena-session-meta tabular-nums">
-              ~{estMinutes} min set · Open Beta Unlocked
+              {sessionDrills.length}-drill random set · ~{estMinutes} min
             </span>
+
+            <button
+              type="button"
+              className="arena-study-link"
+              onClick={handleDealNewSession}
+              title="Shuffle and deal a fresh 10-question set"
+            >
+              <Shuffle size={13} aria-hidden="true" />
+              <span>New {ARENA_SESSION_SIZE}-Drill Set</span>
+            </button>
           </div>
         )}
       </header>
 
       {/* Interactive Uxcel-Style Drill Runner */}
       <NotebookQuizRunner
-        quizKey={isGuest ? 'arena-guest-fixed-5' : `arena-${filter}`}
-        title={isGuest ? 'Product Quiz Arena — 5-Drill Free Preview' : 'Product Quiz Arena — Full Pack'}
+        quizKey={isGuest ? 'arena-guest-fixed-5' : `arena-${filter}-s${sessionSeed}`}
+        title={
+          isGuest
+            ? 'Product Quiz Arena · 5-Drill Free Preview'
+            : `Product Quiz Arena · ${sessionDrills.length}-Drill Quick Set`
+        }
         subtitle="Test real-world product operating decisions, role boundaries, OKR trade-offs, and discovery rigor."
-        questions={filteredDrills}
+        questions={sessionDrills}
         passingPercentage={80}
         questionPrefix="D"
         progress={progress}
@@ -206,8 +276,16 @@ export function QuizArenaView({
         guestGate={
           isGuest
             ? {
-                totalBankCount: STARTER_ARENA_DRILLS.length,
+                totalBankCount: ALL_ARENA_DRILLS.length,
                 onRequireSignup,
+              }
+            : undefined
+        }
+        completionAction={
+          !isGuest
+            ? {
+                label: `Deal New ${ARENA_SESSION_SIZE}-Drill Set`,
+                onClick: handleDealNewSession,
               }
             : undefined
         }
@@ -253,8 +331,8 @@ export function QuizArenaView({
         onSelectOption={onSelectOption}
         onCheckQuestion={onCheckQuestion}
         onSelectAndCheck={onSelectAndCheck}
-        onCheckAll={() => onCheckAll(filteredIds)}
-        onReset={() => onReset(filteredIds)}
+        onCheckAll={() => onCheckAll(sessionIds)}
+        onReset={() => onReset(sessionIds)}
       />
 
       {/* Slim 1-Line Roadmap Footer */}
@@ -263,8 +341,8 @@ export function QuizArenaView({
           <Sparkles size={14} aria-hidden="true" />
           <span>
             {isGuest
-              ? `${STARTER_ARENA_DRILLS.length - baseVisibleDrills.length} more live drills & Lessons 1.2–2.4 unlock free after sign-up`
-              : `200+ multi-pillar drills coming soon across all 22 books · All ${STARTER_ARENA_DRILLS.length} starter drills & 7 lessons open today`}
+              ? `${ALL_ARENA_DRILLS.length - baseVisibleDrills.length} more live drills & Lessons 1.2–2.4 unlock free after sign-up`
+              : `200+ multi-pillar drills coming soon across all 22 books · ${ALL_ARENA_DRILLS.length} live drills shuffled in fast ${ARENA_SESSION_SIZE}-question sets`}
           </span>
         </span>
         <button type="button" className="arena-study-link" onClick={onOpenOverview}>

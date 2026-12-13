@@ -27,53 +27,56 @@
   }
 }
 
-/* 3. Highlighter Marker Left-to-Right Paint Swipe */
-@keyframes markerSwipeReveal {
+/* 3. GPU-Composited Highlighter Marker & Chapter Underline Sweeps (scaleX) */
+@keyframes markerSwipeScale {
   from {
-    background-size: 0% 100%;
+    transform: scaleX(0);
   }
   to {
-    background-size: 100% 100%;
+    transform: scaleX(1);
   }
 }
 
 .marker-highlight {
-  background-image: linear-gradient(
-    104deg,
-    transparent 0.8%,
-    var(--note-yellow) 2.4%,
-    var(--note-yellow) 97.4%,
-    transparent 99%
-  );
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
+  position: relative;
+  display: inline-block;
+  z-index: 0;
   color: var(--color-ink-on-sticker);
   padding: 0 7px;
   border-radius: 5px;
-  animation: markerSwipeReveal 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Scroll-triggered subtle underline marker sweep on chapter titles */
-@keyframes underlineSweep {
-  from {
-    background-size: 0% 34%;
-  }
-  to {
-    background-size: 100% 34%;
-  }
+.marker-highlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 5px;
+  background: var(--note-yellow);
+  transform-origin: left center;
+  animation: markerSwipeScale 380ms var(--ease-paper) both;
+  pointer-events: none;
 }
 
 .chapter-underline-marker {
-  display: inline;
-  background-image: linear-gradient(
-    to right,
-    var(--pillar-tint),
-    var(--pillar-tint)
-  );
-  background-repeat: no-repeat;
-  background-position: 0 92%;
-  background-size: 100% 34%;
-  animation: underlineSweep 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+
+.chapter-underline-marker::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 0.34em;
+  z-index: -1;
+  border-radius: 3px;
+  background: var(--pillar-tint);
+  transform-origin: left center;
+  animation: markerSwipeScale 360ms var(--ease-paper) both;
+  pointer-events: none;
 }
 
 /* 4. Taped Field-Card Modal Peel-In (Practical Example Dialog) */
@@ -331,108 +334,9 @@
 
 /* ═══════════════════════════════════════════════════════════════
    10. Senior Graphic Designer SVG Keyframes
-   Covers: LandingHeroNotebookSvg (bfn-hero-*),
-           LandingAnimatedShowcaseSvg (bfn-sc-*),
+   Covers: LandingAnimatedShowcaseSvg (bfn-sc-*),
            QuizArenaDoodle & ArtifactCornerDoodle (bfn-qd-*)
    ═══════════════════════════════════════════════════════════════ */
-
-@keyframes bfnHeroFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2.6px); }
-}
-
-@keyframes bfnHeroPenFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2px); }
-}
-
-@keyframes bfnHeroSparkle {
-  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.92; }
-  50% { transform: scale(1.12) rotate(8deg); opacity: 1; }
-}
-
-@keyframes bfnHeroHighlightSwipe {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-@keyframes bfnHeroFlow {
-  from { stroke-dashoffset: 14; }
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes bfnHeroStrokeDraw {
-  from { stroke-dashoffset: 102; }
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes bfnHeroStampSettle {
-  0% { opacity: 0; transform: scale(1.42) rotate(-8deg); }
-  65% { opacity: 1; transform: scale(0.95) rotate(1.5deg); }
-  100% { opacity: 1; transform: scale(1) rotate(0deg); }
-}
-
-.bfn-hero-highlight {
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation: bfnHeroHighlightSwipe 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
-}
-
-.bfn-hero-float {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: bfnHeroFloat 4.6s ease-in-out infinite;
-}
-
-.bfn-hero-pen-float {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: bfnHeroPenFloat 5.2s ease-in-out 0.6s infinite;
-}
-
-.bfn-hero-sparkle {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: bfnHeroSparkle 3.8s ease-in-out infinite;
-}
-
-.bfn-hero-sparkle-delay {
-  animation-delay: 1.4s;
-}
-
-.bfn-hero-flow {
-  animation: bfnHeroFlow 1.4s linear infinite;
-}
-
-.bfn-hero-draw-1 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: bfnHeroStrokeDraw 320ms cubic-bezier(0.2, 0.9, 0.3, 1) 180ms forwards;
-}
-
-.bfn-hero-strike-1 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: bfnHeroStrokeDraw 360ms cubic-bezier(0.22, 0.85, 0.36, 1) 420ms forwards;
-}
-
-.bfn-hero-draw-2 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: bfnHeroStrokeDraw 320ms cubic-bezier(0.2, 0.9, 0.3, 1) 660ms forwards;
-}
-
-.bfn-hero-strike-2 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: bfnHeroStrokeDraw 360ms cubic-bezier(0.22, 0.85, 0.36, 1) 900ms forwards;
-}
-
-.bfn-hero-stamp {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: bfnHeroStampSettle 460ms cubic-bezier(0.22, 1.35, 0.36, 1) 980ms both;
-}
 
 /* 6-Second Animated Learning Loop Showcase (`bfn-sc-*`) */
 @keyframes bfnScProgress {
@@ -793,20 +697,193 @@
 @keyframes bfnXpFloatUp {
   0% {
     opacity: 0;
-    transform: translate(-50%, 6px) scale(0.84);
+    transform: translate(-50%, 14px) scale(0.82);
   }
-  18% {
+  20% {
     opacity: 1;
-    transform: translate(-50%, 10px) scale(1.06);
+    transform: translate(-50%, 8px) scale(1.08);
   }
-  72% {
+  74% {
     opacity: 1;
-    transform: translate(-50%, 18px) scale(1);
+    transform: translate(-50%, 5px) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, 24px) scale(0.95);
+    transform: translate(-50%, -2px) scale(0.94);
   }
+}
+
+@keyframes bfnHudPillPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+  75% { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bfnToastCountdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@keyframes bfnPopoverUnfold {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bfnDrawerSlideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes bfnBackdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bfnViewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bfnTabPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bfnCorrectPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.018); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bfnSparkBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.45) rotate(0deg);
+  }
+  65% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1.38) rotate(18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.75) rotate(28deg);
+  }
+}
+
+/* 12. Cohesive View, Tab, Stagger, Ring & Micro-Celebration Primitives */
+.view-enter {
+  animation: bfnViewEnter var(--duration-view) var(--ease-paper) both;
+}
+
+.tab-panel-enter {
+  animation: bfnTabPanelEnter 180ms var(--ease-paper) both;
+}
+
+.stagger-item {
+  animation: gentleReveal 240ms var(--ease-paper) calc(min(var(--stagger-i, 0), 8) * var(--stagger-step)) both;
+}
+
+.hud-xp-pill[data-pulsing='true'] {
+  animation: bfnHudPillPop 260ms var(--ease-spring);
+}
+
+.toast-countdown-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--pillar-main);
+  transform-origin: left center;
+  animation: bfnToastCountdown 4800ms linear forwards;
+  pointer-events: none;
+}
+
+.uxcel-keycap-spark {
+  position: relative;
+  overflow: visible;
+}
+
+.uxcel-keycap-spark::before,
+.uxcel-keycap-spark::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 2px dashed var(--color-success);
+  animation: bfnSparkBurst 420ms var(--ease-paper) forwards;
+}
+
+.uxcel-keycap-spark::after {
+  width: 20px;
+  height: 20px;
+  border-color: var(--note-yellow);
+  animation-delay: 55ms;
+}
+
+.ai-mastery-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ai-mastery-ring svg {
+  display: block;
+  transform: rotate(-90deg);
+}
+
+.ai-mastery-ring-track {
+  fill: none;
+  stroke: var(--color-surface-container);
+}
+
+.ai-mastery-ring-progress {
+  fill: none;
+  stroke: var(--path-main, var(--pillar-main));
+  stroke-linecap: round;
+  transition: stroke-dashoffset 480ms var(--ease-paper);
+}
+
+.ai-mastery-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 @keyframes bfnFlameFlicker {
@@ -897,14 +974,19 @@
   }
 
   .animate-wrong-nudge,
-  .marker-highlight,
-  .chapter-underline-marker,
-  .bfn-hero-highlight,
-  .bfn-hero-float,
-  .bfn-hero-pen-float,
-  .bfn-hero-sparkle,
-  .bfn-hero-flow,
-  .bfn-hero-stamp,
+  .marker-highlight::after,
+  .chapter-underline-marker::after,
+  .view-enter,
+  .tab-panel-enter,
+  .stagger-item,
+  .hud-xp-pill[data-pulsing='true'],
+  .toast-countdown-bar,
+  .uxcel-keycap-spark::before,
+  .uxcel-keycap-spark::after,
+  .hud-popover,
+  .mobile-drawer[open]::backdrop,
+  .mobile-drawer[open] .mobile-drawer-sheet,
+  .uxcel-opt-card[data-grade='correct'],
   .bfn-sc-progress,
   .bfn-sc-step1,
   .bfn-sc-step1-idle,
@@ -976,11 +1058,15 @@
   .bfn-qd-beacon-ring,
   .bfn-qd-spark-ping { opacity: 0.4 !important; transform: none !important; }
 
-  .bfn-hero-highlight { transform: scaleX(1) !important; }
-  .bfn-hero-draw-1,
-  .bfn-hero-strike-1,
-  .bfn-hero-draw-2,
-  .bfn-hero-strike-2,
+  .ai-mastery-ring-progress {
+    transition: none !important;
+  }
+
+  .uxcel-keycap-spark::before,
+  .uxcel-keycap-spark::after {
+    opacity: 0 !important;
+  }
+
   .bfn-sc-opt2-check,
   .bfn-sc-arrow-1,
   .bfn-sc-arrow-2,

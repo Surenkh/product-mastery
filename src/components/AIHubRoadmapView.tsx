@@ -1,10 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
   ChevronDown,
-  ChevronUp,
-  Clock,
   Cpu,
   Lock,
   Sparkles,
@@ -62,7 +60,6 @@ export function AIHubRoadmapView({
   const passedCount = passedNumbers.length;
   const userIsPro = isProUser(currentUser);
   const nextCourseNum = getNextSequentialAiCourseNumber(passedNumbers);
-  const nextCourseMeta = AI_COURSE_MAP[nextCourseNum] ?? AI_COURSE_MAP[1];
 
   const [openTracks, setOpenTracks] = useState<Record<string, boolean>>(() =>
     loadInitialOpenTracks()
@@ -82,7 +79,6 @@ export function AIHubRoadmapView({
   }, [proModalCourse]);
 
   const progressPct = Math.round((passedCount / AI_TOTAL_COURSES) * 100);
-  const freeUserFinishedCourse1 = !userIsPro && passedNumbers.includes(1);
   const modalCourseMeta = proModalCourse ? AI_COURSE_MAP[proModalCourse] : null;
 
   function toggleTrack(trackId: string) {
@@ -137,11 +133,57 @@ export function AIHubRoadmapView({
 
         <div className="ai-hub-hero-stats tabular-nums">
           <div className="ai-hub-stat-box">
-            <span className="ai-hub-stat-label">PROGRESS</span>
-            <strong className="ai-hub-stat-value">
-              {passedCount} / {AI_TOTAL_COURSES}
-            </strong>
-            <span className="ai-hub-stat-sub">{progressPct}% mastered</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <svg
+                width="44"
+                height="44"
+                viewBox="0 0 44 44"
+                role="img"
+                aria-label={`AI Knowledge Hub progress ${progressPct}%`}
+                style={{ flexShrink: 0 }}
+              >
+                <circle
+                  cx="22"
+                  cy="22"
+                  r="18"
+                  fill="none"
+                  stroke="var(--color-border-quiet)"
+                  strokeWidth="4"
+                />
+                <circle
+                  className="ai-mastery-ring"
+                  cx="22"
+                  cy="22"
+                  r="18"
+                  fill="none"
+                  stroke="var(--p5-main)"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  pathLength={100}
+                  strokeDasharray="100"
+                  strokeDashoffset={100 - Math.min(100, Math.max(0, progressPct))}
+                  transform="rotate(-90 22 22)"
+                />
+                <text
+                  x="22"
+                  y="25"
+                  textAnchor="middle"
+                  fill="var(--color-ink)"
+                  fontSize="9.5"
+                  fontWeight="800"
+                  fontFamily="var(--font-mono)"
+                >
+                  {progressPct}%
+                </text>
+              </svg>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+                <span className="ai-hub-stat-label">PROGRESS</span>
+                <strong className="ai-hub-stat-value">
+                  {passedCount} / {AI_TOTAL_COURSES}
+                </strong>
+                <span className="ai-hub-stat-sub">{progressPct}% mastered</span>
+              </div>
+            </div>
           </div>
           <div className="ai-hub-tier-pill" data-pro={userIsPro ? 'true' : 'false'}>
             <Sparkles size={13} aria-hidden="true" />
@@ -149,65 +191,6 @@ export function AIHubRoadmapView({
           </div>
         </div>
       </header>
-
-      {/* Spotlight Next Up / Upgrade Banner */}
-      {freeUserFinishedCourse1 ? (
-        <div className="ai-spotlight-upgrade-wrap">
-          <AIProGateCard
-            currentUser={currentUser}
-            targetCourseNumber={2}
-            targetCourseTitle={AI_COURSE_MAP[2]?.title}
-            headline="You mastered Course 01! Ready for Courses 02–30?"
-            subtitle="Keep your momentum going—upgrade to Product Mastery Pro to unlock all 29 remaining visual AI courses, plus the full Product Course and Quiz Arena."
-            onRequireSignupPro={onRequireSignupPro}
-            onSignIn={onSignIn}
-            onUpgradeToPro={onUpgradeToPro}
-          />
-        </div>
-      ) : (
-        <section className="ai-spotlight-card" aria-label="Next recommended AI course">
-          <div className="ai-spotlight-content">
-            <div className="ai-spotlight-badges">
-              <span className="ai-course-num-chip">
-                COURSE {String(nextCourseMeta.number).padStart(2, '0')} OF 30
-              </span>
-              {nextCourseMeta.isFreePreview ? (
-                <span className="ai-badge-free">FREE PREVIEW</span>
-              ) : passedCount === AI_TOTAL_COURSES ? (
-                <span className="ai-badge-passed">ALL 30 MASTERED</span>
-              ) : (
-                <span className="ai-badge-next">NEXT UNLOCKED</span>
-              )}
-            </div>
-            <h2>{nextCourseMeta.title}</h2>
-            <p>{nextCourseMeta.tagline}</p>
-            <div className="ai-spotlight-meta">
-              <span>
-                <Clock size={14} aria-hidden="true" />
-                {nextCourseMeta.estimatedMinutes} min
-              </span>
-              <span>· Interactive Visual Notebook + 5-Question Mastery Gate</span>
-            </div>
-          </div>
-          <div className="ai-spotlight-action">
-            <button
-              type="button"
-              className="ai-btn-primary"
-              onMouseEnter={() => prefetchAiCourse(nextCourseMeta.number)}
-              onClick={() => onSelectCourse(nextCourseMeta.number)}
-            >
-              <span>
-                {passedCount === 0
-                  ? 'Start Course 01 Free'
-                  : passedCount === AI_TOTAL_COURSES
-                  ? 'Revisit Course 30'
-                  : `Continue Course ${String(nextCourseMeta.number).padStart(2, '0')}`}
-              </span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </button>
-          </div>
-        </section>
-      )}
 
       {seqNotice && (
         <div className="ai-seq-notice" role="status">
@@ -250,17 +233,18 @@ export function AIHubRoadmapView({
                   <span className="ai-track-tally">
                     {trackPassed} / {track.courseNumbers.length} passed
                   </span>
-                  {isOpen ? (
-                    <ChevronUp size={18} aria-hidden="true" />
-                  ) : (
-                    <ChevronDown size={18} aria-hidden="true" />
-                  )}
+                  <ChevronDown
+                    size={18}
+                    className="ai-track-chevron"
+                    data-open={isOpen ? 'true' : undefined}
+                    aria-hidden="true"
+                  />
                 </div>
               </button>
 
               {isOpen && (
                 <div className="ai-track-grid">
-                  {track.courseNumbers.map((num) => {
+                  {track.courseNumbers.map((num, idx) => {
                     const meta = AI_COURSE_MAP[num];
                     const status = getAiCourseAccessStatus(currentUser, num, passedNumbers);
                     const courseProg = progress.aiCourses?.[num];
@@ -269,7 +253,8 @@ export function AIHubRoadmapView({
                     return (
                       <article
                         key={num}
-                        className="ai-course-card"
+                        className="ai-course-card stagger-item"
+                        style={{ '--stagger-i': idx } as CSSProperties}
                         data-state={status}
                       >
                         <div className="ai-course-card-visual">
@@ -317,7 +302,7 @@ export function AIHubRoadmapView({
                           <p className="ai-course-card-tagline">{meta.tagline}</p>
 
                           <div className="ai-course-card-tags">
-                            {meta.keyTopics.slice(0, 3).map((tag) => (
+                            {meta.keyTopics.slice(0, 2).map((tag) => (
                               <span key={tag} className="ai-course-tag">
                                 {tag}
                               </span>
@@ -327,7 +312,7 @@ export function AIHubRoadmapView({
 
                         <div className="ai-course-card-footer">
                           <span className="ai-course-card-meta">
-                            {meta.estimatedMinutes} min · 5-Q Gate
+                            {meta.estimatedMinutes}m · 5-Q Gate
                           </span>
                           <button
                             type="button"
@@ -381,18 +366,6 @@ export function AIHubRoadmapView({
           );
         })}
       </div>
-
-      {/* Bottom Pro Banner for Non-Pro Users */}
-      {!userIsPro && !freeUserFinishedCourse1 && (
-        <div className="ai-roadmap-bottom-gate">
-          <AIProGateCard
-            currentUser={currentUser}
-            onRequireSignupPro={onRequireSignupPro}
-            onSignIn={onSignIn}
-            onUpgradeToPro={onUpgradeToPro}
-          />
-        </div>
-      )}
 
       {/* Contextual Pro Gate Dialog when clicking any Pro-locked Course 02–30 */}
       <dialog

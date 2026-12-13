@@ -1,5 +1,5 @@
-import { getPillarCapstone } from '../data/capstones';
-import { STARTER_ARENA_DRILLS } from '../data/arena/starterDrills';
+import { CAPSTONE_CORRECT_MAPS } from '../data/capstones/capstoneManifest';
+import { ARENA_CORRECT_MAP } from '../data/arena/arenaManifest';
 import {
   ACHIEVEMENT_CATALOG,
   MAX_MONTHLY_SHIELDS,
@@ -418,12 +418,12 @@ function getCorrectArenaDrillCount(progress: CourseProgressState, awardedKeys: R
     }
   }
   if (progress.arena) {
-    for (const drill of STARTER_ARENA_DRILLS) {
+    for (const [drillId, correctOpt] of Object.entries(ARENA_CORRECT_MAP)) {
       if (
-        progress.arena.checkedQuestions[drill.id] &&
-        progress.arena.selectedAnswers[drill.id] === drill.correctOptionId
+        progress.arena.checkedQuestions[drillId] &&
+        progress.arena.selectedAnswers[drillId] === correctOpt
       ) {
-        solved.add(drill.id);
+        solved.add(drillId);
       }
     }
   }
@@ -720,16 +720,16 @@ export function hydrateGamificationFromExistingProgress(
     }
   }
 
-  // 4. Capstones (synchronously available via getPillarCapstone)
+  // 4. Capstones (synchronously available via CAPSTONE_CORRECT_MAPS)
   for (const [pid, capProgress] of Object.entries(progress.capstones ?? {})) {
-    const def = getPillarCapstone(pid);
-    if (def) {
-      for (const q of def.questions) {
+    const correctMap = CAPSTONE_CORRECT_MAPS[pid];
+    if (correctMap) {
+      for (const [qId, correctOpt] of Object.entries(correctMap)) {
         if (
-          capProgress.checkedQuestions?.[q.id] &&
-          capProgress.selectedAnswers?.[q.id] === q.correctOptionId
+          capProgress.checkedQuestions?.[qId] &&
+          capProgress.selectedAnswers?.[qId] === correctOpt
         ) {
-          grant(`cap-q:${pid}:${q.id}`, XP_VALUES.capstoneQuestion);
+          grant(`cap-q:${pid}:${qId}`, XP_VALUES.capstoneQuestion);
         }
       }
     }
@@ -744,13 +744,13 @@ export function hydrateGamificationFromExistingProgress(
   // 5. Quiz Arena drills + 5-drill milestones
   if (progress.arena) {
     let solvedCount = 0;
-    for (const drill of STARTER_ARENA_DRILLS) {
+    for (const [drillId, correctOpt] of Object.entries(ARENA_CORRECT_MAP)) {
       if (
-        progress.arena.checkedQuestions?.[drill.id] &&
-        progress.arena.selectedAnswers?.[drill.id] === drill.correctOptionId
+        progress.arena.checkedQuestions?.[drillId] &&
+        progress.arena.selectedAnswers?.[drillId] === correctOpt
       ) {
         solvedCount += 1;
-        grant(`arena-q:${drill.id}`, XP_VALUES.arenaDrill);
+        grant(`arena-q:${drillId}`, XP_VALUES.arenaDrill);
       }
     }
     for (let m = 5; m <= solvedCount; m += 5) {

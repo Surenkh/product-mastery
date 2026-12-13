@@ -229,7 +229,9 @@ export type QuizArenaDoodleKind =
   | 'trio-sketch-bridge'
   | 'roadmap-wean-scale'
   | 'six-role-map'
-  | 'opportunity-lens';
+  | 'opportunity-lens'
+  | 'benefit-ladder'
+  | 'hiring-scorecard';
 
 export type QuizArenaDoodleId = QuizArenaDoodleKind;
 

@@ -138,6 +138,7 @@
   --shadow-card: 4px 4px 0px var(--color-ink-shadow);
   --shadow-hero: 6px 6px 0px var(--color-ink-shadow);
   --shadow-hover: 5px 5px 0px var(--color-ink-shadow);
+  --shadow-lift: 5px 5px 0px var(--color-ink-shadow);
   --shadow-pressed: 1px 1px 0px var(--color-ink-shadow);
 
   /* Four-Voice Notebook Typography — Sharp Rounded Pen Print (Nunito 500) + Marker Display */
@@ -184,10 +185,15 @@
 
   /* Snappy Physical Paper Motion */
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-stamp: cubic-bezier(0.22, 1.35, 0.36, 1);
+  --ease-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
+  --duration-micro: 110ms;
   --duration-fast: 110ms;
   --duration-base: 200ms;
+  --duration-view: 220ms;
   --duration-slow: 340ms;
+  --stagger-step: 38ms;
 }
 
 /* ─── Composed Dark "Night-Desk" Notebook Mode (Zero Glare Slabs) ─── */

@@ -73,6 +73,7 @@ export function GamificationFeedbackOverlay({
               >
                 <X size={14} aria-hidden="true" />
               </button>
+              <div className="toast-countdown-bar" aria-hidden="true" />
             </div>
           );
         }
@@ -107,6 +108,7 @@ export function GamificationFeedbackOverlay({
               >
                 <X size={14} aria-hidden="true" />
               </button>
+              <div className="toast-countdown-bar" aria-hidden="true" />
             </div>
           );
         }
@@ -143,6 +145,7 @@ export function GamificationFeedbackOverlay({
               >
                 <X size={14} aria-hidden="true" />
               </button>
+              <div className="toast-countdown-bar" aria-hidden="true" />
             </div>
           );
         }
@@ -177,6 +180,7 @@ export function GamificationFeedbackOverlay({
             >
               <X size={14} aria-hidden="true" />
             </button>
+            <div className="toast-countdown-bar" aria-hidden="true" />
           </div>
         );
       })}

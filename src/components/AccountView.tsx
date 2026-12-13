@@ -8,12 +8,10 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
-  ChevronUp,
   Clock,
   CreditCard,
   LogOut,
   Shield,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { MAX_MONTHLY_SHIELDS } from '../data/gamification';
@@ -68,6 +66,39 @@ function formatShortDate(iso: string): string {
   }
 }
 
+function AccountOfferPill() {
+  const [deadlineMs, setDeadlineMs] = useState<number>(() => getOrCreateOfferDeadline());
+  const [msLeft, setMsLeft] = useState<number>(() => Math.max(0, deadlineMs - Date.now()));
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (document.hidden) return;
+      const now = Date.now();
+      let diff = deadlineMs - now;
+      if (diff <= 0) {
+        const refreshed = getOrCreateOfferDeadline();
+        setDeadlineMs(refreshed);
+        diff = refreshed - now;
+      }
+      setMsLeft(Math.max(0, diff));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [deadlineMs]);
+
+  const timer = splitRemainingTime(msLeft);
+
+  return (
+    <div className="account-inline-offer tabular-nums" aria-label="Launch offer countdown">
+      <Clock size={12} aria-hidden="true" />
+      <span className="account-inline-offer-tag">50% Off Launch</span>
+      <span className="account-inline-offer-sep" aria-hidden="true">·</span>
+      <span className="account-inline-offer-time">
+        {timer.days}d {timer.hours}h {timer.mins}m {timer.secs}s
+      </span>
+    </div>
+  );
+}
+
 export function AccountView({
   user,
   progress,
@@ -85,25 +116,7 @@ export function AccountView({
   const [planNotice, setPlanNotice] = useState<string | null>(null);
   const [historyExpanded, setHistoryExpanded] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [deadlineMs, setDeadlineMs] = useState<number>(() => getOrCreateOfferDeadline());
-  const [msLeft, setMsLeft] = useState<number>(() => Math.max(0, deadlineMs - Date.now()));
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      const now = Date.now();
-      let diff = deadlineMs - now;
-      if (diff <= 0) {
-        const refreshed = getOrCreateOfferDeadline();
-        setDeadlineMs(refreshed);
-        diff = refreshed - now;
-      }
-      setMsLeft(Math.max(0, diff));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [deadlineMs]);
-
-  const timer = splitRemainingTime(msLeft);
 
   useEffect(() => {
     setFirstName(user.firstName);
@@ -358,51 +371,11 @@ export function AccountView({
         </form>
       </section>
 
-      {/* 2. Narrow Pro Upgrade Suggestion Strip (Limited Offer $7.99 + Live Countdown) */}
-      {user.plan !== 'bundle' && (
-        <aside className="account-pro-promo" aria-label="Limited Pro upgrade offer">
-          <div className="account-pro-promo-left">
-            <span className="account-pro-pill">
-              <Sparkles size={12} aria-hidden="true" />
-              <span>Limited Offer</span>
-            </span>
-            <div className="account-pro-copy">
-              <strong>Upgrade to Pro · 30 AI Courses + Full Course + Arena</strong>
-              <span className="account-pro-price tabular-nums">
-                <span className="landing-plan-original">$13.99</span>
-                <span className="account-pro-new">$7.99/mo</span>
-              </span>
-            </div>
-          </div>
-
-          <div className="account-pro-promo-right">
-            <div className="landing-countdown tabular-nums" aria-live="off" aria-label="Limited offer countdown">
-              <span className="landing-timer-chip">{timer.days}d</span>
-              <span className="landing-timer-sep" aria-hidden="true">:</span>
-              <span className="landing-timer-chip">{timer.hours}h</span>
-              <span className="landing-timer-sep" aria-hidden="true">:</span>
-              <span className="landing-timer-chip">{timer.mins}m</span>
-              <span className="landing-timer-sep" aria-hidden="true">:</span>
-              <span className="landing-timer-chip">{timer.secs}s</span>
-            </div>
-
-            <button
-              type="button"
-              className="btn-primary account-pro-cta"
-              onClick={() => handleSelectSubscription('bundle', 'monthly')}
-            >
-              <span>Upgrade to Pro</span>
-              <ArrowRight size={14} aria-hidden="true" />
-            </button>
-          </div>
-        </aside>
-      )}
-
-      {/* 3. Colorful Streaks & Achievements Subsection */}
+      {/* 2. Compact Streaks & Achievements Section */}
       <section className="account-card account-momentum-card" aria-labelledby="account-momentum-heading">
         <div className="account-momentum-banner">
           <div className="account-momentum-title-wrap">
-            <RankCrestSvg level={rank.current.level} size={46} />
+            <RankCrestSvg level={rank.current.level} size={36} />
             <div>
               <h2 id="account-momentum-heading">Streaks &amp; Achievements</h2>
               <span className="account-momentum-rank-sub tabular-nums">
@@ -412,7 +385,7 @@ export function AccountView({
             </div>
           </div>
           <span className="account-xp-sticker tabular-nums">
-            <XpSparkSvg size={14} />
+            <XpSparkSvg size={13} />
             <span>{gamification.xp.toLocaleString()} XP</span>
           </span>
         </div>
@@ -421,53 +394,57 @@ export function AccountView({
           <div className="account-momentum-kpis tabular-nums">
             <div className="account-kpi-tile" data-accent="flame">
               <div className="account-kpi-top">
-                <StreakFlameSvg active={activeToday} size={20} />
-                <span>Current Streak</span>
+                <StreakFlameSvg active={activeToday} size={16} />
+                <span>Streak</span>
               </div>
-              <strong>
-                {gamification.streak.currentStreak}{' '}
-                {gamification.streak.currentStreak === 1 ? 'day' : 'days'}
-              </strong>
-              <span className="account-kpi-sub">
-                {activeToday ? 'Logged today' : 'Earn XP today'}
-              </span>
+              <div className="account-kpi-val-row">
+                <strong>
+                  {gamification.streak.currentStreak}d
+                </strong>
+                <span className="account-kpi-sub">
+                  {activeToday ? 'Today ✓' : 'Log today'}
+                </span>
+              </div>
             </div>
 
             <div className="account-kpi-tile" data-accent="trophy">
               <div className="account-kpi-top">
-                <LongestTrophySvg active={gamification.streak.longestStreak > 0} size={20} />
-                <span>Longest Streak</span>
+                <LongestTrophySvg active={gamification.streak.longestStreak > 0} size={16} />
+                <span>Best</span>
               </div>
-              <strong>
-                {gamification.streak.longestStreak}{' '}
-                {gamification.streak.longestStreak === 1 ? 'day' : 'days'}
-              </strong>
-              <span className="account-kpi-sub">All-time best</span>
+              <div className="account-kpi-val-row">
+                <strong>{gamification.streak.longestStreak}d</strong>
+                <span className="account-kpi-sub">All-time</span>
+              </div>
             </div>
 
             <div className="account-kpi-tile" data-accent="shield">
               <div className="account-kpi-top">
                 <div className="account-kpi-shields" aria-hidden="true">
                   {[0, 1].map((idx) => (
-                    <AutoShieldSvg key={idx} filled={idx < shieldsLeft} size={15} />
+                    <AutoShieldSvg key={idx} filled={idx < shieldsLeft} size={13} />
                   ))}
                 </div>
-                <span>Auto-Shields</span>
+                <span>Shields</span>
               </div>
-              <strong>
-                {shieldsLeft} / {MAX_MONTHLY_SHIELDS}
-              </strong>
-              <span className="account-kpi-sub">Auto-applied · Max 2/mo</span>
+              <div className="account-kpi-val-row">
+                <strong>
+                  {shieldsLeft}/{MAX_MONTHLY_SHIELDS}
+                </strong>
+                <span className="account-kpi-sub">Auto/mo</span>
+              </div>
             </div>
 
             <div className="account-kpi-tile" data-accent="xp">
               <div className="account-kpi-top">
-                <XpSparkSvg size={17} />
-                <span>Rank Progress</span>
+                <XpSparkSvg size={14} />
+                <span>Rank</span>
               </div>
-              <strong>{rank.pct}%</strong>
-              <div className="account-kpi-bar" aria-hidden="true">
-                <div className="account-kpi-bar-fill" style={{ width: `${Math.max(8, rank.pct)}%` }} />
+              <div className="account-kpi-val-row">
+                <strong>{rank.pct}%</strong>
+                <div className="account-kpi-bar" aria-hidden="true">
+                  <div className="account-kpi-bar-fill" style={{ width: `${Math.max(8, rank.pct)}%` }} />
+                </div>
               </div>
             </div>
           </div>
@@ -485,9 +462,9 @@ export function AccountView({
                 >
                   <span>{day.weekdayShort}</span>
                   {day.status === 'active' ? (
-                    <CheckCircle2 size={11} aria-hidden="true" />
+                    <CheckCircle2 size={10} aria-hidden="true" />
                   ) : day.status === 'shielded' ? (
-                    <Shield size={11} aria-hidden="true" />
+                    <Shield size={10} aria-hidden="true" />
                   ) : null}
                 </span>
               ))}
@@ -497,7 +474,7 @@ export function AccountView({
           <div className="account-achievements-sub">
             <div className="account-achievements-subhead">
               <span className="account-achievements-title tabular-nums">
-                Achievements · {unlockedBadges.length} / {allAchievements.length} unlocked
+                Badges · {unlockedBadges.length} / {allAchievements.length} unlocked
               </span>
               <button
                 type="button"
@@ -508,7 +485,7 @@ export function AccountView({
                 }}
               >
                 <span>View all ({allAchievements.length})</span>
-                <ArrowRight size={14} aria-hidden="true" />
+                <ArrowRight size={13} aria-hidden="true" />
               </button>
             </div>
 
@@ -517,7 +494,8 @@ export function AccountView({
                 <button
                   key={badge.definition.id}
                   type="button"
-                  className="account-badge-mini"
+                  className="account-badge-mini stagger-item"
+                  style={{ '--stagger-i': idx } as React.CSSProperties}
                   data-unlocked={badge.unlocked ? 'true' : 'false'}
                   data-slot={idx}
                   onClick={() => {
@@ -528,12 +506,14 @@ export function AccountView({
                   <AchievementBadgeSvg
                     art={badge.definition.id}
                     unlocked={badge.unlocked}
-                    size={44}
+                    size={36}
                   />
                   <span className="account-badge-mini-meta">
-                    <strong>{badge.definition.title}</strong>
-                    <span className="tabular-nums">
-                      {badge.unlocked ? 'Unlocked' : `${badge.current} / ${badge.target}`}
+                    <span className="account-badge-mini-top">
+                      <strong>{badge.definition.title}</strong>
+                      <span className="account-badge-mini-count tabular-nums">
+                        {badge.unlocked ? '✓' : `${badge.current}/${badge.target}`}
+                      </span>
                     </span>
                     <span className="account-badge-mini-bar" aria-hidden="true">
                       <span
@@ -550,7 +530,7 @@ export function AccountView({
         </div>
       </section>
 
-      {/* 4. Subscription & Billing (Self-Serve Upgrade / Downgrade + Expandable Billing History) */}
+      {/* 3. Subscription & Billing (Clean Header + Inline Offer Timer + Elevated Plan Cards) */}
       <section className="account-card" aria-labelledby="account-payments-heading">
         <div className="account-card-head">
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -563,37 +543,6 @@ export function AccountView({
               ? ` · ${user.billingCycle === 'yearly' ? 'Yearly (-20%)' : 'Monthly'}`
               : ''}
           </span>
-        </div>
-
-        <div className="account-plan-summary">
-          <strong>
-            Active tier: {SUBSCRIPTION_TIERS[user.plan].name}
-            {user.plan !== 'free' && user.renewalDate
-              ? ` · Next simulated renewal ${formatShortDate(user.renewalDate)}`
-              : ''}
-          </strong>
-          <span>
-            All 7 live lessons and 30 Quiz Arena drills are unlocked for your registered Open Beta
-            account. Switch tiers or billing cadence anytime with zero real card charges.
-          </span>
-        </div>
-
-        <div className="account-offer-strip">
-          <div className="landing-offer-copy">
-            <Clock size={15} aria-hidden="true" />
-            <span className="landing-offer-label">Launch Offer</span>
-            <span>Up to 50% off monthly + extra 20% off yearly</span>
-          </div>
-          <div className="landing-countdown" aria-live="off" aria-label="Launch offer countdown timer">
-            <span className="landing-countdown-prefix">Ends in</span>
-            <span className="landing-timer-chip">{timer.days}d</span>
-            <span className="landing-timer-sep" aria-hidden="true">:</span>
-            <span className="landing-timer-chip">{timer.hours}h</span>
-            <span className="landing-timer-sep" aria-hidden="true">:</span>
-            <span className="landing-timer-chip">{timer.mins}m</span>
-            <span className="landing-timer-sep" aria-hidden="true">:</span>
-            <span className="landing-timer-chip">{timer.secs}s</span>
-          </div>
         </div>
 
         <div className="account-billing-bar">
@@ -629,12 +578,15 @@ export function AccountView({
             </button>
           </div>
 
-          {planNotice && (
-            <span className="account-saved-pill" role="status">
-              <CheckCircle2 size={14} aria-hidden="true" />
-              <span>{planNotice}</span>
-            </span>
-          )}
+          <div className="account-billing-bar-right">
+            <AccountOfferPill />
+            {planNotice && (
+              <span className="account-saved-pill" role="status">
+                <CheckCircle2 size={14} aria-hidden="true" />
+                <span>{planNotice}</span>
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="account-tier-grid">
@@ -731,11 +683,12 @@ export function AccountView({
               }}
             >
               <span>{historyExpanded ? 'Show less' : 'View all'}</span>
-              {historyExpanded ? (
-                <ChevronUp size={13} aria-hidden="true" />
-              ) : (
-                <ChevronDown size={13} aria-hidden="true" />
-              )}
+              <ChevronDown
+                size={13}
+                className="account-history-chevron"
+                data-open={historyExpanded ? 'true' : undefined}
+                aria-hidden="true"
+              />
             </button>
           </div>
 

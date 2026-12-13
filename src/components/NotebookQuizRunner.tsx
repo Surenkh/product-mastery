@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -200,7 +200,6 @@ export function NotebookQuizRunner({
   guestGate,
   completionAction,
   renderDoodle,
-  renderExtraMeta,
   renderScenarioFooter,
   studyClues,
   hintToggleLabels,
@@ -219,8 +218,14 @@ export function NotebookQuizRunner({
     return flat.length === questions.length ? flat : questions;
   }, [questions, categories]);
 
-  const selectedAnswers = progress?.selectedAnswers ?? {};
-  const checkedQuestions = progress?.checkedQuestions ?? {};
+  const selectedAnswers = useMemo(
+    () => progress?.selectedAnswers ?? {},
+    [progress?.selectedAnswers]
+  );
+  const checkedQuestions = useMemo(
+    () => progress?.checkedQuestions ?? {},
+    [progress?.checkedQuestions]
+  );
   const attemptSeed = progress?.attemptSeed ?? 0;
 
   const [mode, setMode] = useState<'focus' | 'review'>('focus');
@@ -246,23 +251,50 @@ export function NotebookQuizRunner({
   const safeIndex = Math.min(currentIndex, Math.max(0, orderedQuestions.length - 1));
   const currentQ = orderedQuestions[safeIndex];
 
-  const checkedCount = orderedQuestions.filter((q) => checkedQuestions[q.id]).length;
-  const correctCount = orderedQuestions.filter(
-    (q) => checkedQuestions[q.id] && selectedAnswers[q.id] === q.correctOptionId
-  ).length;
-  const answeredUncheckedCount = orderedQuestions.filter(
-    (q) => selectedAnswers[q.id] && !checkedQuestions[q.id]
-  ).length;
+  const { checkedCount, correctCount, answeredUncheckedCount } = useMemo(() => {
+    let checked = 0;
+    let correct = 0;
+    let answeredUnchecked = 0;
+    for (const q of orderedQuestions) {
+      const isChecked = Boolean(checkedQuestions[q.id]);
+      const picked = selectedAnswers[q.id];
+      if (isChecked) {
+        checked += 1;
+        if (picked === q.correctOptionId) {
+          correct += 1;
+        }
+      } else if (picked) {
+        answeredUnchecked += 1;
+      }
+    }
+    return {
+      checkedCount: checked,
+      correctCount: correct,
+      answeredUncheckedCount: answeredUnchecked,
+    };
+  }, [orderedQuestions, checkedQuestions, selectedAnswers]);
+
   const pct = orderedQuestions.length > 0 ? Math.round((correctCount / orderedQuestions.length) * 100) : 0;
   const progressPct =
     orderedQuestions.length > 0 ? Math.round((checkedCount / orderedQuestions.length) * 100) : 0;
   const allChecked = checkedCount === orderedQuestions.length && orderedQuestions.length > 0;
   const passed = allChecked && pct >= passingPercentage;
 
-  const questionNumbers: Record<string, number> = {};
-  orderedQuestions.forEach((q, idx) => {
-    questionNumbers[q.id] = idx + 1;
-  });
+  const questionNumbers = useMemo(() => {
+    const map: Record<string, number> = {};
+    orderedQuestions.forEach((q, idx) => {
+      map[q.id] = idx + 1;
+    });
+    return map;
+  }, [orderedQuestions]);
+
+  const reviewShuffledMap = useMemo(() => {
+    const map: Record<string, ReturnType<typeof shuffleOptions<QuizQuestion['options'][number]>>> = {};
+    for (const q of orderedQuestions) {
+      map[q.id] = shuffleOptions(q.id, q.options, attemptSeed);
+    }
+    return map;
+  }, [orderedQuestions, attemptSeed]);
 
   const currentShuffled = useMemo(() => {
     if (!currentQ) return [];
@@ -658,7 +690,6 @@ export function NotebookQuizRunner({
                         {categories?.find((c) => c.key === currentQ.category)?.title ??
                           DEFAULT_CATEGORY_LABEL[currentQ.category]}
                       </span>
-                      {renderExtraMeta?.(currentQ)}
                     </div>
                     <h2 className="uxcel-q-prompt">{currentQ.prompt}</h2>
                   </div>
@@ -735,14 +766,18 @@ export function NotebookQuizRunner({
 
                         return (
                           <button
-                            key={opt.id}
+                            key={`${currentQ.id}-${opt.id}`}
                             type="button"
-                            className={`uxcel-opt-card${shouldNudge ? ' animate-wrong-nudge' : ''}`}
+                            className={`uxcel-opt-card stagger-item${shouldNudge ? ' animate-wrong-nudge' : ''}`}
+                            style={{ '--stagger-i': idx } as CSSProperties}
                             data-grade={gradeAttr}
                             disabled={currentChecked}
                             onClick={() => handleFocusPick(opt.id)}
                           >
-                            <span className="uxcel-keycap" aria-hidden="true">
+                            <span
+                              className={`uxcel-keycap${currentChecked && isRight ? ' uxcel-keycap-spark' : ''}`}
+                              aria-hidden="true"
+                            >
                               {currentChecked && isRight ? (
                                 <svg width="16" height="16" viewBox="0 0 24 24">
                                   <path className="ink-draw-check" pathLength={100} d="M4 12.5 L9.5 18 L20 6" />
@@ -972,7 +1007,7 @@ export function NotebookQuizRunner({
                   const isChecked = Boolean(checkedQuestions[q.id]);
                   const isCorrect = isChecked && selected === q.correctOptionId;
                   const qNum = questionNumbers[q.id];
-                  const shuffled = shuffleOptions(q.id, q.options, attemptSeed);
+                  const shuffled = reviewShuffledMap[q.id] ?? [];
                   const correctDisplayLetter =
                     shuffled.find((item) => item.option.id === q.correctOptionId)?.displayLetter ??
                     q.correctOptionId.toUpperCase();

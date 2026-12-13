@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, ClipboardList, HelpCircle, Shield, Zap } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { CheckCircle2, ClipboardList, HelpCircle, Info, Shield, Zap } from 'lucide-react';
 import { MAX_MONTHLY_SHIELDS, XP_VALUES } from '../data/gamification';
 import type { CourseProgressState } from '../types/course';
 import {
@@ -41,10 +41,14 @@ export function TopbarGamificationHud({
   progress,
   recentXpBurst,
 }: TopbarGamificationHudProps) {
-  const gamification = normalizeGamificationState(progress.gamification);
+  const gamification = useMemo(
+    () => normalizeGamificationState(progress.gamification),
+    [progress.gamification]
+  );
   const targetXp = gamification.xp;
   const [displayXp, setDisplayXp] = useState(targetXp);
   const [openMenu, setOpenMenu] = useState<'streak' | 'xp' | null>(null);
+  const [shieldTipOpen, setShieldTipOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
 
   // Smooth rolling XP counter
@@ -93,15 +97,20 @@ export function TopbarGamificationHud({
     };
   }, [openMenu]);
 
-  const now = new Date();
-  const todayKey = toLocalDateKey(now);
-  const activeToday = gamification.streak.activeDates.includes(todayKey);
-  const availableShields = getAvailableShields(gamification.streak, now);
-  const rankInfo = getRankProgress(gamification.xp);
-  const weekDays = getLast7DaysActivity(gamification.streak, now);
+  const rankInfo = useMemo(() => getRankProgress(gamification.xp), [gamification.xp]);
+  const { activeToday, availableShields, weekDays } = useMemo(() => {
+    const now = new Date();
+    const todayKey = toLocalDateKey(now);
+    return {
+      activeToday: gamification.streak.activeDates.includes(todayKey),
+      availableShields: getAvailableShields(gamification.streak, now),
+      weekDays: getLast7DaysActivity(gamification.streak, now),
+    };
+  }, [gamification.streak]);
 
   function toggleMenu(menu: 'streak' | 'xp') {
     playPageFlip();
+    setShieldTipOpen(false);
     setOpenMenu((prev) => (prev === menu ? null : menu));
   }
 
@@ -133,6 +142,7 @@ export function TopbarGamificationHud({
           type="button"
           className="hud-pill hud-xp-pill tabular-nums"
           data-open={openMenu === 'xp' ? 'true' : undefined}
+          data-pulsing={recentXpBurst ? 'true' : undefined}
           aria-expanded={openMenu === 'xp'}
           aria-label={`Experience points: ${gamification.xp} XP, Level ${rankInfo.current.level} ${rankInfo.current.title}`}
           title={`Lv. ${rankInfo.current.level} · ${rankInfo.current.title}`}
@@ -153,7 +163,7 @@ export function TopbarGamificationHud({
         )}
       </div>
 
-      {/* Anchored Streak Popover — Clean Visual Cards, Zero Button Clutter */}
+      {/* Anchored Streak Popover — Compact, Tight & Animated with Inline Auto-Shield Info */}
       {openMenu === 'streak' && (
         <div
           className="hud-popover hud-popover-streak"
@@ -162,7 +172,7 @@ export function TopbarGamificationHud({
         >
           <div className="hud-popover-banner" data-tone={activeToday ? 'gold' : 'neutral'}>
             <div className="hud-popover-title-row">
-              <StreakFlameSvg active={activeToday} size={20} />
+              <StreakFlameSvg active={activeToday} size={18} />
               <strong>Daily Streak</strong>
             </div>
             <span className="hud-popover-chip" data-active={activeToday ? 'true' : undefined}>
@@ -172,50 +182,84 @@ export function TopbarGamificationHud({
 
           <div className="hud-popover-body">
             <div className="hud-popover-stats tabular-nums">
-              <div className="hud-popover-stat" data-accent="flame">
+              <div
+                className="hud-popover-stat stagger-item"
+                style={{ '--stagger-i': 0 } as React.CSSProperties}
+                data-accent="flame"
+              >
                 <div className="hud-stat-visual" aria-hidden="true">
-                  <StreakFlameSvg active={gamification.streak.currentStreak > 0} size={22} />
+                  <StreakFlameSvg active={gamification.streak.currentStreak > 0} size={19} />
                 </div>
                 <strong>{formatDays(gamification.streak.currentStreak)}</strong>
                 <span>Current</span>
               </div>
 
-              <div className="hud-popover-stat" data-accent="trophy">
+              <div
+                className="hud-popover-stat stagger-item"
+                style={{ '--stagger-i': 1 } as React.CSSProperties}
+                data-accent="trophy"
+              >
                 <div className="hud-stat-visual" aria-hidden="true">
-                  <LongestTrophySvg active={gamification.streak.longestStreak > 0} size={22} />
+                  <LongestTrophySvg active={gamification.streak.longestStreak > 0} size={19} />
                 </div>
                 <strong>{formatDays(gamification.streak.longestStreak)}</strong>
                 <span>Longest</span>
               </div>
 
-              <div className="hud-popover-stat" data-accent="shield">
+              <div
+                className="hud-popover-stat hud-popover-stat-shield stagger-item"
+                style={{ '--stagger-i': 2 } as React.CSSProperties}
+                data-accent="shield"
+              >
                 <div className="hud-stat-visual hud-stat-shields" aria-hidden="true">
                   {[0, 1].map((idx) => (
-                    <AutoShieldSvg key={idx} filled={idx < availableShields} size={17} />
+                    <AutoShieldSvg key={idx} filled={idx < availableShields} size={15} />
                   ))}
                 </div>
                 <strong>
                   {availableShields} / {MAX_MONTHLY_SHIELDS}
                 </strong>
-                <span>Auto-Shields</span>
+                <span className="hud-shield-label-row">
+                  <span>Shields</span>
+                  <button
+                    type="button"
+                    className="hud-info-trigger"
+                    aria-label="How Auto-Shields work"
+                    aria-expanded={shieldTipOpen}
+                    onClick={() => setShieldTipOpen((v) => !v)}
+                    onMouseEnter={() => setShieldTipOpen(true)}
+                    onMouseLeave={() => setShieldTipOpen(false)}
+                    onFocus={() => setShieldTipOpen(true)}
+                    onBlur={() => setShieldTipOpen(false)}
+                  >
+                    <Info size={11} aria-hidden="true" />
+                  </button>
+                </span>
+                {shieldTipOpen && (
+                  <div className="hud-shield-tooltip" role="tooltip">
+                    <strong>Auto-Shields:</strong> Up to 2 missed days/month (max 2 overall) are
+                    saved automatically—no manual activation needed.
+                  </div>
+                )}
               </div>
             </div>
 
             <div className="hud-week-card">
               <div className="hud-week-row" aria-label="Last 7 days activity">
-                {weekDays.map((day) => (
+                {weekDays.map((day, idx) => (
                   <div
                     key={day.dateKey}
-                    className="hud-week-day"
+                    className="hud-week-day stagger-item"
+                    style={{ '--stagger-i': idx } as React.CSSProperties}
                     data-status={day.status}
                     data-today={day.isToday ? 'true' : undefined}
                     title={`${day.dateKey}: ${day.status}`}
                   >
                     <span className="hud-week-dot">
                       {day.status === 'active' ? (
-                        <CheckCircle2 size={13} aria-hidden="true" />
+                        <CheckCircle2 size={12} aria-hidden="true" />
                       ) : day.status === 'shielded' ? (
-                        <Shield size={12} aria-hidden="true" />
+                        <Shield size={11} aria-hidden="true" />
                       ) : (
                         <span className="hud-week-blank" />
                       )}
@@ -225,19 +269,11 @@ export function TopbarGamificationHud({
                 ))}
               </div>
             </div>
-
-            <div className="hud-shield-callout">
-              <AutoShieldSvg filled={availableShields > 0} size={16} />
-              <p className="hud-popover-note">
-                <strong>Auto-Shields:</strong> Up to 2 missed days per month (max 2 overall) are
-                saved automatically—no manual activation needed.
-              </p>
-            </div>
           </div>
         </div>
       )}
 
-      {/* Anchored XP & Rank Popover — Collector Rank Crest & Visual XP Feed */}
+      {/* Anchored XP & Rank Popover — Sleek, Minimalistic & Compact */}
       {openMenu === 'xp' && (
         <div
           className="hud-popover hud-popover-xp"
@@ -245,9 +281,9 @@ export function TopbarGamificationHud({
           aria-label="Experience Points and Product Rank"
         >
           <div className="hud-xp-hero">
-            <RankCrestSvg level={rankInfo.current.level} size={48} />
+            <RankCrestSvg level={rankInfo.current.level} size={38} />
             <div className="hud-xp-hero-meta">
-              <span className="hud-xp-hero-kicker">Current Product Rank</span>
+              <span className="hud-xp-hero-kicker">Lv. {rankInfo.current.level} · Product Rank</span>
               <strong className="hud-xp-hero-title">{rankInfo.current.title}</strong>
             </div>
             <span className="hud-xp-total-pill tabular-nums">
@@ -255,13 +291,13 @@ export function TopbarGamificationHud({
             </span>
           </div>
 
-          <div className="hud-popover-body">
-            <div className="hud-rank-card tabular-nums">
+          <div className="hud-popover-body hud-popover-body-tight">
+            <div className="hud-rank-inline tabular-nums">
               <div className="hud-rank-progress-labels">
                 <span className="hud-rank-next-label">
                   {rankInfo.next
-                    ? `Next · Lv. ${rankInfo.next.level} ${rankInfo.next.title}`
-                    : 'Top Rank Unlocked!'}
+                    ? `Next: Lv. ${rankInfo.next.level} ${rankInfo.next.title}`
+                    : 'Top Rank Unlocked'}
                 </span>
                 <span className="hud-rank-pct-pill">{rankInfo.pct}%</span>
               </div>
@@ -283,31 +319,37 @@ export function TopbarGamificationHud({
 
             {gamification.xpHistory.length > 0 ? (
               <div className="hud-recent-list">
-                <span className="hud-recent-heading">Recent XP Gains</span>
-                {gamification.xpHistory.slice(0, 4).map((item) => (
-                  <div key={item.id} className="hud-recent-row tabular-nums">
-                    <span className="hud-recent-dot" aria-hidden="true" />
-                    <span className="hud-recent-label">{item.label}</span>
-                    <span className="hud-recent-amt">+{item.amount} XP</span>
-                  </div>
-                ))}
+                <span className="hud-recent-heading">Recent XP</span>
+                <div className="hud-compact-feed">
+                  {gamification.xpHistory.slice(0, 4).map((item, idx) => (
+                    <div
+                      key={item.id}
+                      className="hud-recent-row stagger-item tabular-nums"
+                      style={{ '--stagger-i': idx } as React.CSSProperties}
+                    >
+                      <span className="hud-recent-dot" aria-hidden="true" />
+                      <span className="hud-recent-label">{item.label}</span>
+                      <span className="hud-recent-amt">+{item.amount}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             ) : (
               <div className="hud-earn-ways">
-                <span className="hud-recent-heading">Quick Ways to Earn XP</span>
-                <div className="hud-earn-grid tabular-nums">
+                <span className="hud-recent-heading">Earn XP</span>
+                <div className="hud-compact-feed tabular-nums">
                   <div className="hud-earn-chip">
-                    <ClipboardList size={14} aria-hidden="true" />
+                    <ClipboardList size={13} aria-hidden="true" />
                     <span>Practical Example</span>
                     <strong>+{XP_VALUES.practicalExample} XP</strong>
                   </div>
                   <div className="hud-earn-chip">
-                    <HelpCircle size={14} aria-hidden="true" />
-                    <span>Chapter Quick Check</span>
+                    <HelpCircle size={13} aria-hidden="true" />
+                    <span>Quick Check</span>
                     <strong>+{XP_VALUES.quickCheck} XP</strong>
                   </div>
                   <div className="hud-earn-chip">
-                    <Zap size={14} aria-hidden="true" />
+                    <Zap size={13} aria-hidden="true" />
                     <span>Quiz Arena Drill</span>
                     <strong>+{XP_VALUES.arenaDrill} XP</strong>
                   </div>

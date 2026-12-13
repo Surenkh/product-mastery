@@ -8,7 +8,7 @@ export const FREE_GUEST_TOPIC_IDS = new Set<string>(['1.1']);
 /**
  * Deterministic 5-drill preview shown to unregistered visitors in Quiz Arena.
  * Always shows the same 5 curated questions across both live pillars so the full
- * 30-drill bank stays protected behind free sign-up.
+ * 101-drill bank stays protected behind free sign-up.
  */
 export const GUEST_FIXED_ARENA_DRILL_IDS = [
   'arena-01',

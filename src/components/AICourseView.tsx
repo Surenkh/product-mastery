@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -133,9 +133,14 @@ export function AICourseView({
   const track = getTrackForCourse(courseNumber);
   const nextSeqNumber = getNextSequentialAiCourseNumber(passedNumbers);
 
+  const isLockedAccess = accessStatus === 'pro-locked' || accessStatus === 'sequential-locked';
+
   useEffect(() => {
     setActiveTab('guide');
-    if (accessStatus === 'pro-locked' || accessStatus === 'sequential-locked') {
+  }, [courseNumber]);
+
+  useEffect(() => {
+    if (isLockedAccess) {
       setLoading(false);
       return;
     }
@@ -159,7 +164,19 @@ export function AICourseView({
     return () => {
       cancelled = true;
     };
-  }, [courseNumber, accessStatus]);
+  }, [courseNumber, isLockedAccess]);
+
+  const parsedSections = useMemo(
+    () =>
+      (course?.sections ?? []).map((section) => {
+        const parsedBullets = (section.bullets ?? []).map(parseAiBullet);
+        const isChainBlock =
+          parsedBullets.length >= 3 &&
+          parsedBullets.filter((b) => b.kind === 'chain').length >= 3;
+        return { section, parsedBullets, isChainBlock };
+      }),
+    [course]
+  );
 
   if (!meta) {
     return (
@@ -322,7 +339,7 @@ export function AICourseView({
       </div>
 
       {activeTab === 'guide' ? (
-        <article className="reading-sheet ai-reading-sheet">
+        <article key="guide" className="reading-sheet ai-reading-sheet tab-panel-enter">
           <header className="ai-course-header">
             <div className="ai-course-meta-line">
               <span>{track?.title}</span>
@@ -355,12 +372,8 @@ export function AICourseView({
 
           {/* Structured Poster Sections — 4 Varied Big Fat Notebook Visual Archetypes */}
           <div className="ai-sections-stack">
-            {course.sections.map((section, idx) => {
+            {parsedSections.map(({ section, parsedBullets, isChainBlock }, idx) => {
               const variant = SECTION_VARIANTS[idx % SECTION_VARIANTS.length];
-              const parsedBullets = (section.bullets ?? []).map(parseAiBullet);
-              const isChainBlock =
-                parsedBullets.length >= 3 &&
-                parsedBullets.filter((b) => b.kind === 'chain').length >= 3;
 
               return (
                 <section key={section.id} className="ai-concept-section" data-variant={variant}>
@@ -583,7 +596,7 @@ export function AICourseView({
           </footer>
         </article>
       ) : (
-        <div className="ai-quiz-wrap">
+        <div key="quiz" className="ai-quiz-wrap tab-panel-enter">
           <NotebookQuizRunner
             quizKey={`ai-course-${course.number}`}
             title={`Course ${numStr} Mastery Gate`}

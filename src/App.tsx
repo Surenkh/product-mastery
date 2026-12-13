@@ -1,9 +1,8 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   Cpu,
   Home,
-  LayoutGrid,
   Menu,
   Moon,
   PanelLeftOpen,
@@ -15,14 +14,18 @@ import {
 import { AI_COURSE_MAP, AI_TRACKS, getTrackForCourse } from './data/aiHubCatalog';
 import { getCachedAiCourseContent, loadAiCourseContent } from './data/aiTracks';
 import { PILLAR_MAP, TOPIC_MAP } from './data/curriculum';
-import { STARTER_ARENA_DRILLS } from './data/arena/starterDrills';
+import { ARENA_CORRECT_MAP, ARENA_DRILL_COUNT } from './data/arena/arenaManifest';
 import { XP_VALUES } from './data/gamification';
 import {
   getCachedLessonContent,
   hasLessonContent,
   loadLessonContent,
 } from './data/lessons';
-import { getPillarCapstone } from './data/capstones';
+import {
+  getCachedPillarCapstone,
+  hasPillarCapstone,
+  loadPillarCapstone,
+} from './data/capstones/capstoneManifest';
 import {
   AUTH_ACCOUNTS_KEY,
   AUTH_SESSION_KEY,
@@ -40,7 +43,7 @@ import {
   saveProgress,
 } from './state/progressStore';
 import type { AuthGateReason, AuthMode, AuthUser, BillingCycle } from './types/auth';
-import type { CourseProgressState, LessonContent } from './types/course';
+import type { CourseProgressState, LessonContent, PillarCapstone } from './types/course';
 import { AI_TOTAL_COURSES, isTopicFreeForGuest } from './utils/accessControl';
 import { getUserDisplayName } from './utils/avatarImage';
 import {
@@ -61,12 +64,16 @@ import {
   playXpSpark,
   setSoundEnabled,
 } from './utils/soundEngine';
-import { AchievementsModal } from './components/AchievementsModal';
 import { GamificationFeedbackOverlay } from './components/GamificationFeedbackOverlay';
+import { ReadingProgressBar } from './components/ReadingProgressBar';
 import { SidebarTree } from './components/SidebarTree';
 import { TopbarGamificationHud, type XpBurstState } from './components/TopbarGamificationHud';
 import { UserAvatar } from './components/UserAvatar';
 import type { LessonTabId } from './components/LessonView';
+
+const AchievementsModal = lazy(() =>
+  import('./components/AchievementsModal').then((m) => ({ default: m.AchievementsModal }))
+);
 
 const LandingPage = lazy(() =>
   import('./components/LandingPage').then((m) => ({ default: m.LandingPage }))
@@ -89,9 +96,6 @@ const CapstoneView = lazy(() =>
 const QuizArenaView = lazy(() =>
   import('./components/QuizArenaView').then((m) => ({ default: m.QuizArenaView }))
 );
-const WorkspaceHubView = lazy(() =>
-  import('./components/WorkspaceHubView').then((m) => ({ default: m.WorkspaceHubView }))
-);
 const AIHubRoadmapView = lazy(() =>
   import('./components/AIHubRoadmapView').then((m) => ({ default: m.AIHubRoadmapView }))
 );
@@ -105,7 +109,6 @@ const THEME_STORAGE_KEY = 'pm_mastery_theme_v1';
 interface RouteState {
   view:
     | 'home'
-    | 'hub'
     | 'auth'
     | 'account'
     | 'overview'
@@ -140,7 +143,6 @@ function sanitizeReturnHash(candidate: string | null): string | null {
 }
 
 function getCurrentWorkspaceHash(r: RouteState): string | null {
-  if (r.view === 'hub') return 'hub';
   if (r.view === 'overview') return 'overview';
   if (r.view === 'arena') return 'arena';
   if (r.view === 'account') return 'account';
@@ -192,7 +194,7 @@ function parseHashRoute(): RouteState {
     return createBaseRoute({ view: 'home' });
   }
   if (hashPath === 'hub') {
-    return createBaseRoute({ view: 'hub' });
+    return createBaseRoute({ view: 'overview' });
   }
   if (hashPath === 'auth/signin' || hashPath === 'auth/signup') {
     return createBaseRoute({
@@ -227,7 +229,7 @@ function parseHashRoute(): RouteState {
   const capMatch = hashPath.match(/^capstone\/([^/]+)$/);
   if (capMatch) {
     const pid = capMatch[1];
-    if (PILLAR_MAP[pid] && getPillarCapstone(pid)) {
+    if (PILLAR_MAP[pid] && hasPillarCapstone(pid)) {
       return createBaseRoute({ view: 'capstone', capstonePillarId: pid });
     }
   }
@@ -259,12 +261,14 @@ export function App() {
   const [soundEnabled, setSoundEnabledState] = useState<boolean>(() => getSoundEnabled());
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
 
-  const [currentUser, setCurrentUser] = useState<AuthUser | null>(() => loadCurrentSessionUser());
+  const initialUserRef = useRef<AuthUser | null | undefined>(undefined);
+  if (initialUserRef.current === undefined) {
+    initialUserRef.current = loadCurrentSessionUser();
+  }
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(initialUserRef.current);
   const [envelope, setEnvelope] = useState<ProgressEnvelope>(() => {
-    const user = loadCurrentSessionUser();
-    const ownerKey = user?.id ?? GUEST_OWNER_KEY;
+    const ownerKey = initialUserRef.current?.id ?? GUEST_OWNER_KEY;
     return {
       ownerKey,
       data: loadProgress(ownerKey),
@@ -378,6 +382,41 @@ export function App() {
     };
   }, [route.view, route.topicId]);
 
+  const [loadedCapstone, setLoadedCapstone] = useState<PillarCapstone | undefined>(() =>
+    route.capstonePillarId ? getCachedPillarCapstone(route.capstonePillarId) : undefined
+  );
+  const [capstoneLoading, setCapstoneLoading] = useState<boolean>(() =>
+    Boolean(
+      route.view === 'capstone' &&
+        route.capstonePillarId &&
+        !getCachedPillarCapstone(route.capstonePillarId)
+    )
+  );
+
+  useEffect(() => {
+    if (route.view !== 'capstone' || !route.capstonePillarId) {
+      setCapstoneLoading(false);
+      return;
+    }
+    const pid = route.capstonePillarId;
+    const cached = getCachedPillarCapstone(pid);
+    if (cached) {
+      setLoadedCapstone(cached);
+      setCapstoneLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setCapstoneLoading(true);
+    void loadPillarCapstone(pid).then((cap) => {
+      if (cancelled) return;
+      setLoadedCapstone(cap);
+      setCapstoneLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [route.view, route.capstonePillarId]);
+
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add('theme-switching');
@@ -397,31 +436,17 @@ export function App() {
   }, [theme]);
 
   useEffect(() => {
-    function updateScroll() {
-      const doc = document.documentElement;
-      const maxScroll = doc.scrollHeight - window.innerHeight;
-      if (maxScroll <= 0) {
-        setScrollProgress(0);
-      } else {
-        setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)));
-      }
-    }
-    updateScroll();
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    window.addEventListener('resize', updateScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', updateScroll);
-      window.removeEventListener('resize', updateScroll);
-    };
-  }, [route, loadedLesson]);
-
-  useEffect(() => {
     const onHashChange = () => setRoute(parseHashRoute());
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
+  const didMountProgressRef = useRef(false);
   useEffect(() => {
+    if (!didMountProgressRef.current) {
+      didMountProgressRef.current = true;
+      return;
+    }
     saveProgress(envelope.data, envelope.ownerKey);
   }, [envelope]);
 
@@ -520,10 +545,10 @@ export function App() {
         })
       );
     } else if (route.view === 'home' && currentUser) {
-      window.location.hash = 'hub';
-      setRoute(createBaseRoute({ view: 'hub' }));
+      window.location.hash = 'overview';
+      setRoute(createBaseRoute({ view: 'overview' }));
     } else if (route.view === 'auth' && currentUser) {
-      const targetHash = route.returnHash ?? 'hub';
+      const targetHash = route.returnHash ?? 'overview';
       window.location.hash = targetHash;
       setRoute(parseHashRoute());
     }
@@ -532,8 +557,6 @@ export function App() {
   useEffect(() => {
     if (route.view === 'home') {
       document.title = 'Product Mastery: Product Management Course, AI Knowledge Hub & Skill Drills';
-    } else if (route.view === 'hub') {
-      document.title = 'Learning Hub — 3 Paths | Product Mastery';
     } else if (route.view === 'auth') {
       document.title =
         route.authMode === 'signup'
@@ -579,21 +602,14 @@ export function App() {
   const navigateHome = useCallback(() => {
     playPageFlip();
     if (currentUser) {
-      window.location.hash = 'hub';
-      setRoute(createBaseRoute({ view: 'hub' }));
+      window.location.hash = 'overview';
+      setRoute(createBaseRoute({ view: 'overview' }));
     } else {
       window.location.hash = 'home';
       setRoute(createBaseRoute({ view: 'home' }));
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [currentUser]);
-
-  const navigateHub = useCallback(() => {
-    playPageFlip();
-    window.location.hash = 'hub';
-    setRoute(createBaseRoute({ view: 'hub' }));
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
 
   const navigateAuth = useCallback(
     (
@@ -684,10 +700,13 @@ export function App() {
       playPageFlip();
       window.location.hash = tab === 'test' ? `topic/${topicId}/test` : `topic/${topicId}`;
       setRoute(createBaseRoute({ view: 'lesson', topicId, tab }));
-      setProgress((prev) => ({
-        ...prev,
-        visitedTopics: { ...prev.visitedTopics, [topicId]: true },
-      }));
+      setProgress((prev) => {
+        if (prev.visitedTopics[topicId]) return prev;
+        return {
+          ...prev,
+          visitedTopics: { ...prev.visitedTopics, [topicId]: true },
+        };
+      });
       window.scrollTo({ top: 0, behavior: 'auto' });
     },
     [currentUser, navigateAuth, setProgress]
@@ -695,7 +714,7 @@ export function App() {
 
   const navigateCapstone = useCallback(
     (pillarId: string) => {
-      if (!PILLAR_MAP[pillarId] || !getPillarCapstone(pillarId)) return;
+      if (!PILLAR_MAP[pillarId] || !hasPillarCapstone(pillarId)) return;
       if (!currentUser) {
         playPageFlip();
         navigateAuth('signup', undefined, `capstone/${pillarId}`, 'lesson-gate');
@@ -732,7 +751,7 @@ export function App() {
       envelopeRef.current = nextEnv;
       setEnvelope(nextEnv);
 
-      const targetHash = route.returnHash ?? 'hub';
+      const targetHash = route.returnHash ?? 'overview';
       window.location.hash = targetHash;
       setRoute(parseHashRoute());
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -776,6 +795,21 @@ export function App() {
     [route.topicId]
   );
 
+  const handleToggleSidebar = useCallback(() => {
+    setSidebarCollapsed((c) => !c);
+  }, []);
+
+  const handleCloseMobileDrawer = useCallback(() => {
+    setMobileDrawerOpen(false);
+  }, []);
+
+  const handleSelectTopicStudy = useCallback(
+    (id: string) => {
+      navigateTopic(id, 'study');
+    },
+    [navigateTopic]
+  );
+
   const activeTopic = route.topicId ? TOPIC_MAP[route.topicId] : null;
   const activePillar = activeTopic
     ? PILLAR_MAP[activeTopic.pillarId]
@@ -786,7 +820,10 @@ export function App() {
     route.view === 'lesson' && loadedLesson && loadedLesson.topicId === route.topicId
       ? loadedLesson
       : undefined;
-  const activeCapstone = route.capstonePillarId ? getPillarCapstone(route.capstonePillarId) : undefined;
+  const activeCapstone =
+    route.view === 'capstone' && loadedCapstone && loadedCapstone.pillarId === route.capstonePillarId
+      ? loadedCapstone
+      : undefined;
 
   // Silently sync pre-existing Quick Check / Quiz answers for lazy-loaded lessons without popup spam
   useEffect(() => {
@@ -1155,9 +1192,7 @@ export function App() {
         checked: Record<string, boolean>
       ) => { selected: Record<string, string>; checked: Record<string, boolean> }
     ) => {
-      const correctMap = Object.fromEntries(
-        STARTER_ARENA_DRILLS.map((q) => [q.id, q.correctOptionId])
-      );
+      const correctMap = ARENA_CORRECT_MAP;
       commitProgressWithXp((prev) => {
         const existing = prev.arena;
         const next = updater(
@@ -1304,13 +1339,11 @@ export function App() {
   }, [route.capstonePillarId, activeCapstone]);
 
   const handleResetArena = useCallback((questionIds?: string[]) => {
-    const correctMap = Object.fromEntries(
-      STARTER_ARENA_DRILLS.map((q) => [q.id, q.correctOptionId])
-    );
+    const correctMap = ARENA_CORRECT_MAP;
     setProgress((prev) => {
       const existing = prev.arena;
       const targetIds = questionIds ? new Set(questionIds) : null;
-      const isFullReset = !targetIds || targetIds.size >= STARTER_ARENA_DRILLS.length;
+      const isFullReset = !targetIds || targetIds.size >= ARENA_DRILL_COUNT;
 
       const nextSelected: Record<string, string> = {};
       const nextChecked: Record<string, boolean> = {};
@@ -1482,6 +1515,11 @@ export function App() {
     });
   }, [setProgress]);
 
+  const hasGuestWork = useMemo(() => {
+    if (route.view !== 'auth') return false;
+    return hasMeaningfulProgress(loadProgress(GUEST_OWNER_KEY));
+  }, [route.view, envelope.ownerKey]);
+
   /* Full-Screen Landing Page (#home) — unregistered visitors only */
   if (route.view === 'home' && !currentUser) {
     return (
@@ -1493,7 +1531,6 @@ export function App() {
           onToggleTheme={toggleTheme}
           onToggleSound={toggleSound}
           onStartLesson={(id) => navigateTopic(id, 'study')}
-          onOpenHub={navigateHub}
           onOpenOverview={navigateOverview}
           onOpenAiHub={navigateAiHub}
           onOpenAiCourse={navigateAiCourse}
@@ -1507,7 +1544,6 @@ export function App() {
 
   /* Minimalistic Authentication Flow (#auth/signin & #auth/signup) */
   if (route.view === 'auth') {
-    const hasGuestWork = hasMeaningfulProgress(loadProgress(GUEST_OWNER_KEY));
     return (
       <Suspense fallback={<div className="route-loading-card">Opening Sign In…</div>}>
         <AuthView
@@ -1570,15 +1606,14 @@ export function App() {
         currentUser={currentUser}
         collapsed={sidebarCollapsed}
         mobileOpen={mobileDrawerOpen}
-        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
-        onCloseMobile={() => setMobileDrawerOpen(false)}
+        onToggleCollapse={handleToggleSidebar}
+        onCloseMobile={handleCloseMobileDrawer}
         onSelectHome={navigateHome}
-        onSelectHub={navigateHub}
         onSelectOverview={navigateOverview}
         onSelectAiHub={navigateAiHub}
         onSelectAiCourse={navigateAiCourse}
         onSelectArena={navigateArena}
-        onSelectTopic={(id) => navigateTopic(id, 'study')}
+        onSelectTopic={handleSelectTopicStudy}
         onSelectCapstone={navigateCapstone}
       />
 
@@ -1614,13 +1649,12 @@ export function App() {
                 type="button"
                 className="breadcrumb-btn"
                 onClick={navigateHome}
-                title={currentUser ? 'Learning Hub' : 'Product Mastery Landing Page'}
+                title={currentUser ? 'Product Course' : 'Product Mastery Landing Page'}
               >
                 <Home size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} aria-hidden="true" />
                 Home
               </button>
               <span className="breadcrumb-sep" aria-hidden="true">/</span>
-              {route.view === 'hub' && <span className="breadcrumb-current">Learning Hub</span>}
               {route.view === 'account' && <span className="breadcrumb-current">Account</span>}
               {route.view === 'arena' && <span className="breadcrumb-current">Product Quiz Arena</span>}
               {route.view === 'ai-hub' && <span className="breadcrumb-current">AI Knowledge Hub</span>}
@@ -1727,25 +1761,14 @@ export function App() {
           </div>
 
           {route.view === 'lesson' && (
-            <div
-              className="reading-progress-bar"
-              style={{ transform: `scaleX(${scrollProgress / 100})` }}
-              aria-hidden="true"
+            <ReadingProgressBar
+              resetKey={`${route.topicId ?? ''}:${route.tab}:${loadedLesson?.topicId ?? ''}`}
             />
           )}
         </header>
 
         {/* Mobile Quick-Switch 3-Path Strip (visible <= 1023px) */}
         <nav className="mobile-path-strip" aria-label="Switch learning path">
-          <button
-            type="button"
-            className="mobile-path-pill"
-            data-active={route.view === 'hub' ? 'true' : undefined}
-            onClick={navigateHub}
-          >
-            <LayoutGrid size={13} aria-hidden="true" />
-            <span>Hub</span>
-          </button>
           <button
             type="button"
             className="mobile-path-pill"
@@ -1784,17 +1807,11 @@ export function App() {
 
         <main className="workspace-main">
           <Suspense fallback={<div className="route-loading-card">Turning notebook pages…</div>}>
-            {route.view === 'hub' ? (
-              <WorkspaceHubView
-                currentUser={currentUser}
-                progress={progress}
-                onOpenCourse={navigateOverview}
-                onOpenAiHub={navigateAiHub}
-                onOpenAiCourse={navigateAiCourse}
-                onOpenArena={navigateArena}
-                onOpenAchievements={() => setAchievementsModalOpen(true)}
-              />
-            ) : route.view === 'ai-hub' ? (
+            <div
+              key={`${route.view}:${route.topicId ?? ''}:${route.capstonePillarId ?? ''}:${route.aiCourseNumber ?? ''}`}
+              className="view-enter"
+            >
+            {route.view === 'ai-hub' ? (
               <AIHubRoadmapView
                 key={envelope.ownerKey}
                 currentUser={currentUser}
@@ -1902,35 +1919,39 @@ export function App() {
                   onSelectTopic={(id) => navigateTopic(id, 'study')}
                 />
               )
-            ) : route.view === 'capstone' && activePillar && activeCapstone ? (
-              <CapstoneView
-                key={envelope.ownerKey}
-                pillar={activePillar}
-                capstone={activeCapstone}
-                progress={progress.capstones[activePillar.id]}
-                onSelectOption={(qId, optId) =>
-                  updateCapstoneState((selected, checked) => ({
-                    selected: { ...selected, [qId]: optId },
-                    checked,
-                  }))
-                }
-                onCheckQuestion={(qId) =>
-                  updateCapstoneState((selected, checked) => ({
-                    selected,
-                    checked: { ...checked, [qId]: true },
-                  }))
-                }
-                onSelectAndCheck={handleSelectAndCheckCapstone}
-                onCheckAll={() =>
-                  updateCapstoneState((selected, checked) => {
-                    const nextChecked = { ...checked };
-                    for (const qId of Object.keys(selected)) nextChecked[qId] = true;
-                    return { selected, checked: nextChecked };
-                  })
-                }
-                onReset={handleResetCapstone}
-                onBackOverview={navigateOverview}
-              />
+            ) : route.view === 'capstone' && activePillar ? (
+              capstoneLoading || !activeCapstone ? (
+                <div className="route-loading-card">Opening Pillar {activePillar.number} Capstone…</div>
+              ) : (
+                <CapstoneView
+                  key={envelope.ownerKey}
+                  pillar={activePillar}
+                  capstone={activeCapstone}
+                  progress={progress.capstones[activePillar.id]}
+                  onSelectOption={(qId, optId) =>
+                    updateCapstoneState((selected, checked) => ({
+                      selected: { ...selected, [qId]: optId },
+                      checked,
+                    }))
+                  }
+                  onCheckQuestion={(qId) =>
+                    updateCapstoneState((selected, checked) => ({
+                      selected,
+                      checked: { ...checked, [qId]: true },
+                    }))
+                  }
+                  onSelectAndCheck={handleSelectAndCheckCapstone}
+                  onCheckAll={() =>
+                    updateCapstoneState((selected, checked) => {
+                      const nextChecked = { ...checked };
+                      for (const qId of Object.keys(selected)) nextChecked[qId] = true;
+                      return { selected, checked: nextChecked };
+                    })
+                  }
+                  onReset={handleResetCapstone}
+                  onBackOverview={navigateOverview}
+                />
+              )
             ) : route.view === 'arena' ? (
               <QuizArenaView
                 key={envelope.ownerKey}
@@ -1977,6 +1998,7 @@ export function App() {
                 onOpenCapstone={navigateCapstone}
               />
             )}
+            </div>
           </Suspense>
         </main>
       </div>
@@ -1987,11 +2009,15 @@ export function App() {
         onOpenAchievements={() => setAchievementsModalOpen(true)}
       />
 
-      <AchievementsModal
-        open={achievementsModalOpen}
-        progress={progress}
-        onClose={() => setAchievementsModalOpen(false)}
-      />
+      {achievementsModalOpen && (
+        <Suspense fallback={null}>
+          <AchievementsModal
+            open={achievementsModalOpen}
+            progress={progress}
+            onClose={() => setAchievementsModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

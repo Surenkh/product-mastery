@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import {
   Award,
   BookOpen,
@@ -8,9 +8,7 @@ import {
   Circle,
   Compass,
   Cpu,
-  LayoutGrid,
   Lock,
-  Map,
   PanelLeftClose,
   Sparkles,
   X,
@@ -18,9 +16,9 @@ import {
 } from 'lucide-react';
 import { AI_COURSE_MAP, AI_TRACKS, getTrackForCourse } from '../data/aiHubCatalog';
 import { prefetchAiCourse } from '../data/aiTracks';
-import { STARTER_ARENA_DRILLS } from '../data/arena/starterDrills';
+import { ARENA_CORRECT_MAP, ARENA_DRILL_COUNT } from '../data/arena/arenaManifest';
 import { ALL_TOPICS, CURRICULUM_PILLARS, TOPIC_MAP } from '../data/curriculum';
-import { getPillarCapstone } from '../data/capstones';
+import { hasPillarCapstone } from '../data/capstones/capstoneManifest';
 import { prefetchLesson } from '../data/lessons';
 import type { AuthUser } from '../types/auth';
 import type { CourseProgressState } from '../types/course';
@@ -36,7 +34,6 @@ import { playPageFlip } from '../utils/soundEngine';
 
 export type WorkspaceView =
   | 'home'
-  | 'hub'
   | 'account'
   | 'overview'
   | 'lesson'
@@ -57,7 +54,6 @@ interface SidebarTreeProps {
   onToggleCollapse: () => void;
   onCloseMobile: () => void;
   onSelectHome: () => void;
-  onSelectHub: () => void;
   onSelectOverview: () => void;
   onSelectAiHub: () => void;
   onSelectAiCourse: (courseNumber: number) => void;
@@ -66,16 +62,16 @@ interface SidebarTreeProps {
   onSelectCapstone: (pillarId: string) => void;
 }
 
-type SidebarPathKey = 'hub' | 'course' | 'ai' | 'arena';
+type SidebarPathKey = 'account' | 'course' | 'ai' | 'arena';
 
 function deriveSidebarPath(view: WorkspaceView): SidebarPathKey {
   if (view === 'ai-hub' || view === 'ai-course') return 'ai';
   if (view === 'arena') return 'arena';
-  if (view === 'overview' || view === 'lesson' || view === 'capstone') return 'course';
-  return 'hub';
+  if (view === 'account') return 'account';
+  return 'course';
 }
 
-export function SidebarTree({
+export const SidebarTree = memo(function SidebarTree({
   activeView,
   activeTopicId,
   activeCapstonePillarId,
@@ -87,7 +83,6 @@ export function SidebarTree({
   onToggleCollapse,
   onCloseMobile,
   onSelectHome,
-  onSelectHub,
   onSelectOverview,
   onSelectAiHub,
   onSelectAiCourse,
@@ -150,15 +145,17 @@ export function SidebarTree({
   const nextAiCourseNum = getNextSequentialAiCourseNumber(aiPassedNumbers);
 
   // Arena metrics
-  const arenaSolved = STARTER_ARENA_DRILLS.filter(
-    (d) =>
-      progress.arena?.checkedQuestions?.[d.id] &&
-      progress.arena?.selectedAnswers?.[d.id] === d.correctOptionId
-  ).length;
-  const arenaAttempted = STARTER_ARENA_DRILLS.filter((d) =>
-    Boolean(progress.arena?.checkedQuestions?.[d.id])
-  ).length;
-  const arenaPct = Math.round((arenaSolved / STARTER_ARENA_DRILLS.length) * 100);
+  let arenaSolved = 0;
+  let arenaAttempted = 0;
+  for (const [drillId, correctOpt] of Object.entries(ARENA_CORRECT_MAP)) {
+    if (progress.arena?.checkedQuestions?.[drillId]) {
+      arenaAttempted += 1;
+      if (progress.arena?.selectedAnswers?.[drillId] === correctOpt) {
+        arenaSolved += 1;
+      }
+    }
+  }
+  const arenaPct = Math.round((arenaSolved / ARENA_DRILL_COUNT) * 100);
   const arenaAccuracy = arenaAttempted > 0 ? Math.round((arenaSolved / arenaAttempted) * 100) : 0;
 
   function togglePillar(pillarId: string) {
@@ -218,27 +215,6 @@ export function SidebarTree({
             <PanelLeftClose size={16} aria-hidden="true" />
           </button>
         )}
-      </div>
-
-      {/* Neutral Unified Learning Hub Link */}
-      <div className="sidebar-hub-wrap">
-        <button
-          type="button"
-          className="sidebar-hub-btn"
-          aria-current={activeView === 'hub' ? 'page' : undefined}
-          onClick={() => {
-            onSelectHub();
-            onCloseMobile();
-          }}
-        >
-          <LayoutGrid size={15} aria-hidden="true" />
-          <span>Learning Hub</span>
-          <span className="sidebar-hub-dots" aria-hidden="true">
-            <span className="sidebar-hub-dot is-course" />
-            <span className="sidebar-hub-dot is-ai" />
-            <span className="sidebar-hub-dot is-arena" />
-          </span>
-        </button>
       </div>
 
       {/* Equal-Weight 3-Path Subject Binder Tabs */}
@@ -415,7 +391,7 @@ export function SidebarTree({
                 aria-label="Quiz Arena progress"
                 aria-valuenow={arenaSolved}
                 aria-valuemin={0}
-                aria-valuemax={STARTER_ARENA_DRILLS.length}
+                aria-valuemax={ARENA_DRILL_COUNT}
               >
                 {arenaSolved > 0 && (
                   <div
@@ -425,7 +401,7 @@ export function SidebarTree({
                 )}
               </div>
               <div className="sidebar-progress-sub">
-                {arenaSolved}/{STARTER_ARENA_DRILLS.length} solved
+                {arenaSolved}/{ARENA_DRILL_COUNT} solved
                 {arenaAttempted > 0 ? ` · ${arenaAccuracy}% accuracy` : ' · +20 XP / drill'}
               </div>
             </div>
@@ -444,8 +420,8 @@ export function SidebarTree({
         </>
       )}
 
-      {/* ─── CONTEXTUAL BODY: UNIFIED HUB / ACCOUNT ─── */}
-      {activePath === 'hub' && (
+      {/* ─── CONTEXTUAL BODY: ACCOUNT SUMMARY ─── */}
+      {activePath === 'account' && (
         <div className="sidebar-hub-summary">
           <div className="sidebar-hub-card tabular-nums">
             <div className="sidebar-hub-card-head">
@@ -482,7 +458,7 @@ export function SidebarTree({
               <div className="sidebar-hub-meter-top">
                 <span>Quiz Arena</span>
                 <span>
-                  {arenaSolved}/{STARTER_ARENA_DRILLS.length}
+                  {arenaSolved}/{ARENA_DRILL_COUNT}
                 </span>
               </div>
               <div className="progress-track">
@@ -527,18 +503,6 @@ export function SidebarTree({
 
           <div className="sidebar-map-header">
             <span className="sidebar-map-label">Course Map</span>
-            <button
-              type="button"
-              className="overview-nav-pill"
-              aria-current={activeView === 'overview' ? 'page' : undefined}
-              onClick={() => {
-                onSelectOverview();
-                onCloseMobile();
-              }}
-            >
-              <Map size={12} aria-hidden="true" />
-              <span>Overview</span>
-            </button>
           </div>
 
           <nav className="sidebar-nav" aria-label={isMobile ? 'Mobile course navigation' : 'Course navigation'}>
@@ -635,7 +599,7 @@ export function SidebarTree({
                         );
                       })}
 
-                      {getPillarCapstone(pillar.id) && (
+                      {hasPillarCapstone(pillar.id) && (
                         <li>
                           <button
                             type="button"
@@ -709,8 +673,8 @@ export function SidebarTree({
           }
         }}
       >
-        <div className="mobile-drawer-sheet">{treeBody(true)}</div>
+        <div className="mobile-drawer-sheet">{mobileOpen ? treeBody(true) : null}</div>
       </dialog>
     </>
   );
-}
+});

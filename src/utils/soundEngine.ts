@@ -8,6 +8,7 @@ const SOUND_STORAGE_KEY = 'pm_mastery_sound_v1';
 
 let sharedCtx: AudioContext | null = null;
 let cachedSoundEnabled: boolean | null = null;
+const noiseBufferCache = new Map<string, AudioBuffer>();
 
 export function getSoundEnabled(): boolean {
   if (cachedSoundEnabled !== null) return cachedSoundEnabled;
@@ -47,11 +48,16 @@ function getAudioContext(): AudioContext | null {
   }
 }
 
-function createNoiseBuffer(
+function getCachedNoiseBuffer(
   ctx: AudioContext,
+  cacheKey: string,
   durationSec: number,
   shaper?: (t: number, raw: number) => number
 ): AudioBuffer {
+  const fullKey = `${cacheKey}:${ctx.sampleRate}`;
+  const existing = noiseBufferCache.get(fullKey);
+  if (existing) return existing;
+
   const sampleRate = ctx.sampleRate;
   const length = Math.max(1, Math.floor(sampleRate * durationSec));
   const buffer = ctx.createBuffer(1, length, sampleRate);
@@ -60,6 +66,7 @@ function createNoiseBuffer(
     const raw = Math.random() * 2 - 1;
     channel[i] = shaper ? shaper(i / sampleRate, raw) : raw;
   }
+  noiseBufferCache.set(fullKey, buffer);
   return buffer;
 }
 
@@ -74,7 +81,7 @@ export function playPencilScratch(): void {
   const duration = 0.35;
 
   // Modulate white noise with paper-grain tooth roughness (~38Hz micro-ridges)
-  const grainBuffer = createNoiseBuffer(ctx, duration, (t, raw) => {
+  const grainBuffer = getCachedNoiseBuffer(ctx, 'pencil-grain', duration, (t, raw) => {
     const tooth = 0.55 + 0.45 * Math.sin(2 * Math.PI * 38 * t + raw * 0.6);
     return raw * tooth;
   });
@@ -133,7 +140,7 @@ export function playEraserSwoosh(): void {
   const now = ctx.currentTime;
   const duration = 0.19;
   let last = 0;
-  const pinkBuffer = createNoiseBuffer(ctx, duration, (_t, raw) => {
+  const pinkBuffer = getCachedNoiseBuffer(ctx, 'eraser-pink', duration, (_t, raw) => {
     last = 0.72 * last + 0.28 * raw;
     return last * 1.4;
   });
@@ -168,7 +175,7 @@ export function playHighlighterSwipe(): void {
   if (!ctx) return;
 
   const now = ctx.currentTime;
-  const buf = createNoiseBuffer(ctx, 0.16);
+  const buf = getCachedNoiseBuffer(ctx, 'white-0.16', 0.16);
   const src = ctx.createBufferSource();
   src.buffer = buf;
 
@@ -221,7 +228,7 @@ export function playPageFlip(): void {
   if (!ctx) return;
 
   const now = ctx.currentTime;
-  const buf = createNoiseBuffer(ctx, 0.1);
+  const buf = getCachedNoiseBuffer(ctx, 'white-0.10', 0.1);
   const src = ctx.createBufferSource();
   src.buffer = buf;
 
@@ -310,7 +317,7 @@ export function playStampSlam(): void {
   thud.stop(now + 0.12);
 
   // Stamp ink-pad smack
-  const smackBuf = createNoiseBuffer(ctx, 0.045);
+  const smackBuf = getCachedNoiseBuffer(ctx, 'white-0.045', 0.045);
   const smackSrc = ctx.createBufferSource();
   smackSrc.buffer = smackBuf;
   const smackFilter = ctx.createBiquadFilter();

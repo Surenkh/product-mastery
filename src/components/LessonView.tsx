@@ -1,6 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Award, BookOpen, CheckCircle2, ChevronDown, Clock, HelpCircle, X } from 'lucide-react';
-import { BOOK_CATALOG } from '../data/curriculum';
+import { useLayoutEffect, useRef } from 'react';
+import { Award, BookOpen, CheckCircle2, Clock, HelpCircle } from 'lucide-react';
 import type { CurriculumTopic, LessonContent, TopicQuizProgress } from '../types/course';
 import { StudyTab } from './StudyTab';
 import { MasteryTestTab } from './MasteryTestTab';
@@ -58,32 +57,6 @@ export function LessonView({
   const testTabRef = useRef<HTMLButtonElement>(null);
   const studyPanelRef = useRef<HTMLDivElement>(null);
   const testPanelRef = useRef<HTMLDivElement>(null);
-  const sourcesWrapRef = useRef<HTMLDivElement>(null);
-  const [sourcesOpen, setSourcesOpen] = useState(false);
-
-  useEffect(() => {
-    setSourcesOpen(false);
-  }, [topic.id]);
-
-  useEffect(() => {
-    if (!sourcesOpen) return;
-    const onPointerDown = (event: MouseEvent) => {
-      if (sourcesWrapRef.current && !sourcesWrapRef.current.contains(event.target as Node)) {
-        setSourcesOpen(false);
-      }
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setSourcesOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [sourcesOpen]);
 
   // Sync hidden="until-found" attribute & beforematch find-in-page auto-switch (per modern-web-guidance `tabs`)
   useLayoutEffect(() => {
@@ -183,59 +156,6 @@ export function LessonView({
                   <span>{totalQuestions} quiz questions</span>
                 </span>
               )}
-
-              <span className="hero-meta-sep" aria-hidden="true">·</span>
-
-              <div className="source-books-wrap" ref={sourcesWrapRef}>
-                <button
-                  type="button"
-                  className="meta-pill meta-pill-btn"
-                  data-tone="pillar"
-                  aria-expanded={sourcesOpen}
-                  onClick={() => setSourcesOpen((prev) => !prev)}
-                >
-                  <BookOpen size={14} className="meta-icon-primary" aria-hidden="true" />
-                  <span>{topic.sources.length} source books</span>
-                  <ChevronDown
-                    size={13}
-                    aria-hidden="true"
-                    style={{
-                      transform: sourcesOpen ? 'rotate(180deg)' : undefined,
-                      transition: 'transform 160ms ease',
-                    }}
-                  />
-                </button>
-
-                {sourcesOpen && (
-                  <div className="source-books-popover" role="dialog" aria-label="Lesson source books">
-                    <div className="source-books-popover-head">
-                      <span>Canonical Sources ({topic.id})</span>
-                      <button
-                        type="button"
-                        className="icon-action-btn"
-                        style={{ width: 24, height: 24 }}
-                        aria-label="Close source books list"
-                        onClick={() => setSourcesOpen(false)}
-                      >
-                        <X size={13} aria-hidden="true" />
-                      </button>
-                    </div>
-                    <ul className="source-books-list">
-                      {topic.sources.map((src) => {
-                        const meta = BOOK_CATALOG[src.bookId];
-                        return (
-                          <li key={`${src.bookId}-${src.chapters}`}>
-                            <strong>{meta?.shortTitle ?? src.bookId}</strong>
-                            <span>
-                              {meta?.author ?? ''} · {src.chapters}
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                )}
-              </div>
             </div>
 
             <div className="chapter-progress-capsule">
@@ -266,7 +186,6 @@ export function LessonView({
             >
               <BookOpen size={15} aria-hidden="true" />
               <span>Study Lesson</span>
-              <span className="tab-count-pill">{lesson.chapters.length} chapters</span>
             </button>
 
             <button
@@ -282,11 +201,6 @@ export function LessonView({
             >
               <Award size={15} aria-hidden="true" />
               <span>Practice Quiz</span>
-              <span className="tab-count-pill" data-passed={passed ? 'true' : undefined}>
-                {quizProgress && quizProgress.bestScore > 0
-                  ? `${bestScore}/${totalQuestions}`
-                  : `${totalQuestions} Qs`}
-              </span>
             </button>
           </div>
         </div>

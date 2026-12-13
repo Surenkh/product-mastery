@@ -1,15 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
   Check,
   ClipboardList,
   Compass,
-  HelpCircle,
-  Link2,
   Lock,
   Quote,
-  Sparkles,
 } from 'lucide-react';
 import { TOPIC_MAP } from '../data/curriculum';
 import { XP_VALUES } from '../data/gamification';
@@ -76,7 +73,6 @@ function renderChapterBlock(
 
       return (
         <div key={key} className="concept-entry">
-          {block.label && <span className="concept-meta-tag">{block.label}</span>}
           <h3>{block.heading}</h3>
           {paragraphs.map((paragraph, pIdx) => (
             <p key={pIdx} className="concept-body">
@@ -203,7 +199,6 @@ function renderChapterBlock(
 
 export function StudyTab({
   lesson,
-  prerequisites = [],
   isGuest = false,
   playbookChecks,
   quickChecks,
@@ -228,30 +223,67 @@ export function StudyTab({
     setActiveExample(null);
   }, [lesson.topicId]);
 
-  // Deterministic scroll-spy updating the sticky chapter-jump bar as the learner reads
+  // Zero-reflow IntersectionObserver scroll-spy for the sticky chapter-jump bar
   useEffect(() => {
     const ids = ['sec-intro', ...lesson.chapters.map((c) => c.id), 'sec-apply'];
+    setActiveSectionId(ids[0]);
 
-    function syncActiveSection() {
-      let current = ids[0];
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= 210) {
-          current = id;
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0 || typeof IntersectionObserver === 'undefined') return;
+
+    const visibleIds = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visibleIds.add(entry.target.id);
+          } else {
+            visibleIds.delete(entry.target.id);
+          }
         }
-      }
-      setActiveSectionId(current);
+        // Pick the earliest visible section in document order; if none intersect the
+        // observation band, fall back to the last section whose top passed above it.
+        const firstVisible = ids.find((id) => visibleIds.has(id));
+        if (firstVisible) {
+          setActiveSectionId(firstVisible);
+          return;
+        }
+        let passedLast = ids[0];
+        for (const entry of entries) {
+          if (entry.boundingClientRect.top <= 210) {
+            passedLast = entry.target.id;
+          }
+        }
+        setActiveSectionId(passedLast);
+      },
+      { rootMargin: '-140px 0px -65% 0px', threshold: 0 }
+    );
+
+    for (const el of elements) {
+      observer.observe(el);
     }
 
-    syncActiveSection();
-    window.addEventListener('scroll', syncActiveSection, { passive: true });
-    window.addEventListener('resize', syncActiveSection, { passive: true });
     return () => {
-      window.removeEventListener('scroll', syncActiveSection);
-      window.removeEventListener('resize', syncActiveSection);
+      observer.disconnect();
     };
   }, [lesson]);
+
+  const shuffledQuickChecks = useMemo(() => {
+    type QuickCheckOpt = NonNullable<LessonContent['chapters'][number]['quickCheck']>['options'][number];
+    const map: Record<string, Array<{ option: QuickCheckOpt; displayLetter: string }>> = {};
+    for (const ch of lesson.chapters) {
+      if (ch.quickCheck) {
+        map[ch.quickCheck.id] = shuffleOptions(
+          ch.quickCheck.id,
+          ch.quickCheck.options,
+          quickCheckSeeds[ch.quickCheck.id] ?? 0
+        );
+      }
+    }
+    return map;
+  }, [lesson, quickCheckSeeds]);
 
   function jumpToSection(id: string) {
     playPageFlip();
@@ -314,7 +346,7 @@ export function StudyTab({
           data-active={activeSectionId === 'sec-apply' ? 'true' : undefined}
           onClick={() => jumpToSection('sec-apply')}
         >
-          <span>Compare &amp; Apply</span>
+          <span>Action Playbook</span>
         </button>
       </nav>
 
@@ -371,7 +403,7 @@ export function StudyTab({
                 {ch.quickCheck && (() => {
                   const qc = ch.quickCheck;
                   const qcEarned = awardedKeys[`qc:${lesson.topicId}:${qc.id}`] !== undefined;
-                  const shuffledQc = shuffleOptions(qc.id, qc.options, quickCheckSeeds[qc.id] ?? 0);
+                  const shuffledQc = shuffledQuickChecks[qc.id] ?? [];
                   const correctDisplayLetter =
                     shuffledQc.find((item) => item.option.id === qc.correctOptionId)?.displayLetter ??
                     qc.correctOptionId.toUpperCase();
@@ -379,33 +411,39 @@ export function StudyTab({
                   return (
                     <div className="quick-check-box" aria-live="polite">
                       <div className="quick-check-top">
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                          <span className="quick-check-pill">
-                            <HelpCircle size={12} aria-hidden="true" />
-                            <span>Quick Check · Chapter {ch.number}</span>
-                          </span>
+                        <p className="quick-check-prompt" style={{ margin: 0, flex: 1 }}>
+                          {qc.prompt}
+                        </p>
+                        <div
+                          className="quick-check-meta"
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 8,
+                            flexShrink: 0,
+                            marginLeft: 'auto',
+                          }}
+                        >
                           <span
                             className="inline-xp-chip tabular-nums"
                             data-earned={qcEarned ? 'true' : undefined}
                           >
                             {qcEarned ? `✓ +${XP_VALUES.quickCheck} XP` : `+${XP_VALUES.quickCheck} XP`}
                           </span>
+                          {qcAnswered && (
+                            <button
+                              type="button"
+                              className="quick-check-retry"
+                              onClick={() => {
+                                playEraserSwoosh();
+                                onResetQuickCheck(qc.id);
+                              }}
+                            >
+                              Reset check
+                            </button>
+                          )}
                         </div>
-                        {qcAnswered && (
-                          <button
-                            type="button"
-                            className="quick-check-retry"
-                            onClick={() => {
-                              playEraserSwoosh();
-                              onResetQuickCheck(qc.id);
-                            }}
-                          >
-                            Reset check
-                          </button>
-                        )}
                       </div>
-
-                      <p className="quick-check-prompt">{qc.prompt}</p>
 
                       <div className="quick-check-options">
                         {shuffledQc.map(({ option: opt, displayLetter }) => {
@@ -443,7 +481,7 @@ export function StudyTab({
                                     width="18"
                                     height="18"
                                     viewBox="0 0 24 24"
-                                    style={{ color: '#004d26', display: 'block' }}
+                                    style={{ color: 'var(--color-success-ink)', display: 'block' }}
                                     aria-hidden="true"
                                   >
                                     <path className="ink-draw-check" pathLength={100} d="M4 12.5 L9.5 18 L20 6" />
@@ -488,50 +526,8 @@ export function StudyTab({
           );
         })}
 
-        {/* Compact Reference Ending: How the Authors Compare & Apply This at Work */}
+        {/* Action Playbook Ending */}
         <section id="sec-apply" className="reading-section">
-          <div style={{ marginBottom: 'var(--space-10)' }}>
-            <h2 className="reference-heading">How the Authors Compare</h2>
-            <p className="study-lead">{lesson.authorComparison.intro}</p>
-
-            <div className="table-scroll">
-              <table className="synthesis-table">
-                <caption>Side-by-side comparison of each book’s core idea, best use, and limits</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Book</th>
-                    <th scope="col">Main Idea</th>
-                    <th scope="col">When to Use It</th>
-                    <th scope="col">Where It Breaks</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {lesson.authorComparison.perspectives.map((p) => (
-                    <tr key={p.bookShortTitle}>
-                      <th scope="row">
-                        {p.bookShortTitle}
-                        <span className="synthesis-author">
-                          {p.author} · {p.location}
-                        </span>
-                      </th>
-                      <td>{p.coreStance}</td>
-                      <td>{p.bestAppliedWhen}</td>
-                      <td>{p.blindSpotOrLimit}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="decision-rule-callout">
-              <div className="decision-rule-badge">
-                <Sparkles size={14} aria-hidden="true" />
-                <span>When to Use Which</span>
-              </div>
-              <p>{lesson.authorComparison.decisionRule}</p>
-            </div>
-          </div>
-
           <div>
             <h2 className="reference-heading">Apply This at Work</h2>
             <p className="study-lead">{lesson.actionChecklist.intro}</p>
@@ -657,36 +653,6 @@ export function StudyTab({
             <ArrowRight size={15} aria-hidden="true" />
           </button>
         </div>
-
-        {prerequisites.length > 0 && (
-          <div className="prereq-footer-strip" aria-label="Prerequisite lessons">
-            <span className="prereq-footer-label">
-              <Link2 size={14} aria-hidden="true" />
-              <span>Review prerequisites:</span>
-            </span>
-            <div className="prereq-footer-links">
-              {prerequisites.map((prereqId) => {
-                const prev = TOPIC_MAP[prereqId];
-                if (!prev) return null;
-                return prev.status === 'completed' ? (
-                  <button
-                    key={prereqId}
-                    type="button"
-                    className="prereq-footer-btn"
-                    onClick={() => onSelectTopic(prereqId)}
-                  >
-                    <span>{prereqId} · {prev.title}</span>
-                    <ArrowRight size={13} aria-hidden="true" />
-                  </button>
-                ) : (
-                  <span key={prereqId} className="prereq-footer-static">
-                    {prereqId} · {prev.title}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-        )}
 
         {nextTopic && (
           <div className="up-next-row">
