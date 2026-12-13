@@ -24,6 +24,8 @@ import {
 import type { AuthMode, AuthUser, BillingCycle } from '../types/auth';
 import { getUserDisplayName } from '../utils/avatarImage';
 import { playPageFlip } from '../utils/soundEngine';
+import { LandingAnimatedShowcaseSvg } from './graphics/LandingAnimatedShowcaseSvg';
+import { LandingAiHubMotionSvg } from './graphics/LandingAiHubMotionSvg';
 import { UserAvatar } from './UserAvatar';
 
 interface LandingPageProps {
@@ -322,14 +324,8 @@ export function LandingPage({
           </div>
 
           <div className="landing-preview-stage">
-            <div className="landing-preview-frame" style={{ padding: 0, overflow: 'hidden' }}>
-              <img
-                src={`${import.meta.env.BASE_URL}product-mastery-banner.jpg`}
-                alt="Product Mastery — Big Fat Product Notes"
-                style={{ width: '100%', height: 'auto', display: 'block' }}
-                loading="eager"
-                decoding="async"
-              />
+            <div className="landing-preview-frame">
+              <LandingAnimatedShowcaseSvg />
             </div>
 
             <div className="landing-preview-tabs" role="tablist" aria-label="Three learning paths">
@@ -450,6 +446,8 @@ export function LandingPage({
               free right now; unlock Courses 02–30 sequentially with Product Mastery Pro.
             </p>
           </div>
+
+          <LandingAiHubMotionSvg />
 
           <div className="landing-ai-tracks-grid">
             {AI_TRACKS.map((track) => (

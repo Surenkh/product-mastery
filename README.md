@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/banner.svg" alt="Product Mastery Banner" width="100%" />
+  <img src="docs/banner.jpg" alt="Product Mastery — Big Fat Product Notes Banner" width="100%" />
 
   <br />
 
@@ -24,48 +24,21 @@
 
 **Product Mastery** (*Big Fat Product Notes*) is an interactive, visual-first learning platform for Product Managers and Product Builders. Designed around a crisp tactile notebook aesthetic (with both **Light Notebook** and **Dark Night Desk** themes), it unifies three equal-weight learning paths under one shared XP, Product Rank, Daily Streak, and Achievements engine:
 
-1. **Path 1 — Product Course (7 Pillars · 25 Book-Cited Lessons):** Deep, structured lessons grounded in Silicon Valley product classics (*Inspired*, *Continuous Discovery Habits*, *Escaping the Build Trap*, *Hooked*, *Good Strategy Bad Strategy*, *Measure What Matters*, *Lean Analytics*), complete with interactive visuals, Practical Examples, Quick Checks, and Pillar Capstones.
+1. **Path 1 — Product Course (7 Pillars · 25 Book-Cited Lessons):** Deep, structured lessons grounded in canonical product books (*Inspired*, *The Lean Product Playbook*, *The Four Steps to the Epiphany*, *Empower*, *Maslow*, *The Principles of Scientific Management*, and *History of Product Management*), complete with 21 interactive SVG visuals, Practical Examples, Quick Checks, and Pillar Capstones.
 2. **Path 2 — AI Knowledge Hub (5 Tracks · 30 Visual AI Courses · 150 Mastery Gate Questions):** Step-by-step visual courses progressing from Machine Learning fundamentals, Neurons, and RAG to MCP, Agent Skills, Multi-Agent Teams, and Enterprise AI Infrastructure. Course 01 is free for everyone; Courses 02–30 unlock sequentially via 5-question mastery gates (`>= 4/5`).
-3. **Path 3 — Product Quiz Arena (30 Live 5-Minute Decision Drills):** Scenario-based product judgment drills with hand-drawn clues, keyboard shortcuts (`1–4`, `Enter`), pillar pack filters, shuffled choices, and instant book-cited explanations.
-
----
-
-## Visual Showcase
-
-<table>
-  <tr>
-    <td width="50%">
-      <img src="docs/screenshots/learning-hub.png" alt="Unified 3-Path Learning Hub" />
-      <p align="center"><strong>Unified 3-Path Learning Hub</strong> — Shared XP, Daily Streak, Monthly Auto-Shields &amp; Progress across all paths.</p>
-    </td>
-    <td width="50%">
-      <img src="docs/screenshots/ai-knowledge-hub.png" alt="AI Knowledge Hub 30-Course Roadmap" />
-      <p align="center"><strong>AI Knowledge Hub</strong> — 5 tracks, 30 sequential visual courses with custom mini-thumbnails &amp; mastery gates.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <img src="docs/screenshots/ai-interactive-diagram.png" alt="Interactive AI Visual Diagram" />
-      <p align="center"><strong>Interactive Visual Diagrams</strong> — Clickable layers, comparison matrices, pipeline steps &amp; fullscreen lightbox.</p>
-    </td>
-    <td width="50%">
-      <img src="docs/screenshots/product-quiz-arena.png" alt="Product Quiz Arena" />
-      <p align="center"><strong>Product Quiz Arena</strong> — 30 book-cited scenarios, pillar filter dropdown, Focus &amp; Review modes.</p>
-    </td>
-  </tr>
-</table>
+3. **Path 3 — Product Quiz Arena (101 Live Drills in Fast 10-Question Shuffled Sets):** Scenario-based product judgment drills combining 30 standalone scenarios and 71 verified Main Course & Capstone drills, dealt in randomly shuffled 10-question sets (~5 min) with hand-drawn clues, keyboard shortcuts (`1–4`, `Enter`), pillar pack filters, and instant book-cited explanations.
 
 ---
 
 ## Key Capabilities
 
-- **Equal-Weight 3-Path Workspace:** Seamless switching between **Learning Hub**, **Product Course**, **AI Knowledge Hub**, and **Product Quiz Arena** via a binder-tab sidebar and responsive mobile navigation bar.
+- **Equal-Weight 3-Path Workspace:** Direct switching between **Product Course**, **AI Knowledge Hub**, and **Product Quiz Arena** via a binder-tab sidebar and responsive mobile navigation bar.
 - **Unified Gamification Engine:**
   - **XP & Product Ranks:** Earn XP from reading lessons, inspecting Practical Examples, studying AI diagrams, passing Quick Checks, clearing 5-question AI Mastery Gates, and solving Arena drills.
   - **Daily Streaks & Auto-Shields:** Tracks current and longest streaks with **2 automatic monthly Auto-Shields** (no manual activation required).
   - **18 Hand-Inked Achievement Badges:** Unlockable milestones across Product Craft, AI Systems, Quiz Arena, and Daily Consistency.
 - **Interactive Notebook Visuals:** 6 reusable interactive diagram engines (Nested Hierarchy, Comparison Matrix, Flow Pipeline, Quadrant Grid, Hub-and-Spoke, Layered Stack) with dynamic color-matched inspector panels and `<dialog>` fullscreen zoom.
-- **Code-Split Performance:** Track-by-track lazy loading (`track1`–`track5`), per-topic lesson bundles, and automated build auditing (`scripts/audit_ai_hub.py`).
+- **Code-Split Performance:** Track-by-track lazy loading (`track1`–`track5`), per-topic lesson bundles, lightweight answer-key manifests (`arenaManifest.ts`, `capstoneManifest.ts`), and automated quality audits (`scripts/audit_main_course.py`, `scripts/audit_quiz_arena.py`, `scripts/audit_ai_hub.py`).
 - **SEO & Accessibility:** Structured `FAQPage` & `Course` JSON-LD metadata in `index.html`, semantic landmarks, keyboard navigation, and full Light/Dark theme support.
 
 ---
@@ -74,10 +47,10 @@
 
 ```mermaid
 flowchart LR
-  User["Learner Browser"] --> Router["Hash Router (#home / #hub / #overview / #ai / #arena / #account)"]
+  User["Learner Browser"] --> Router["Hash Router (#home / #overview / #ai / #arena / #account)"]
   Router --> Path1["Path 1: Product Course\n(Lazy Topic Chunks + Capstones)"]
   Router --> Path2["Path 2: AI Knowledge Hub\n(5 Lazy Track Bundles · 30 Courses)"]
-  Router --> Path3["Path 3: Product Quiz Arena\n(30 Book-Cited Drills)"]
+  Router --> Path3["Path 3: Product Quiz Arena\n(101 Drills · 10-Q Shuffled Sets)"]
   Path1 & Path2 & Path3 --> Engine["Unified Gamification Engine\n(XP · Ranks · Streaks · 2 Auto-Shields · 18 Badges)"]
   Engine --> Store["Scoped Local Persistence\n(Guest + Account Sessions)"]
 ```
@@ -103,7 +76,9 @@ npm run dev
 npm run typecheck
 npm run build
 
-# 4. Run content & design-token integrity audit (Python 3)
+# 4. Run content & design-token integrity audits (Python 3)
+python scripts/audit_main_course.py
+python scripts/audit_quiz_arena.py
 python scripts/audit_ai_hub.py
 ```
 
