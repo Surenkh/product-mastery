@@ -2819,6 +2819,17 @@
   color: var(--color-error-ink);
 }
 
+.account-cookie-settings {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* Sidebar Pinned Account Footer */
 .sidebar-account-footer {
   padding: var(--space-3);

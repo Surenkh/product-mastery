@@ -450,7 +450,19 @@ export function AccountView({
 
       {/* Bottom Calm Log Out Row */}
       <footer className="account-footer-bar">
-        <span>Your progress is saved in this browser for {user.email}.</span>
+        <span>
+          Your progress is saved in this browser for {user.email}. ·{' '}
+          <button
+            type="button"
+            className="account-cookie-settings"
+            onClick={() => {
+              const consentWindow = window as unknown as { pmOpenConsent?: () => void };
+              consentWindow.pmOpenConsent?.();
+            }}
+          >
+            Cookie settings
+          </button>
+        </span>
         <button
           type="button"
           className="btn-logout"
