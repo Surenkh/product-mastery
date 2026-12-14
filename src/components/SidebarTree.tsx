@@ -412,8 +412,8 @@ export const SidebarTree = memo(function SidebarTree({
               <span className="sidebar-map-label">Active Arena Mode</span>
               <p className="sidebar-context-copy">
                 {currentUser
-                  ? 'All 30 live book-cited drills unlocked across Pillar 1 & Pillar 2. Use keys 1–4 and Enter for rapid 5-minute reps.'
-                  : 'Guest preview: 5 curated starter drills free. Create a free account anytime to unlock all 30 live drills.'}
+                  ? 'Your fixed set of 10 repeatable Arena drills is unlocked. Pro adds the full 131-drill bank.'
+                  : 'Guest preview: 5 curated starter drills free. Create a free account to unlock 10 fixed drills.'}
               </p>
             </div>
           </div>
@@ -544,7 +544,7 @@ export const SidebarTree = memo(function SidebarTree({
                       )}
                       {pillar.topics.map((topic) => {
                         const isLocked = topic.status === 'locked';
-                        const requiresSignup = !isLocked && !canAccessTopic(currentUser, topic.id);
+                        const requiresAccess = !isLocked && !canAccessTopic(currentUser, topic.id);
                         const isActive = activeView === 'lesson' && activeTopicId === topic.id;
                         const isMastered = Boolean(progress.quizzes[topic.id]?.passed);
 
@@ -555,10 +555,10 @@ export const SidebarTree = memo(function SidebarTree({
                               className="topic-node-btn"
                               aria-current={isActive ? 'page' : undefined}
                               aria-disabled={isLocked ? 'true' : undefined}
-                              data-gated={requiresSignup ? 'true' : undefined}
+                              data-gated={requiresAccess ? 'true' : undefined}
                               title={
-                                requiresSignup
-                                  ? `${topic.id} ${topic.title} — Create free account to unlock`
+                                requiresAccess
+                                  ? `${topic.id} ${topic.title} — ${currentUser ? 'Pro required to unlock' : 'Create free account to unlock'}`
                                   : `${topic.id} ${topic.title}`
                               }
                               onMouseEnter={() => {
@@ -578,11 +578,11 @@ export const SidebarTree = memo(function SidebarTree({
                                     className="topic-status-mastered"
                                     aria-label="Mastered"
                                   />
-                                ) : requiresSignup ? (
+                                ) : requiresAccess ? (
                                   <Lock
                                     size={13}
                                     className="topic-status-gate"
-                                    aria-label="Sign up to unlock"
+                                    aria-label={currentUser ? 'Pro required to unlock' : 'Sign up to unlock'}
                                   />
                                 ) : !isLocked ? (
                                   <span className="topic-status-ready" aria-label="Available" />
@@ -609,10 +609,10 @@ export const SidebarTree = memo(function SidebarTree({
                                 ? 'page'
                                 : undefined
                             }
-                            data-gated={!canAccessCapstone(currentUser) ? 'true' : undefined}
+                            data-gated={!canAccessCapstone(currentUser, pillar.id) ? 'true' : undefined}
                             title={
-                              !canAccessCapstone(currentUser)
-                                ? `Pillar ${pillar.number} Capstone — Create free account to unlock`
+                              !canAccessCapstone(currentUser, pillar.id)
+                                ? `Pillar ${pillar.number} Capstone — ${currentUser ? 'Pro required to unlock' : 'Create free account to unlock'}`
                                 : `Pillar ${pillar.number} Capstone`
                             }
                             onClick={() => {
@@ -631,11 +631,11 @@ export const SidebarTree = memo(function SidebarTree({
                                   className="topic-status-mastered"
                                   aria-label="Capstone passed"
                                 />
-                              ) : !canAccessCapstone(currentUser) ? (
+                              ) : !canAccessCapstone(currentUser, pillar.id) ? (
                                 <Lock
                                   size={13}
                                   className="topic-status-gate"
-                                  aria-label="Sign up to unlock"
+                                  aria-label={currentUser ? 'Pro required to unlock' : 'Sign up to unlock'}
                                 />
                               ) : null}
                             </span>

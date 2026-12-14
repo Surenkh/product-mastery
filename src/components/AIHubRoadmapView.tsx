@@ -45,7 +45,6 @@ interface AIHubRoadmapViewProps {
   onSelectCourse: (courseNumber: number) => void;
   onRequireSignupPro: (cycle: BillingCycle, targetCourseNumber?: number) => void;
   onSignIn: (targetCourseNumber?: number) => void;
-  onUpgradeToPro: (cycle: BillingCycle) => void;
 }
 
 export function AIHubRoadmapView({
@@ -54,7 +53,6 @@ export function AIHubRoadmapView({
   onSelectCourse,
   onRequireSignupPro,
   onSignIn,
-  onUpgradeToPro,
 }: AIHubRoadmapViewProps) {
   const passedNumbers = getPassedAiCourseNumbers(progress);
   const passedCount = passedNumbers.length;
@@ -122,12 +120,12 @@ export function AIHubRoadmapView({
         <div className="ai-hub-hero-left">
           <div className="ai-hub-kicker">
             <Cpu size={14} aria-hidden="true" />
-            <span>PATH 2 · 30 SEQUENTIAL VISUAL COURSES</span>
+            <span>PATH 2 · 30 VISUAL AI COURSES</span>
           </div>
           <h1>AI Knowledge Hub</h1>
           <p>
-            Master modern AI systems step-by-step—from Machine Learning fundamentals and RAG to MCP, Agent Skills,
-            Multi-Agent teams, and Enterprise Infrastructure. Pass each 5-question gate (4/5) to unlock the next course.
+            Master modern AI systems—from Machine Learning fundamentals and RAG to MCP, Agent Skills,
+            Multi-Agent teams, and Enterprise Infrastructure. Every course ends with a 5-question mastery gate.
           </p>
         </div>
 
@@ -187,7 +185,7 @@ export function AIHubRoadmapView({
           </div>
           <div className="ai-hub-tier-pill" data-pro={userIsPro ? 'true' : 'false'}>
             <Sparkles size={13} aria-hidden="true" />
-            <span>{userIsPro ? 'Pro Active · All 30 Unlocked Sequentially' : 'Course 01 Free · Courses 02–30 Pro'}</span>
+            <span>{userIsPro ? 'Pro Active · All 30 Courses Open' : 'Course 01 Free · Courses 02–30 Pro'}</span>
           </div>
         </div>
       </header>
@@ -394,10 +392,6 @@ export function AIHubRoadmapView({
             onSignIn={(num) => {
               setProModalCourse(null);
               onSignIn(num);
-            }}
-            onUpgradeToPro={(cycle) => {
-              setProModalCourse(null);
-              onUpgradeToPro(cycle);
             }}
             onClose={() => setProModalCourse(null)}
           />

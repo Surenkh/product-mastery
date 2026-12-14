@@ -3,7 +3,7 @@
   "description": "Interactive 3-path learning platform for Product Management, Applied AI Systems (30 visual courses), and 5-minute Product Quiz Arena drills.",
   "private": true,
   "version": "1.0.0",
-  "homepage": "https://surenkh.github.io/product-mastery/",
+  "homepage": "https://productmastery.app/",
   "repository": {
     "type": "git",
     "url": "https://github.com/Surenkh/product-mastery.git"
@@ -25,6 +25,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

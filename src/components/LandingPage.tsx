@@ -48,9 +48,9 @@ type PreviewTabId = 'course' | 'ai' | 'drills';
 const PREVIEW_TABS: Array<{ id: PreviewTabId; label: string; caption: string }> = [
   {
     id: 'course',
-    label: 'Product Course (25 Lessons)',
+    label: 'Product Course (Pillars 1–3 Live)',
     caption:
-      '7 connected pillars and 25 ordered lessons covering empowered operating models, customer discovery, product strategy, worked Practical Examples, and Pillar Capstones.',
+      'Pillars 1–3 are live with 10 lessons on operating models, customer discovery, and human-centered design. Pillars 4–7 are in development.',
   },
   {
     id: 'ai',
@@ -74,19 +74,19 @@ const LANDING_FAQS: Array<{ question: string; answer: string }> = [
       'Product Mastery is built for practicing Product Managers refreshing their craft, engineers or designers moving into the Product Manager role, AI Product Managers shipping LLM and agent features, and founders building repeatable discovery and strategy habits.',
   },
   {
-    question: 'What is inside the 30-course AI Knowledge Hub, and how does sequential unlocking work?',
+    question: 'What is inside the 30-course AI Knowledge Hub?',
     answer:
-      'The AI Knowledge Hub features 30 structured visual courses grouped into 5 progressive tracks covering Machine Learning fundamentals, RAG and long context, CoALA agent memory, Model Context Protocol (MCP), Agent Skills, Agent2Agent (A2A), Multi-Agent teams, Spec-Driven Development, Human-in-the-Loop guardrails, and Enterprise AI Infrastructure. Course 01 is completely free for all visitors, while Courses 02 through 30 are exclusive to Product Mastery Pro and unlock step-by-step after passing each 5-question mastery gate (4/5 or higher), with all passed courses permanently open to revisit.',
+      'The AI Knowledge Hub features 30 structured visual courses grouped into 5 tracks covering Machine Learning fundamentals, RAG and long context, CoALA agent memory, Model Context Protocol (MCP), Agent Skills, Agent2Agent (A2A), Multi-Agent teams, Spec-Driven Development, Human-in-the-Loop guardrails, and Enterprise AI Infrastructure. AI Course 01 is free, while Courses 02 through 30 are included with Product Mastery Pro and available immediately.',
   },
   {
     question: 'How do the 3 paths work together without getting overwhelming?',
     answer:
-      'Product Course, AI Knowledge Hub, and Product Quiz Arena live as three equal, color-coded paths inside one distraction-free notebook workspace. Use the Quiz Arena for 5-minute daily judgment reps, advance through the 7-pillar Product Course for core product craft, and progress sequentially through the 30-course AI Knowledge Hub—all sharing one unified XP score, Rank ladder, Daily Streak with 2 monthly Auto-Shields, and 19 Achievements.',
+      'Product Course, AI Knowledge Hub, and Product Quiz Arena live as three equal, color-coded paths inside one distraction-free notebook workspace. Use the Quiz Arena for 5-minute daily judgment reps, advance through the 7-pillar Product Course for core product craft, and study the 30-course AI Knowledge Hub—all sharing one unified XP score, Rank ladder, Daily Streak with 2 monthly Auto-Shields, and 19 Achievements.',
   },
   {
-    question: 'What is free today, and how do the monthly and yearly subscription plans work?',
+    question: 'What is free, and how does Product Mastery Pro pricing work?',
     answer:
-      'Without signing up, anyone can complete Product Lesson 1.1, AI Knowledge Hub Course 01, and 5 starter Quiz Arena drills free. Creating a free account unlocks all 10 Open Beta product lessons and 131 live drills (shuffled in fast 10-question sets) right now. Early launch subscriptions offer 50% off monthly ($4.99/month vs. $9.99 regular for Product Course; $7.99/month vs. $13.99 regular for Product Mastery Pro with all 30 AI courses) plus an extra 20% off when billed yearly ($3.99/month billed $47.88/year and $6.39/month billed $76.68/year), and you can upgrade or downgrade anytime in My Account.',
+      'Lesson 1.1 can be read without an account, and visitors can try the free starter Arena drills. A free account includes Product Course Pillar 1 (lessons 1.1–1.3 plus the Pillar 1 capstone), AI Course 01, and 10 fixed repeatable Arena drills. Product Mastery Pro includes all 30 AI courses, all 131 live Arena drills, and every live Product Course lesson with sequential unlocking. Launch pricing is $8.99/month or $7.19/month when billed yearly ($86.28/year), shown against a $13.99 monthly list price. The launch offer ends 31 January 2027.',
   },
   {
     question: 'How is this different from generic video courses or blog summaries?',
@@ -154,7 +154,6 @@ export function LandingPage({
   const [billingCycle, setBillingCycle] = useState<BillingCycle>('yearly');
 
   const displayName = currentUser ? getUserDisplayName(currentUser) : '';
-  const coursePricing = getPriceSummary('course', billingCycle);
   const bundlePricing = getPriceSummary('bundle', billingCycle);
   const currentPreview =
     PREVIEW_TABS.find((t) => t.id === activePreviewTab) ?? PREVIEW_TABS[0];
@@ -375,8 +374,8 @@ export function LandingPage({
               </div>
               <h3>Product Course</h3>
               <p>
-                7 connected pillars and 25 ordered lessons covering empowered operating models,
-                discovery, strategy, worked Practical Examples, and Pillar Capstones.
+                Pillars 1–3 are live with 10 lessons covering empowered operating models,
+                discovery, and human-centered design. Pillars 4–7 are in development.
               </p>
               <button
                 type="button"
@@ -396,7 +395,7 @@ export function LandingPage({
               </div>
               <h3>AI Knowledge Hub</h3>
               <p>
-                30 sequential visual AI courses with interactive diagrams and 5-question mastery
+                30 visual AI courses with interactive diagrams and 5-question mastery
                 gates—from ML fundamentals and RAG to MCP, Agent Skills, and Multi-Agent Systems.
               </p>
               <button
@@ -443,7 +442,7 @@ export function LandingPage({
             <h2 id="landing-ai-hub-heading">AI Knowledge Hub: 30 Visual Courses Across 5 Tracks</h2>
             <p className="landing-section-lead">
               Built for Product Managers and builders shipping real AI features. Study Course 01
-              free right now; unlock Courses 02–30 sequentially with Product Mastery Pro.
+              free right now; Courses 02–30 open immediately with Product Mastery Pro.
             </p>
           </div>
 
@@ -554,10 +553,10 @@ export function LandingPage({
           aria-labelledby="landing-pricing-heading"
         >
           <div className="landing-section-head landing-section-head-centered">
-            <h2 id="landing-pricing-heading">Early Launch Offer — Save Up to 60%</h2>
+            <h2 id="landing-pricing-heading">One plan. Every path.</h2>
             <p className="landing-section-lead">
-              Lock in discounted launch pricing—unlock all 30 Visual AI Courses, the full Product
-              Course, and Quiz Arena with Pro.
+              Product Mastery Pro includes the Product Course, all 30 AI Knowledge Hub courses, and
+              all 131 Quiz Arena drills. Launch pricing runs through 31 January 2027.
             </p>
           </div>
 
@@ -566,7 +565,7 @@ export function LandingPage({
             <div className="landing-offer-copy">
               <Clock size={16} aria-hidden="true" />
               <span className="landing-offer-label">Launch Offer</span>
-              <span>Up to 50% off monthly + extra 20% off yearly</span>
+              <span>$8.99/month or $7.19/month billed yearly</span>
             </div>
 
             <OfferCountdownTimer />
@@ -607,60 +606,11 @@ export function LandingPage({
             </div>
           </div>
 
-          {/* Spacious 2-Card Primary Subscription Grid */}
-          <div className="landing-pricing-grid">
-            {/* Tier 1: Product Course ($9.99 -> $4.99/mo or $3.99/mo billed yearly) */}
-            <article className="landing-plan-card">
-              <div className="landing-plan-top">
-                <h3>{SUBSCRIPTION_TIERS.course.name}</h3>
-                {coursePricing.savingsBadge && (
-                  <span className="landing-save-pill">{coursePricing.savingsBadge}</span>
-                )}
-              </div>
-              <div className="landing-plan-price-row tabular-nums">
-                {coursePricing.strikethroughMonthly && (
-                  <span
-                    className="landing-plan-original"
-                    aria-label={coursePricing.regularPriceLabel ?? undefined}
-                  >
-                    {coursePricing.strikethroughMonthly}
-                  </span>
-                )}
-                <span className="landing-plan-price">{coursePricing.monthlyDisplay}</span>
-                <span className="landing-plan-cadence">/mo</span>
-              </div>
-              <span className="landing-plan-subnote">{coursePricing.billedNote}</span>
-
-              <button
-                type="button"
-                className="btn-secondary landing-plan-btn"
-                onClick={() =>
-                  currentUser
-                    ? onOpenAccount()
-                    : onOpenAuth('signup', 'course', billingCycle)
-                }
-              >
-                <span>
-                  {currentUser
-                    ? 'Manage Plan in Account'
-                    : billingCycle === 'yearly'
-                      ? 'Get Yearly Offer'
-                      : 'Get Monthly Offer'}
-                </span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </button>
-
-              <ul className="landing-plan-list">
-                {SUBSCRIPTION_TIERS.course.features.map((feat) => (
-                  <li key={feat}>
-                    <Check size={15} className="outcomes-check" aria-hidden="true" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-
-            {/* Tier 2: Product Mastery Pro — All 3 Paths ($13.99 -> $7.99/mo or $6.39/mo yearly) */}
+          {/* Single Pro plan */}
+          <div
+            className="landing-pricing-grid"
+            style={{ gridTemplateColumns: 'minmax(0, 560px)', justifyContent: 'center' }}
+          >
             <article className="landing-plan-card" data-featured="true">
               <span className="landing-plan-sticker">
                 {bundlePricing.savingsBadge
@@ -692,16 +642,14 @@ export function LandingPage({
                 onClick={() =>
                   currentUser
                     ? onOpenAccount()
-                    : onOpenAuth('signup', 'bundle', billingCycle)
+                    : onOpenAuth('signup')
                 }
               >
                 <Sparkles size={15} aria-hidden="true" />
                 <span>
                   {currentUser
-                    ? 'Manage Pro in Account'
-                    : billingCycle === 'yearly'
-                      ? 'Unlock Pro Yearly'
-                      : 'Unlock Pro Monthly'}
+                    ? 'Open Your Account'
+                    : 'Create a Free Account'}
                 </span>
               </button>
 
@@ -739,7 +687,10 @@ export function LandingPage({
           <section className="landing-final-cta" aria-labelledby="landing-final-heading">
             <div className="landing-final-copy">
               <h2 id="landing-final-heading">Ready to Master Product &amp; Applied AI?</h2>
-              <p>Start free across all 3 paths right now—or sign up in seconds to save your XP and streaks.</p>
+              <p>
+                Create a free account to unlock Pillar 1, AI Course 01, and 10 Arena drills, and
+                save your XP and streaks.
+              </p>
             </div>
             <div className="landing-hero-ctas">
               <button
@@ -763,6 +714,20 @@ export function LandingPage({
           </section>
         </section>
       </main>
+      <footer className="landing-site-footer">
+        <div className="landing-site-footer-inner">
+          <nav className="landing-site-footer-links" aria-label="Legal and contact">
+            <a href="/terms.html">Terms of Service</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/refund.html">Refund Policy</a>
+            <a href="/contact.html">Contact</a>
+          </nav>
+          <p>
+            © 2026 Product Mastery · Operated by Suren Khachatryan ·{' '}
+            <a href="mailto:surenkhachatryan1989@gmail.com">surenkhachatryan1989@gmail.com</a>
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

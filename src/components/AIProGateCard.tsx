@@ -17,7 +17,7 @@ interface AIProGateCardProps {
   subtitle?: string;
   onRequireSignupPro: (cycle: BillingCycle, targetCourseNumber?: number) => void;
   onSignIn: (targetCourseNumber?: number) => void;
-  onUpgradeToPro: (cycle: BillingCycle) => void;
+  onUpgradeToPro?: (cycle: BillingCycle) => void;
   onClose?: () => void;
 }
 
@@ -54,12 +54,12 @@ export function AIProGateCard({
 
   const resolvedSubtitle =
     subtitle ??
-    'Course 01 is free for every learner. Courses 02–30 are exclusive to Product Mastery Pro—bundled with the full 7-Pillar Product Course and unlimited Quiz Arena drills.';
+    'AI Course 01 is free. Product Mastery Pro includes Courses 02–30, every live Product Course lesson, and all 131 Quiz Arena drills.';
 
   function handlePrimaryClick() {
     playHighlighterSwipe();
     if (currentUser) {
-      onUpgradeToPro(cycle);
+      onUpgradeToPro?.(cycle);
     } else {
       onRequireSignupPro(cycle, targetCourseNumber);
     }
@@ -111,7 +111,7 @@ export function AIProGateCard({
               onClick={() => setCycle('yearly')}
             >
               <span>Yearly</span>
-              <span className="ai-pro-cycle-tag">Save 54%</span>
+              <span className="ai-pro-cycle-tag">Save 49%</span>
             </button>
             <button
               type="button"
@@ -119,7 +119,7 @@ export function AIProGateCard({
               onClick={() => setCycle('monthly')}
             >
               <span>Monthly</span>
-              <span className="ai-pro-cycle-tag">Save 43%</span>
+              <span className="ai-pro-cycle-tag">Save 36%</span>
             </button>
           </div>
 
@@ -136,32 +136,34 @@ export function AIProGateCard({
           <li>
             <Check size={15} aria-hidden="true" />
             <span>
-              <strong>All 30 Visual AI Knowledge Hub Courses</strong> — step-by-step interactive diagrams &amp; 5-question mastery gates
+              <strong>All 30 Visual AI Knowledge Hub Courses</strong> — available immediately, with interactive diagrams and 5-question mastery gates
             </span>
           </li>
           <li>
             <Check size={15} aria-hidden="true" />
             <span>
-              <strong>Full 7-Pillar Product Course</strong> — 25 book-cited lessons, Practical Examples &amp; Capstones
+              <strong>Product Course</strong> — every live lesson with sequential unlocking, plus Pillars 4–7 as they are released
             </span>
           </li>
           <li>
             <Check size={15} aria-hidden="true" />
             <span>
-              <strong>Unlimited Product Quiz Arena</strong> — daily 5-minute drills, unified XP, Streaks &amp; 18 Achievements
+              <strong>All 131 Product Quiz Arena Drills</strong> — unified XP, streaks, and achievements across every path
             </span>
           </li>
         </ul>
 
         <div className="ai-pro-gate-actions">
-          <button type="button" className="ai-pro-gate-cta" onClick={handlePrimaryClick}>
-            <span>
-              {currentUser
-                ? `Upgrade to Pro (${price.monthlyDisplay}/mo)`
-                : `Unlock Pro — ${price.monthlyDisplay}/mo`}
-            </span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
+          {onUpgradeToPro && (
+            <button type="button" className="ai-pro-gate-cta" onClick={handlePrimaryClick}>
+              <span>
+                {currentUser
+                  ? `Upgrade to Pro (${price.monthlyDisplay}/mo)`
+                  : `Create a free account to get started`}
+              </span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          )}
 
           {!currentUser && (
             <button

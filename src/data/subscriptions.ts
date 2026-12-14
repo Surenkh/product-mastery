@@ -1,25 +1,10 @@
 export type BillingCycle = 'monthly' | 'yearly';
 export type UserPlan = 'free' | 'course' | 'bundle';
 
-export const OFFER_DEADLINE_STORAGE_KEY = 'pm_mastery_offer_deadline_v1';
-export const OFFER_WINDOW_MS = 72 * 60 * 60 * 1000;
+export const LAUNCH_OFFER_DEADLINE_ISO = '2027-01-31T23:59:59Z';
 
 export function getOrCreateOfferDeadline(): number {
-  const now = Date.now();
-  try {
-    const raw = window.localStorage.getItem(OFFER_DEADLINE_STORAGE_KEY);
-    if (raw) {
-      const parsed = Number(raw);
-      if (Number.isFinite(parsed) && parsed > now + 60_000) {
-        return parsed;
-      }
-    }
-    const fresh = now + OFFER_WINDOW_MS;
-    window.localStorage.setItem(OFFER_DEADLINE_STORAGE_KEY, String(fresh));
-    return fresh;
-  } catch {
-    return now + OFFER_WINDOW_MS;
-  }
+  return Date.parse(LAUNCH_OFFER_DEADLINE_ISO);
 }
 
 export function splitRemainingTime(msLeft: number) {
@@ -55,7 +40,7 @@ export const SUBSCRIPTION_TIERS: Record<UserPlan, SubscriptionTierSpec> = {
   free: {
     id: 'free',
     name: 'Starter (Free)',
-    tagline: 'Try Lesson 1.1, AI Course 01 & 5 starter drills immediately',
+    tagline: 'Pillar 1, AI Course 01, and 10 fixed Arena drills',
     regularMonthlyCents: 0,
     monthlyCents: 0,
     yearlyMonthlyCents: 0,
@@ -64,8 +49,9 @@ export const SUBSCRIPTION_TIERS: Record<UserPlan, SubscriptionTierSpec> = {
     yearlyTotalDiscountPct: 0,
     rank: 0,
     features: [
-      'Lesson 1.1, AI Course 01 & 5 starter drills free before sign-up',
-      'Product Course live lessons & 30 drills unlocked in Open Beta after free sign-up',
+      'Pillar 1 (lessons 1.1–1.3 + Pillar 1 capstone)',
+      'AI Knowledge Hub Course 01',
+      '10 fixed repeatable Quiz Arena drills',
       'No credit card required',
     ],
   },
@@ -90,21 +76,21 @@ export const SUBSCRIPTION_TIERS: Record<UserPlan, SubscriptionTierSpec> = {
   bundle: {
     id: 'bundle',
     name: 'Product Mastery Pro',
-    tagline: 'All 3 Paths: 30 Visual AI Courses + Product Course + Quiz Arena',
+    tagline: 'All 3 paths: Product Course, AI Knowledge Hub, and Quiz Arena',
     regularMonthlyCents: 1399,
-    monthlyCents: 799,
-    yearlyMonthlyCents: 639,
-    yearlyTotalCents: 7668,
-    monthlyDiscountPct: 43,
-    yearlyTotalDiscountPct: 54,
+    monthlyCents: 899,
+    yearlyMonthlyCents: 719,
+    yearlyTotalCents: 8628,
+    monthlyDiscountPct: 36,
+    yearlyTotalDiscountPct: 49,
     rank: 2,
-    badge: 'All 3 Paths · Best Value',
+    badge: 'All 3 paths · Save 36%',
     features: [
-      'All 30 Visual AI Knowledge Hub Courses (sequential tracks + 5-Q gates)',
-      'Full 7-Pillar Product Course (25 book-cited lessons + capstones)',
-      'Unlimited Product Quiz Arena 5-minute daily drills',
-      'Unified XP, Rank ladder, Streak Auto-Shields & 18 Achievements',
-      'All future AI tracks, product pillars & drill packs included',
+      'All 30 visual AI courses, available immediately',
+      'All live Product Course lessons, with sequential unlock',
+      'All 131 Product Quiz Arena drills',
+      'Pillars 4–7 included as they are released',
+      'Unified XP, ranks, streaks, and achievements',
     ],
   },
 };
@@ -140,7 +126,7 @@ export function getPriceSummary(plan: UserPlan, cycle: BillingCycle) {
   if (cycle === 'yearly') {
     return {
       monthlyDisplay: formatCents(tier.yearlyMonthlyCents),
-      billedNote: `Billed ${formatCents(tier.yearlyTotalCents)}/year · Launch + Extra 20% yearly off`,
+      billedNote: `Billed ${formatCents(tier.yearlyTotalCents)}/year · Save 20% vs monthly`,
       strikethroughMonthly: regularStr,
       regularPriceLabel: `Regular price ${regularStr}`,
       savingsBadge: `Save ${tier.yearlyTotalDiscountPct}%`,

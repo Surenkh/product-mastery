@@ -27,11 +27,8 @@ import {
   loadPillarCapstone,
 } from './data/capstones/capstoneManifest';
 import {
-  AUTH_ACCOUNTS_KEY,
-  AUTH_SESSION_KEY,
   loadCurrentSessionUser,
   signOutSession,
-  updateSubscription,
 } from './state/authStore';
 import {
   computeQuizStats,
@@ -44,7 +41,12 @@ import {
 } from './state/progressStore';
 import type { AuthGateReason, AuthMode, AuthUser, BillingCycle } from './types/auth';
 import type { CourseProgressState, LessonContent, PillarCapstone } from './types/course';
-import { AI_TOTAL_COURSES, isTopicFreeForGuest } from './utils/accessControl';
+import {
+  AI_TOTAL_COURSES,
+  canAccessCapstone,
+  canAccessTopic,
+  isTopicFreeForGuest,
+} from './utils/accessControl';
 import { getUserDisplayName } from './utils/avatarImage';
 import {
   applyXpActions,
@@ -450,24 +452,6 @@ export function App() {
     saveProgress(envelope.data, envelope.ownerKey);
   }, [envelope]);
 
-  // Cross-tab auth & profile sync (guards against stale tabs writing wrong owner data)
-  useEffect(() => {
-    function onStorageChange(e: StorageEvent) {
-      if (e.key !== AUTH_SESSION_KEY && e.key !== AUTH_ACCOUNTS_KEY) return;
-      const nextUser = loadCurrentSessionUser();
-      const nextOwner = nextUser?.id ?? GUEST_OWNER_KEY;
-      setCurrentUser(nextUser);
-      setEnvelope((current) => {
-        if (current.ownerKey === nextOwner) return current;
-        const next = { ownerKey: nextOwner, data: loadProgress(nextOwner) };
-        envelopeRef.current = next;
-        return next;
-      });
-    }
-    window.addEventListener('storage', onStorageChange);
-    return () => window.removeEventListener('storage', onStorageChange);
-  }, []);
-
   // Auto-apply monthly streak shields (strictly max 2/month) on load or account switch
   useEffect(() => {
     const current = envelopeRef.current;
@@ -544,6 +528,22 @@ export function App() {
           gateReason: 'lesson-gate',
         })
       );
+    } else if (
+      route.view === 'lesson' &&
+      route.topicId &&
+      currentUser &&
+      !canAccessTopic(currentUser, route.topicId)
+    ) {
+      window.location.hash = 'overview';
+      setRoute(createBaseRoute({ view: 'overview' }));
+    } else if (
+      route.view === 'capstone' &&
+      route.capstonePillarId &&
+      currentUser &&
+      !canAccessCapstone(currentUser, route.capstonePillarId)
+    ) {
+      window.location.hash = 'overview';
+      setRoute(createBaseRoute({ view: 'overview' }));
     } else if (route.view === 'home' && currentUser) {
       window.location.hash = 'overview';
       setRoute(createBaseRoute({ view: 'overview' }));
@@ -691,7 +691,8 @@ export function App() {
     (topicId: string, tab: LessonTabId = 'study') => {
       const topic = TOPIC_MAP[topicId];
       if (!topic || topic.status !== 'completed' || !hasLessonContent(topicId)) return;
-      if (!currentUser && !isTopicFreeForGuest(topicId)) {
+      if (!canAccessTopic(currentUser, topicId)) {
+        if (currentUser) return;
         playPageFlip();
         const targetNext = tab === 'test' ? `topic/${topicId}/test` : `topic/${topicId}`;
         navigateAuth('signup', undefined, targetNext, 'lesson-gate');
@@ -720,6 +721,7 @@ export function App() {
         navigateAuth('signup', undefined, `capstone/${pillarId}`, 'lesson-gate');
         return;
       }
+      if (!canAccessCapstone(currentUser, pillarId)) return;
       playPageFlip();
       window.location.hash = `capstone/${pillarId}`;
       setRoute(createBaseRoute({ view: 'capstone', capstonePillarId: pillarId }));
@@ -757,17 +759,6 @@ export function App() {
       window.scrollTo({ top: 0, behavior: 'auto' });
     },
     [route.returnHash]
-  );
-
-  const handleUpgradeToPro = useCallback(
-    (cycle: BillingCycle) => {
-      if (!currentUser) return;
-      const res = updateSubscription(currentUser.id, 'bundle', cycle);
-      if (res.ok) {
-        setCurrentUser(res.user);
-      }
-    },
-    [currentUser]
   );
 
   const handleLogout = useCallback(() => {
@@ -1550,8 +1541,6 @@ export function App() {
           mode={route.authMode}
           theme={theme}
           gateReason={route.gateReason}
-          selectedPlan={route.selectedPlan}
-          selectedCycle={route.selectedCycle}
           hasGuestProgress={hasGuestWork}
           onToggleTheme={toggleTheme}
           onChangeMode={(nextMode) =>
@@ -1829,7 +1818,6 @@ export function App() {
                 onSignIn={(num) =>
                   navigateAuth('signin', undefined, num ? `ai/course/${num}` : 'ai')
                 }
-                onUpgradeToPro={handleUpgradeToPro}
               />
             ) : route.view === 'ai-course' && route.aiCourseNumber ? (
               <AICourseView
@@ -1878,7 +1866,6 @@ export function App() {
                 onSignIn={(num) =>
                   navigateAuth('signin', undefined, num ? `ai/course/${num}` : 'ai')
                 }
-                onUpgradeToPro={handleUpgradeToPro}
               />
             ) : route.view === 'account' && currentUser ? (
               <AccountView

@@ -4,7 +4,12 @@ import { ALL_ARENA_DRILLS } from '../data/arena/courseQuizPool';
 import { TOPIC_MAP } from '../data/curriculum';
 import type { AuthUser } from '../types/auth';
 import type { QuizQuestion, StandaloneQuizDrill, TopicQuizProgress } from '../types/course';
-import { canAccessTopic, getVisibleArenaDrills } from '../utils/accessControl';
+import {
+  canAccessTopic,
+  FREE_ACCOUNT_ARENA_DRILL_IDS,
+  getVisibleArenaDrills,
+  isProUser,
+} from '../utils/accessControl';
 import { playPageFlip } from '../utils/soundEngine';
 import { QuizArenaDoodle } from './graphics/QuizArenaDoodle';
 import { NotebookQuizRunner } from './NotebookQuizRunner';
@@ -174,7 +179,9 @@ export function QuizArenaView({
             <span>
               {isGuest
                 ? `${baseVisibleDrills.length} Starter Sample`
-                : `${ALL_ARENA_DRILLS.length} Drills Live`}
+                : isProUser(currentUser)
+                  ? `${ALL_ARENA_DRILLS.length} Drills Live`
+                  : `${FREE_ACCOUNT_ARENA_DRILL_IDS.length} Free Drills`}
             </span>
           </span>
         </div>
@@ -186,7 +193,7 @@ export function QuizArenaView({
               <span>
                 Practice these <strong>{baseVisibleDrills.length} free starter drills</strong> now.
                 After finishing Question {baseVisibleDrills.length}, create a free account to unlock
-                all <strong>{ALL_ARENA_DRILLS.length} drills</strong> in fast 10-question sets.
+                your fixed set of <strong>{FREE_ACCOUNT_ARENA_DRILL_IDS.length} repeatable drills</strong>.
               </span>
             </div>
             <button
@@ -197,7 +204,7 @@ export function QuizArenaView({
                 onRequireSignup();
               }}
             >
-              <span>Unlock all {ALL_ARENA_DRILLS.length} drills</span>
+              <span>Unlock {FREE_ACCOUNT_ARENA_DRILL_IDS.length} free drills</span>
               <ArrowRight size={14} aria-hidden="true" />
             </button>
           </div>
@@ -278,7 +285,7 @@ export function QuizArenaView({
         guestGate={
           isGuest
             ? {
-                totalBankCount: ALL_ARENA_DRILLS.length,
+                totalBankCount: FREE_ACCOUNT_ARENA_DRILL_IDS.length,
                 onRequireSignup,
               }
             : undefined
@@ -343,8 +350,10 @@ export function QuizArenaView({
           <Sparkles size={14} aria-hidden="true" />
           <span>
             {isGuest
-              ? `${ALL_ARENA_DRILLS.length - baseVisibleDrills.length} more live drills & Lessons 1.2–3.3 unlock free after sign-up`
-              : `200+ multi-pillar drills coming soon across all 22 books · ${ALL_ARENA_DRILLS.length} live drills shuffled in fast ${ARENA_SESSION_SIZE}-question sets`}
+              ? `${FREE_ACCOUNT_ARENA_DRILL_IDS.length} free drills and Lessons 1.2–1.3 unlock with a free account`
+              : isProUser(currentUser)
+                ? `200+ multi-pillar drills planned · all ${ALL_ARENA_DRILLS.length} live drills in fast ${ARENA_SESSION_SIZE}-question sets`
+                : `Your ${FREE_ACCOUNT_ARENA_DRILL_IDS.length} fixed drills are ready; Pro opens all ${ALL_ARENA_DRILLS.length} live drills`}
           </span>
         </span>
         <button type="button" className="arena-study-link" onClick={onOpenOverview}>

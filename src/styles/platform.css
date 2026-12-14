@@ -1684,6 +1684,44 @@
   max-width: 56ch;
 }
 
+.landing-site-footer {
+  padding: var(--space-6) var(--space-5) var(--space-7);
+  border-top: 2px solid var(--color-ink-border);
+}
+
+.landing-site-footer-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  color: var(--color-ink-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.landing-site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.landing-site-footer-links a {
+  color: var(--color-ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.landing-site-footer-links a:hover {
+  text-decoration: underline;
+}
+
+.landing-site-footer p {
+  margin: 0;
+}
+
 /* ═══════════════════════════════════════════════════════════════
    3. STANDALONE UXCEL-STYLE PRODUCT QUIZ ARENA (#arena)
    ═══════════════════════════════════════════════════════════════ */

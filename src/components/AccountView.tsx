@@ -1,30 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowDownRight,
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Camera,
-  Check,
   CheckCircle2,
-  ChevronDown,
-  Clock,
-  CreditCard,
   LogOut,
   Shield,
   Trash2,
 } from 'lucide-react';
 import { MAX_MONTHLY_SHIELDS } from '../data/gamification';
-import {
-  getOrCreateOfferDeadline,
-  getPriceSummary,
-  splitRemainingTime,
-  SUBSCRIPTION_TIER_ORDER,
-  SUBSCRIPTION_TIERS,
-} from '../data/subscriptions';
-import type { AuthUser, BillingCycle, UserPlan } from '../types/auth';
+import type { AuthUser } from '../types/auth';
 import type { CourseProgressState } from '../types/course';
-import { updateProfile, updateSubscription } from '../state/authStore';
+import { updateProfile } from '../state/authStore';
 import { compressAvatarFile } from '../utils/avatarImage';
 import {
   evaluateAchievements,
@@ -54,51 +41,6 @@ interface AccountViewProps {
   onOpenAllAchievements: () => void;
 }
 
-function formatShortDate(iso: string): string {
-  try {
-    return new Date(iso).toLocaleDateString(undefined, {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    });
-  } catch {
-    return iso.slice(0, 10);
-  }
-}
-
-function AccountOfferPill() {
-  const [deadlineMs, setDeadlineMs] = useState<number>(() => getOrCreateOfferDeadline());
-  const [msLeft, setMsLeft] = useState<number>(() => Math.max(0, deadlineMs - Date.now()));
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      if (document.hidden) return;
-      const now = Date.now();
-      let diff = deadlineMs - now;
-      if (diff <= 0) {
-        const refreshed = getOrCreateOfferDeadline();
-        setDeadlineMs(refreshed);
-        diff = refreshed - now;
-      }
-      setMsLeft(Math.max(0, diff));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [deadlineMs]);
-
-  const timer = splitRemainingTime(msLeft);
-
-  return (
-    <div className="account-inline-offer tabular-nums" aria-label="Launch offer countdown">
-      <Clock size={12} aria-hidden="true" />
-      <span className="account-inline-offer-tag">50% Off Launch</span>
-      <span className="account-inline-offer-sep" aria-hidden="true">·</span>
-      <span className="account-inline-offer-time">
-        {timer.days}d {timer.hours}h {timer.mins}m {timer.secs}s
-      </span>
-    </div>
-  );
-}
-
 export function AccountView({
   user,
   progress,
@@ -110,11 +52,8 @@ export function AccountView({
   const [firstName, setFirstName] = useState(user.firstName);
   const [lastName, setLastName] = useState(user.lastName);
   const [photoUrl, setPhotoUrl] = useState<string | null>(user.photoUrl);
-  const [selectedCycle, setSelectedCycle] = useState<BillingCycle>(user.billingCycle);
   const [saving, setSaving] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
-  const [planNotice, setPlanNotice] = useState<string | null>(null);
-  const [historyExpanded, setHistoryExpanded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -122,28 +61,8 @@ export function AccountView({
     setFirstName(user.firstName);
     setLastName(user.lastName);
     setPhotoUrl(user.photoUrl);
-    setSelectedCycle(user.billingCycle);
     setError(null);
   }, [user]);
-
-  function handleSelectSubscription(targetPlan: UserPlan, overrideCycle?: BillingCycle) {
-    setError(null);
-    const cycleToApply: BillingCycle =
-      targetPlan === 'free' ? 'monthly' : (overrideCycle ?? selectedCycle);
-    const res = updateSubscription(user.id, targetPlan, cycleToApply);
-    if (!res.ok) {
-      setError(res.error);
-      return;
-    }
-    playHighlighterSwipe();
-    onUpdateUser(res.user);
-    const tierName = SUBSCRIPTION_TIERS[targetPlan].name;
-    setPlanNotice(
-      targetPlan === 'free'
-        ? `Switched to ${tierName}`
-        : `${tierName} (${cycleToApply === 'yearly' ? 'Yearly · 20% off' : 'Monthly'}) active`
-    );
-  }
 
   const isDirty =
     firstName.trim() !== user.firstName ||
@@ -209,8 +128,6 @@ export function AccountView({
     .sort((a, b) => b.pct - a.pct);
   const previewBadges = [...unlockedBadges.slice(0, 4), ...lockedByProgress].slice(0, 4);
 
-  const visiblePayments = historyExpanded ? user.payments : user.payments.slice(0, 2);
-
   return (
     <div className="account-container">
       {/* Header Row */}
@@ -220,7 +137,7 @@ export function AccountView({
             Your Account
           </h1>
           <p className="account-lead">
-            Manage your profile, streaks, badges, and subscription.
+            Manage your profile, streaks, and badges.
           </p>
         </div>
 
@@ -530,201 +447,10 @@ export function AccountView({
         </div>
       </section>
 
-      {/* 3. Subscription & Billing (Clean Header + Inline Offer Timer + Elevated Plan Cards) */}
-      <section className="account-card" aria-labelledby="account-payments-heading">
-        <div className="account-card-head">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <CreditCard size={18} aria-hidden="true" />
-            <h2 id="account-payments-heading">Subscription &amp; Billing</h2>
-          </div>
-          <span className="account-plan-badge">
-            {SUBSCRIPTION_TIERS[user.plan].name}
-            {user.plan !== 'free'
-              ? ` · ${user.billingCycle === 'yearly' ? 'Yearly (-20%)' : 'Monthly'}`
-              : ''}
-          </span>
-        </div>
-
-        <div className="account-billing-bar">
-          <div className="billing-cycle-toggle" role="group" aria-label="Choose billing cadence">
-            <button
-              type="button"
-              className="billing-cycle-btn"
-              data-active={selectedCycle === 'monthly' ? 'true' : undefined}
-              aria-pressed={selectedCycle === 'monthly'}
-              onClick={() => {
-                if (selectedCycle !== 'monthly') {
-                  playPageFlip();
-                  setSelectedCycle('monthly');
-                }
-              }}
-            >
-              Monthly
-            </button>
-            <button
-              type="button"
-              className="billing-cycle-btn"
-              data-active={selectedCycle === 'yearly' ? 'true' : undefined}
-              aria-pressed={selectedCycle === 'yearly'}
-              onClick={() => {
-                if (selectedCycle !== 'yearly') {
-                  playPageFlip();
-                  setSelectedCycle('yearly');
-                }
-              }}
-            >
-              <span>Yearly</span>
-              <span className="billing-save-chip">+20% Off</span>
-            </button>
-          </div>
-
-          <div className="account-billing-bar-right">
-            <AccountOfferPill />
-            {planNotice && (
-              <span className="account-saved-pill" role="status">
-                <CheckCircle2 size={14} aria-hidden="true" />
-                <span>{planNotice}</span>
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="account-tier-grid">
-          {SUBSCRIPTION_TIER_ORDER.map((planId) => {
-            const tier = SUBSCRIPTION_TIERS[planId];
-            const currentTier = SUBSCRIPTION_TIERS[user.plan];
-            const pricing = getPriceSummary(planId, selectedCycle);
-            const isExactCurrent =
-              user.plan === planId && (planId === 'free' || user.billingCycle === selectedCycle);
-            const isSamePlanCycleSwitch =
-              user.plan === planId && planId !== 'free' && user.billingCycle !== selectedCycle;
-            const isUpgrade = tier.rank > currentTier.rank;
-
-            const shortTierLabel = planId === 'bundle' ? 'Pro' : planId === 'course' ? 'Course' : 'Free';
-
-            let actionLabel = 'Current Plan';
-            let buttonClass = 'btn-secondary account-tier-btn';
-            if (isSamePlanCycleSwitch) {
-              actionLabel = selectedCycle === 'yearly' ? 'Switch to Yearly' : 'Switch to Monthly';
-              buttonClass = 'btn-primary account-tier-btn';
-            } else if (isUpgrade) {
-              actionLabel = `Upgrade to ${shortTierLabel}`;
-              buttonClass = 'btn-primary account-tier-btn';
-            } else if (!isExactCurrent) {
-              actionLabel = `Switch to ${shortTierLabel}`;
-              buttonClass = 'btn-secondary account-tier-btn';
-            }
-
-            return (
-              <article
-                key={planId}
-                className="account-tier-card"
-                data-current={user.plan === planId ? 'true' : undefined}
-                data-featured={planId === 'bundle' ? 'true' : undefined}
-              >
-                <div className="account-tier-head">
-                  <strong>{tier.name}</strong>
-                  {user.plan === planId ? (
-                    <span className="account-tier-current-pill">Active</span>
-                  ) : pricing.savingsBadge ? (
-                    <span className="landing-save-pill">{pricing.savingsBadge}</span>
-                  ) : null}
-                </div>
-
-                <div className="account-offer-prices tabular-nums">
-                  {pricing.strikethroughMonthly && (
-                    <span className="landing-plan-original">{pricing.strikethroughMonthly}</span>
-                  )}
-                  <span className="account-offer-current">
-                    {pricing.monthlyDisplay}
-                    {planId !== 'free' ? '/mo' : ''}
-                  </span>
-                </div>
-                <span className="account-offer-note">{pricing.billedNote}</span>
-
-                <ul className="account-tier-features">
-                  {tier.features.slice(0, 3).map((item) => (
-                    <li key={item}>
-                      <Check size={13} className="outcomes-check" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <button
-                  type="button"
-                  className={buttonClass}
-                  disabled={isExactCurrent}
-                  onClick={() => handleSelectSubscription(planId)}
-                >
-                  {isUpgrade && <ArrowUpRight size={14} aria-hidden="true" />}
-                  {!isExactCurrent && !isUpgrade && !isSamePlanCycleSwitch && (
-                    <ArrowDownRight size={14} aria-hidden="true" />
-                  )}
-                  <span>{actionLabel}</span>
-                </button>
-              </article>
-            );
-          })}
-        </div>
-
-        <div className="account-history">
-          <div className="account-history-head">
-            <span className="example-zone-heading">
-              Billing History{user.payments.length > 0 ? ` (${user.payments.length})` : ''}
-            </span>
-            <button
-              type="button"
-              className="account-history-toggle"
-              aria-expanded={historyExpanded}
-              onClick={() => {
-                playPageFlip();
-                setHistoryExpanded((prev) => !prev);
-              }}
-            >
-              <span>{historyExpanded ? 'Show less' : 'View all'}</span>
-              <ChevronDown
-                size={13}
-                className="account-history-chevron"
-                data-open={historyExpanded ? 'true' : undefined}
-                aria-hidden="true"
-              />
-            </button>
-          </div>
-
-          {user.payments.length > 0 ? (
-            <div className="account-history-list">
-              {visiblePayments.map((payment) => (
-                <div key={payment.id} className="account-history-row tabular-nums">
-                  <div>
-                    <div className="account-history-desc">{payment.description}</div>
-                    <div className="account-history-date">{formatShortDate(payment.date)}</div>
-                  </div>
-                  <div className="account-history-right">
-                    <strong>${(payment.amountCents / 100).toFixed(2)}</strong>
-                    <span className="account-provider-pill">{payment.status}</span>
-                  </div>
-                </div>
-              ))}
-              {!historyExpanded && user.payments.length > 2 && (
-                <span className="account-history-more-note">
-                  Showing latest 2 of {user.payments.length} billing events.
-                </span>
-              )}
-            </div>
-          ) : (
-            <p className="account-empty-payments">
-              {historyExpanded
-                ? 'No billing events recorded yet. Upgrades, downgrades, and renewal receipts will appear here in full.'
-                : 'No billing events yet — you are on the free Open Beta plan.'}
-            </p>
-          )}
-        </div>
-      </section>
 
       {/* Bottom Calm Log Out Row */}
       <footer className="account-footer-bar">
-        <span>Progress in your browser is saved separately for {user.email}.</span>
+        <span>Your progress is saved in this browser for {user.email}.</span>
         <button
           type="button"
           className="btn-logout"

@@ -1,43 +1,28 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowLeft,
   Compass,
   Eye,
   EyeOff,
   Moon,
-  Plus,
   Sun,
-  X,
 } from 'lucide-react';
-import { getPriceSummary, SUBSCRIPTION_TIERS } from '../data/subscriptions';
 import type {
   AuthFieldKey,
   AuthGateReason,
   AuthMode,
   AuthUser,
-  BillingCycle,
-  GoogleProfilePayload,
 } from '../types/auth';
 import {
-  listLocalGoogleAccounts,
   registerWithEmail,
   signInWithEmail,
-  signInWithGoogle,
 } from '../state/authStore';
-import {
-  isLiveGoogleSsoConfigured,
-  renderLiveGoogleButton,
-  SAMPLE_GOOGLE_ACCOUNTS,
-} from '../utils/googleSso';
 import { playPageFlip } from '../utils/soundEngine';
-import { UserAvatar } from './UserAvatar';
 
 interface AuthViewProps {
   mode: AuthMode;
   theme: 'light' | 'dark';
   gateReason: AuthGateReason;
-  selectedPlan: 'course' | 'bundle' | null;
-  selectedCycle: BillingCycle;
   hasGuestProgress: boolean;
   onToggleTheme: () => void;
   onChangeMode: (mode: AuthMode) => void;
@@ -45,35 +30,10 @@ interface AuthViewProps {
   onBack: () => void;
 }
 
-function GoogleMark() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="#4285F4"
-        d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
-      />
-      <path
-        fill="#34A853"
-        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
-      />
-      <path
-        fill="#EA4335"
-        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
-      />
-    </svg>
-  );
-}
-
 export function AuthView({
   mode,
   theme,
   gateReason,
-  selectedPlan,
-  selectedCycle,
   hasGuestProgress,
   onToggleTheme,
   onChangeMode,
@@ -89,71 +49,6 @@ export function AuthView({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<{ message: string; field?: AuthFieldKey } | null>(null);
 
-  // Local Google Account Chooser state (used automatically when VITE_GOOGLE_CLIENT_ID is unset)
-  const [googleChooserOpen, setGoogleChooserOpen] = useState(false);
-  const [customGoogleMode, setCustomGoogleMode] = useState(false);
-  const [googleFirstName, setGoogleFirstName] = useState('');
-  const [googleLastName, setGoogleLastName] = useState('');
-  const [googleEmail, setGoogleEmail] = useState('');
-  const [googleDialogError, setGoogleDialogError] = useState<string | null>(null);
-
-  const liveGsi = isLiveGoogleSsoConfigured();
-  const gsiContainerRef = useRef<HTMLDivElement>(null);
-  const chooserDialogRef = useRef<HTMLDialogElement>(null);
-
-  const googleAccounts: GoogleProfilePayload[] = (() => {
-    const existing = listLocalGoogleAccounts();
-    const seen = new Set(existing.map((a) => a.email));
-    return [...existing, ...SAMPLE_GOOGLE_ACCOUNTS.filter((sample) => !seen.has(sample.email))];
-  })();
-
-  useEffect(() => {
-    setError(null);
-  }, [mode]);
-
-  useEffect(() => {
-    const dialog = chooserDialogRef.current;
-    if (!dialog) return;
-    if (googleChooserOpen && !dialog.open) {
-      dialog.showModal();
-    } else if (!googleChooserOpen && dialog.open) {
-      dialog.close();
-    }
-  }, [googleChooserOpen]);
-
-  useEffect(() => {
-    if (!liveGsi || !gsiContainerRef.current) return;
-    let active = true;
-    renderLiveGoogleButton(
-      gsiContainerRef.current,
-      async (payload) => {
-        if (!active) return;
-        setSubmitting(true);
-        const res = await signInWithGoogle(payload);
-        setSubmitting(false);
-        if (!res.ok) {
-          setError({ message: res.error, field: res.field });
-          return;
-        }
-        playPageFlip();
-        onAuthSuccess(res.user, res.isNewUser, mode === 'signup' && carryOverGuest);
-      },
-      (msg) => {
-        if (active) setError({ message: msg, field: 'form' });
-      }
-    ).catch((err: unknown) => {
-      if (active) {
-        setError({
-          message: err instanceof Error ? err.message : 'Google Sign-In could not be loaded.',
-          field: 'form',
-        });
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, [liveGsi, mode, carryOverGuest, onAuthSuccess]);
-
   async function handleEmailSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (submitting) return;
@@ -162,12 +57,10 @@ export function AuthView({
 
     const res =
       mode === 'signup'
-        ? await registerWithEmail({
+          ? await registerWithEmail({
             email,
             password,
             confirmPassword,
-            plan: selectedPlan ?? 'free',
-            billingCycle: selectedCycle,
           })
         : await signInWithEmail({ email, password });
 
@@ -181,56 +74,21 @@ export function AuthView({
     onAuthSuccess(res.user, res.isNewUser, mode === 'signup' && carryOverGuest);
   }
 
-  async function handlePickGoogleProfile(payload: GoogleProfilePayload) {
-    setSubmitting(true);
-    setGoogleDialogError(null);
-    const res = await signInWithGoogle(payload);
-    setSubmitting(false);
-    if (!res.ok) {
-      setGoogleDialogError(res.error);
-      return;
-    }
-    setGoogleChooserOpen(false);
-    playPageFlip();
-    onAuthSuccess(res.user, res.isNewUser, carryOverGuest);
-  }
-
-  async function handleCustomGoogleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    const fName = googleFirstName.trim();
-    const lName = googleLastName.trim();
-    const gEmail = googleEmail.trim().toLowerCase();
-    if (!fName || !lName || !gEmail.includes('@')) {
-      setGoogleDialogError('Enter your name, surname, and a valid Google email.');
-      return;
-    }
-    await handlePickGoogleProfile({
-      sub: `google-local-${gEmail}`,
-      email: gEmail,
-      firstName: fName,
-      lastName: lName,
-      photoUrl: null,
-    });
-  }
-
-  const selectedTierSpec = selectedPlan ? SUBSCRIPTION_TIERS[selectedPlan] : null;
-  const selectedPriceSummary = selectedPlan ? getPriceSummary(selectedPlan, selectedCycle) : null;
-
   const gateBannerCopy =
     gateReason === 'lesson-gate'
       ? {
-          title: 'Free Lesson 1.1 preview complete',
-          body: 'Create a free account to unlock Lesson 1.2 and all 7 live lessons — your progress carries over automatically.',
+          title: 'Lesson 1.1 is the free visitor preview',
+          body: 'Create a free account to unlock Pillar 1 (Lessons 1.2–1.3 and the Pillar 1 capstone), AI Course 01, and 10 fixed Arena drills.',
         }
       : gateReason === 'arena-limit'
         ? {
-            title: 'You finished the 5 free starter drills',
-            body: 'Create a free account to unlock all 30 book-cited Quiz Arena drills and track your mastery.',
+            title: 'You finished the free starter drills',
+            body: 'Create a free account to unlock your fixed set of 10 repeatable Arena drills and track your mastery.',
           }
         : gateReason === 'ai-pro-gate'
           ? {
-              title: 'Unlock all 30 Visual AI Knowledge Hub courses',
-              body: 'Create your account with Product Mastery Pro to unlock AI Courses 02–30, plus the full Product Course and Quiz Arena.',
+              title: 'AI Course 01 is free; Courses 02–30 are Pro',
+              body: 'Create a free account to start AI Course 01. Product Mastery Pro opens all 30 AI courses.',
             }
           : null;
 
@@ -328,7 +186,7 @@ export function AuthView({
             </h1>
             <p className="auth-sub">
               {mode === 'signup'
-                ? 'Just your email and password (or Google SSO) — no personal details or two-factor hassle.'
+                ? 'Create your free account with email and password. No credit card required.'
                 : 'Sign in to pick up right where you left off across all lessons and drills.'}
             </p>
           </div>
@@ -338,46 +196,6 @@ export function AuthView({
               <strong>{gateBannerCopy.title}:</strong> {gateBannerCopy.body}
             </div>
           )}
-
-          {selectedTierSpec && selectedPriceSummary && (
-            <div className="auth-offer-pill">
-              <strong>{selectedTierSpec.name}:</strong>{' '}
-              <span className="tabular-nums">
-                {selectedPriceSummary.strikethroughMonthly && (
-                  <>
-                    <s>{selectedPriceSummary.strikethroughMonthly}</s>{' '}
-                  </>
-                )}
-                {selectedPriceSummary.monthlyDisplay}/mo
-              </span>{' '}
-              ({selectedPriceSummary.savingsBadge ? `${selectedPriceSummary.savingsBadge} · ` : ''}
-              {selectedCycle === 'yearly' ? 'Annual +20% Off' : 'Monthly Launch Rate'})
-            </div>
-          )}
-
-          {/* Google SSO Single-Sign-On Button */}
-          {liveGsi ? (
-            <div ref={gsiContainerRef} className="auth-live-gsi" />
-          ) : (
-            <button
-              type="button"
-              className="auth-google-btn"
-              disabled={submitting}
-              onClick={() => {
-                playPageFlip();
-                setCustomGoogleMode(false);
-                setGoogleDialogError(null);
-                setGoogleChooserOpen(true);
-              }}
-            >
-              <GoogleMark />
-              <span>Continue with Google</span>
-            </button>
-          )}
-
-          <div className="auth-divider" aria-hidden="true">
-            <span>or with email</span>
-          </div>
 
           {error && (
             <div className="auth-error" role="alert">
@@ -511,146 +329,17 @@ export function AuthView({
         </section>
       </main>
 
-      {/* Clean Dev Google Account Chooser Dialog (active when VITE_GOOGLE_CLIENT_ID is unset) */}
-      <dialog
-        ref={chooserDialogRef}
-        className="google-chooser-dialog"
-        aria-labelledby="google-chooser-title"
-        onCancel={(e) => {
-          e.preventDefault();
-          setGoogleChooserOpen(false);
-        }}
-        onClick={(e) => {
-          if (e.target === chooserDialogRef.current) {
-            setGoogleChooserOpen(false);
-          }
-        }}
-      >
-        <div className="google-chooser-card">
-          <div className="google-chooser-head">
-            <div className="google-chooser-brand">
-              <GoogleMark />
-              <h2 id="google-chooser-title">Choose a Google Account</h2>
-            </div>
-            <button
-              type="button"
-              className="icon-action-btn"
-              aria-label="Close Google sign-in dialog"
-              onClick={() => setGoogleChooserOpen(false)}
-            >
-              <X size={16} aria-hidden="true" />
-            </button>
-          </div>
-
-          <p className="google-chooser-sub">
-            Sign in to Product Mastery with one click. Progress stays isolated per account.
-          </p>
-
-          {googleDialogError && (
-            <div className="auth-error" role="alert">
-              {googleDialogError}
-            </div>
-          )}
-
-          {!customGoogleMode ? (
-            <div className="google-chooser-list">
-              {googleAccounts.map((acc) => (
-                <button
-                  key={acc.email}
-                  type="button"
-                  className="google-account-row"
-                  disabled={submitting}
-                  onClick={() => handlePickGoogleProfile(acc)}
-                >
-                  <UserAvatar
-                    firstName={acc.firstName}
-                    lastName={acc.lastName}
-                    email={acc.email}
-                    photoUrl={acc.photoUrl}
-                    size="md"
-                  />
-                  <span className="google-account-meta">
-                    <strong>
-                      {acc.firstName} {acc.lastName}
-                    </strong>
-                    <span>{acc.email}</span>
-                  </span>
-                </button>
-              ))}
-
-              <button
-                type="button"
-                className="google-account-row google-account-add"
-                onClick={() => {
-                  setGoogleDialogError(null);
-                  setCustomGoogleMode(true);
-                }}
-              >
-                <span className="google-add-icon" aria-hidden="true">
-                  <Plus size={16} />
-                </span>
-                <span className="google-account-meta">
-                  <strong>Use another Google account</strong>
-                  <span>Enter any Gmail address for isolated local sign-in</span>
-                </span>
-              </button>
-            </div>
-          ) : (
-            <form className="auth-form" onSubmit={handleCustomGoogleSubmit}>
-              <div className="auth-name-grid">
-                <div className="notebook-field">
-                  <label htmlFor="g-first-name">First Name</label>
-                  <input
-                    id="g-first-name"
-                    type="text"
-                    className="notebook-input"
-                    value={googleFirstName}
-                    onChange={(e) => setGoogleFirstName(e.target.value)}
-                    placeholder="Jordan"
-                    required
-                  />
-                </div>
-                <div className="notebook-field">
-                  <label htmlFor="g-last-name">Last Name</label>
-                  <input
-                    id="g-last-name"
-                    type="text"
-                    className="notebook-input"
-                    value={googleLastName}
-                    onChange={(e) => setGoogleLastName(e.target.value)}
-                    placeholder="Patel"
-                    required
-                  />
-                </div>
-              </div>
-              <div className="notebook-field">
-                <label htmlFor="g-email">Google Email</label>
-                <input
-                  id="g-email"
-                  type="email"
-                  className="notebook-input"
-                  value={googleEmail}
-                  onChange={(e) => setGoogleEmail(e.target.value)}
-                  placeholder="jordan.patel@gmail.com"
-                  required
-                />
-              </div>
-              <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={() => setCustomGoogleMode(false)}
-                >
-                  Back
-                </button>
-                <button type="submit" className="btn-primary" disabled={submitting}>
-                  Continue
-                </button>
-              </div>
-            </form>
-          )}
+      <footer className="landing-site-footer">
+        <div className="landing-site-footer-inner">
+          <nav className="landing-site-footer-links" aria-label="Legal and contact">
+            <a href="/terms.html">Terms of Service</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/refund.html">Refund Policy</a>
+            <a href="/contact.html">Contact</a>
+          </nav>
+          <p>© 2026 Product Mastery · Operated by Suren Khachatryan</p>
         </div>
-      </dialog>
+      </footer>
     </div>
   );
 }

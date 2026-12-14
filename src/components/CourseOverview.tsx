@@ -459,6 +459,7 @@ export function CourseOverview({
           const capstone = getPillarCapstone(pillar.id);
           const capstoneState = progress.capstones[pillar.id];
           const capstonePassed = Boolean(capstoneState?.passed);
+          const capstoneAccessible = canAccessCapstone(currentUser, pillar.id);
 
           return (
             <section key={pillar.id} id={pillar.id} className="pillar-atlas-card" data-pillar={pillar.id}>
@@ -485,6 +486,7 @@ export function CourseOverview({
                   const isCompleted = topic.status === 'completed';
                   const quizState = progress.quizzes[topic.id];
                   const isMastered = Boolean(quizState?.passed);
+                  const topicAccessible = canAccessTopic(currentUser, topic.id);
 
                   return (
                     <div key={topic.id} className="pillar-topic-row" data-status={topic.status}>
@@ -512,15 +514,18 @@ export function CourseOverview({
                           <>
                             <button
                               type="button"
-                              className={canAccessTopic(currentUser, topic.id) ? 'btn-primary' : 'btn-secondary'}
+                              className={topicAccessible ? 'btn-primary' : 'btn-secondary'}
                               onClick={() => onOpenTopic(topic.id)}
+                              disabled={!topicAccessible && Boolean(currentUser)}
                             >
-                              {!canAccessTopic(currentUser, topic.id) && (
+                              {!topicAccessible && (
                                 <Lock size={13} aria-hidden="true" />
                               )}
                               <span>
-                                {!canAccessTopic(currentUser, topic.id)
-                                  ? 'Sign up to unlock'
+                                {!topicAccessible
+                                  ? currentUser
+                                    ? 'Pro required'
+                                    : 'Sign up to unlock'
                                   : isMastered
                                     ? 'Review Lesson'
                                     : !currentUser
@@ -569,13 +574,16 @@ export function CourseOverview({
                     type="button"
                     className="btn-secondary"
                     onClick={() => onOpenCapstone(pillar.id)}
+                    disabled={!capstoneAccessible && Boolean(currentUser)}
                   >
-                    {!canAccessCapstone(currentUser) && (
+                    {!capstoneAccessible && (
                       <Lock size={13} aria-hidden="true" />
                     )}
                     <span>
-                      {!canAccessCapstone(currentUser)
-                        ? 'Sign up to unlock'
+                      {!capstoneAccessible
+                        ? currentUser
+                          ? 'Pro required'
+                          : 'Sign up to unlock'
                         : capstonePassed
                           ? `Passed (${capstoneState.bestScore}/${capstoneState.totalQuestions})`
                           : 'Take Capstone'}

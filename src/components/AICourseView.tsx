@@ -45,7 +45,6 @@ interface AICourseViewProps {
   onResetAiQuiz: (courseNumber: number) => void;
   onRequireSignupPro: (cycle: BillingCycle, targetCourseNumber?: number) => void;
   onSignIn: (targetCourseNumber?: number) => void;
-  onUpgradeToPro: (cycle: BillingCycle) => void;
 }
 
 type AiCourseTabId = 'guide' | 'quiz';
@@ -123,7 +122,6 @@ export function AICourseView({
   onResetAiQuiz,
   onRequireSignupPro,
   onSignIn,
-  onUpgradeToPro,
 }: AICourseViewProps) {
   const [activeTab, setActiveTab] = useState<AiCourseTabId>('guide');
   const [course, setCourse] = useState<AiCourseContent | null>(
@@ -218,7 +216,6 @@ export function AICourseView({
           targetCourseTitle={meta.title}
           onRequireSignupPro={onRequireSignupPro}
           onSignIn={onSignIn}
-          onUpgradeToPro={onUpgradeToPro}
         />
       </div>
     );
@@ -579,11 +576,11 @@ export function AICourseView({
               <h3>
                 {isPassed
                   ? `Course ${numStr} Mastered — Review or Retake Anytime`
-                  : `Ready to Unlock ${nextMeta ? `Course ${String(nextMeta.number).padStart(2, '0')}` : 'AI Systems Master'}?`}
+                  : `Ready to take the Course ${numStr} Mastery Gate?`}
               </h3>
               <p>
-                Score at least 4 of 5 (80%) on the Mastery Gate to earn +75 XP (+25 XP bonus for 5/5) and advance
-                sequentially.
+                Score at least 4 of 5 (80%) on the Mastery Gate to earn +75 XP (+25 XP bonus for
+                5/5).
               </p>
             </div>
             <button
@@ -657,10 +654,9 @@ export function AICourseView({
                 targetCourseNumber={2}
                 targetCourseTitle={AI_COURSE_MAP[2]?.title}
                 headline="Course 01 Passed! Unlock Courses 02–30 with Pro"
-                subtitle="You earned +75 XP and unlocked the AI Pioneer badge. Upgrade to Product Mastery Pro to continue sequentially through RAG, MCP, Agent Skills, Multi-Agent Teams, and Enterprise AI Infrastructure."
+                subtitle="You earned +75 XP and unlocked the AI Pioneer badge. Product Mastery Pro opens Courses 02–30 immediately, including RAG, MCP, Agent Skills, Multi-Agent Teams, and Enterprise AI Infrastructure."
                 onRequireSignupPro={onRequireSignupPro}
                 onSignIn={onSignIn}
-                onUpgradeToPro={onUpgradeToPro}
               />
             </div>
           )}

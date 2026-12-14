@@ -4,8 +4,8 @@
   <br />
 
   <p>
-    <a href="https://surenkh.github.io/product-mastery/">
-      <img src="https://img.shields.io/badge/Live_Demo-GitHub_Pages-15803d?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo" />
+    <a href="https://productmastery.app/">
+      <img src="https://img.shields.io/badge/Production-productmastery.app-15803d?style=for-the-badge" alt="Product Mastery production site" />
     </a>
     <img src="https://img.shields.io/badge/Version-v1.0.0-6d28d9?style=for-the-badge" alt="Version v1.0.0" />
     <img src="https://img.shields.io/badge/React-19-2563eb?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
@@ -14,7 +14,7 @@
   </p>
 
   <h3>
-    <a href="https://surenkh.github.io/product-mastery/">🚀 Open Live Testing App &rarr; surenkh.github.io/product-mastery</a>
+    <a href="https://productmastery.app/">Product Mastery &rarr; productmastery.app</a>
   </h3>
 </div>
 
@@ -25,7 +25,7 @@
 **Product Mastery** (*Big Fat Product Notes*) is an interactive, visual-first learning platform for Product Managers and Product Builders. Designed around a crisp tactile notebook aesthetic (with both **Light Notebook** and **Dark Night Desk** themes), it unifies three equal-weight learning paths under one shared XP, Product Rank, Daily Streak, and Achievements engine:
 
 1. **Path 1 — Product Course (7 Pillars · 25 Book-Cited Lessons · 10 Live Today across Pillars 1–3):** Deep, structured lessons grounded in canonical product books (*Inspired*, *The Lean Product Playbook*, *The Four Steps to the Epiphany*, *Empower*, *Maslow*, *The Principles of Scientific Management*, *The Design of Everyday Things*, *Don't Make Me Think*, *Hooked*, and *Hacking Growth*), complete with 30 interactive SVG visuals, Practical Examples, Quick Checks, and 3 Pillar Capstones.
-2. **Path 2 — AI Knowledge Hub (5 Tracks · 30 Visual AI Courses · 150 Mastery Gate Questions):** Step-by-step visual courses progressing from Machine Learning fundamentals, Neurons, and RAG to MCP, Agent Skills, Multi-Agent Teams, and Enterprise AI Infrastructure. Course 01 is free for everyone; Courses 02–30 unlock sequentially via 5-question mastery gates (`>= 4/5`).
+2. **Path 2 — AI Knowledge Hub (5 Tracks · 30 Visual AI Courses · 150 Mastery Questions):** Visual courses progressing from Machine Learning fundamentals, Neurons, and RAG to MCP, Agent Skills, Multi-Agent Teams, and Enterprise AI Infrastructure. AI Course 01 is free; Courses 02–30 are included with Product Mastery Pro.
 3. **Path 3 — Product Quiz Arena (131 Live Drills in Fast 10-Question Shuffled Sets):** Scenario-based product judgment drills combining 30 standalone scenarios and 101 verified Main Course & Capstone drills across Pillars 1–3, dealt in randomly shuffled 10-question sets (~5 min) with hand-drawn clues, keyboard shortcuts (`1–4`, `Enter`), pillar pack filters, and instant book-cited explanations.
 
 ---
@@ -52,14 +52,15 @@ flowchart LR
   Router --> Path2["Path 2: AI Knowledge Hub\n(5 Lazy Track Bundles · 30 Courses)"]
   Router --> Path3["Path 3: Product Quiz Arena\n(131 Drills · 10-Q Shuffled Sets)"]
   Path1 & Path2 & Path3 --> Engine["Unified Gamification Engine\n(XP · Ranks · Streaks · 2 Auto-Shields · 19 Badges)"]
-  Engine --> Store["Scoped Local Persistence\n(Guest + Account Sessions)"]
+  Engine --> Store["Scoped Local Progress Cache\n(Guest + Supabase Account Sessions)"]
 ```
 
 ### Tech Stack
 - **Frontend:** React 19, TypeScript 5.7, Vite 6
 - **Styling:** Custom *Big Fat Product Notebook* CSS token system (`src/styles/tokens.css`, `src/styles/notebook.css`, `src/styles/ai-hub.css`) with zero external UI frameworks
 - **Icons & Graphics:** `lucide-react` + custom hand-inked SVG illustrations and interactive diagrams
-- **CI/CD:** GitHub Actions automatic build, typecheck, and deployment to GitHub Pages (`.github/workflows/deploy-pages.yml`)
+- **Auth:** Supabase Auth (email/password). Production deployment is Cloudflare Pages.
+- **CI/CD:** GitHub Actions runs typecheck and production build (`.github/workflows/ci.yml`).
 
 ---
 
@@ -70,6 +71,8 @@ flowchart LR
 npm install
 
 # 2. Start local dev server (http://localhost:5173)
+#    The Supabase publishable project config has a safe fallback; override it
+#    with VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in .env.local if needed.
 npm run dev
 
 # 3. Run TypeScript check & production build
@@ -84,12 +87,35 @@ python scripts/audit_ai_hub.py
 
 ---
 
-## Deployment & Testing URL
+## Deployment
 
-This repository includes an automated GitHub Actions pipeline (`.github/workflows/deploy-pages.yml`) that runs `npm ci`, `npm run typecheck`, and `npm run build` on every push to `main` and publishes `dist/` directly to **GitHub Pages**:
+Production runs on **Cloudflare Workers Static Assets**:
 
-- **Live Testing URL:** `https://surenkh.github.io/product-mastery/`
-- **Production Readiness:** Configured with relative asset paths (`base: './'` in `vite.config.ts`) and hash-based routing so the exact same `dist/` build deploys cleanly to GitHub Pages, Cloudflare Pages, Netlify, Vercel, or any custom domain with zero server-side rewrite rules required.
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Worker config: `wrangler.jsonc` (assets directory `./dist`, SPA fallback)
+- Node version: 22+
+- Domain: `productmastery.app` (Cloudflare-managed DNS/SSL)
+- Supabase env vars: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
+- Optional build-time config: `VITE_PADDLE_CLIENT_TOKEN` (when Paddle checkout is enabled)
+
+Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `/privacy.html`, `/refund.html`, `/contact.html`). Do not use GitHub Pages for the commercial site.
+
+## Supabase Auth setup (required before Paddle review)
+
+- Project URL and publishable key are read from `VITE_SUPABASE_URL` and
+  `VITE_SUPABASE_PUBLISHABLE_KEY`; the current project values are safe client defaults in
+  `src/lib/supabase.ts`.
+- **For Paddle Domain Review, Supabase email confirmation must be temporarily disabled** (or a
+  custom SMTP provider configured) so reviewers can create an account. Supabase's default SMTP is
+  limited to about two messages per hour. Re-enable verification before public paid launch.
+- In Supabase, set the Site URL to `https://productmastery.app` and add the production origin to
+  the redirect URLs.
+- Current beta progress is stored per Supabase user ID in browser localStorage. Cross-device
+  progress sync needs the `profiles`, `user_progress`, and `subscriptions` tables with RLS, which
+  are not applied yet.
+- Paddle checkout and server-side entitlements are not wired yet; they require a Paddle seller
+  account and the price/webhook configuration.
 
 ---
 

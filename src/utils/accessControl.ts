@@ -1,6 +1,7 @@
 import type { AuthUser } from '../types/auth';
 import type { AiCourseAccessStatus } from '../types/aiHub';
 import type { CourseProgressState, StandaloneQuizDrill } from '../types/course';
+import { TOPIC_MAP } from '../data/curriculum';
 
 /** Unregistered guests may study and complete Lesson 1.1 freely before registration is required. */
 export const FREE_GUEST_TOPIC_IDS = new Set<string>(['1.1']);
@@ -20,24 +21,55 @@ export const GUEST_FIXED_ARENA_DRILL_IDS = [
 
 const GUEST_FIXED_ID_SET = new Set<string>(GUEST_FIXED_ARENA_DRILL_IDS);
 
+/** Free accounts get a fixed, repeatable set of 10 Arena drills. */
+export const FREE_ACCOUNT_ARENA_DRILL_IDS = [
+  'arena-01',
+  'arena-02',
+  'arena-03',
+  'arena-04',
+  'arena-05',
+  'arena-06',
+  'arena-07',
+  'arena-08',
+  'arena-09',
+  'arena-10',
+] as const;
+
+const FREE_ACCOUNT_ID_SET = new Set<string>(FREE_ACCOUNT_ARENA_DRILL_IDS);
+
 export function isTopicFreeForGuest(topicId: string): boolean {
   return FREE_GUEST_TOPIC_IDS.has(topicId);
 }
 
 export function canAccessTopic(user: AuthUser | null, topicId: string): boolean {
-  return Boolean(user) || isTopicFreeForGuest(topicId);
+  if (!user) return isTopicFreeForGuest(topicId);
+  if (isProUser(user)) return true;
+  return TOPIC_MAP[topicId]?.pillarId === 'pillar-1';
 }
 
-export function canAccessCapstone(user: AuthUser | null): boolean {
-  return Boolean(user);
+export function canAccessCapstone(user: AuthUser | null, pillarId: string): boolean {
+  if (!user) return false;
+  if (isProUser(user)) return true;
+  return pillarId === 'pillar-1';
 }
 
 export function getVisibleArenaDrills(
   user: AuthUser | null,
   allDrills: StandaloneQuizDrill[]
 ): StandaloneQuizDrill[] {
-  if (user) {
+  if (isProUser(user)) {
     return allDrills;
+  }
+  if (user) {
+    const byId = new Map<string, StandaloneQuizDrill>();
+    for (const drill of allDrills) {
+      if (FREE_ACCOUNT_ID_SET.has(drill.id)) {
+        byId.set(drill.id, drill);
+      }
+    }
+    return FREE_ACCOUNT_ARENA_DRILL_IDS.map((id) => byId.get(id)).filter(
+      (drill): drill is StandaloneQuizDrill => Boolean(drill)
+    );
   }
   const byId = new Map<string, StandaloneQuizDrill>();
   for (const drill of allDrills) {
@@ -91,7 +123,7 @@ export function getNextSequentialAiCourseNumber(passedNumbers: number[]): number
  * Evaluates access status for a given AI Knowledge Hub course (1..30):
  * - Course 1: Always free for everyone (guests, Free, Course, Pro) — 'completed' once passed, else 'free-preview'.
  * - Courses 2..30 for non-Pro users: 'pro-locked' (unless already passed from a prior Pro session).
- * - Courses 2..30 for Pro users: 'completed' if passed, 'unlocked' if Course N-1 is passed, else 'sequential-locked'.
+ * - Courses 2..30 for Pro users: 'completed' if passed, otherwise 'unlocked' immediately.
  */
 export function getAiCourseAccessStatus(
   user: AuthUser | null,
@@ -108,10 +140,7 @@ export function getAiCourseAccessStatus(
   if (!isProUser(user)) {
     return 'pro-locked';
   }
-  if (passedSet.has(courseNumber - 1)) {
-    return 'unlocked';
-  }
-  return 'sequential-locked';
+  return 'unlocked';
 }
 
 export function canEnterAiCourse(

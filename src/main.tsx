@@ -8,9 +8,15 @@ import './styles/components.css';
 import './styles/platform.css';
 import './styles/ai-hub.css';
 import App from './App';
+import { initializeAuth } from './state/authStore';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-);
+async function start() {
+  await initializeAuth();
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>
+  );
+}
+
+void start();
