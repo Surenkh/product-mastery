@@ -96,6 +96,9 @@ Production runs on **Cloudflare Workers Static Assets**:
 - Worker config: `wrangler.jsonc` (assets directory `./dist`, SPA fallback)
 - Node version: 22+
 - Domain: `productmastery.app` (Cloudflare-managed DNS/SSL)
+- Dedicated public pricing URL for Paddle verification:
+  `https://productmastery.app/pricing` (also available at `/#pricing`). Both open the landing
+  page scrolled to the Pricing section.
 - Supabase env vars: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
 - Optional build-time config: `VITE_PADDLE_CLIENT_TOKEN`, `VITE_PADDLE_ENV`, and the four
   `VITE_PADDLE_PRICE_*` IDs described below. Checkout buttons stay hidden until these are set.

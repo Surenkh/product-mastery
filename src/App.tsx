@@ -55,6 +55,7 @@ import {
   type SubscriptionRow,
 } from './lib/cloudData';
 import type { AuthGateReason, AuthMode, AuthUser, BillingCycle } from './types/auth';
+import { isPricingLandingUrl } from './utils/landingLocation';
 import type { CourseProgressState, LessonContent, PillarCapstone } from './types/course';
 import {
   AI_TOTAL_COURSES,
@@ -731,7 +732,7 @@ export function App() {
     ) {
       window.location.hash = 'overview';
       setRoute(createBaseRoute({ view: 'overview' }));
-    } else if (route.view === 'home' && currentUser) {
+    } else if (route.view === 'home' && currentUser && !isPricingLandingUrl()) {
       window.location.hash = 'overview';
       setRoute(createBaseRoute({ view: 'overview' }));
     } else if (route.view === 'auth' && currentUser) {
@@ -751,7 +752,9 @@ export function App() {
 
   useEffect(() => {
     if (route.view === 'home') {
-      document.title = 'Product Mastery: Product Management Course, AI Knowledge Hub & Skill Drills';
+      document.title = isPricingLandingUrl()
+        ? 'Pricing | Product Mastery'
+        : 'Product Mastery: Product Management Course, AI Knowledge Hub & Skill Drills';
     } else if (route.view === 'auth') {
       document.title =
         route.authMode === 'signup'
@@ -1789,7 +1792,7 @@ export function App() {
   }
 
   /* Full-Screen Landing Page (#home) — unregistered visitors only */
-  if (route.view === 'home' && !currentUser) {
+  if (route.view === 'home' && (!currentUser || isPricingLandingUrl())) {
     return (
       <>
         <RouteErrorBoundary>
@@ -1810,7 +1813,7 @@ export function App() {
               onStartCheckout={
                 isPaddleCheckoutConfigured() ? handleStartCheckout : undefined
               }
-              isPro={false}
+              isPro={currentUser?.plan === 'bundle'}
             />
           </Suspense>
         </RouteErrorBoundary>

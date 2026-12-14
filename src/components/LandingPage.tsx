@@ -23,6 +23,7 @@ import {
 } from '../data/subscriptions';
 import type { AuthMode, AuthUser, BillingCycle } from '../types/auth';
 import { getUserDisplayName } from '../utils/avatarImage';
+import { shouldAutoScrollToPricing } from '../utils/landingLocation';
 import { playPageFlip } from '../utils/soundEngine';
 import { LandingAnimatedShowcaseSvg } from './graphics/LandingAnimatedShowcaseSvg';
 import { LandingAiHubMotionSvg } from './graphics/LandingAiHubMotionSvg';
@@ -162,6 +163,47 @@ export function LandingPage({
   const currentPreview =
     PREVIEW_TABS.find((t) => t.id === activePreviewTab) ?? PREVIEW_TABS[0];
 
+  // Paddle verification requires /pricing to open on the pricing section.
+  // Also handle in-app hash changes to #pricing without a full page reload.
+  useEffect(() => {
+    let rafId: number | null = null;
+    let settleTimer: number | null = null;
+
+    function jumpToPricing() {
+      const pricing = document.getElementById('pricing');
+      if (pricing) pricing.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+
+    function schedulePricingJump() {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (settleTimer !== null) window.clearTimeout(settleTimer);
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        jumpToPricing();
+        // A second pass catches layout shifts after fonts and lazy visuals settle.
+        settleTimer = window.setTimeout(() => {
+          settleTimer = null;
+          jumpToPricing();
+        }, 150);
+      });
+    }
+
+    function onLocationChange() {
+      if (shouldAutoScrollToPricing()) schedulePricingJump();
+    }
+
+    onLocationChange();
+    window.addEventListener('hashchange', onLocationChange);
+    window.addEventListener('load', onLocationChange);
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (settleTimer !== null) window.clearTimeout(settleTimer);
+      window.removeEventListener('hashchange', onLocationChange);
+      window.removeEventListener('load', onLocationChange);
+    };
+  }, []);
+
   return (
     <div className="landing-shell">
       <a href="#landing-main-heading" className="skip-link">
@@ -205,7 +247,7 @@ export function LandingPage({
             <button
               type="button"
               className="landing-nav-link"
-              onClick={() => scrollToAnchor('landing-pricing')}
+              onClick={() => scrollToAnchor('pricing')}
             >
               Pricing
             </button>
@@ -552,7 +594,7 @@ export function LandingPage({
 
         {/* 4. Monthly / Yearly (-20%) Subscription Tiers + Free Preview Strip */}
         <section
-          id="landing-pricing"
+          id="pricing"
           className="landing-section"
           aria-labelledby="landing-pricing-heading"
         >
