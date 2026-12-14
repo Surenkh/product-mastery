@@ -17,6 +17,7 @@ const BADGE_BG_BY_ART: Record<AchievementBadgeArt, string> = {
   'zero-defect': 'var(--p5-tint)',
   'pillar-1-champ': 'var(--p1-tint)',
   'pillar-2-champ': 'var(--p2-tint)',
+  'pillar-3-champ': 'var(--p3-tint)',
   'arena-sprinter': 'var(--note-yellow)',
   'arena-tactician': 'var(--p3-tint)',
   'arena-legend': 'var(--note-gold)',
@@ -195,6 +196,35 @@ function renderBadgeArtwork(art: AchievementBadgeArt, unlocked: boolean) {
             <polygon points="40,26 45,40 40,43 35,40" fill={unlocked ? 'var(--p2-main)' : 'none'} stroke={ink} strokeWidth="1.8" strokeLinejoin="round" />
             <polygon points="40,54 45,40 40,37 35,40" fill={unlocked ? 'var(--note-yellow)' : 'none'} stroke={ink} strokeWidth="1.8" strokeLinejoin="round" />
           </g>
+        </>
+      );
+
+    case 'pillar-3-champ':
+      return (
+        <>
+          <path
+            d="M40 19 A21 21 0 1 1 21.5 50"
+            fill="none"
+            stroke={unlocked ? 'var(--p3-main)' : ink}
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          <polygon
+            points="17,45 25,47 21,54"
+            fill={unlocked ? 'var(--p3-main)' : ink}
+            stroke={ink}
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          <polygon
+            points="40,26 51,48 29,48"
+            fill={unlocked ? 'var(--note-sky)' : accent}
+            stroke={ink}
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+          <line x1="25" y1="39" x2="55" y2="39" stroke={ink} strokeWidth="1.8" strokeDasharray="3 2" />
+          <circle cx="40" cy="34" r="3.2" fill={unlocked ? 'var(--note-yellow)' : accent} stroke={ink} strokeWidth="1.6" />
         </>
       );
 

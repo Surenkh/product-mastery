@@ -1,6 +1,6 @@
 /**
- * Lightweight answer-key manifest for Product Quiz Arena drills (101 total:
- * 30 standalone drills + 71 integrated Main Course & Capstone drills).
+ * Lightweight answer-key manifest for Product Quiz Arena drills (131 total:
+ * 30 standalone drills + 101 integrated Main Course & Capstone drills).
  * Decouples initial-load progress metrics and gamification evaluation from
  * the full prose datasets, which stay lazy-loaded inside `QuizArenaView`.
  *
@@ -96,6 +96,30 @@ export const ARENA_CORRECT_MAP: Readonly<Record<string, string>> = {
   'course-q-2-4-6': 'a',
   'course-q-2-4-7': 'd',
   'course-q-2-4-8': 'b',
+  'course-q-3-1-1': 'b',
+  'course-q-3-1-2': 'd',
+  'course-q-3-1-3': 'a',
+  'course-q-3-1-4': 'c',
+  'course-q-3-1-5': 'd',
+  'course-q-3-1-6': 'a',
+  'course-q-3-1-7': 'c',
+  'course-q-3-1-8': 'b',
+  'course-q-3-2-1': 'c',
+  'course-q-3-2-2': 'a',
+  'course-q-3-2-3': 'd',
+  'course-q-3-2-4': 'b',
+  'course-q-3-2-5': 'a',
+  'course-q-3-2-6': 'c',
+  'course-q-3-2-7': 'b',
+  'course-q-3-2-8': 'd',
+  'course-q-3-3-1': 'd',
+  'course-q-3-3-2': 'b',
+  'course-q-3-3-3': 'a',
+  'course-q-3-3-4': 'c',
+  'course-q-3-3-5': 'b',
+  'course-q-3-3-6': 'd',
+  'course-q-3-3-7': 'c',
+  'course-q-3-3-8': 'a',
   'course-cap-1-1': 'b',
   'course-cap-1-2': 'c',
   'course-cap-1-3': 'a',
@@ -108,6 +132,12 @@ export const ARENA_CORRECT_MAP: Readonly<Record<string, string>> = {
   'course-cap-2-4': 'b',
   'course-cap-2-5': 'c',
   'course-cap-2-6': 'd',
+  'course-cap-3-1': 'b',
+  'course-cap-3-2': 'd',
+  'course-cap-3-3': 'a',
+  'course-cap-3-4': 'c',
+  'course-cap-3-5': 'd',
+  'course-cap-3-6': 'a',
 };
 
 export const ARENA_DRILL_IDS: readonly string[] = Object.keys(ARENA_CORRECT_MAP);

@@ -19,6 +19,9 @@ LESSON_FILES = [
     ROOT / "src" / "data" / "lessons" / "topic-2-2.ts",
     ROOT / "src" / "data" / "lessons" / "topic-2-3.ts",
     ROOT / "src" / "data" / "lessons" / "topic-2-4.ts",
+    ROOT / "src" / "data" / "lessons" / "topic-3-1.ts",
+    ROOT / "src" / "data" / "lessons" / "topic-3-2.ts",
+    ROOT / "src" / "data" / "lessons" / "topic-3-3.ts",
 ]
 EXTRA_FILES = [
     ROOT / "src" / "data" / "lessons" / "pillar1PracticalExamples.ts",
@@ -29,6 +32,7 @@ VISUAL_FILES = [
     ROOT / "src" / "components" / "visuals" / "ProductRoleVisuals.tsx",
     ROOT / "src" / "components" / "visuals" / "StrategyOkrVisuals.tsx",
     ROOT / "src" / "components" / "visuals" / "CustomerDiscoveryVisuals.tsx",
+    ROOT / "src" / "components" / "visuals" / "HumanCenteredDesignVisuals.tsx",
 ]
 VISUAL_REGISTRY = ROOT / "src" / "components" / "visuals" / "VisualRegistry.tsx"
 
@@ -299,8 +303,8 @@ def audit_file(path: Path, registered_visuals: set[str]) -> tuple[dict, list[str
         if field in ("explanation", "prompt") and re.search(r"\bOption\s+[A-D]\b", val):
             errors.append(f"{path.name}:L{line_no} hardcoded Option letter in {field}: {val[:70]}...")
 
-        # Check (1.x) / (2.x) answer-key tags in options
-        if field == "label" and re.search(r"\([12]\.[1-4](?:\s*[&,]\s*[12]\.[1-4])*\)", val):
+        # Check (1.x) / (2.x) / (3.x) answer-key tags in options
+        if field == "label" and re.search(r"\([123]\.[1-4](?:\s*[&,]\s*[123]\.[1-4])*\)", val):
             errors.append(f"{path.name}:L{line_no} topic tag leak in option label: {val[:70]}...")
 
         # Check "Stops..." template in whatThisPrevents
@@ -388,7 +392,8 @@ def audit_file(path: Path, registered_visuals: set[str]) -> tuple[dict, list[str
     if path.name == "index.ts":
         p1_qs = [q for q in questions if q["id"].startswith("cap-1-")]
         p2_qs = [q for q in questions if q["id"].startswith("cap-2-")]
-        groups = [("Pillar 1 Capstone", p1_qs), ("Pillar 2 Capstone", p2_qs)]
+        p3_qs = [q for q in questions if q["id"].startswith("cap-3-")]
+        groups = [("Pillar 1 Capstone", p1_qs), ("Pillar 2 Capstone", p2_qs), ("Pillar 3 Capstone", p3_qs)]
     elif questions:
         groups = [(path.name, questions)]
 
@@ -461,13 +466,17 @@ def audit_file(path: Path, registered_visuals: set[str]) -> tuple[dict, list[str
     # Check capstones have >= 2 contextBoxes each
     if path.name == "index.ts":
         clean = strip_comments(text)
-        p1_part, _, p2_part = clean.partition("id: 'cap-2-1'")
+        p1_part, _, rest = clean.partition("id: 'cap-2-1'")
+        p2_part, _, p3_part = rest.partition("id: 'cap-3-1'")
         p1_ctx = len(re.findall(r"contextBox:\s*\{", p1_part))
         p2_ctx = len(re.findall(r"contextBox:\s*\{", p2_part))
+        p3_ctx = len(re.findall(r"contextBox:\s*\{", p3_part))
         if p1_ctx < 2:
             errors.append(f"Pillar 1 Capstone: only {p1_ctx} contextBox artifact(s) (need >= 2)")
         if p2_ctx < 2:
             errors.append(f"Pillar 2 Capstone: only {p2_ctx} contextBox artifact(s) (need >= 2)")
+        if p3_ctx < 2:
+            errors.append(f"Pillar 3 Capstone: only {p3_ctx} contextBox artifact(s) (need >= 2)")
 
     summary = {
         "file": path.name,

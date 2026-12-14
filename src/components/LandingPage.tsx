@@ -81,12 +81,12 @@ const LANDING_FAQS: Array<{ question: string; answer: string }> = [
   {
     question: 'How do the 3 paths work together without getting overwhelming?',
     answer:
-      'Product Course, AI Knowledge Hub, and Product Quiz Arena live as three equal, color-coded paths inside one distraction-free notebook workspace. Use the Quiz Arena for 5-minute daily judgment reps, advance through the 7-pillar Product Course for core product craft, and progress sequentially through the 30-course AI Knowledge Hub—all sharing one unified XP score, Rank ladder, Daily Streak with 2 monthly Auto-Shields, and 18 Achievements.',
+      'Product Course, AI Knowledge Hub, and Product Quiz Arena live as three equal, color-coded paths inside one distraction-free notebook workspace. Use the Quiz Arena for 5-minute daily judgment reps, advance through the 7-pillar Product Course for core product craft, and progress sequentially through the 30-course AI Knowledge Hub—all sharing one unified XP score, Rank ladder, Daily Streak with 2 monthly Auto-Shields, and 19 Achievements.',
   },
   {
     question: 'What is free today, and how do the monthly and yearly subscription plans work?',
     answer:
-      'Without signing up, anyone can complete Product Lesson 1.1, AI Knowledge Hub Course 01, and 5 starter Quiz Arena drills free. Creating a free account unlocks all 7 Open Beta product lessons and 101 live drills (shuffled in fast 10-question sets) right now. Early launch subscriptions offer 50% off monthly ($4.99/month vs. $9.99 regular for Product Course; $7.99/month vs. $13.99 regular for Product Mastery Pro with all 30 AI courses) plus an extra 20% off when billed yearly ($3.99/month billed $47.88/year and $6.39/month billed $76.68/year), and you can upgrade or downgrade anytime in My Account.',
+      'Without signing up, anyone can complete Product Lesson 1.1, AI Knowledge Hub Course 01, and 5 starter Quiz Arena drills free. Creating a free account unlocks all 10 Open Beta product lessons and 131 live drills (shuffled in fast 10-question sets) right now. Early launch subscriptions offer 50% off monthly ($4.99/month vs. $9.99 regular for Product Course; $7.99/month vs. $13.99 regular for Product Mastery Pro with all 30 AI courses) plus an extra 20% off when billed yearly ($3.99/month billed $47.88/year and $6.39/month billed $76.68/year), and you can upgrade or downgrade anytime in My Account.',
   },
   {
     question: 'How is this different from generic video courses or blog summaries?',
@@ -429,7 +429,7 @@ export function LandingPage({
 
           <p className="landing-unified-caption">
             All 3 paths feed one unified XP score, Rank ladder, Daily Streak (+2 monthly
-            Auto-Shields), and 18 Achievements.
+            Auto-Shields), and 19 Achievements.
           </p>
         </section>
 
@@ -486,7 +486,7 @@ export function LandingPage({
           <div className="landing-section-head landing-section-head-centered">
             <h2 id="landing-curriculum-heading">Product Course: 7 Connected Pillars</h2>
             <p className="landing-section-lead">
-              Pillars 1 and 2 (7 full lessons) are live today; Pillars 3 through 7 unlock in
+              Pillars 1, 2, and 3 (10 full lessons) are live today; Pillars 4 through 7 unlock in
               sequence.{' '}
               <button type="button" className="landing-inline-link" onClick={onOpenOverview}>
                 Browse full course map &rarr;

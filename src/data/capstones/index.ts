@@ -547,6 +547,281 @@ export const PILLAR_CAPSTONES: Record<string, PillarCapstone> = {
       },
     ],
   },
+
+  'pillar-3': {
+    pillarId: 'pillar-3',
+    title: 'Human-Centered Design, Usability & Ethical Habits Synthesis',
+    tagline:
+      'Six integrated design and behavioral scenarios uniting Don Norman, Steve Krug, Dan Olsen, Marty Cagan, Nir Eyal, Sean Ellis, and Abraham Maslow across mental models, error prevention, rapid testing, and ethical habit loops.',
+    passingPercentage: 80,
+    questions: [
+      {
+        id: 'cap-3-1',
+        category: 'scenario',
+        prompt:
+          'Review this post-redesign escalation from an enterprise treasury web app. Which cross-topic diagnosis best integrates Don Norman, Dan Olsen, and Steve Krug?',
+        contextBox: {
+          label: 'Q3 UX Escalation · VaultFlow Treasury Redesign',
+          content:
+            'After a sleek flat-design visual refresh, wire-transfer completion dropped 28%. Testers could not tell which flat labels were clickable, lost track of their current account tier after deep links, and repeatedly approved transfers in "Test Sandbox" mode thinking they were in "Live Production." Leadership wants to add a 400-word instructional banner at the top of every screen.',
+        },
+        options: [
+          {
+            id: 'a',
+            label:
+              'Add the 400-word banner, run a 10-person focus group on colors, and disable deep links back to the homepage.',
+            explanation:
+              'Incorrect. Krug shows users ignore instruction blocks (Ch. 5, pp. 51–52), Olsen warns focus groups invite groupthink (Ch. 9, p. 144), and redirecting deep links destroys orientation.',
+          },
+          {
+            id: 'b',
+            label:
+              'Restore clear signifiers, add Trunk Test cues, highlight active modes, and prune clutter first.',
+            explanation:
+              'Correct. Flat design erased clickable signifiers (Norman Ch. 1, pp. 13–19; Krug Ch. 10, pp. 152–153), missing breadcrumbs fail the Trunk Test (Krug Ch. 6, pp. 82–83), hidden sandbox state causes mode-error slips (Norman Ch. 5, pp. 177–179), and Krug warns to remove friction rather than add wordy banners (Ch. 5, pp. 51–52).',
+          },
+          {
+            id: 'c',
+            label:
+              'Keep the flat palette for brand aesthetics, add an "Are you sure?" modal, and train finance staff quarterly.',
+            explanation:
+              'Incorrect. Norman warns against blaming or training around bad design (Ch. 5, pp. 162–167) and proves confirmation modals fail when users expect a dialog in the wrong mode (pp. 203–205).',
+          },
+          {
+            id: 'd',
+            label:
+              'Add weekly email nudges, display a transfer-streak widget, and run an A/B test on button colors.',
+            explanation:
+              'Incorrect. Adding email nudges, streak widgets, or button-color tests onto a confusing interface violates Olsen’s UX Iceberg and Krug’s Reservoir of Goodwill, accelerating frustration instead of fixing execution gulfs.',
+          },
+        ],
+        correctOptionId: 'b',
+        citations: [
+          { bookId: 'design-everyday-things', bookShortTitle: 'Design of Everyday Things', location: 'Ch. 1, pp. 13–19; Ch. 5, pp. 177–179, 203–205' },
+          { bookId: 'dont-make-me-think', bookShortTitle: "Don't Make Me Think", location: 'Ch. 5, pp. 51–52; Ch. 6, pp. 82–83; Ch. 10, pp. 152–153' },
+          { bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 8, pp. 116–135' },
+        ],
+      },
+      {
+        id: 'cap-3-2',
+        category: 'scenario',
+        prompt:
+          'A B2B medical-billing platform notices experienced clerks occasionally void the wrong patient invoice because the "Archive Draft" and "Void Finalized Claim" buttons share identical gray styling and sit 4 pixels apart, while a generic "Are you sure?" modal fails to stop losses. Which combined Pillar 3 intervention fixes both root causes?',
+        options: [
+          {
+            id: 'a',
+            label:
+              'Keep both buttons adjacent for expert speed, add a mandatory training quiz, and track clerk mistake counts.',
+            explanation:
+              'Incorrect. Norman proves slips happen most often to experts on autopilot (Ch. 5, p. 173), so punitive tracking and retraining fail while identical adjacent controls continue inducing description-similarity slips.',
+          },
+          {
+            id: 'b',
+            label:
+              'Replace the confirmation modal with a mandatory onboarding walkthrough and compact icon-only action buttons.',
+            explanation:
+              'Incorrect. Krug shows users skip walkthroughs and muddle through (Ch. 2, pp. 25–27), and shrinking labels into icon-only controls removes knowledge in the world and worsens execution errors.',
+          },
+          {
+            id: 'c',
+            label:
+              'Move both buttons into a hidden hover menu so clerks must search deliberately before clicking either option.',
+            explanation:
+              'Incorrect. Hidden hover menus fail completely on touch devices (Krug Ch. 10, p. 152) and still leave identical controls grouped together without structural constraints or recovery.',
+          },
+          {
+            id: 'd',
+            label:
+              'Separate and visually differentiate both controls, surface invoice details prominently, and add reversible Undo.',
+            explanation:
+              'Correct. Identical adjacent controls induce description-similarity slips (Norman Ch. 5, p. 175), while generic confirmations fail when users focus on the action rather than the target object (pp. 203–205). Physical separation, distinct signifiers, object prominence, and reversible Undo protect users structurally.',
+          },
+        ],
+        correctOptionId: 'd',
+        citations: [
+          { bookId: 'design-everyday-things', bookShortTitle: 'Design of Everyday Things', location: 'Ch. 4, pp. 125–128; Ch. 5, pp. 173–175, 202–205' },
+          { bookId: 'dont-make-me-think', bookShortTitle: "Don't Make Me Think", location: 'Ch. 3, pp. 33–38; Ch. 11, pp. 170–171' },
+        ],
+      },
+      {
+        id: 'cap-3-3',
+        category: 'anti-pattern',
+        prompt:
+          'Audit this growth proposal for a home-mortgage refinancing platform. Which diagnosis unites Nir Eyal, Sean Ellis, and Don Norman across Habit Zone fit, trigger hygiene, and ethical design?',
+        contextBox: {
+          label: 'Growth Pitch · HomeRate Refinance App',
+          content:
+            '“Customers only refinance once every 5 to 7 years, so let’s build daily engagement habits! We’ll send 4 push alerts weekly with dynamic 9-minute rate-lock countdown banners, award HomeHero points for daily check-ins, and auto-sync address books on signup for instant friend invites. The executive team uses private bankers so we don’t use the consumer check-in tab ourselves, yet it should lift DAU.”',
+        },
+        options: [
+          {
+            id: 'a',
+            label:
+              'Refinancing sits outside the Habit Zone, fake timers and contact spam erode trust, and this falls into Dealer.',
+            explanation:
+              'Correct. Eyal’s Habit Zone curve never reaches the utility axis for rare multi-year actions (Ch. 1), contact-spam dark patterns and fake urgency destroy goodwill (Eyal Ch. 2; Ellis Ch. 6; Krug Ch. 11), and building a hook the maker will not use that fails to improve life lands squarely in the Dealer quadrant (Eyal Ch. 6; Norman Ch. 7, p. 291).',
+          },
+          {
+            id: 'b',
+            label:
+              'Daily refinancing check-ins fit the Habit Zone well if the team swaps HomeHero points for variable cash lotteries.',
+            explanation:
+              'Incorrect. High utility cannot pull a once-every-five-years decision into automatic daily habits (Eyal Ch. 1), and variable cash payouts failed to retain users in Eyal’s Mahalo Answers case (Ch. 4).',
+          },
+          {
+            id: 'c',
+            label:
+              'The pitch belongs in the Facilitator quadrant once executives install the app and A/B test urgency banner phrasing.',
+            explanation:
+              'Incorrect. Installing the app does not make artificial countdown urgency materially improve users’ lives, and Ellis warns abusive triggers cause opt-outs and uninstalls when measured against holdout controls (Ch. 6).',
+          },
+          {
+            id: 'd',
+            label:
+              'Auto-inviting phone contacts is an Owned Trigger that lowers Viral Cycle Time without hurting user autonomy.',
+            explanation:
+              'Incorrect. Eyal classifies contact invites as Relationship Triggers and explicitly warns that tricking users into spamming contacts is a dark pattern that destroys trust and autonomy (Ch. 2 & Ch. 4).',
+          },
+        ],
+        correctOptionId: 'a',
+        citations: [
+          { bookId: 'hooked', bookShortTitle: 'Hooked', location: 'Ch. 1, "The Habit Zone"; Ch. 2, "Trigger"; Ch. 6, "Manipulation Matrix"' },
+          { bookId: 'hacking-growth', bookShortTitle: 'Hacking Growth', location: 'Ch. 6, "Ins and Outs of Triggers"' },
+          { bookId: 'design-everyday-things', bookShortTitle: 'Design of Everyday Things', location: 'Ch. 7, pp. 291–295' },
+        ],
+      },
+      {
+        id: 'cap-3-4',
+        category: 'scenario',
+        prompt:
+          'Your team wants to settle a heated debate over two competing conceptual models and information architectures for a redesigned expense-approval flow while validating whether finance controllers will switch from spreadsheets. How should you reconcile Steve Krug, Dan Olsen, and Marty Cagan?',
+        options: [
+          {
+            id: 'a',
+            label:
+              'Recruit 3 random friends from any profession to judge both UI clarity and finance-controller willingness to pay.',
+            explanation:
+              'Incorrect. Krug’s loose recruiting works for pure usability (Ch. 9, pp. 120–121), yet Olsen warns testing value outside your target segment sends product decisions off a cliff (Ch. 9, pp. 148–149, 165).',
+          },
+          {
+            id: 'b',
+            label:
+              'Skip live prototypes and ask 10 controllers in a focus group which wireframe layout they prefer for Q4 delivery.',
+            explanation:
+              'Incorrect. Both Krug (Ch. 9, pp. 112–113) and Olsen (Ch. 9, p. 144) emphasize that focus groups cannot test usability and suffer from vocal domination and groupthink.',
+          },
+          {
+            id: 'c',
+            label:
+              'Run 1-on-1 tests with screened controllers on a realistic prototype, checking usability before value.',
+            explanation:
+              'Correct. Screening target controllers satisfies Olsen’s PMF validity rule (Ch. 9, pp. 148–149), running usability immediately before value on a realistic prototype follows Cagan’s sequence (Ch. 50 & 53, pp. 245, 260–262), and watching live ends internal religious debates (Krug Ch. 8–9, pp. 109, 137).',
+          },
+          {
+            id: 'd',
+            label:
+              'Code the full workflow first so engineers can run a 50-user lab test and send a 40-page PDF report to executives.',
+            explanation:
+              'Incorrect. Cagan warns against testing after engineering builds production code (Ch. 50, p. 243), and Krug rejects massive late-stage reports in favor of fast recurring rounds and brief summaries (Ch. 9, pp. 114–117).',
+          },
+        ],
+        correctOptionId: 'c',
+        citations: [
+          { bookId: 'dont-make-me-think', bookShortTitle: "Don't Make Me Think", location: 'Ch. 8–9, pp. 109–139' },
+          { bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 9, pp. 144–165' },
+          { bookId: 'inspired', bookShortTitle: 'Inspired', location: 'Ch. 50, pp. 243–249; Ch. 53, pp. 260–262' },
+        ],
+      },
+      {
+        id: 'cap-3-5',
+        category: 'scenario',
+        prompt:
+          'Examine this Wave-3 usability and habit audit for a language-learning mobile app. Which prioritized plan best integrates Olsen’s UX Iceberg, Fogg’s Ability model, and Eyal’s Habit Testing?',
+        contextBox: {
+          label: 'Wave-3 Audit · LinguaPath Mobile App',
+          content:
+            'Usability: 5 of 5 target learners completed a 3-minute lesson smoothly (ease 9.2/10). Onboarding asks users to create a 12-field profile and choose 4 grammar tracks BEFORE trying a single lesson, causing 64% Day-0 drop-off. Among finishers, 8% practice 5+ days/week; cohort analysis shows 91% of those devotees completed 1 quick audio dialogue and bookmarked 3 phrases in Session 1.',
+        },
+        options: [
+          {
+            id: 'a',
+            label:
+              'Redesign typography and button colors first, keep the 12-field form, and celebrate 8% as finished Product-Market Fit.',
+            explanation:
+              'Incorrect. Visual polish will not fix premature onboarding friction (Olsen Ch. 8, pp. 116–135), and Eyal explicitly warns that passing the 5% Habit Testing signal is only a starting clue, not full business sustainability (Ch. 8).',
+          },
+          {
+            id: 'b',
+            label:
+              'Add an interactive motivation carousel explaining fluency benefits right before the 12-field signup form appears.',
+            explanation:
+              'Incorrect. Eyal proves increasing Ability by cutting friction outperforms trying to boost Motivation (Ch. 3), and Krug notes users skip promotional walls of copy before finishing core tasks (Ch. 5, pp. 49–52).',
+          },
+          {
+            id: 'c',
+            label:
+              'Lock the audio dialogue behind a 7-day login streak so new learners invest time before earning their first reward.',
+            explanation:
+              'Incorrect. Eyal shows Investment must follow Variable Reward rather than precede it (Ch. 5), because users will not commit effort before experiencing tangible value.',
+          },
+          {
+            id: 'd',
+            label:
+              'Cut the upfront 12-field form, route Day-0 users straight into the 1-dialogue Habit Path, and request bookmarks after.',
+            explanation:
+              'Correct. Removing upfront Brain-Cycle and Time friction applies Fogg B=MAT (Eyal Ch. 3; Olsen’s Law of Usability, p. 113), routing new users down the codified devotee Habit Path applies Habit Testing Step 3 (Eyal Ch. 8), and requesting phrase bookmarks after the dialogue places Stored-Value Investment after the reward (Eyal Ch. 5).',
+          },
+        ],
+        correctOptionId: 'd',
+        citations: [
+          { bookId: 'hooked', bookShortTitle: 'Hooked', location: 'Ch. 3, "Action"; Ch. 5, "Investment"; Ch. 8, "Habit Testing"' },
+          { bookId: 'lean-product-playbook', bookShortTitle: 'Lean Product Playbook', location: 'Ch. 8, pp. 113, 116–129; Ch. 9, pp. 163–165' },
+        ],
+      },
+      {
+        id: 'cap-3-6',
+        category: 'conceptual',
+        prompt:
+          'How do Don Norman’s three processing levels, Abraham Maslow’s motivation hierarchy, and Nir Eyal’s variable rewards + investments fit together in durable product design?',
+        options: [
+          {
+            id: 'a',
+            label:
+              'Clear usability supports behavioral flow, while Tribe and Self rewards tap Maslowian belonging, esteem, and mastery.',
+            explanation:
+              'Correct. Norman’s Behavioral and Reflective levels require dependable usability and pride (Ch. 2, pp. 49–56), while Eyal’s Tribe and Self rewards endure when grounded in Maslow’s Belonging, two-part Esteem, and Self-Actualization while preserving user autonomy (Maslow pp. 380–384; Eyal Ch. 4–5).',
+          },
+          {
+            id: 'b',
+            label:
+              'Strong visceral aesthetics sustain repeat engagement when paired with variable cash payouts for daily login streaks.',
+            explanation:
+              'Incorrect. Norman notes severe behavioral frustration erases visceral appeal (Ch. 2, pp. 53–55), and Eyal’s Mahalo Answers case proves variable cash bounties fail without intrinsic or social pull (Ch. 4).',
+          },
+          {
+            id: 'c',
+            label:
+              'Maslow’s hierarchy implies users ignore belonging or esteem features until foundational reliability hits zero defects.',
+            explanation:
+              'Incorrect. Maslow explicitly states needs operate via partial satisfaction rather than rigid all-or-nothing thresholds (Section III, pp. 388–389), and users weigh belonging and esteem alongside usability.',
+          },
+          {
+            id: 'd',
+            label:
+              'Infinite variability requires removing manual notification controls so reflective thought does not break habit loops.',
+            explanation:
+              'Incorrect. Both Eyal’s "But you are free" reactance findings (Ch. 4) and Maslow’s autonomy preconditions (pp. 383–384) show stripping user freedom provokes backlash and churn.',
+          },
+        ],
+        correctOptionId: 'a',
+        citations: [
+          { bookId: 'design-everyday-things', bookShortTitle: 'Design of Everyday Things', location: 'Ch. 2, pp. 49–56; Ch. 7, pp. 291–294' },
+          { bookId: 'maslow', bookShortTitle: 'Maslow', location: 'Section II, pp. 380–385' },
+          { bookId: 'hooked', bookShortTitle: 'Hooked', location: 'Ch. 4, "Variable Reward"; Ch. 5, "Investment"' },
+        ],
+      },
+    ],
+  },
 };
 
 export function getPillarCapstone(pillarId: string): PillarCapstone | undefined {

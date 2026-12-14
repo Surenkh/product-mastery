@@ -24,9 +24,9 @@
 
 **Product Mastery** (*Big Fat Product Notes*) is an interactive, visual-first learning platform for Product Managers and Product Builders. Designed around a crisp tactile notebook aesthetic (with both **Light Notebook** and **Dark Night Desk** themes), it unifies three equal-weight learning paths under one shared XP, Product Rank, Daily Streak, and Achievements engine:
 
-1. **Path 1 — Product Course (7 Pillars · 25 Book-Cited Lessons):** Deep, structured lessons grounded in canonical product books (*Inspired*, *The Lean Product Playbook*, *The Four Steps to the Epiphany*, *Empower*, *Maslow*, *The Principles of Scientific Management*, and *History of Product Management*), complete with 21 interactive SVG visuals, Practical Examples, Quick Checks, and Pillar Capstones.
+1. **Path 1 — Product Course (7 Pillars · 25 Book-Cited Lessons · 10 Live Today across Pillars 1–3):** Deep, structured lessons grounded in canonical product books (*Inspired*, *The Lean Product Playbook*, *The Four Steps to the Epiphany*, *Empower*, *Maslow*, *The Principles of Scientific Management*, *The Design of Everyday Things*, *Don't Make Me Think*, *Hooked*, and *Hacking Growth*), complete with 30 interactive SVG visuals, Practical Examples, Quick Checks, and 3 Pillar Capstones.
 2. **Path 2 — AI Knowledge Hub (5 Tracks · 30 Visual AI Courses · 150 Mastery Gate Questions):** Step-by-step visual courses progressing from Machine Learning fundamentals, Neurons, and RAG to MCP, Agent Skills, Multi-Agent Teams, and Enterprise AI Infrastructure. Course 01 is free for everyone; Courses 02–30 unlock sequentially via 5-question mastery gates (`>= 4/5`).
-3. **Path 3 — Product Quiz Arena (101 Live Drills in Fast 10-Question Shuffled Sets):** Scenario-based product judgment drills combining 30 standalone scenarios and 71 verified Main Course & Capstone drills, dealt in randomly shuffled 10-question sets (~5 min) with hand-drawn clues, keyboard shortcuts (`1–4`, `Enter`), pillar pack filters, and instant book-cited explanations.
+3. **Path 3 — Product Quiz Arena (131 Live Drills in Fast 10-Question Shuffled Sets):** Scenario-based product judgment drills combining 30 standalone scenarios and 101 verified Main Course & Capstone drills across Pillars 1–3, dealt in randomly shuffled 10-question sets (~5 min) with hand-drawn clues, keyboard shortcuts (`1–4`, `Enter`), pillar pack filters, and instant book-cited explanations.
 
 ---
 
@@ -36,7 +36,7 @@
 - **Unified Gamification Engine:**
   - **XP & Product Ranks:** Earn XP from reading lessons, inspecting Practical Examples, studying AI diagrams, passing Quick Checks, clearing 5-question AI Mastery Gates, and solving Arena drills.
   - **Daily Streaks & Auto-Shields:** Tracks current and longest streaks with **2 automatic monthly Auto-Shields** (no manual activation required).
-  - **18 Hand-Inked Achievement Badges:** Unlockable milestones across Product Craft, AI Systems, Quiz Arena, and Daily Consistency.
+  - **19 Hand-Inked Achievement Badges:** Unlockable milestones across Product Craft, AI Systems, Quiz Arena, and Daily Consistency.
 - **Interactive Notebook Visuals:** 6 reusable interactive diagram engines (Nested Hierarchy, Comparison Matrix, Flow Pipeline, Quadrant Grid, Hub-and-Spoke, Layered Stack) with dynamic color-matched inspector panels and `<dialog>` fullscreen zoom.
 - **Code-Split Performance:** Track-by-track lazy loading (`track1`–`track5`), per-topic lesson bundles, lightweight answer-key manifests (`arenaManifest.ts`, `capstoneManifest.ts`), and automated quality audits (`scripts/audit_main_course.py`, `scripts/audit_quiz_arena.py`, `scripts/audit_ai_hub.py`).
 - **SEO & Accessibility:** Structured `FAQPage` & `Course` JSON-LD metadata in `index.html`, semantic landmarks, keyboard navigation, and full Light/Dark theme support.
@@ -50,8 +50,8 @@ flowchart LR
   User["Learner Browser"] --> Router["Hash Router (#home / #overview / #ai / #arena / #account)"]
   Router --> Path1["Path 1: Product Course\n(Lazy Topic Chunks + Capstones)"]
   Router --> Path2["Path 2: AI Knowledge Hub\n(5 Lazy Track Bundles · 30 Courses)"]
-  Router --> Path3["Path 3: Product Quiz Arena\n(101 Drills · 10-Q Shuffled Sets)"]
-  Path1 & Path2 & Path3 --> Engine["Unified Gamification Engine\n(XP · Ranks · Streaks · 2 Auto-Shields · 18 Badges)"]
+  Router --> Path3["Path 3: Product Quiz Arena\n(131 Drills · 10-Q Shuffled Sets)"]
+  Path1 & Path2 & Path3 --> Engine["Unified Gamification Engine\n(XP · Ranks · Streaks · 2 Auto-Shields · 19 Badges)"]
   Engine --> Store["Scoped Local Persistence\n(Guest + Account Sessions)"]
 ```
 

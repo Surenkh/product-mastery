@@ -231,7 +231,10 @@ export type QuizArenaDoodleKind =
   | 'six-role-map'
   | 'opportunity-lens'
   | 'benefit-ladder'
-  | 'hiring-scorecard';
+  | 'hiring-scorecard'
+  | 'gulf-iceberg'
+  | 'trunk-error-shield'
+  | 'hook-ethics-loop';
 
 export type QuizArenaDoodleId = QuizArenaDoodleKind;
 
@@ -319,6 +322,7 @@ export type AchievementBadgeArt =
   | 'zero-defect'
   | 'pillar-1-champ'
   | 'pillar-2-champ'
+  | 'pillar-3-champ'
   | 'arena-sprinter'
   | 'arena-tactician'
   | 'arena-legend'

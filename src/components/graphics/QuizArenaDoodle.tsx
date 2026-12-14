@@ -29,6 +29,9 @@ const DEFAULT_ARIA_LABELS: Record<QuizArenaDoodleId, string> = {
   'opportunity-lens': 'Hand-inked Opportunity Assessment sheet with an animated magnifying lens highlighting Value Risk #1 before solution canvas boxes.',
   'benefit-ladder': 'Hand-inked Benefit Ladder climbing from a surface feature request up through functional outcomes to a deeper user goal.',
   'hiring-scorecard': 'Hand-inked Product Manager hiring scorecard comparing passive domain pedigree against high-curiosity discovery hustle.',
+  'gulf-iceberg': 'Hand-inked UX Design Iceberg separating surface visual polish above the waterline from interaction, information architecture, and conceptual models below.',
+  'trunk-error-shield': 'Hand-inked scannable Trunk Test wireframe beside a protective error-prevention and Undo shield.',
+  'hook-ethics-loop': 'Hand-inked four-phase Trigger, Action, Variable Reward, and Investment cycle centered on an ethical Facilitator check.',
 };
 
 /**
@@ -895,6 +898,84 @@ export function QuizArenaDoodle({ variant, className, ariaLabel }: QuizArenaDood
           <rect x="106" y="38" width="48" height="6" rx="2.5" fill="var(--color-surface-sunk)" />
           <rect x="106" y="49" width="40" height="6" rx="2.5" fill="var(--color-surface-sunk)" />
           <rect x="106" y="60" width="52" height="6" rx="2.5" fill="var(--color-surface-sunk)" />
+        </g>
+      )}
+
+      {variant === 'gulf-iceberg' && (
+        <g>
+          {/* Waterline separating tip and deep layers */}
+          <line x1="14" y1="40" x2="170" y2="40" stroke="var(--p2-main)" strokeWidth="1.8" strokeDasharray="5 3" />
+          {/* Iceberg Tip (Visual UI) */}
+          <polygon points="92,11 116,40 68,40" fill="var(--note-yellow)" stroke="var(--color-ink-border)" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Iceberg Submerged Mass (Interaction, IA, Conceptual) */}
+          <polygon points="68,40 116,40 138,79 46,79" fill="var(--p3-tint)" stroke="var(--color-ink-border)" strokeWidth="1.8" strokeLinejoin="round" />
+          <line x1="60" y1="53" x2="124" y2="53" stroke="var(--p3-main)" strokeWidth="1.2" opacity="0.7" />
+          <line x1="53" y1="66" x2="131" y2="66" stroke="var(--p3-main)" strokeWidth="1.2" opacity="0.7" />
+          <text x="92" y="34" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.4" fontWeight="700">
+            UI TIP
+          </text>
+          <text x="92" y="49" textAnchor="middle" fill="var(--p3-ink)" fontFamily="var(--font-mono)" fontSize="6.2" fontWeight="700">
+            INTERACTION
+          </text>
+          <text x="92" y="62" textAnchor="middle" fill="var(--p3-ink)" fontFamily="var(--font-mono)" fontSize="6.2" fontWeight="700">
+            INFO ARCH
+          </text>
+          <text x="92" y="75" textAnchor="middle" fill="var(--p3-ink)" fontFamily="var(--font-mono)" fontSize="6.2" fontWeight="700">
+            CONCEPTUAL
+          </text>
+        </g>
+      )}
+
+      {variant === 'trunk-error-shield' && (
+        <g>
+          {/* Left: Miniature Scannable Page with Trunk Test Markers */}
+          <rect x="16" y="14" width="76" height="64" rx="6" fill="var(--color-surface)" stroke="var(--color-ink-border)" strokeWidth="1.8" />
+          <rect x="22" y="20" width="22" height="9" rx="2.5" fill="var(--p3-main)" />
+          <rect x="48" y="20" width="38" height="9" rx="2.5" fill="var(--note-sky)" stroke="var(--color-ink-border)" strokeWidth="1" />
+          <rect x="22" y="35" width="44" height="7" rx="2" fill="var(--note-yellow)" stroke="var(--color-ink-border)" strokeWidth="1" />
+          <rect x="22" y="47" width="64" height="5" rx="2" fill="var(--color-surface-sunk)" />
+          <rect x="22" y="56" width="52" height="5" rx="2" fill="var(--color-surface-sunk)" />
+          <text x="54" y="73" textAnchor="middle" fill="var(--color-ink-muted)" fontFamily="var(--font-mono)" fontSize="6.2" fontWeight="700">
+            TRUNK TEST
+          </text>
+          {/* Right: Error Prevention & Undo Shield */}
+          <path
+            d="M 136 16 L 160 23 V 43 C 160 57 148 66 136 72 C 124 66 112 57 112 43 V 23 Z"
+            fill="var(--p3-tint)"
+            stroke="var(--color-ink-border)"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path d="M 127 42 A 10 10 0 1 1 139 51" fill="none" stroke="var(--p3-main)" strokeWidth="2.4" strokeLinecap="round" />
+          <polygon points="122,42 129,37 129,47" fill="var(--p3-main)" />
+          <text x="136" y="83" textAnchor="middle" fill="var(--p3-ink)" fontFamily="var(--font-mono)" fontSize="6.2" fontWeight="700">
+            UNDO · GUARD
+          </text>
+        </g>
+      )}
+
+      {variant === 'hook-ethics-loop' && (
+        <g>
+          {/* Four-Phase Ethical Hook Cycle */}
+          <circle cx="92" cy="46" r="24" fill="none" stroke="var(--p3-main)" strokeWidth="2.2" strokeDasharray="5 3" className="bfn-qd-dash-flow" />
+          <rect x="66" y="10" width="52" height="14" rx="4" fill="var(--note-yellow)" stroke="var(--color-ink-border)" strokeWidth="1.4" />
+          <text x="92" y="19.5" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.4" fontWeight="700">
+            TRIGGER
+          </text>
+          <rect x="118" y="39" width="50" height="14" rx="4" fill="var(--note-sky)" stroke="var(--color-ink-border)" strokeWidth="1.4" />
+          <text x="143" y="48.5" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.4" fontWeight="700">
+            ACTION
+          </text>
+          <rect x="66" y="68" width="52" height="14" rx="4" fill="var(--note-lime)" stroke="var(--color-ink-border)" strokeWidth="1.4" />
+          <text x="92" y="77.5" textAnchor="middle" fill="var(--color-ink-on-sticker)" fontFamily="var(--font-mono)" fontSize="6.4" fontWeight="700">
+            REWARD
+          </text>
+          <rect x="16" y="39" width="50" height="14" rx="4" fill="var(--p3-tint)" stroke="var(--p3-main)" strokeWidth="1.4" />
+          <text x="41" y="48.5" textAnchor="middle" fill="var(--p3-ink)" fontFamily="var(--font-mono)" fontSize="6.4" fontWeight="700">
+            INVEST
+          </text>
+          <circle cx="92" cy="46" r="10" fill="var(--color-surface)" stroke="var(--color-ink-border)" strokeWidth="1.5" />
+          <path d="M 88 46 L 91 49 L 97 42.5" fill="none" stroke="var(--p1-main)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
         </g>
       )}
     </svg>

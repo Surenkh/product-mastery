@@ -9,20 +9,28 @@ import type { PillarCapstone } from '../../types/course';
  */
 export const CAPSTONE_CORRECT_MAPS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   'pillar-1': {
-    'cap-1-1': 'a',
-    'cap-1-2': 'b',
+    'cap-1-1': 'b',
+    'cap-1-2': 'c',
     'cap-1-3': 'a',
-    'cap-1-4': 'b',
+    'cap-1-4': 'd',
     'cap-1-5': 'c',
-    'cap-1-6': 'a',
+    'cap-1-6': 'b',
   },
   'pillar-2': {
     'cap-2-1': 'a',
-    'cap-2-2': 'b',
-    'cap-2-3': 'b',
+    'cap-2-2': 'c',
+    'cap-2-3': 'd',
     'cap-2-4': 'b',
-    'cap-2-5': 'b',
-    'cap-2-6': 'b',
+    'cap-2-5': 'c',
+    'cap-2-6': 'd',
+  },
+  'pillar-3': {
+    'cap-3-1': 'b',
+    'cap-3-2': 'd',
+    'cap-3-3': 'a',
+    'cap-3-4': 'c',
+    'cap-3-5': 'd',
+    'cap-3-6': 'a',
   },
 };
 

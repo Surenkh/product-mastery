@@ -67,6 +67,34 @@ const EvidenceReferenceLadderVisual = lazy(() =>
   import('./CustomerDiscoveryVisuals').then((m) => ({ default: m.EvidenceReferenceLadderVisual }))
 );
 
+const GulfSevenStagesVisual = lazy(() =>
+  import('./HumanCenteredDesignVisuals').then((m) => ({ default: m.GulfSevenStagesVisual }))
+);
+const ConstraintsForcingFunctionsVisual = lazy(() =>
+  import('./HumanCenteredDesignVisuals').then((m) => ({ default: m.ConstraintsForcingFunctionsVisual }))
+);
+const UxDesignIcebergVisual = lazy(() =>
+  import('./HumanCenteredDesignVisuals').then((m) => ({ default: m.UxDesignIcebergVisual }))
+);
+const ScannabilityTrunkTestVisual = lazy(() =>
+  import('./HumanCenteredDesignVisuals').then((m) => ({ default: m.ScannabilityTrunkTestVisual }))
+);
+const SlipsVsMistakesLabVisual = lazy(() =>
+  import('./HumanCenteredDesignVisuals').then((m) => ({ default: m.SlipsVsMistakesLabVisual }))
+);
+const UsabilityVsValueMatrixVisual = lazy(() =>
+  import('./HumanCenteredDesignVisuals').then((m) => ({ default: m.UsabilityVsValueMatrixVisual }))
+);
+const HabitZoneTriggerMapVisual = lazy(() =>
+  import('./HumanCenteredDesignVisuals').then((m) => ({ default: m.HabitZoneTriggerMapVisual }))
+);
+const HookCycleFoggLabVisual = lazy(() =>
+  import('./HumanCenteredDesignVisuals').then((m) => ({ default: m.HookCycleFoggLabVisual }))
+);
+const ManipulationMatrixEthicsVisual = lazy(() =>
+  import('./HumanCenteredDesignVisuals').then((m) => ({ default: m.ManipulationMatrixEthicsVisual }))
+);
+
 /**
  * Code-Split Registry mapping chapter `visualId` keys to interactive SVG labs.
  * Each Pillar's visual bundle loads lazily only when a learner opens that lesson.
@@ -95,6 +123,16 @@ const VISUAL_MAP: Record<string, ComponentType> = {
   'discovery-recruiting-cohorts': DiscoveryRecruitingCohortsVisual,
   'discovery-interview-anatomy': DiscoveryInterviewAnatomyVisual,
   'evidence-and-reference-ladder': EvidenceReferenceLadderVisual,
+  // Pillar 3 (9/9 chapter visual parity)
+  'gulf-seven-stages-explorer': GulfSevenStagesVisual,
+  'constraints-forcing-functions': ConstraintsForcingFunctionsVisual,
+  'ux-design-iceberg': UxDesignIcebergVisual,
+  'scannability-trunk-test': ScannabilityTrunkTestVisual,
+  'slips-vs-mistakes-lab': SlipsVsMistakesLabVisual,
+  'usability-vs-value-matrix': UsabilityVsValueMatrixVisual,
+  'habit-zone-trigger-map': HabitZoneTriggerMapVisual,
+  'hook-cycle-fogg-lab': HookCycleFoggLabVisual,
+  'manipulation-matrix-ethics': ManipulationMatrixEthicsVisual,
 };
 
 export function LessonVisual({ visualId }: { visualId: string }) {

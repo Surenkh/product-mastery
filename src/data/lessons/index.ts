@@ -15,6 +15,9 @@ const LESSON_LOADERS: Record<string, LessonLoader> = {
   '2.2': () => import('./topic-2-2').then((m) => m.TOPIC_2_2),
   '2.3': () => import('./topic-2-3').then((m) => m.TOPIC_2_3),
   '2.4': () => import('./topic-2-4').then((m) => m.TOPIC_2_4),
+  '3.1': () => import('./topic-3-1').then((m) => m.TOPIC_3_1),
+  '3.2': () => import('./topic-3-2').then((m) => m.TOPIC_3_2),
+  '3.3': () => import('./topic-3-3').then((m) => m.TOPIC_3_3),
 };
 
 const LESSON_CACHE = new Map<string, LessonContent>();

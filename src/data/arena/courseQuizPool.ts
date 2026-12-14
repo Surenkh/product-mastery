@@ -13,10 +13,13 @@ import { TOPIC_2_1 } from '../lessons/topic-2-1';
 import { TOPIC_2_2 } from '../lessons/topic-2-2';
 import { TOPIC_2_3 } from '../lessons/topic-2-3';
 import { TOPIC_2_4 } from '../lessons/topic-2-4';
+import { TOPIC_3_1 } from '../lessons/topic-3-1';
+import { TOPIC_3_2 } from '../lessons/topic-3-2';
+import { TOPIC_3_3 } from '../lessons/topic-3-3';
 import { STARTER_ARENA_DRILLS } from './starterDrills';
 
 interface CoursePoolSource {
-  pillarId: 'pillar-1' | 'pillar-2';
+  pillarId: 'pillar-1' | 'pillar-2' | 'pillar-3';
   topicId: string;
   skillTag: string;
   defaultDoodle: QuizArenaDoodleKind;
@@ -89,6 +92,33 @@ const COURSE_POOL_SOURCES: CoursePoolSource[] = [
     antiPatternDoodle: 'misbehavior-radar',
     lesson: TOPIC_2_4,
   },
+  {
+    pillarId: 'pillar-3',
+    topicId: '3.1',
+    skillTag: 'Mental Models, Gulfs & UX Iceberg',
+    defaultDoodle: 'gulf-iceberg',
+    scenarioDoodle: 'gulf-iceberg',
+    antiPatternDoodle: 'gulf-iceberg',
+    lesson: TOPIC_3_1,
+  },
+  {
+    pillarId: 'pillar-3',
+    topicId: '3.2',
+    skillTag: 'Scannability, Error Design & Usability Testing',
+    defaultDoodle: 'trunk-error-shield',
+    scenarioDoodle: 'trunk-error-shield',
+    antiPatternDoodle: 'trunk-error-shield',
+    lesson: TOPIC_3_2,
+  },
+  {
+    pillarId: 'pillar-3',
+    topicId: '3.3',
+    skillTag: 'Hook Model, Fogg B=MAT & Ethical Habits',
+    defaultDoodle: 'hook-ethics-loop',
+    scenarioDoodle: 'hook-ethics-loop',
+    antiPatternDoodle: 'hook-ethics-loop',
+    lesson: TOPIC_3_3,
+  },
 ];
 
 function difficultyForCategory(category: QuizQuestion['category'], isCapstone = false): QuizDifficulty {
@@ -100,7 +130,7 @@ function difficultyForCategory(category: QuizQuestion['category'], isCapstone = 
 function adaptCourseQuestion(
   q: QuizQuestion,
   meta: {
-    pillarId: 'pillar-1' | 'pillar-2';
+    pillarId: 'pillar-1' | 'pillar-2' | 'pillar-3';
     topicId: string;
     skillTag: string;
     doodleKind: QuizArenaDoodleKind;
@@ -120,7 +150,7 @@ function adaptCourseQuestion(
 }
 
 /**
- * Per-question doodle overrides for the 71 imported Main Course & Capstone drills
+ * Per-question doodle overrides for the 101 imported Main Course & Capstone drills
  * so every drill displays a domain-accurate, non-misleading visual cue.
  */
 const COURSE_DOODLE_OVERRIDES: Record<string, QuizArenaDoodleKind> = {
@@ -169,10 +199,17 @@ const COURSE_DOODLE_OVERRIDES: Record<string, QuizArenaDoodleKind> = {
   'cap-2-4': 'kano-drift-clock',
   'cap-2-5': 'interviews',
   'cap-2-6': 'problem-space',
+  // Pillar 3 Capstone
+  'cap-3-1': 'gulf-iceberg',
+  'cap-3-2': 'trunk-error-shield',
+  'cap-3-3': 'hook-ethics-loop',
+  'cap-3-4': 'trunk-error-shield',
+  'cap-3-5': 'hook-ethics-loop',
+  'cap-3-6': 'gulf-iceberg',
 };
 
 /**
- * All 71 verified 4-option Mastery Check & Capstone questions from Pillars 1–2,
+ * All 101 verified 4-option Mastery Check & Capstone questions from Pillars 1–3,
  * adapted into StandaloneQuizDrill format with unique `course-*` IDs.
  */
 export const COURSE_QUIZ_ARENA_DRILLS: StandaloneQuizDrill[] = [
@@ -215,11 +252,22 @@ export const COURSE_QUIZ_ARENA_DRILLS: StandaloneQuizDrill[] = [
       isCapstone: true,
     })
   ),
+  ...(PILLAR_CAPSTONES['pillar-3']?.questions ?? []).map((q) =>
+    adaptCourseQuestion(q, {
+      pillarId: 'pillar-3',
+      topicId: '3.3',
+      skillTag: 'Pillar 3 Synthesis Capstone',
+      doodleKind:
+        COURSE_DOODLE_OVERRIDES[q.id] ??
+        (q.category === 'anti-pattern' ? 'hook-ethics-loop' : 'gulf-iceberg'),
+      isCapstone: true,
+    })
+  ),
 ];
 
 /**
  * Full Product Quiz Arena Bank:
- * 30 standalone Arena drills + 71 verified Main Course & Capstone drills = 101 live drills.
+ * 30 standalone Arena drills + 101 verified Main Course & Capstone drills = 131 live drills.
  */
 export const ALL_ARENA_DRILLS: StandaloneQuizDrill[] = [
   ...STARTER_ARENA_DRILLS,

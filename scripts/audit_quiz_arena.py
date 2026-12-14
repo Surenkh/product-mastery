@@ -27,6 +27,9 @@ COURSE_QUIZ_SOURCES = [
     ROOT / "src" / "data" / "lessons" / "topic-2-2.ts",
     ROOT / "src" / "data" / "lessons" / "topic-2-3.ts",
     ROOT / "src" / "data" / "lessons" / "topic-2-4.ts",
+    ROOT / "src" / "data" / "lessons" / "topic-3-1.ts",
+    ROOT / "src" / "data" / "lessons" / "topic-3-2.ts",
+    ROOT / "src" / "data" / "lessons" / "topic-3-3.ts",
     ROOT / "src" / "data" / "capstones" / "index.ts",
 ]
 

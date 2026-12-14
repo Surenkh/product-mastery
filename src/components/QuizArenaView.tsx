@@ -9,7 +9,7 @@ import { playPageFlip } from '../utils/soundEngine';
 import { QuizArenaDoodle } from './graphics/QuizArenaDoodle';
 import { NotebookQuizRunner } from './NotebookQuizRunner';
 
-type ArenaFilter = 'all' | 'pillar-1' | 'pillar-2';
+type ArenaFilter = 'all' | 'pillar-1' | 'pillar-2' | 'pillar-3';
 
 const ARENA_SESSION_SIZE = 10;
 
@@ -127,6 +127,7 @@ export function QuizArenaView({
 
   const pillar1Count = baseVisibleDrills.filter((d) => d.pillarId === 'pillar-1').length;
   const pillar2Count = baseVisibleDrills.filter((d) => d.pillarId === 'pillar-2').length;
+  const pillar3Count = baseVisibleDrills.filter((d) => d.pillarId === 'pillar-3').length;
   const estMinutes = Math.max(3, Math.round(sessionDrills.length * 0.45));
 
   const handleDealNewSession = useCallback(() => {
@@ -146,6 +147,7 @@ export function QuizArenaView({
     { id: 'all', label: `All (${baseVisibleDrills.length})` },
     { id: 'pillar-1', label: `Pillar 1 (${pillar1Count})` },
     { id: 'pillar-2', label: `Pillar 2 (${pillar2Count})` },
+    { id: 'pillar-3', label: `Pillar 3 (${pillar3Count})` },
   ];
   const activeFilterLabel =
     filterOptions.find((opt) => opt.id === filter)?.label ?? `All (${baseVisibleDrills.length})`;
@@ -341,7 +343,7 @@ export function QuizArenaView({
           <Sparkles size={14} aria-hidden="true" />
           <span>
             {isGuest
-              ? `${ALL_ARENA_DRILLS.length - baseVisibleDrills.length} more live drills & Lessons 1.2–2.4 unlock free after sign-up`
+              ? `${ALL_ARENA_DRILLS.length - baseVisibleDrills.length} more live drills & Lessons 1.2–3.3 unlock free after sign-up`
               : `200+ multi-pillar drills coming soon across all 22 books · ${ALL_ARENA_DRILLS.length} live drills shuffled in fast ${ARENA_SESSION_SIZE}-question sets`}
           </span>
         </span>

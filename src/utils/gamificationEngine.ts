@@ -467,6 +467,10 @@ export function evaluateAchievements(
     ['2.1', '2.2', '2.3', '2.4'].filter((id) => Boolean(progress.quizzes[id]?.passed)).length +
     (progress.capstones['pillar-2']?.passed ? 1 : 0);
 
+  const p3Steps =
+    ['3.1', '3.2', '3.3'].filter((id) => Boolean(progress.quizzes[id]?.passed)).length +
+    (progress.capstones['pillar-3']?.passed ? 1 : 0);
+
   const arenaSolved = getCorrectArenaDrillCount(progress, awardedKeys);
   const aiPassedCount = Object.values(progress.aiCourses ?? {}).filter((c) => c?.passed).length;
   const maxStreak = Math.max(streak.currentStreak, streak.longestStreak);
@@ -485,6 +489,7 @@ export function evaluateAchievements(
     'zero-defect': hasPerfectScore ? 1 : 0,
     'pillar-1-champ': p1Steps,
     'pillar-2-champ': p2Steps,
+    'pillar-3-champ': p3Steps,
     'arena-sprinter': arenaSolved,
     'arena-tactician': arenaSolved,
     'arena-legend': arenaSolved,

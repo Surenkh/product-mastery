@@ -127,6 +127,16 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
     tintVar: 'var(--p2-tint)',
   },
   {
+    id: 'pillar-3-champ',
+    title: 'UX & Habit Architect',
+    description: 'Master Lessons 3.1–3.3 and pass the Pillar 3 Capstone.',
+    category: 'course',
+    categoryLabel: 'Course',
+    targetCount: 4,
+    accentVar: 'var(--p3-main)',
+    tintVar: 'var(--p3-tint)',
+  },
+  {
     id: 'arena-sprinter',
     title: '5-Minute Sprinter',
     description: 'Solve 5 unique interactive drills in the Product Quiz Arena.',
@@ -149,7 +159,7 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
   {
     id: 'arena-legend',
     title: 'Grand Drill Master',
-    description: 'Solve all 30 live drills across Pillar 1 and Pillar 2.',
+    description: 'Solve 30 unique live drills across Pillars 1, 2, and 3.',
     category: 'arena',
     categoryLabel: 'Quiz Arena',
     targetCount: 30,
