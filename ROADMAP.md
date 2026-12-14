@@ -5,7 +5,7 @@
 **Repository:** `Surenkh/product-mastery` (`main` at `78a0942`)  
 **Related documents:** [README.md](README.md), [ARCHITECTURE.md](ARCHITECTURE.md), [CURRICULUM_PROPOSAL.md](CURRICULUM_PROPOSAL.md), [DESIGN.md](DESIGN.md)
 
-**Implementation snapshot (14 Dec 2026, v5.2):** Milestone 1 strategy changed. A static prelaunch/waitlist site is not safe for Paddle Domain Review; the review surface must be a live, working product. The obsolete `prelaunch/` folder was removed. Legal pages now live in [`public/`](public/terms.html) and are built into the app at `/terms.html`, `/privacy.html`, `/refund.html`, and `/contact.html`. Supabase email/password auth replaces the local mock account store and mock Google chooser; the local simulated plan/billing UI was removed from Account and the paid AI gates. Pricing is now one Pro plan at $8.99/month and $7.19/month yearly ($86.28/year) against $13.99/month. GA4 (`G-SRJ6PRJ5EE`) is in the shell. The app still needs live deployment; email confirmation is currently ON in Supabase (owner must disable it temporarily or configure SMTP), progress is still browser-local, Paddle checkout/entitlements are not wired, and Cloudflare/Paddle accounts are not yet available.
+**Implementation snapshot (14 Dec 2026, v5.2):** Milestone 1 strategy changed. A static prelaunch/waitlist site is not safe for Paddle Domain Review; the review surface is the live product. The obsolete `prelaunch/` folder was removed. Legal pages now live in [`public/`](public/terms.html) and are built into the app at `/terms.html`, `/privacy.html`, `/refund.html`, and `/contact.html`. Supabase email/password auth replaces the local mock account store and mock Google chooser; the local simulated plan/billing UI was removed from Account and the paid AI gates. Pricing is now one Pro plan at $8.99/month and $7.19/month yearly ($86.28/year) against $13.99/month. GA4 (`G-SRJ6PRJ5EE`) is consent-gated in the shell. `productmastery.app` is live over HTTPS on Cloudflare Workers Static Assets; `support@productmastery.app` routing is active; Supabase “Confirm email” is temporarily OFF for Paddle review. Progress is still browser-local; Paddle checkout/entitlements are not wired, and Paddle onboarding is in progress.
 
 ---
 
@@ -509,7 +509,7 @@ Current date: Monday 14 December 2026. Target public paid launch: **first full w
 
 ### Dec 14–15 (Mon–Tue) — unblock everything
 
-- Legal entity is not registered yet; v5.2 legal pages use **Suren Khachatryan, individual, Republic of Armenia**, with temporary contact `surenkhachatryan1989@gmail.com`. Confirm this exact legal name/address for Paddle identity verification; register an IE later and update the pages.
+- Legal entity is not registered yet; v5.2 legal pages use **Suren Khachatryan, Individual, Yerevan, Republic of Armenia**, with temporary contact `support@productmastery.app`. Confirm this exact legal name/address for Paddle identity verification; register an IE later and update the pages.
 - Supabase project URL and publishable key received (`gdgxhievebeatzplwpnm`); GA4 ID received (`G-SRJ6PRJ5EE`). **Do not paste secret/service-role keys in chat.**
 - Create/confirm Cloudflare, Paddle, and Resend accounts. Current registrar nameservers are Spaceship (`launch1.spaceship.net`, `launch2.spaceship.net`); change to Cloudflare nameservers once the Cloudflare zone exists.
 - Change `productmastery.app` nameservers at the registrar to Cloudflare (or start the DNS change).
@@ -520,7 +520,7 @@ Current date: Monday 14 December 2026. Target public paid launch: **first full w
 
 - Deploy the **real app** to Cloudflare Pages: landing, working free sign-up, Pillar 1 + AI Course 01 + 10 Arena drills, pricing, Terms, Privacy, Refund, Contact.
 - Include the seller legal name/brand and the Paddle Merchant of Record notice in Terms.
-- Use the temporary Gmail contact until `support@productmastery.app` is configured.
+- Use `support@productmastery.app` (Cloudflare Email Routing is active).
 - Add GA4 base tag + consent, Search Console, canonical/OG/sitemap basics.
 - Submit Paddle Domain Review, identity verification, and bank/payout setup.
 - **Do not submit a prelaunch, waitlist-only, or mock-auth build.**
@@ -683,7 +683,7 @@ If validation fails, iterate on positioning/onboarding/paywall before writing mo
 - GA4 Measurement ID — **received: `G-SRJ6PRJ5EE`**.
 - Google OAuth client ID/secret — deferred; mock path removed.
 - Resend/SMTP credentials.
-- Support email: temporary Gmail contact is used; configure `support@productmastery.app` forwarding/later branded sending identity.
+- Support email: `support@productmastery.app` routing is active; outbound branded sending identity still to configure.
 
 **Never paste private API keys, service-role keys, passwords, or card data into chat.**
 

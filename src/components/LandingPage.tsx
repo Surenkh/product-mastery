@@ -721,10 +721,20 @@ export function LandingPage({
             <a href="/privacy.html">Privacy Policy</a>
             <a href="/refund.html">Refund Policy</a>
             <a href="/contact.html">Contact</a>
+            <button
+              type="button"
+              className="landing-site-footer-button"
+              onClick={() => {
+                const consentWindow = window as unknown as { pmOpenConsent?: () => void };
+                consentWindow.pmOpenConsent?.();
+              }}
+            >
+              Cookie settings
+            </button>
           </nav>
           <p>
-            © 2026 Product Mastery · Operated by Suren Khachatryan ·{' '}
-            <a href="mailto:surenkhachatryan1989@gmail.com">surenkhachatryan1989@gmail.com</a>
+            © 2026 Product Mastery · Operated by Suren Khachatryan, Individual, Yerevan, Republic of Armenia ·{' '}
+            <a href="mailto:support@productmastery.app">support@productmastery.app</a>
           </p>
         </div>
       </footer>

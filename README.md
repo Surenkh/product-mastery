@@ -106,9 +106,9 @@ Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `
 - Project URL and publishable key are read from `VITE_SUPABASE_URL` and
   `VITE_SUPABASE_PUBLISHABLE_KEY`; the current project values are safe client defaults in
   `src/lib/supabase.ts`.
-- **For Paddle Domain Review, Supabase email confirmation must be temporarily disabled** (or a
-  custom SMTP provider configured) so reviewers can create an account. Supabase's default SMTP is
-  limited to about two messages per hour. Re-enable verification before public paid launch.
+- Supabase email confirmation is temporarily disabled for Paddle review; re-enable it (with a
+  custom SMTP provider) before public paid launch. Supabase's default SMTP is limited to about two
+  messages per hour.
 - In Supabase, set the Site URL to `https://productmastery.app` and add the production origin to
   the redirect URLs.
 - Current beta progress is stored per Supabase user ID in browser localStorage. Cross-device

@@ -347,7 +347,7 @@ export function AIHubRoadmapView({
                             {status === 'pro-locked' && (
                               <>
                                 <Lock size={13} aria-hidden="true" />
-                                <span>Unlock Pro</span>
+                                <span>View Pro</span>
                               </>
                             )}
                             {status === 'sequential-locked' && (
@@ -369,7 +369,7 @@ export function AIHubRoadmapView({
       <dialog
         ref={proDialogRef}
         className="ai-pro-dialog"
-        aria-label="Upgrade to Product Mastery Pro"
+        aria-label="Product Mastery Pro details"
         onCancel={(e) => {
           e.preventDefault();
           setProModalCourse(null);

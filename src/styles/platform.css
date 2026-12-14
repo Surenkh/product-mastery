@@ -1718,6 +1718,20 @@
   text-decoration: underline;
 }
 
+.landing-site-footer-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.landing-site-footer-button:hover {
+  text-decoration: underline;
+}
+
 .landing-site-footer p {
   margin: 0;
 }

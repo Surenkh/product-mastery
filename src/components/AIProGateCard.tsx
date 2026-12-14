@@ -158,7 +158,7 @@ export function AIProGateCard({
             <button type="button" className="ai-pro-gate-cta" onClick={handlePrimaryClick}>
               <span>
                 {currentUser
-                  ? `Upgrade to Pro (${price.monthlyDisplay}/mo)`
+                  ? `Continue with Pro (${price.monthlyDisplay}/mo)`
                   : `Create a free account to get started`}
               </span>
               <ArrowRight size={16} aria-hidden="true" />
