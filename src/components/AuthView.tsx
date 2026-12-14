@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   Compass,
@@ -15,6 +15,7 @@ import type {
 } from '../types/auth';
 import {
   registerWithEmail,
+  requestPasswordReset,
   signInWithEmail,
 } from '../state/authStore';
 import { playPageFlip } from '../utils/soundEngine';
@@ -23,10 +24,9 @@ interface AuthViewProps {
   mode: AuthMode;
   theme: 'light' | 'dark';
   gateReason: AuthGateReason;
-  hasGuestProgress: boolean;
   onToggleTheme: () => void;
   onChangeMode: (mode: AuthMode) => void;
-  onAuthSuccess: (user: AuthUser, isNewUser: boolean, carryOverGuest: boolean) => void;
+  onAuthSuccess: (user: AuthUser, isNewUser: boolean) => void;
   onBack: () => void;
 }
 
@@ -34,7 +34,6 @@ export function AuthView({
   mode,
   theme,
   gateReason,
-  hasGuestProgress,
   onToggleTheme,
   onChangeMode,
   onAuthSuccess,
@@ -45,9 +44,14 @@ export function AuthView({
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [carryOverGuest, setCarryOverGuest] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<{ message: string; field?: AuthFieldKey } | null>(null);
+  const [resetNotice, setResetNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    setError(null);
+    setResetNotice(null);
+  }, [mode]);
 
   async function handleEmailSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -71,7 +75,21 @@ export function AuthView({
     }
 
     playPageFlip();
-    onAuthSuccess(res.user, res.isNewUser, mode === 'signup' && carryOverGuest);
+    onAuthSuccess(res.user, res.isNewUser);
+  }
+
+  async function handleForgotPassword() {
+    if (submitting) return;
+    setError(null);
+    setResetNotice(null);
+    setSubmitting(true);
+    const res = await requestPasswordReset(email);
+    setSubmitting(false);
+    if (!res.ok) {
+      setError({ message: res.error, field: res.field });
+      return;
+    }
+    setResetNotice('If an account exists for that email, a password reset link is on its way.');
   }
 
   const gateBannerCopy =
@@ -202,6 +220,11 @@ export function AuthView({
               {error.message}
             </div>
           )}
+          {resetNotice && (
+            <div className="auth-gate-banner" role="status">
+              {resetNotice}
+            </div>
+          )}
 
           <form className="auth-form" onSubmit={handleEmailSubmit} noValidate>
             <div className="notebook-field">
@@ -244,6 +267,19 @@ export function AuthView({
               </div>
             </div>
 
+            {mode === 'signin' && (
+              <p className="auth-forgot-row">
+                <button
+                  type="button"
+                  className="landing-inline-link"
+                  disabled={submitting}
+                  onClick={handleForgotPassword}
+                >
+                  Forgot password?
+                </button>
+              </p>
+            )}
+
             {mode === 'signup' && (
               <div className="notebook-field">
                 <label htmlFor="auth-confirm-password">Confirm Password</label>
@@ -273,17 +309,6 @@ export function AuthView({
                   </button>
                 </div>
               </div>
-            )}
-
-            {mode === 'signup' && hasGuestProgress && (
-              <label className="auth-guest-carry">
-                <input
-                  type="checkbox"
-                  checked={carryOverGuest}
-                  onChange={(e) => setCarryOverGuest(e.target.checked)}
-                />
-                <span>Save my current browser lesson &amp; quiz progress into this account</span>
-              </label>
             )}
 
             <button

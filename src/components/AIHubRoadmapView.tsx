@@ -45,6 +45,7 @@ interface AIHubRoadmapViewProps {
   onSelectCourse: (courseNumber: number) => void;
   onRequireSignupPro: (cycle: BillingCycle, targetCourseNumber?: number) => void;
   onSignIn: (targetCourseNumber?: number) => void;
+  onUpgradeToPro?: (cycle: BillingCycle) => void;
 }
 
 export function AIHubRoadmapView({
@@ -53,6 +54,7 @@ export function AIHubRoadmapView({
   onSelectCourse,
   onRequireSignupPro,
   onSignIn,
+  onUpgradeToPro,
 }: AIHubRoadmapViewProps) {
   const passedNumbers = getPassedAiCourseNumbers(progress);
   const passedCount = passedNumbers.length;
@@ -393,6 +395,7 @@ export function AIHubRoadmapView({
               setProModalCourse(null);
               onSignIn(num);
             }}
+            onUpgradeToPro={onUpgradeToPro}
             onClose={() => setProModalCourse(null)}
           />
         </div>

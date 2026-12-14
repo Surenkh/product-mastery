@@ -1,11 +1,11 @@
-# Product Mastery — Launch Roadmap v5.2 (Live App Review Strategy)
+# Product Mastery — Launch Roadmap v5.3 (Live App Review Strategy)
 
 **Status:** Owner decisions applied; execution plan for a January 2027 launch and the 31 January campaign  
-**Date:** 14 December 2026  
-**Repository:** `Surenkh/product-mastery` (`main` at `78a0942`)  
+**Date:** 15 December 2026
+**Repository:** `Surenkh/product-mastery` (`main`)
 **Related documents:** [README.md](README.md), [ARCHITECTURE.md](ARCHITECTURE.md), [CURRICULUM_PROPOSAL.md](CURRICULUM_PROPOSAL.md), [DESIGN.md](DESIGN.md)
 
-**Implementation snapshot (14 Dec 2026, v5.2):** Milestone 1 strategy changed. A static prelaunch/waitlist site is not safe for Paddle Domain Review; the review surface is the live product. The obsolete `prelaunch/` folder was removed. Legal pages now live in [`public/`](public/terms.html) and are built into the app at `/terms.html`, `/privacy.html`, `/refund.html`, and `/contact.html`. Supabase email/password auth replaces the local mock account store and mock Google chooser; the local simulated plan/billing UI was removed from Account and the paid AI gates. Pricing is now one Pro plan at $8.99/month and $7.19/month yearly ($86.28/year) against $13.99/month. GA4 (`G-SRJ6PRJ5EE`) is consent-gated in the shell. `productmastery.app` is live over HTTPS on Cloudflare Workers Static Assets; `support@productmastery.app` routing is active; Supabase “Confirm email” is temporarily OFF for Paddle review. Progress is still browser-local; Paddle checkout/entitlements are not wired, and Paddle onboarding is in progress.
+**Implementation snapshot (15 Dec 2026, v5.3):** Milestone 1 strategy changed. A static prelaunch/waitlist site is not safe for Paddle Domain Review; the review surface is the live product. The obsolete `prelaunch/` folder was removed. Legal pages now live in [`public/`](public/terms.html) and are built into the app at `/terms.html`, `/privacy.html`, `/refund.html`, and `/contact.html`. Supabase email/password auth replaces the local mock account store and mock Google chooser; the local simulated plan/billing UI was removed from Account and the paid AI gates. Pricing is now one Pro plan at $8.99/month and $7.19/month yearly ($86.28/year) against $13.99/month. GA4 (`G-SRJ6PRJ5EE`) is consent-gated in the shell. `productmastery.app` is live over HTTPS on Cloudflare Workers Static Assets; `support@productmastery.app` routing is active; Supabase “Confirm email” is temporarily OFF for Paddle review. Milestone 2A code is in place: the initial Supabase SQL migration and Edge Function scaffolding are prepared, cross-device progress sync with monotonic guest merge is wired, Pro entitlement is derived from `subscriptions`, and forgot/reset password, JSON export, account deletion, goal onboarding, error recovery, and Paddle checkout/webhook plumbing are implemented. Remaining actions: run the migration, deploy the two Edge Functions, connect Resend SMTP, and add the Paddle sandbox token and four Price IDs.
 
 ---
 
@@ -343,7 +343,7 @@ The remaining launch-critical work is to finish real auth, enforce the free tier
 - Google OAuth is out of the launch-critical path; the mock chooser is removed.
 - Session persistence and refresh; sign out.
 - Account deletion and data export.
-- Progress sync per user is still pending: the current beta stores progress per Supabase user ID in browser localStorage. Cross-device sync requires the Supabase tables/RLS or a temporary user-metadata bridge.
+- Cross-device progress sync is implemented against `user_progress` with debounced upserts, page-hide flush, a visible retry banner, and local storage retained only as an offline cache. The migration and RLS must be applied in Supabase before it goes live.
 - Monotonic guest merge on first sign-in: merge best quiz scores, passed flags, checked items, opened examples, and XP without double-awarding.
 - Local storage may remain as an offline cache, never as the source of truth.
 - Configure custom SMTP with Resend before testing registration. Supabase's default SMTP is limited to ~2 messages/hour.
@@ -527,11 +527,11 @@ Current date: Monday 14 December 2026. Target public paid launch: **first full w
 
 ### Dec 16–23 (parallel) — auth, onboarding, progress sync
 
-1. Supabase project, schema, RLS; Resend custom SMTP with SPF/DKIM/DMARC. (Auth is wired; schema/RLS still need owner SQL execution or admin access.)
-2. Supabase Auth: email/password signup + verification, password reset, sign out, deletion, export. (Basic signup/signin implemented; pending email-confirm settings and password reset.)
+1. Supabase project, schema, RLS; Resend custom SMTP with SPF/DKIM/DMARC. (Auth and schema SQL are prepared; the migration and Edge Functions still need owner SQL execution/deployment, and SMTP still needs connecting.)
+2. Supabase Auth: email/password signup + verification, password reset, sign out, deletion, export. (Signup/signin, forgot/reset password UI, account deletion, and JSON export are implemented; pending SMTP setup, migration deployment, and the delete-account Edge Function deployment.)
 3. Remove localStorage auth and mock Google chooser — completed in code; real Google OAuth is deferred.
-4. Cloud progress sync and guest progress merge. (Guest progress carry-over implemented at first sign-in; cross-device sync pending.)
-5. One-step onboarding goal selector and first-action routing.
+4. Cloud progress sync and guest progress merge. (Implemented in code; migration still needs to be run.)
+5. One-step onboarding goal selector and first-action routing. (Implemented; goal is stored in `profiles.onboarding_goal`.)
 6. Remove legacy multi-plan logic and rename the paid plan to Pro.
 
 ### Dec 18–30 — entitlements, access rules, P0, Paddle sandbox

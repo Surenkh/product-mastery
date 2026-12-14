@@ -19,5 +19,8 @@ export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
     persistSession: true,
     autoRefreshToken: true,
     detectSessionInUrl: true,
+    // Browser-only app: keep the implicit URL flow so password-recovery
+    // tokens arrive in the hash and the reset screen can detect them early.
+    flowType: 'implicit',
   },
 });

@@ -45,6 +45,7 @@ interface AICourseViewProps {
   onResetAiQuiz: (courseNumber: number) => void;
   onRequireSignupPro: (cycle: BillingCycle, targetCourseNumber?: number) => void;
   onSignIn: (targetCourseNumber?: number) => void;
+  onUpgradeToPro?: (cycle: BillingCycle) => void;
 }
 
 type AiCourseTabId = 'guide' | 'quiz';
@@ -122,6 +123,7 @@ export function AICourseView({
   onResetAiQuiz,
   onRequireSignupPro,
   onSignIn,
+  onUpgradeToPro,
 }: AICourseViewProps) {
   const [activeTab, setActiveTab] = useState<AiCourseTabId>('guide');
   const [course, setCourse] = useState<AiCourseContent | null>(
@@ -216,6 +218,7 @@ export function AICourseView({
           targetCourseTitle={meta.title}
           onRequireSignupPro={onRequireSignupPro}
           onSignIn={onSignIn}
+          onUpgradeToPro={onUpgradeToPro}
         />
       </div>
     );
@@ -657,6 +660,7 @@ export function AICourseView({
                 subtitle="You earned +75 XP and unlocked the AI Pioneer badge. Product Mastery Pro opens Courses 02–30 immediately, including RAG, MCP, Agent Skills, Multi-Agent Teams, and Enterprise AI Infrastructure."
                 onRequireSignupPro={onRequireSignupPro}
                 onSignIn={onSignIn}
+                onUpgradeToPro={onUpgradeToPro}
               />
             </div>
           )}

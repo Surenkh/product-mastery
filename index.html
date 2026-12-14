@@ -38,6 +38,15 @@
       href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Source+Code+Pro:wght@600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        if (/(?:^|[#&?])type=recovery(?:[&=]|$)/.test(window.location.search + window.location.hash)) {
+          window.sessionStorage.setItem('pm_password_recovery', '1');
+        }
+      } catch (error) {
+        // Ignore storage access errors.
+      }
+    </script>
     <!-- Google Analytics 4: loaded only after the visitor accepts analytics cookies -->
     <script>
       window.dataLayer = window.dataLayer || [];

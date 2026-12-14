@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Award, Sparkles, X } from 'lucide-react';
+import { Award, CheckCircle2, Sparkles, X } from 'lucide-react';
 import type { GamificationToastItem } from '../utils/gamificationEngine';
 import {
   AchievementBadgeSvg,
@@ -20,21 +20,52 @@ export function GamificationFeedbackOverlay({
   onOpenAchievements,
 }: GamificationFeedbackOverlayProps) {
   const visible = notifications.slice(0, 2);
+  const headId = visible[0]?.id ?? null;
 
   useEffect(() => {
-    if (visible.length === 0) return;
-    const headId = visible[0].id;
+    if (!headId) return;
     const timer = window.setTimeout(() => {
       onDismiss(headId);
     }, 4800);
     return () => window.clearTimeout(timer);
-  }, [visible, onDismiss]);
+  }, [headId, onDismiss]);
 
   if (visible.length === 0) return null;
 
   return (
     <aside className="gamification-toast-stack" aria-label="Learning rewards and milestones">
       {visible.map((item) => {
+        if (item.kind === 'progress-merged') {
+          return (
+            <div
+              key={item.id}
+              className="gamification-toast"
+              data-kind="progress-merged"
+              role="status"
+              aria-live="polite"
+            >
+              <div className="gamification-toast-icon-chip">
+                <CheckCircle2 size={24} aria-hidden="true" />
+              </div>
+              <div className="gamification-toast-body">
+                <div className="gamification-toast-kicker">
+                  <span>Progress saved</span>
+                </div>
+                <p className="gamification-toast-desc">{item.message}</p>
+              </div>
+              <button
+                type="button"
+                className="gamification-toast-close"
+                aria-label="Dismiss notification"
+                onClick={() => onDismiss(item.id)}
+              >
+                <X size={14} aria-hidden="true" />
+              </button>
+              <div className="toast-countdown-bar" aria-hidden="true" />
+            </div>
+          );
+        }
+
         if (item.kind === 'achievement') {
           return (
             <div

@@ -28,7 +28,9 @@ export function getProgressStorageKey(ownerKey: string = GUEST_OWNER_KEY): strin
   return `${STORAGE_PREFIX}${clean}`;
 }
 
-function normalizeProgress(raw: Partial<CourseProgressState> | null | undefined): CourseProgressState {
+export function normalizeProgressState(
+  raw: Partial<CourseProgressState> | null | undefined
+): CourseProgressState {
   if (!raw || typeof raw !== 'object') {
     return createEmptyProgress();
   }
@@ -81,14 +83,16 @@ export function loadProgress(ownerKey: string = GUEST_OWNER_KEY): CourseProgress
     const key = getProgressStorageKey(ownerKey);
     const raw = window.localStorage.getItem(key);
     if (raw) {
-      return normalizeProgress(JSON.parse(raw) as Partial<CourseProgressState>);
+      return normalizeProgressState(JSON.parse(raw) as Partial<CourseProgressState>);
     }
 
     // One-time seamless migration of legacy v1 progress into the isolated guest slot
     if (ownerKey === GUEST_OWNER_KEY) {
       const legacyRaw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
       if (legacyRaw) {
-        const migrated = normalizeProgress(JSON.parse(legacyRaw) as Partial<CourseProgressState>);
+        const migrated = normalizeProgressState(
+          JSON.parse(legacyRaw) as Partial<CourseProgressState>
+        );
         window.localStorage.setItem(key, JSON.stringify(migrated));
         return migrated;
       }

@@ -4,14 +4,17 @@ import {
   ArrowRight,
   Camera,
   CheckCircle2,
+  Download,
   LogOut,
   Shield,
   Trash2,
 } from 'lucide-react';
 import { MAX_MONTHLY_SHIELDS } from '../data/gamification';
-import type { AuthUser } from '../types/auth';
+import type { AuthUser, BillingCycle } from '../types/auth';
 import type { CourseProgressState } from '../types/course';
 import { updateProfile } from '../state/authStore';
+import { clearProgress } from '../state/progressStore';
+import { deleteMyAccount, fetchProfile, fetchSubscription } from '../lib/cloudData';
 import { compressAvatarFile } from '../utils/avatarImage';
 import {
   evaluateAchievements,
@@ -39,6 +42,7 @@ interface AccountViewProps {
   onLogout: () => void;
   onBackToCourse: () => void;
   onOpenAllAchievements: () => void;
+  onStartCheckout?: (cycle: BillingCycle) => void;
 }
 
 export function AccountView({
@@ -48,6 +52,7 @@ export function AccountView({
   onLogout,
   onBackToCourse,
   onOpenAllAchievements,
+  onStartCheckout,
 }: AccountViewProps) {
   const [firstName, setFirstName] = useState(user.firstName);
   const [lastName, setLastName] = useState(user.lastName);
@@ -55,6 +60,9 @@ export function AccountView({
   const [saving, setSaving] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [privacyBusy, setPrivacyBusy] = useState(false);
+  const [privacyError, setPrivacyError] = useState<string | null>(null);
+  const [privacyMessage, setPrivacyMessage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -115,6 +123,83 @@ export function AccountView({
     setSavedNotice(true);
   }
 
+  async function handleExportData() {
+    setPrivacyError(null);
+    setPrivacyMessage(null);
+    setPrivacyBusy(true);
+    try {
+      const [subscription, profile] = await Promise.all([
+        fetchSubscription(user.id),
+        fetchProfile(user.id),
+      ]);
+      const payload = {
+        exported_at: new Date().toISOString(),
+        account: {
+          id: user.id,
+          first_name: user.firstName,
+          last_name: user.lastName,
+          email: user.email,
+          created_at: user.createdAt,
+          plan: user.plan,
+        },
+        subscription: subscription.data
+          ? {
+              status: subscription.data.status,
+              billing_cycle: subscription.data.billing_cycle,
+              current_period_end: subscription.data.current_period_end,
+              cancel_at_period_end: subscription.data.cancel_at_period_end,
+              price_id: subscription.data.price_id,
+            }
+          : null,
+        profile: profile.data
+          ? {
+              display_name: profile.data.display_name,
+              onboarding_goal: profile.data.onboarding_goal,
+              created_at: profile.data.created_at,
+              updated_at: profile.data.updated_at,
+            }
+          : null,
+        progress,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {
+        type: 'application/json',
+      });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = `product-mastery-export-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+      setPrivacyMessage('Your data export has been downloaded.');
+    } catch (exportError) {
+      setPrivacyError(
+        exportError instanceof Error ? exportError.message : 'Could not export your data.'
+      );
+    } finally {
+      setPrivacyBusy(false);
+    }
+  }
+
+  async function handleDeleteAccount() {
+    setPrivacyError(null);
+    setPrivacyMessage(null);
+    const confirmed = window.confirm(
+      'Delete your Product Mastery account and cloud progress? This cannot be undone. If you have an active Pro subscription, cancel it in the Paddle customer portal first.'
+    );
+    if (!confirmed) return;
+    setPrivacyBusy(true);
+    const result = await deleteMyAccount();
+    setPrivacyBusy(false);
+    if (!result.ok) {
+      setPrivacyError(result.error ?? 'Could not delete your account.');
+      return;
+    }
+    clearProgress(user.id);
+    onLogout();
+  }
+
   const now = new Date();
   const gamification = normalizeGamificationState(progress.gamification, now);
   const rank = getRankProgress(gamification.xp);
@@ -167,6 +252,60 @@ export function AccountView({
           </button>
         </div>
       </header>
+
+      {/* 0. Plan Section (server-derived entitlement) */}
+      <section className="account-card" aria-labelledby="account-plan-heading">
+        <div className="account-card-head">
+          <h2 id="account-plan-heading">Plan</h2>
+          <span className="account-plan-pill" data-plan={user.plan}>
+            {user.plan === 'bundle' ? 'Product Mastery Pro' : 'Starter (Free)'}
+          </span>
+        </div>
+        {user.plan === 'bundle' ? (
+          <>
+            <p className="account-lead">
+              Pro is active. Your subscription is billed{' '}
+              {user.billingCycle === 'yearly' ? 'yearly' : 'monthly'}.
+              {user.renewalDate
+                ? ` Current period ends ${new Date(user.renewalDate).toLocaleDateString(undefined, {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })}.`
+                : ''}
+            </p>
+            <p className="account-lead">
+              All live Product Course lessons, all 30 visual AI courses, and all Arena drills are
+              available.
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="account-lead">
+              You are on Starter (Free): Pillar 1, AI Course 01, and 10 fixed Arena drills. Upgrade
+              to Pro to unlock all three learning paths.
+            </p>
+            {onStartCheckout && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={() => onStartCheckout('yearly')}
+                >
+                  Upgrade to Pro — Yearly
+                </button>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => onStartCheckout('monthly')}
+                >
+                  Upgrade to Pro — Monthly
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </section>
 
       {/* 1. Profile Section (Top of Account Page) */}
       <section className="account-card" aria-labelledby="account-profile-heading">
@@ -447,6 +586,50 @@ export function AccountView({
         </div>
       </section>
 
+
+      <section className="account-card" aria-labelledby="account-privacy-heading">
+        <div className="account-card-head">
+          <h2 id="account-privacy-heading">Data &amp; privacy</h2>
+        </div>
+        <p className="account-lead">
+          Download a JSON copy of your account and learning data, or permanently delete your
+          account. Deletion also removes your progress; cancel any active Paddle subscription first.
+        </p>
+        {privacyError && (
+          <div className="auth-error" role="alert">
+            {privacyError}
+          </div>
+        )}
+        {privacyMessage && (
+          <div className="auth-gate-banner" role="status">
+            {privacyMessage}
+          </div>
+        )}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+          <button
+            type="button"
+            className="btn-secondary"
+            disabled={privacyBusy}
+            onClick={() => {
+              void handleExportData();
+            }}
+          >
+            <Download size={14} aria-hidden="true" />
+            <span>Export my data (JSON)</span>
+          </button>
+          <button
+            type="button"
+            className="btn-logout"
+            disabled={privacyBusy}
+            onClick={() => {
+              void handleDeleteAccount();
+            }}
+          >
+            <Trash2 size={14} aria-hidden="true" />
+            <span>Delete account</span>
+          </button>
+        </div>
+      </section>
 
       {/* Bottom Calm Log Out Row */}
       <footer className="account-footer-bar">

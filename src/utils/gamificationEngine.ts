@@ -45,6 +45,11 @@ export type GamificationToastItem =
       shieldsUsedNow: number;
       remainingShields: number;
       currentStreak: number;
+    }
+  | {
+      id: string;
+      kind: 'progress-merged';
+      message: string;
     };
 
 export interface RankProgressInfo {

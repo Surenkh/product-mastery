@@ -133,10 +133,8 @@ export const SidebarTree = memo(function SidebarTree({
   // Product Course metrics
   const completedLessons = ALL_TOPICS.filter((t) => t.status === 'completed');
   const masteredCount = completedLessons.filter((t) => progress.quizzes[t.id]?.passed).length;
-  const builtNotMastered = Math.max(0, completedLessons.length - masteredCount);
-  const readyPct = Math.round((completedLessons.length / ALL_TOPICS.length) * 100);
-  const masteredPct = (masteredCount / ALL_TOPICS.length) * 100;
-  const builtOnlyPct = (builtNotMastered / ALL_TOPICS.length) * 100;
+  const masteredPct =
+    completedLessons.length > 0 ? (masteredCount / completedLessons.length) * 100 : 0;
 
   // AI Hub metrics
   const aiPassedNumbers = getPassedAiCourseNumbers(progress);
@@ -477,26 +475,26 @@ export const SidebarTree = memo(function SidebarTree({
           <div className="sidebar-progress-wrap tabular-nums" data-path="course">
             <div className="sidebar-progress-card">
               <div className="sidebar-progress-top">
-                <span className="sidebar-progress-title">Course Progress</span>
-                <span className="sidebar-progress-pct">{readyPct}%</span>
+                <span className="sidebar-progress-title">Course Mastery</span>
+                <span className="sidebar-progress-pct">{Math.round(masteredPct)}%</span>
               </div>
               <div
                 className="progress-track"
                 role="progressbar"
-                aria-label="Course progress"
-                aria-valuenow={completedLessons.length}
+                aria-label="Course mastery"
+                aria-valuenow={masteredCount}
                 aria-valuemin={0}
-                aria-valuemax={ALL_TOPICS.length}
+                aria-valuemax={completedLessons.length}
               >
                 {masteredPct > 0 && (
-                  <div className="progress-fill-mastered" style={{ width: `${Math.max(masteredPct, 6)}%` }} />
-                )}
-                {builtOnlyPct > 0 && (
-                  <div className="progress-fill-built" style={{ width: `${Math.max(builtOnlyPct, 6)}%` }} />
+                  <div
+                    className="progress-fill-mastered"
+                    style={{ width: `${Math.max(masteredPct, 6)}%` }}
+                  />
                 )}
               </div>
               <div className="sidebar-progress-sub">
-                {completedLessons.length}/{ALL_TOPICS.length} ready · {masteredCount} mastered
+                {masteredCount}/{completedLessons.length} live lessons mastered
               </div>
             </div>
           </div>

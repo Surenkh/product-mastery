@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import {
   BookOpen,
   Cpu,
@@ -27,18 +27,33 @@ import {
   loadPillarCapstone,
 } from './data/capstones/capstoneManifest';
 import {
+  clearPasswordRecoveryPending,
+  isPasswordRecoveryPending,
   loadCurrentSessionUser,
   signOutSession,
+  subscribePasswordRecovery,
 } from './state/authStore';
 import {
   computeQuizStats,
   createEmptyProgress,
   GUEST_OWNER_KEY,
   hasMeaningfulProgress,
-  hasStoredProgress,
   loadProgress,
   saveProgress,
 } from './state/progressStore';
+import { mergeProgressStates } from './state/progressMerge';
+import {
+  applyEntitlementToUser,
+  fetchProfile,
+  fetchSubscription,
+  fetchUserProgress,
+  saveOnboardingGoal,
+  saveUserProgress,
+  saveUserProgressKeepalive,
+  type OnboardingGoal,
+  type ProfileRow,
+  type SubscriptionRow,
+} from './lib/cloudData';
 import type { AuthGateReason, AuthMode, AuthUser, BillingCycle } from './types/auth';
 import type { CourseProgressState, LessonContent, PillarCapstone } from './types/course';
 import {
@@ -67,8 +82,14 @@ import {
   setSoundEnabled,
 } from './utils/soundEngine';
 import { GamificationFeedbackOverlay } from './components/GamificationFeedbackOverlay';
+import { CheckoutConfirmation } from './components/CheckoutConfirmation';
+import { OnboardingGoalPicker } from './components/OnboardingGoalPicker';
 import { ReadingProgressBar } from './components/ReadingProgressBar';
+import { ResetPasswordView } from './components/ResetPasswordView';
+import { RouteErrorBoundary } from './components/RouteErrorBoundary';
 import { SidebarTree } from './components/SidebarTree';
+import { SyncErrorBanner } from './components/SyncErrorBanner';
+import { isPaddleCheckoutConfigured, startPaddleCheckout } from './lib/paddle';
 import { TopbarGamificationHud, type XpBurstState } from './components/TopbarGamificationHud';
 import { UserAvatar } from './components/UserAvatar';
 import type { LessonTabId } from './components/LessonView';
@@ -283,6 +304,26 @@ export function App() {
   const [toastQueue, setToastQueue] = useState<GamificationToastItem[]>([]);
   const [recentXpBurst, setRecentXpBurst] = useState<XpBurstState | null>(null);
   const [achievementsModalOpen, setAchievementsModalOpen] = useState(false);
+  const [cloudSyncError, setCloudSyncError] = useState<string | null>(null);
+  const [cloudRetryNonce, setCloudRetryNonce] = useState(0);
+  const subscriptionRef = useRef<SubscriptionRow | null>(null);
+  const [profile, setProfile] = useState<ProfileRow | null>(null);
+  const [onboardingSavingGoal, setOnboardingSavingGoal] = useState<OnboardingGoal | null>(null);
+  const [onboardingError, setOnboardingError] = useState<string | null>(null);
+  const [passwordRecovery, setPasswordRecovery] = useState<boolean>(() =>
+    isPasswordRecoveryPending()
+  );
+  const [checkoutConfirmOpen, setCheckoutConfirmOpen] = useState<boolean>(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('upgrade') === 'success';
+    } catch {
+      return false;
+    }
+  });
+  const cloudReadyOwnerRef = useRef<string | null>(null);
+  const cloudLoadGenerationRef = useRef(0);
+  const cloudSaveTimerRef = useRef<number | null>(null);
+  const cloudSaveVersionRef = useRef(0);
 
   const dismissToast = useCallback((id: string) => {
     setToastQueue((prev) => prev.filter((item) => item.id !== id));
@@ -443,14 +484,159 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const didMountProgressRef = useRef(false);
+  useEffect(() => subscribePasswordRecovery(setPasswordRecovery), []);
+
   useEffect(() => {
-    if (!didMountProgressRef.current) {
-      didMountProgressRef.current = true;
+    if (!recentXpBurst) return;
+    const timer = window.setTimeout(() => setRecentXpBurst(null), 1600);
+    return () => window.clearTimeout(timer);
+  }, [recentXpBurst]);
+
+  // Load cloud progress, profile, and server-derived entitlement for the signed-in user.
+  useEffect(() => {
+    const userId = currentUser?.id ?? null;
+    const generation = ++cloudLoadGenerationRef.current;
+    cloudReadyOwnerRef.current = null;
+    cloudSaveVersionRef.current += 1;
+    if (cloudSaveTimerRef.current) {
+      window.clearTimeout(cloudSaveTimerRef.current);
+      cloudSaveTimerRef.current = null;
+    }
+
+    if (!userId) {
+      subscriptionRef.current = null;
+      setProfile(null);
+      setOnboardingError(null);
+      setCloudSyncError(null);
       return;
     }
+
+    setCloudSyncError(null);
+    setProfile(null);
+    setOnboardingError(null);
+    void (async () => {
+      const [progressResult, profileResult, subscriptionResult] = await Promise.all([
+        fetchUserProgress(userId),
+        fetchProfile(userId),
+        fetchSubscription(userId),
+      ]);
+      if (cloudLoadGenerationRef.current !== generation) return;
+
+      subscriptionRef.current = subscriptionResult.data;
+      setCurrentUser((prev) =>
+        prev && prev.id === userId
+          ? applyEntitlementToUser(prev, subscriptionResult.data)
+          : prev
+      );
+      setProfile(profileResult.data);
+      setOnboardingError(null);
+
+      if (profileResult.error || subscriptionResult.error) {
+        console.warn('Profile or entitlement load issue:', {
+          profileError: profileResult.error,
+          subscriptionError: subscriptionResult.error,
+        });
+      }
+
+      let merged =
+        envelopeRef.current.ownerKey === userId
+          ? envelopeRef.current.data
+          : loadProgress(userId);
+      if (progressResult.data?.progress) {
+        merged = mergeProgressStates(merged, progressResult.data.progress);
+      }
+
+      const guestSnapshot = loadProgress(GUEST_OWNER_KEY);
+      const guestMerged = hasMeaningfulProgress(guestSnapshot);
+      if (guestMerged) {
+        merged = mergeProgressStates(merged, guestSnapshot);
+        saveProgress(createEmptyProgress(), GUEST_OWNER_KEY);
+      }
+
+      saveProgress(merged, userId);
+      const nextEnv: ProgressEnvelope = { ownerKey: userId, data: merged };
+      if (progressResult.error) {
+        cloudReadyOwnerRef.current = null;
+        setCloudSyncError(progressResult.error);
+      } else {
+        cloudReadyOwnerRef.current = userId;
+      }
+      envelopeRef.current = nextEnv;
+      setEnvelope(nextEnv);
+
+      if (guestMerged) {
+        pushToasts([
+          {
+            id: `guest-merge-${userId}`,
+            kind: 'progress-merged',
+            message: 'Your guest progress has been merged into your account.',
+          },
+        ]);
+      }
+    })();
+
+    return () => {
+      if (cloudLoadGenerationRef.current === generation) {
+        cloudLoadGenerationRef.current += 1;
+      }
+    };
+  }, [currentUser?.id, cloudRetryNonce, pushToasts]);
+
+  // Keep a local cache and debounce cloud writes. The first load is handled above.
+  useEffect(() => {
     saveProgress(envelope.data, envelope.ownerKey);
+    if (cloudSaveTimerRef.current) {
+      window.clearTimeout(cloudSaveTimerRef.current);
+      cloudSaveTimerRef.current = null;
+    }
+    const ownerKey = envelope.ownerKey;
+    const data = envelope.data;
+    if (ownerKey === GUEST_OWNER_KEY) return;
+    if (cloudReadyOwnerRef.current !== ownerKey) return;
+
+    const version = ++cloudSaveVersionRef.current;
+    cloudSaveTimerRef.current = window.setTimeout(() => {
+      cloudSaveTimerRef.current = null;
+      if (cloudReadyOwnerRef.current !== ownerKey) return;
+      void saveUserProgress(ownerKey, data).then((result) => {
+        if (cloudSaveVersionRef.current !== version) return;
+        if (cloudReadyOwnerRef.current !== ownerKey) return;
+        if (!result.ok) {
+          setCloudSyncError(result.error ?? 'Could not save cloud progress.');
+        } else {
+          setCloudSyncError(null);
+        }
+      });
+    }, 1200);
+
+    return () => {
+      if (cloudSaveTimerRef.current) {
+        window.clearTimeout(cloudSaveTimerRef.current);
+        cloudSaveTimerRef.current = null;
+      }
+    };
   }, [envelope]);
+
+  // Best-effort flush when the tab is hidden, navigated away from, or closed.
+  useEffect(() => {
+    function flushCloudProgress() {
+      const env = envelopeRef.current;
+      if (cloudReadyOwnerRef.current === env.ownerKey && env.ownerKey !== GUEST_OWNER_KEY) {
+        saveUserProgressKeepalive(env.ownerKey, env.data);
+      }
+    }
+    function onVisibilityChange() {
+      if (document.visibilityState === 'hidden') flushCloudProgress();
+    }
+    window.addEventListener('pagehide', flushCloudProgress);
+    window.addEventListener('beforeunload', flushCloudProgress);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.removeEventListener('pagehide', flushCloudProgress);
+      window.removeEventListener('beforeunload', flushCloudProgress);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, []);
 
   // Auto-apply monthly streak shields (strictly max 2/month) on load or account switch
   useEffect(() => {
@@ -490,6 +676,7 @@ export function App() {
 
   // Auth & Unregistered Lesson/Capstone Route Guards
   useEffect(() => {
+    if (passwordRecovery) return;
     if (route.view === 'account' && !currentUser) {
       window.location.hash = 'auth/signin?next=account&reason=account-required';
       setRoute(
@@ -552,7 +739,15 @@ export function App() {
       window.location.hash = targetHash;
       setRoute(parseHashRoute());
     }
-  }, [route.view, route.topicId, route.tab, route.capstonePillarId, route.returnHash, currentUser]);
+  }, [
+    route.view,
+    route.topicId,
+    route.tab,
+    route.capstonePillarId,
+    route.returnHash,
+    currentUser,
+    passwordRecovery,
+  ]);
 
   useEffect(() => {
     if (route.view === 'home') {
@@ -731,25 +926,12 @@ export function App() {
   );
 
   const handleAuthSuccess = useCallback(
-    (user: AuthUser, isNewUser: boolean, carryOverGuest: boolean) => {
-      const guestSnapshot = loadProgress(GUEST_OWNER_KEY);
-      let nextData: CourseProgressState;
-
-      if (
-        isNewUser &&
-        carryOverGuest &&
-        !hasStoredProgress(user.id) &&
-        hasMeaningfulProgress(guestSnapshot)
-      ) {
-        nextData = JSON.parse(JSON.stringify(guestSnapshot)) as CourseProgressState;
-        saveProgress(nextData, user.id);
-        saveProgress(createEmptyProgress(), GUEST_OWNER_KEY);
-      } else {
-        nextData = loadProgress(user.id);
-      }
-
+    (user: AuthUser, _isNewUser: boolean) => {
       setCurrentUser(user);
-      const nextEnv: ProgressEnvelope = { ownerKey: user.id, data: nextData };
+      const nextEnv: ProgressEnvelope = {
+        ownerKey: user.id,
+        data: loadProgress(user.id),
+      };
       envelopeRef.current = nextEnv;
       setEnvelope(nextEnv);
 
@@ -761,8 +943,46 @@ export function App() {
     [route.returnHash]
   );
 
+  const handleOnboardingGoal = useCallback(
+    async (goal: OnboardingGoal) => {
+      if (!currentUser || onboardingSavingGoal) return;
+      setOnboardingError(null);
+      setOnboardingSavingGoal(goal);
+      const result = await saveOnboardingGoal(currentUser.id, goal);
+      setOnboardingSavingGoal(null);
+      if (result.error || !result.data) {
+        setOnboardingError(result.error ?? 'Could not save your goal. Please try again.');
+        return;
+      }
+      setProfile(result.data);
+      if (goal === 'pm-foundations') {
+        navigateTopic('1.1', 'study');
+      } else if (goal === 'ai-for-pm') {
+        navigateAiCourse(1);
+      } else {
+        navigateArena();
+      }
+    },
+    [currentUser, onboardingSavingGoal, navigateTopic, navigateAiCourse, navigateArena]
+  );
+
   const handleLogout = useCallback(() => {
+    const env = envelopeRef.current;
+    if (currentUser && env.ownerKey === currentUser.id) {
+      if (cloudReadyOwnerRef.current === currentUser.id) {
+        saveUserProgressKeepalive(currentUser.id, env.data);
+      }
+    }
+    cloudReadyOwnerRef.current = null;
+    cloudLoadGenerationRef.current += 1;
+    if (cloudSaveTimerRef.current) {
+      window.clearTimeout(cloudSaveTimerRef.current);
+      cloudSaveTimerRef.current = null;
+    }
     signOutSession();
+    setToastQueue([]);
+    setRecentXpBurst(null);
+    setAchievementsModalOpen(false);
     setMobileDrawerOpen(false);
     setCurrentUser(null);
     const nextEnv: ProgressEnvelope = {
@@ -774,6 +994,35 @@ export function App() {
     window.location.hash = 'home';
     setRoute(createBaseRoute({ view: 'home' }));
     window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [currentUser]);
+
+  const handleStartCheckout = useCallback(
+    async (cycle: BillingCycle) => {
+      if (!currentUser) return;
+      if (!isPaddleCheckoutConfigured()) return;
+      const result = await startPaddleCheckout({
+        cycle,
+        userId: currentUser.id,
+        email: currentUser.email,
+      });
+      if (!result.ok) {
+        window.alert(result.error ?? 'Could not open Paddle checkout. Please try again.');
+      }
+    },
+    [currentUser]
+  );
+
+  const handleCheckoutConfirmed = useCallback((subscription: SubscriptionRow) => {
+    subscriptionRef.current = subscription;
+    setCurrentUser((prev) => (prev ? applyEntitlementToUser(prev, subscription) : prev));
+  }, []);
+
+  const handleCheckoutClose = useCallback(() => {
+    setCheckoutConfirmOpen(false);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('upgrade');
+    url.searchParams.delete('cycle');
+    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
   }, []);
 
   const handleChangeTab = useCallback(
@@ -1506,42 +1755,83 @@ export function App() {
     });
   }, [setProgress]);
 
-  const hasGuestWork = useMemo(() => {
-    if (route.view !== 'auth') return false;
-    return hasMeaningfulProgress(loadProgress(GUEST_OWNER_KEY));
-  }, [route.view, envelope.ownerKey]);
+  const finishPasswordRecovery = useCallback(() => {
+    clearPasswordRecoveryPending();
+    try {
+      window.sessionStorage.removeItem('pm_password_recovery');
+    } catch {
+      // Ignore storage errors.
+    }
+    window.history.replaceState(null, '', window.location.pathname);
+    window.location.assign(`${window.location.origin}/#overview`);
+  }, []);
+
+  const abandonPasswordRecovery = useCallback(() => {
+    clearPasswordRecoveryPending();
+    try {
+      window.sessionStorage.removeItem('pm_password_recovery');
+    } catch {
+      // Ignore storage errors.
+    }
+    void signOutSession().finally(() => {
+      window.history.replaceState(null, '', window.location.pathname);
+      window.location.assign(`${window.location.origin}/#auth/signin`);
+    });
+  }, []);
+
+  if (passwordRecovery) {
+    return (
+      <ResetPasswordView
+        onComplete={finishPasswordRecovery}
+        onBackToSignIn={abandonPasswordRecovery}
+      />
+    );
+  }
 
   /* Full-Screen Landing Page (#home) — unregistered visitors only */
   if (route.view === 'home' && !currentUser) {
     return (
-      <Suspense fallback={<div className="route-loading-card">Opening Product Mastery Notebook…</div>}>
-        <LandingPage
-          theme={theme}
-          soundEnabled={soundEnabled}
-          currentUser={currentUser}
-          onToggleTheme={toggleTheme}
-          onToggleSound={toggleSound}
-          onStartLesson={(id) => navigateTopic(id, 'study')}
-          onOpenOverview={navigateOverview}
-          onOpenAiHub={navigateAiHub}
-          onOpenAiCourse={navigateAiCourse}
-          onOpenArena={navigateArena}
-          onOpenAuth={(mode, plan, cycle) => navigateAuth(mode, plan, null, null, cycle ?? 'yearly')}
-          onOpenAccount={navigateAccount}
+      <>
+        <RouteErrorBoundary>
+          <Suspense fallback={<div className="route-loading-card">Opening Product Mastery Notebook…</div>}>
+            <LandingPage
+              theme={theme}
+              soundEnabled={soundEnabled}
+              currentUser={currentUser}
+              onToggleTheme={toggleTheme}
+              onToggleSound={toggleSound}
+              onStartLesson={(id) => navigateTopic(id, 'study')}
+              onOpenOverview={navigateOverview}
+              onOpenAiHub={navigateAiHub}
+              onOpenAiCourse={navigateAiCourse}
+              onOpenArena={navigateArena}
+              onOpenAuth={(mode, plan, cycle) => navigateAuth(mode, plan, null, null, cycle ?? 'yearly')}
+              onOpenAccount={navigateAccount}
+              onStartCheckout={
+                isPaddleCheckoutConfigured() ? handleStartCheckout : undefined
+              }
+              isPro={false}
+            />
+          </Suspense>
+        </RouteErrorBoundary>
+        <SyncErrorBanner
+          message={cloudSyncError}
+          onRetry={() => setCloudRetryNonce((n) => n + 1)}
         />
-      </Suspense>
+      </>
     );
   }
 
   /* Minimalistic Authentication Flow (#auth/signin & #auth/signup) */
   if (route.view === 'auth') {
     return (
-      <Suspense fallback={<div className="route-loading-card">Opening Sign In…</div>}>
-        <AuthView
+      <>
+        <RouteErrorBoundary>
+          <Suspense fallback={<div className="route-loading-card">Opening Sign In…</div>}>
+            <AuthView
           mode={route.authMode}
           theme={theme}
           gateReason={route.gateReason}
-          hasGuestProgress={hasGuestWork}
           onToggleTheme={toggleTheme}
           onChangeMode={(nextMode) =>
             navigateAuth(
@@ -1572,8 +1862,14 @@ export function App() {
               navigateHome();
             }
           }}
+            />
+          </Suspense>
+        </RouteErrorBoundary>
+        <SyncErrorBanner
+          message={cloudSyncError}
+          onRetry={() => setCloudRetryNonce((n) => n + 1)}
         />
-      </Suspense>
+      </>
     );
   }
 
@@ -1581,6 +1877,7 @@ export function App() {
   const currentWorkspaceHash = getCurrentWorkspaceHash(route);
 
   return (
+    <>
     <div className="app-shell" data-sidebar-collapsed={sidebarCollapsed ? 'true' : 'false'}>
       <a href="#main-heading" className="skip-link">
         Skip to content
@@ -1795,6 +2092,7 @@ export function App() {
         </nav>
 
         <main className="workspace-main">
+          <RouteErrorBoundary>
           <Suspense fallback={<div className="route-loading-card">Turning notebook pages…</div>}>
             <div
               key={`${route.view}:${route.topicId ?? ''}:${route.capstonePillarId ?? ''}:${route.aiCourseNumber ?? ''}`}
@@ -1818,6 +2116,7 @@ export function App() {
                 onSignIn={(num) =>
                   navigateAuth('signin', undefined, num ? `ai/course/${num}` : 'ai')
                 }
+                onUpgradeToPro={isPaddleCheckoutConfigured() ? handleStartCheckout : undefined}
               />
             ) : route.view === 'ai-course' && route.aiCourseNumber ? (
               <AICourseView
@@ -1866,16 +2165,22 @@ export function App() {
                 onSignIn={(num) =>
                   navigateAuth('signin', undefined, num ? `ai/course/${num}` : 'ai')
                 }
+                onUpgradeToPro={isPaddleCheckoutConfigured() ? handleStartCheckout : undefined}
               />
             ) : route.view === 'account' && currentUser ? (
               <AccountView
                 key={envelope.ownerKey}
                 user={currentUser}
                 progress={progress}
-                onUpdateUser={(updated) => setCurrentUser(updated)}
+                onUpdateUser={(updated) =>
+                  setCurrentUser(applyEntitlementToUser(updated, subscriptionRef.current))
+                }
                 onLogout={handleLogout}
                 onBackToCourse={navigateOverview}
                 onOpenAllAchievements={() => setAchievementsModalOpen(true)}
+                onStartCheckout={
+                  isPaddleCheckoutConfigured() ? handleStartCheckout : undefined
+                }
               />
             ) : route.view === 'lesson' && activeTopic ? (
               lessonLoading || !activeLesson ? (
@@ -1987,6 +2292,7 @@ export function App() {
             )}
             </div>
           </Suspense>
+          </RouteErrorBoundary>
         </main>
       </div>
 
@@ -2006,6 +2312,27 @@ export function App() {
         </Suspense>
       )}
     </div>
+      <SyncErrorBanner
+        message={cloudSyncError}
+        onRetry={() => setCloudRetryNonce((n) => n + 1)}
+      />
+      {checkoutConfirmOpen && currentUser && (
+        <CheckoutConfirmation
+          userId={currentUser.id}
+          onConfirmed={handleCheckoutConfirmed}
+          onClose={handleCheckoutClose}
+        />
+      )}
+      {currentUser && profile && !profile.onboarding_goal && !checkoutConfirmOpen && (
+        <OnboardingGoalPicker
+          onSelect={(goal) => {
+            void handleOnboardingGoal(goal);
+          }}
+          savingGoal={onboardingSavingGoal}
+          error={onboardingError}
+        />
+      )}
+    </>
   );
 }
 

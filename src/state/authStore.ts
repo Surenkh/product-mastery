@@ -14,7 +14,41 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const AVATAR_COLORS: AvatarColor[] = ['yellow', 'sky', 'lime', 'gold', 'blush', 'purple'];
 
 let cachedAuthUser: AuthUser | null = null;
+let cachedAccessToken: string | null = null;
 let authSubscriptionStarted = false;
+let passwordRecoveryPending = false;
+const passwordRecoveryListeners = new Set<(pending: boolean) => void>();
+
+function notifyPasswordRecovery() {
+  for (const listener of passwordRecoveryListeners) listener(passwordRecoveryPending);
+}
+
+export function markPasswordRecoveryPending(): void {
+  passwordRecoveryPending = true;
+  notifyPasswordRecovery();
+}
+
+export function clearPasswordRecoveryPending(): void {
+  passwordRecoveryPending = false;
+  notifyPasswordRecovery();
+}
+
+export function isPasswordRecoveryPending(): boolean {
+  return passwordRecoveryPending;
+}
+
+export function subscribePasswordRecovery(
+  listener: (pending: boolean) => void
+): () => void {
+  passwordRecoveryListeners.add(listener);
+  return () => {
+    passwordRecoveryListeners.delete(listener);
+  };
+}
+
+export function getCurrentAccessToken(): string | null {
+  return cachedAccessToken;
+}
 
 function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
@@ -31,8 +65,9 @@ function stringMetadata(value: unknown): string {
 /**
  * Map a Supabase auth user into the shape the UI expects.
  *
- * The browser never reads paid-plan claims from user-editable metadata. Until
- * Paddle entitlements are implemented server-side, signed-in accounts are free.
+ * The browser never reads paid-plan claims from user-editable metadata here.
+ * App.tsx later replaces this initial free plan with the entitlement derived
+ * from the server-owned subscriptions row.
  */
 function mapSupabaseUser(user: User): AuthUser {
   const metadata = (user.user_metadata ?? {}) as Record<string, unknown>;
@@ -101,21 +136,36 @@ function authError(error: unknown, fallback: string): string {
  * in-memory copy for synchronous access during the rest of the session.
  */
 export async function initializeAuth(): Promise<AuthUser | null> {
+  const urlMarker =
+    typeof window !== 'undefined'
+      ? `${window.location.search}${window.location.hash}`
+      : '';
+  if (/(?:[#&?])type=recovery(?:[&=]|$)/.test(urlMarker)) {
+    passwordRecoveryPending = true;
+  }
   try {
     const { data, error } = await supabase.auth.getSession();
     if (error) {
       cachedAuthUser = null;
+      cachedAccessToken = null;
     } else {
       cachedAuthUser = data.session?.user ? mapSupabaseUser(data.session.user) : null;
+      cachedAccessToken = data.session?.access_token ?? null;
     }
   } catch {
     cachedAuthUser = null;
+    cachedAccessToken = null;
   }
 
   if (!authSubscriptionStarted) {
     authSubscriptionStarted = true;
-    supabase.auth.onAuthStateChange((_event, session) => {
+    supabase.auth.onAuthStateChange((event, session) => {
       cachedAuthUser = session?.user ? mapSupabaseUser(session.user) : null;
+      cachedAccessToken = session?.access_token ?? null;
+      if (event === 'PASSWORD_RECOVERY') {
+        passwordRecoveryPending = true;
+        notifyPasswordRecovery();
+      }
     });
   }
 
@@ -173,6 +223,7 @@ export async function registerWithEmail(input: RegisterEmailInput): Promise<Auth
     }
 
     cachedAuthUser = mapSupabaseUser(data.user);
+    cachedAccessToken = data.session.access_token;
     return { ok: true, user: cachedAuthUser, isNewUser: true };
   } catch (error) {
     return { ok: false, error: authError(error, 'Could not create your account.'), field: 'form' };
@@ -203,6 +254,7 @@ export async function signInWithEmail(input: SignInEmailInput): Promise<AuthResu
     }
 
     cachedAuthUser = mapSupabaseUser(data.user);
+    cachedAccessToken = data.session?.access_token ?? cachedAccessToken;
     return { ok: true, user: cachedAuthUser, isNewUser: false };
   } catch (error) {
     return { ok: false, error: authError(error, 'Could not sign you in.'), field: 'form' };
@@ -234,16 +286,67 @@ export async function updateProfile(
     }
 
     cachedAuthUser = mapSupabaseUser(data.user);
+    cachedAccessToken = (await supabase.auth.getSession()).data.session?.access_token ?? cachedAccessToken;
     return { ok: true, user: cachedAuthUser, isNewUser: false };
   } catch (error) {
     return { ok: false, error: authError(error, 'Could not save your profile.'), field: 'form' };
   }
 }
 
-export function signOutSession(): void {
+export async function signOutSession(): Promise<void> {
   cachedAuthUser = null;
-  void supabase.auth.signOut().catch(() => {
+  cachedAccessToken = null;
+  await supabase.auth.signOut().catch(() => {
     // The local cached session is already cleared; a failed network sign-out
     // will be retried by the next page load.
   });
+}
+
+export async function requestPasswordReset(
+  emailInput: string
+): Promise<{ ok: true } | { ok: false; error: string; field?: 'email' | 'form' }> {
+  const email = normalizeEmail(emailInput);
+  if (!EMAIL_RE.test(email)) {
+    return { ok: false, error: 'Please enter a valid email address.', field: 'email' };
+  }
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin,
+    });
+    if (error) {
+      return {
+        ok: false,
+        error: authError(error, 'Could not send the reset email.'),
+        field: 'form',
+      };
+    }
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error: authError(error, 'Could not send the reset email.'), field: 'form' };
+  }
+}
+
+export async function updatePassword(
+  password: string,
+  confirmPassword: string
+): Promise<{ ok: true } | { ok: false; error: string; field?: 'password' | 'confirmPassword' | 'form' }> {
+  if (password.length < 6) {
+    return { ok: false, error: 'Password must be at least 6 characters.', field: 'password' };
+  }
+  if (password !== confirmPassword) {
+    return {
+      ok: false,
+      error: 'Passwords do not match. Re-enter both fields.',
+      field: 'confirmPassword',
+    };
+  }
+  try {
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) {
+      return { ok: false, error: authError(error, 'Could not update your password.'), field: 'form' };
+    }
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error: authError(error, 'Could not update your password.'), field: 'form' };
+  }
 }

@@ -41,6 +41,8 @@ interface LandingPageProps {
   onOpenArena: () => void;
   onOpenAuth: (mode: AuthMode, plan?: 'course' | 'bundle', cycle?: BillingCycle) => void;
   onOpenAccount: () => void;
+  onStartCheckout?: (cycle: BillingCycle) => void;
+  isPro?: boolean;
 }
 
 type PreviewTabId = 'course' | 'ai' | 'drills';
@@ -149,6 +151,8 @@ export function LandingPage({
   onOpenArena,
   onOpenAuth,
   onOpenAccount,
+  onStartCheckout,
+  isPro = false,
 }: LandingPageProps) {
   const [activePreviewTab, setActivePreviewTab] = useState<PreviewTabId>('ai');
   const [billingCycle, setBillingCycle] = useState<BillingCycle>('yearly');
@@ -639,17 +643,25 @@ export function LandingPage({
               <button
                 type="button"
                 className="btn-primary landing-plan-btn"
-                onClick={() =>
-                  currentUser
-                    ? onOpenAccount()
-                    : onOpenAuth('signup')
-                }
+                onClick={() => {
+                  if (currentUser && !isPro && onStartCheckout) {
+                    onStartCheckout(billingCycle);
+                  } else if (currentUser) {
+                    onOpenAccount();
+                  } else {
+                    onOpenAuth('signup');
+                  }
+                }}
               >
                 <Sparkles size={15} aria-hidden="true" />
                 <span>
-                  {currentUser
-                    ? 'Open Your Account'
-                    : 'Create a Free Account'}
+                  {currentUser && !isPro && onStartCheckout
+                    ? `Continue with Pro — ${billingCycle === 'yearly' ? 'Yearly' : 'Monthly'}`
+                    : currentUser
+                      ? isPro
+                        ? 'Pro Active · Open Account'
+                        : 'Open Your Account'
+                      : 'Create a Free Account'}
                 </span>
               </button>
 

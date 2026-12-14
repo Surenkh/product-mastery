@@ -97,7 +97,8 @@ Production runs on **Cloudflare Workers Static Assets**:
 - Node version: 22+
 - Domain: `productmastery.app` (Cloudflare-managed DNS/SSL)
 - Supabase env vars: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
-- Optional build-time config: `VITE_PADDLE_CLIENT_TOKEN` (when Paddle checkout is enabled)
+- Optional build-time config: `VITE_PADDLE_CLIENT_TOKEN`, `VITE_PADDLE_ENV`, and the four
+  `VITE_PADDLE_PRICE_*` IDs described below. Checkout buttons stay hidden until these are set.
 
 Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `/privacy.html`, `/refund.html`, `/contact.html`). Do not use GitHub Pages for the commercial site.
 
@@ -109,13 +110,28 @@ Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `
 - Supabase email confirmation is temporarily disabled for Paddle review; re-enable it (with a
   custom SMTP provider) before public paid launch. Supabase's default SMTP is limited to about two
   messages per hour.
+- The forgot/reset-password flow is wired in the app and will work as soon as custom SMTP (for
+  example Resend) is connected to Supabase Auth; no further app changes are required.
 - In Supabase, set the Site URL to `https://productmastery.app` and add the production origin to
   the redirect URLs.
-- Current beta progress is stored per Supabase user ID in browser localStorage. Cross-device
-  progress sync needs the `profiles`, `user_progress`, and `subscriptions` tables with RLS, which
-  are not applied yet.
-- Paddle checkout and server-side entitlements are not wired yet; they require a Paddle seller
-  account and the price/webhook configuration.
+- Run [`supabase/migrations/001_initial_schema.sql`](supabase/migrations/001_initial_schema.sql)
+  in the Supabase SQL Editor before launch. It creates `profiles` (auto-created on signup),
+  `user_progress`, `subscriptions` (read-only for clients), and the service-role webhook ledger,
+  with RLS and the signup trigger. Cross-device progress sync and server-derived Pro access
+  require this migration.
+- Guest progress is merged monotonically into the account on signup/login. Progress is debounced
+  to Supabase and flushed on page hide; a visible banner offers Retry if sync fails. Pro
+  entitlement is derived only from `subscriptions` (active/trialing, or canceled within the paid
+  period), never from localStorage.
+- Paddle checkout is wired behind env placeholders. Map the four Paddle Price IDs as:
+  `VITE_PADDLE_PRICE_MONTHLY_LAUNCH`, `VITE_PADDLE_PRICE_MONTHLY_LIST`,
+  `VITE_PADDLE_PRICE_YEARLY_LAUNCH`, `VITE_PADDLE_PRICE_YEARLY_LIST`. The launch prices are used
+  through the campaign window; list prices apply afterward. `VITE_PADDLE_ENV` can be `sandbox` or
+  `production` (a `live_` token also implies production).
+- Deploy `supabase/functions/delete-account` and `supabase/functions/paddle-webhook` after linking
+  the Supabase CLI; the webhook must be deployed with `--no-verify-jwt` and configured with the
+  `PADDLE_WEBHOOK_SECRET` secret. See [`supabase/README.md`](supabase/README.md) for SQL,
+  deployment, webhook event, and custom-data (`user_id`) instructions.
 
 ---
 
