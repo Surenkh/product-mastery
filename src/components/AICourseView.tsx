@@ -27,6 +27,7 @@ import {
   isProUser,
 } from '../utils/accessControl';
 import { playPageFlip } from '../utils/soundEngine';
+import { trackValueEvent } from '../lib/analytics';
 import { AIProGateCard } from './AIProGateCard';
 import { NotebookQuizRunner } from './NotebookQuizRunner';
 import { AICourseDiagram } from './visuals/ai/AICourseDiagram';
@@ -35,6 +36,7 @@ interface AICourseViewProps {
   courseNumber: number;
   currentUser: AuthUser | null;
   progress: CourseProgressState;
+  analyticsReady?: boolean;
   onBackToRoadmap: () => void;
   onSelectCourse: (courseNumber: number) => void;
   onMarkVisualStudied: (courseNumber: number) => void;
@@ -113,6 +115,7 @@ export function AICourseView({
   courseNumber,
   currentUser,
   progress,
+  analyticsReady = true,
   onBackToRoadmap,
   onSelectCourse,
   onMarkVisualStudied,
@@ -143,6 +146,20 @@ export function AICourseView({
   useEffect(() => {
     setActiveTab('guide');
   }, [courseNumber]);
+
+  useEffect(() => {
+    if (!analyticsReady || isLockedAccess || !meta) return;
+    const priorQuiz = progress.aiCourses?.[courseNumber];
+    const priorScorePct =
+      priorQuiz && priorQuiz.totalQuestions > 0
+        ? Math.round((priorQuiz.bestScore / priorQuiz.totalQuestions) * 100)
+        : 0;
+    trackValueEvent('ai_course_start', {
+      content_id: String(courseNumber),
+      track_id: meta.trackId,
+      score_pct: priorScorePct,
+    });
+  }, [analyticsReady, courseNumber, isLockedAccess, meta]);
 
   useEffect(() => {
     if (isLockedAccess) {
@@ -216,6 +233,8 @@ export function AICourseView({
           currentUser={currentUser}
           targetCourseNumber={courseNumber}
           targetCourseTitle={meta.title}
+          paywallSource="ai_course"
+          analyticsReady={analyticsReady}
           onRequireSignupPro={onRequireSignupPro}
           onSignIn={onSignIn}
           onUpgradeToPro={onUpgradeToPro}
@@ -629,7 +648,11 @@ export function AICourseView({
             }}
             progress={quizProgress}
             isVisible={activeTab === 'quiz'}
-            analyticsContext={{ kind: 'ai_course', id: String(course.number) }}
+            analyticsContext={{
+              kind: 'ai_course',
+              id: String(course.number),
+              trackId: meta.trackId,
+            }}
             completionAction={
               isPassed && nextMeta && userIsPro
                 ? {
@@ -657,6 +680,8 @@ export function AICourseView({
                 currentUser={currentUser}
                 targetCourseNumber={2}
                 targetCourseTitle={AI_COURSE_MAP[2]?.title}
+                paywallSource="ai_course_post_pass"
+                analyticsReady={analyticsReady}
                 headline="Course 01 Passed! Unlock Courses 02–30 with Pro"
                 subtitle="You earned +75 XP and unlocked the AI Pioneer badge. Product Mastery Pro opens Courses 02–30 immediately, including RAG, MCP, Agent Skills, Multi-Agent Teams, and Enterprise AI Infrastructure."
                 onRequireSignupPro={onRequireSignupPro}

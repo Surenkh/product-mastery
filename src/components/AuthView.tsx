@@ -18,7 +18,6 @@ import {
   signInWithEmail,
   signInWithGoogle,
 } from '../state/authStore';
-import { trackEvent } from '../utils/analytics';
 import { playPageFlip } from '../utils/soundEngine';
 import { BrandEmblem } from './BrandEmblem';
 
@@ -118,7 +117,6 @@ export function AuthView({
     }
 
     playPageFlip();
-    trackEvent(res.isNewUser ? 'sign_up' : 'login');
     onAuthSuccess(res.user, res.isNewUser);
   }
 

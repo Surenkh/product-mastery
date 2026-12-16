@@ -4,6 +4,8 @@ This folder adds the database schema and three Supabase Edge Functions for Produ
 
 - `migrations/001_initial_schema.sql` - tables, RLS, triggers, and grants.
 - `migrations/002_subscription_management_urls.sql` - adds Paddle management-link cache columns to `subscriptions`.
+- `migrations/003_product_events.sql` - per-user first-party product analytics ledger with append-only RLS.
+- `analytics_queries.sql` - executive North Star, activation, retention, funnel, and per-user timeline queries.
 - `functions/paddle-webhook/` - verifies Paddle Billing webhooks and reconciles `public.subscriptions`.
 - `functions/paddle-subscription-links/` - returns fresh Paddle management URLs for the signed-in user.
 - `functions/delete-account/` - deletes the signed-in user's own account.
@@ -18,7 +20,8 @@ The migration is intended to be run by hand in the Supabase Dashboard:
 2. Go to **SQL Editor -> New query**.
 3. Paste the full contents of `migrations/001_initial_schema.sql` and click **Run**.
 4. Run `migrations/002_subscription_management_urls.sql` in the SQL Editor as well.
-5. Run them as the project owner / `postgres` (the SQL Editor default), because 001 creates a trigger on `auth.users`.
+5. Run `migrations/003_product_events.sql` in the SQL Editor as well.
+6. Run them as the project owner / `postgres` (the SQL Editor default), because 001 creates a trigger on `auth.users`.
 
 No direct database connection is made by this repository. The script is written to be safe to re-run for the same schema, but it is meant as a one-time initial migration. It also backfills `public.profiles` for auth users that already exist.
 
@@ -38,6 +41,7 @@ What it creates:
 | `public.profiles` | `authenticated`: SELECT and UPDATE own row only | No client INSERT/DELETE policy. Rows are created by the `auth.users` trigger and backfill; deletes come from the auth-user cascade. |
 | `public.user_progress` | `authenticated`: SELECT, INSERT, UPDATE own row only | Supports `upsert(..., { onConflict: 'user_id' })`. No client DELETE. |
 | `public.subscriptions` | `authenticated`: SELECT own row only | No client write grants or policies. Written by the service-role webhook using `onConflict: 'user_id'`. |
+| `public.product_events` | `authenticated`: SELECT and INSERT own rows only | Append-only: no client UPDATE/DELETE policies. Event props contain no PII. `first_value_achieved` is unique per user; `purchase`/`purchase_confirmed` are unique per transaction. |
 | `public.paddle_webhook_events` | None | RLS enabled with zero policies and privileges revoked from `anon` / `authenticated`; service-role only. |
 
 Also included: a shared `updated_at` trigger on `profiles`, `user_progress`, and `subscriptions`; a profile-creation trigger and one-time backfill; a partial unique index on `subscriptions.paddle_subscription_id`; and defense-in-depth `REVOKE`/`GRANT` statements on top of RLS.
@@ -137,6 +141,7 @@ Paddle copies checkout custom data onto the created transaction and subscription
 - `current_period_end`: `data.current_billing_period.ends_at` (null in Paddle payloads for paused/canceled subscriptions)
 - `cancel_at_period_end`: true when `data.scheduled_change.action === "cancel"`
 - `updated_at`: server time of the reconciliation
+- For active or trialing subscriptions, a server-side `purchase_confirmed` row is also inserted into `public.product_events` with the Paddle subscription id as `transaction_id`, billing cycle, amount, and currency. The partial unique index in migration 003 makes repeated activation/update deliveries idempotent.
 
 ### Signature and response behavior
 
@@ -157,7 +162,7 @@ POST /functions/v1/delete-account
 Authorization: Bearer <supabase-user-access-token>
 ```
 
-The function validates the token with an anon/publishable client using `auth.getUser(token)`, then uses a service-role admin client to call `auth.admin.deleteUser(userId)`. The user id comes only from the validated token; any request body is ignored. Deleting the auth user cascades to `profiles`, `user_progress`, and `subscriptions`. CORS preflight (`OPTIONS`) is handled, with `Access-Control-Allow-Origin: *` because authentication uses a bearer token rather than cookies.
+The function validates the token with an anon/publishable client using `auth.getUser(token)`, then uses a service-role admin client to call `auth.admin.deleteUser(userId)`. The user id comes only from the validated token; any request body is ignored. Deleting the auth user cascades to `profiles`, `user_progress`, `subscriptions`, and `product_events`. CORS preflight (`OPTIONS`) is handled, with `Access-Control-Allow-Origin: *` because authentication uses a bearer token rather than cookies.
 
 **Caveat:** this deletes the Supabase account and app rows only. It does **not** cancel an active Paddle subscription. Cancel billing in Paddle first or separately, otherwise the customer may continue to be charged.
 

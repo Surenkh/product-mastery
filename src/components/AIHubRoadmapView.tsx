@@ -42,6 +42,7 @@ function loadInitialOpenTracks(): Record<string, boolean> {
 interface AIHubRoadmapViewProps {
   currentUser: AuthUser | null;
   progress: CourseProgressState;
+  analyticsReady?: boolean;
   onSelectCourse: (courseNumber: number) => void;
   onRequireSignupPro: (cycle: BillingCycle, targetCourseNumber?: number) => void;
   onSignIn: (targetCourseNumber?: number) => void;
@@ -51,6 +52,7 @@ interface AIHubRoadmapViewProps {
 export function AIHubRoadmapView({
   currentUser,
   progress,
+  analyticsReady = true,
   onSelectCourse,
   onRequireSignupPro,
   onSignIn,
@@ -387,6 +389,8 @@ export function AIHubRoadmapView({
             currentUser={currentUser}
             targetCourseNumber={proModalCourse ?? undefined}
             targetCourseTitle={modalCourseMeta?.title}
+            paywallSource="ai_hub"
+            analyticsReady={analyticsReady}
             onRequireSignupPro={(cycle, num) => {
               setProModalCourse(null);
               onRequireSignupPro(cycle, num);

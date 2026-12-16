@@ -95,7 +95,7 @@
         script.src = 'https://www.googletagmanager.com/gtag/js?id=G-SRJ6PRJ5EE';
         document.head.appendChild(script);
         gtag('js', new Date());
-        // Route-aware SPA page views are sent by src/utils/analytics.ts only
+        // Route-aware SPA page views are sent by src/lib/analytics.ts only
         // after consent, so disable the automatic initial page view here.
         gtag('config', 'G-SRJ6PRJ5EE', { send_page_view: false });
       };

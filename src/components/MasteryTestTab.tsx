@@ -1,4 +1,5 @@
 import type { LessonContent, TopicQuizProgress } from '../types/course';
+import { TOPIC_MAP } from '../data/curriculum';
 import { isTopicFreeForGuest } from '../utils/accessControl';
 import { NotebookQuizRunner, type QuizCategoryMeta } from './NotebookQuizRunner';
 
@@ -49,6 +50,7 @@ export function MasteryTestTab({
   onResetQuiz,
 }: MasteryTestTabProps) {
   const nextTopicId = lesson.nextTopicId;
+  const pillarId = TOPIC_MAP[lesson.topicId]?.pillarId;
   const shouldGateNext =
     Boolean(isGuest && nextTopicId && !isTopicFreeForGuest(nextTopicId) && onSelectTopic);
 
@@ -63,7 +65,7 @@ export function MasteryTestTab({
       categories={CATEGORY_META}
       progress={quizProgress}
       isVisible={isVisible}
-      analyticsContext={{ kind: 'lesson', id: lesson.topicId }}
+      analyticsContext={{ kind: 'lesson', id: lesson.topicId, pillarId }}
       completionAction={
         shouldGateNext && nextTopicId && onSelectTopic
           ? {

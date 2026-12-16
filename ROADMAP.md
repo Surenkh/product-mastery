@@ -420,7 +420,8 @@ paddle_events (
 
 - GA4 property + Measurement ID; consent handling before loading analytics where required.
 - Send SPA page views on route changes.
-- Events: `sign_up`, `login`, `onboarding_goal_selected`, `first_action_started`, `lesson_start`, `lesson_complete`, `quiz_attempt`, `quiz_pass`, `ai_course_complete`, `paywall_view`, `begin_checkout`, `purchase`, `manage_subscription_click`, `return_visit`, `streak_return`.
+- Events: `sign_up`, `login`, `onboarding_goal_selected`, `lesson_start`, `quiz_attempt`, `quiz_pass`, `ai_course_start`, `ai_course_complete`, `arena_session_complete`, `mastery_achieved`, `first_value_achieved`, `paywall_view`, `begin_checkout`, `purchase`, `purchase_confirmed`, `manage_subscription_click`.
+- First-party, RLS-protected product analytics ledger in `public.product_events` (migration `003_product_events.sql`) with GA4 `user_id` set to the opaque Supabase UUID only after analytics consent; executive KPI queries live in `supabase/analytics_queries.sql`.
 - Add Sentry or equivalent free error monitoring; at minimum log client and Edge Function errors.
 - Add a daily Supabase health check or upgrade plan before public paid traffic to avoid the 7-day Free pause.
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -23,6 +23,7 @@ import {
 import type { AuthMode, AuthUser, BillingCycle } from '../types/auth';
 import { getUserDisplayName } from '../utils/avatarImage';
 import { shouldAutoScrollToPricing } from '../utils/landingLocation';
+import { trackValueEvent } from '../lib/analytics';
 import { playPageFlip } from '../utils/soundEngine';
 import { BrandEmblem } from './BrandEmblem';
 import { LandingAnimatedShowcaseSvg } from './graphics/LandingAnimatedShowcaseSvg';
@@ -44,6 +45,7 @@ interface LandingPageProps {
   onOpenAccount: () => void;
   onStartCheckout?: (cycle: BillingCycle) => void;
   isPro?: boolean;
+  entitlementReady?: boolean;
 }
 
 type PreviewTabId = 'course' | 'ai' | 'drills';
@@ -154,9 +156,12 @@ export function LandingPage({
   onOpenAccount,
   onStartCheckout,
   isPro = false,
+  entitlementReady = true,
 }: LandingPageProps) {
   const [activePreviewTab, setActivePreviewTab] = useState<PreviewTabId>('ai');
   const [billingCycle, setBillingCycle] = useState<BillingCycle>('yearly');
+  const pricingSectionRef = useRef<HTMLElement | null>(null);
+  const pricingViewTrackedRef = useRef(false);
 
   const displayName = currentUser ? getUserDisplayName(currentUser) : '';
   const bundlePricing = getPriceSummary('bundle', billingCycle);
@@ -203,6 +208,30 @@ export function LandingPage({
       window.removeEventListener('load', onLocationChange);
     };
   }, []);
+
+  useEffect(() => {
+    const section = pricingSectionRef.current;
+    if (!section || !entitlementReady || isPro || pricingViewTrackedRef.current) return;
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting) || pricingViewTrackedRef.current) {
+          return;
+        }
+        pricingViewTrackedRef.current = true;
+        trackValueEvent('paywall_view', {
+          paywall_source: 'landing_pricing',
+          content_path: 'all',
+          content_id: 'product_mastery_pro',
+        });
+        observer.disconnect();
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [entitlementReady, isPro]);
 
   return (
     <div className="landing-shell">
@@ -593,6 +622,7 @@ export function LandingPage({
         {/* 4. Monthly / Yearly (-20%) Subscription Tiers + Free Preview Strip */}
         <section
           id="pricing"
+          ref={pricingSectionRef}
           className="landing-section"
           aria-labelledby="landing-pricing-heading"
         >

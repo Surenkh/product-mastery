@@ -274,6 +274,36 @@ function readManagementUrls(data: JsonRecord): JsonRecord | null {
   return isRecord(data.management_urls) ? data.management_urls : null;
 }
 
+function readPurchasePrice(data: JsonRecord): {
+  value: number;
+  currency: string;
+} | null {
+  const items = data.items;
+  if (!Array.isArray(items) || items.length === 0) return null;
+  const firstItem = items[0];
+  if (!isRecord(firstItem)) return null;
+
+  const price = isRecord(firstItem.price) ? firstItem.price : null;
+  const unitPrice = isRecord(firstItem.unit_price)
+    ? firstItem.unit_price
+    : price && isRecord(price.unit_price)
+    ? price.unit_price
+    : null;
+  if (!unitPrice) return null;
+
+  const rawAmount = unitPrice.amount;
+  const amount = typeof rawAmount === "number"
+    ? rawAmount
+    : Number(nonEmptyString(rawAmount) ?? "");
+  if (!Number.isFinite(amount) || amount < 0) return null;
+
+  return {
+    value: Number((amount / 100).toFixed(2)),
+    currency: (nonEmptyString(unitPrice.currency_code) ?? "USD")
+      .toUpperCase(),
+  };
+}
+
 async function releaseEventClaim(
   supabase: SupabaseClient,
   eventId: string,
@@ -503,6 +533,38 @@ Deno.serve(async (req: Request): Promise<Response> => {
       throw new Error(
         `subscriptions upsert failed (${upsertError.code}): ${upsertError.message}`,
       );
+    }
+
+    // purchase_confirmed is the authoritative server-side conversion event.
+    // The partial unique index in migration 003 makes this idempotent across
+    // subscription.activated/updated/trialing retries for the same subscription.
+    if (
+      status.toLowerCase() === "active" || status.toLowerCase() === "trialing"
+    ) {
+      const purchasePrice = readPurchasePrice(data);
+      const { error: productEventError } = await supabase
+        .from("product_events")
+        .insert({
+          user_id: rawUserId,
+          event_name: "purchase_confirmed",
+          event_props: {
+            transaction_id: subscriptionId,
+            billing_cycle: nonEmptyString(row.billing_cycle),
+            value: purchasePrice?.value ?? null,
+            currency: purchasePrice?.currency ?? "USD",
+          },
+          user_plan: "pro",
+        });
+      if (productEventError && productEventError.code !== "23505") {
+        // Conversion analytics must never prevent subscription reconciliation.
+        console.error("Failed to log purchase_confirmed product event", {
+          eventId,
+          eventType,
+          subscriptionId,
+          code: productEventError.code,
+          message: productEventError.message,
+        });
+      }
     }
 
     console.log("Reconciled Paddle subscription", {

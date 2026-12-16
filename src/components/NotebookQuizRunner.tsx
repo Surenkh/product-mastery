@@ -22,11 +22,13 @@ import {
   playWrongThud,
 } from '../utils/soundEngine';
 import { CitationList } from './CitationList';
-import { trackEvent } from '../utils/analytics';
+import { trackValueEvent } from '../lib/analytics';
 
 export type QuizAnalyticsContext = {
   kind: 'lesson' | 'capstone' | 'ai_course' | 'arena';
   id?: string;
+  pillarId?: string;
+  trackId?: string;
 };
 
 export interface QuizCategoryMeta {
@@ -296,26 +298,55 @@ export function NotebookQuizRunner({
     previousAllCheckedRef.current = allChecked;
     if (!analyticsContext || !allChecked || wasAllChecked) return;
 
-    const baseParams = {
-      quiz_kind: analyticsContext.kind,
-      quiz_id: analyticsContext.id,
-      question_count: orderedQuestions.length,
-      correct_count: correctCount,
-      score_percent: pct,
-    };
-    trackEvent('quiz_attempt', baseParams);
-    if (!passed) return;
-    trackEvent('quiz_pass', baseParams);
-    if (analyticsContext.kind === 'lesson') {
-      trackEvent('lesson_complete', {
-        lesson_id: analyticsContext.id,
-        score_percent: pct,
+    const contentId = analyticsContext.id ?? 'unknown';
+
+    if (analyticsContext.kind === 'arena') {
+      trackValueEvent('arena_session_complete', {
+        session_size: orderedQuestions.length,
+        score_pct: pct,
+        passed,
       });
+      if (pct >= 70) {
+        trackValueEvent('mastery_achieved', {
+          content_path: 'arena',
+          content_id: contentId,
+        });
+      }
+      return;
     }
+
+    trackValueEvent('quiz_attempt', {
+      content_id: contentId,
+      score_pct: pct,
+      passed,
+    });
+    if (!passed) return;
+
+    trackValueEvent('quiz_pass', {
+      content_id: contentId,
+      pillar_id: analyticsContext.pillarId,
+      score_pct: pct,
+    });
+
     if (analyticsContext.kind === 'ai_course') {
-      trackEvent('ai_course_complete', {
-        course_number: analyticsContext.id,
-        score_percent: pct,
+      if (analyticsContext.trackId) {
+        trackValueEvent('ai_course_complete', {
+          content_id: contentId,
+          track_id: analyticsContext.trackId,
+          score_pct: pct,
+        });
+      }
+      trackValueEvent('mastery_achieved', {
+        content_path: 'ai',
+        content_id: contentId,
+      });
+      return;
+    }
+
+    if (analyticsContext.kind === 'lesson') {
+      trackValueEvent('mastery_achieved', {
+        content_path: 'product',
+        content_id: contentId,
       });
     }
   }, [allChecked, analyticsContext, correctCount, orderedQuestions.length, passed, pct]);

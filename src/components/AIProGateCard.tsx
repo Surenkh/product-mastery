@@ -8,7 +8,7 @@ import {
 } from '../data/subscriptions';
 import type { AuthUser } from '../types/auth';
 import { playHighlighterSwipe } from '../utils/soundEngine';
-import { trackEvent } from '../utils/analytics';
+import { trackValueEvent } from '../lib/analytics';
 
 interface AIProGateCardProps {
   currentUser: AuthUser | null;
@@ -16,6 +16,8 @@ interface AIProGateCardProps {
   targetCourseTitle?: string;
   headline?: string;
   subtitle?: string;
+  paywallSource?: string;
+  analyticsReady?: boolean;
   onRequireSignupPro: (cycle: BillingCycle, targetCourseNumber?: number) => void;
   onSignIn: (targetCourseNumber?: number) => void;
   onUpgradeToPro?: (cycle: BillingCycle) => void;
@@ -28,6 +30,8 @@ export function AIProGateCard({
   targetCourseTitle,
   headline,
   subtitle,
+  paywallSource,
+  analyticsReady = true,
   onRequireSignupPro,
   onSignIn,
   onUpgradeToPro,
@@ -44,12 +48,15 @@ export function AIProGateCard({
     return () => window.clearInterval(id);
   }, [deadline]);
 
+  const resolvedPaywallSource = paywallSource ?? (targetCourseNumber ? 'ai_course' : 'ai_hub');
   useEffect(() => {
-    trackEvent('paywall_view', {
-      source: targetCourseNumber ? 'ai_course' : 'ai_hub',
-      target_course: targetCourseNumber,
+    if (!analyticsReady) return;
+    trackValueEvent('paywall_view', {
+      paywall_source: resolvedPaywallSource,
+      content_path: 'ai',
+      content_id: targetCourseNumber ? String(targetCourseNumber) : 'ai_hub',
     });
-  }, [targetCourseNumber]);
+  }, [analyticsReady, resolvedPaywallSource, targetCourseNumber]);
 
   const time = splitRemainingTime(msLeft);
   const price = getPriceSummary('bundle', cycle);

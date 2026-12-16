@@ -19,6 +19,27 @@ const priceIds = {
   },
 } as const;
 
+const bundlePriceCents = {
+  monthly: { launch: 899, list: 1399 },
+  yearly: { launch: 8628, list: 16788 },
+} as const;
+
+type PaddlePriceTier = 'launch' | 'list';
+
+interface SelectedPaddlePrice {
+  priceId: string;
+  tier: PaddlePriceTier;
+}
+
+export interface PaddlePriceDetails extends SelectedPaddlePrice {
+  value: number;
+  currency: 'USD';
+}
+
+export interface PaddlePurchasePriceDetails extends PaddlePriceDetails {
+  billingCycle: BillingCycle;
+}
+
 let paddlePromise: Promise<Paddle | undefined> | null = null;
 
 function getEnvironment(): 'sandbox' | 'production' {
@@ -28,13 +49,56 @@ function getEnvironment(): 'sandbox' | 'production' {
   return 'sandbox';
 }
 
+function isLaunchCampaignActive(): boolean {
+  return Date.now() <= Date.parse(LAUNCH_OFFER_DEADLINE_ISO);
+}
+
+function selectPaddlePrice(cycle: BillingCycle): SelectedPaddlePrice | null {
+  const campaignActive = isLaunchCampaignActive();
+  const pair = priceIds[cycle];
+  if (campaignActive) {
+    if (pair.launch) return { priceId: pair.launch, tier: 'launch' };
+    if (pair.list) return { priceId: pair.list, tier: 'list' };
+    return null;
+  }
+  if (pair.list) return { priceId: pair.list, tier: 'list' };
+  if (pair.launch) return { priceId: pair.launch, tier: 'launch' };
+  return null;
+}
+
 /** Launch prices are used through the campaign window; list prices apply afterward. */
 export function getPaddlePriceId(cycle: BillingCycle): string | null {
-  const campaignActive = Date.now() <= Date.parse(LAUNCH_OFFER_DEADLINE_ISO);
-  const pair = priceIds[cycle];
-  const preferred = campaignActive ? pair.launch : pair.list;
-  const candidate = preferred || (campaignActive ? pair.list : pair.launch);
-  return candidate || null;
+  return selectPaddlePrice(cycle)?.priceId ?? null;
+}
+
+export function getPaddlePriceDetails(cycle: BillingCycle): PaddlePriceDetails | null {
+  const selected = selectPaddlePrice(cycle);
+  if (!selected) return null;
+  return {
+    ...selected,
+    value: bundlePriceCents[cycle][selected.tier] / 100,
+    currency: 'USD',
+  };
+}
+
+export function getPaddlePurchasePriceDetails(
+  priceId: string | null
+): PaddlePurchasePriceDetails | null {
+  if (!priceId) return null;
+  for (const cycle of ['monthly', 'yearly'] as const) {
+    for (const tier of ['launch', 'list'] as const) {
+      if (priceIds[cycle][tier] === priceId) {
+        return {
+          priceId,
+          billingCycle: cycle,
+          tier,
+          value: bundlePriceCents[cycle][tier] / 100,
+          currency: 'USD',
+        };
+      }
+    }
+  }
+  return null;
 }
 
 export function isPaddleCheckoutConfigured(): boolean {
@@ -73,13 +137,22 @@ export interface StartPaddleCheckoutInput {
   email: string;
 }
 
+export interface StartPaddleCheckoutResult {
+  ok: boolean;
+  error?: string;
+  priceId?: string;
+  value?: number;
+  currency?: 'USD';
+  billingCycle?: BillingCycle;
+}
+
 export async function startPaddleCheckout({
   cycle,
   userId,
   email,
-}: StartPaddleCheckoutInput): Promise<{ ok: boolean; error?: string }> {
-  const priceId = getPaddlePriceId(cycle);
-  if (!clientToken || !priceId) {
+}: StartPaddleCheckoutInput): Promise<StartPaddleCheckoutResult> {
+  const details = getPaddlePriceDetails(cycle);
+  if (!clientToken || !details) {
     return { ok: false, error: 'Paddle checkout is not configured yet.' };
   }
 
@@ -89,6 +162,7 @@ export async function startPaddleCheckout({
   }
 
   const successUrl = `${window.location.origin}/?upgrade=success&cycle=${cycle}`;
+  const priceId = details.priceId;
   try {
     paddle.Checkout.open({
       items: [{ priceId, quantity: 1 }],
@@ -104,7 +178,13 @@ export async function startPaddleCheckout({
         successUrl,
       },
     });
-    return { ok: true };
+    return {
+      ok: true,
+      priceId: details.priceId,
+      value: details.value,
+      currency: details.currency,
+      billingCycle: cycle,
+    };
   } catch (error) {
     return {
       ok: false,

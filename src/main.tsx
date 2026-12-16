@@ -8,6 +8,8 @@ import './styles/components.css';
 import './styles/platform.css';
 import './styles/ai-hub.css';
 import App from './App';
+import { setAnalyticsIdentity } from './lib/analytics';
+import { captureAttributionFromUrl } from './lib/attribution';
 import {
   capturePasswordRecoveryIntentFromUrl,
   initializeAuth,
@@ -15,6 +17,7 @@ import {
 } from './state/authStore';
 
 async function start() {
+  captureAttributionFromUrl();
   // Must happen synchronously before the auth client or hash router can touch
   // the URL. Legacy implicit recovery tokens and PKCE ?code= links both count.
   capturePasswordRecoveryIntentFromUrl();
@@ -25,7 +28,16 @@ async function start() {
   } catch {
     // Ignore storage access errors.
   }
-  await initializeAuth();
+  const user = await initializeAuth();
+  setAnalyticsIdentity(
+    user
+      ? {
+          userId: user.id,
+          userPlan: user.plan === 'bundle' ? 'pro' : 'free',
+          signedUpAt: user.createdAt,
+        }
+      : null
+  );
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <App />

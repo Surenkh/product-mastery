@@ -23,7 +23,7 @@ import {
   type SubscriptionRow,
 } from '../lib/cloudData';
 import { compressAvatarFile } from '../utils/avatarImage';
-import { trackEvent } from '../utils/analytics';
+import { trackValueEvent } from '../lib/analytics';
 import { useLocalNow } from '../utils/useLocalNow';
 import {
   evaluateAchievements,
@@ -372,7 +372,7 @@ export function AccountView({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() =>
-                    trackEvent('manage_subscription_click', { action: 'manage_or_cancel' })
+                    trackValueEvent('manage_subscription_click', { action: 'cancel' })
                   }
                 >
                   Manage / Cancel Subscription
@@ -385,9 +385,7 @@ export function AccountView({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() =>
-                    trackEvent('manage_subscription_click', {
-                      action: 'update_payment_method',
-                    })
+                    trackValueEvent('manage_subscription_click', { action: 'update_payment' })
                   }
                 >
                   Update Payment Method

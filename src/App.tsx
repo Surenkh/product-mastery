@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   BookOpen,
   Cpu,
@@ -91,16 +91,24 @@ import { ResetPasswordView } from './components/ResetPasswordView';
 import { RouteErrorBoundary } from './components/RouteErrorBoundary';
 import { SidebarTree } from './components/SidebarTree';
 import { SyncErrorBanner } from './components/SyncErrorBanner';
-import { isPaddleCheckoutConfigured, startPaddleCheckout } from './lib/paddle';
+import {
+  getPaddlePriceDetails,
+  getPaddlePurchasePriceDetails,
+  isPaddleCheckoutConfigured,
+  startPaddleCheckout,
+} from './lib/paddle';
+import { getAttributionParams } from './lib/attribution';
 import { TopbarGamificationHud, type XpBurstState } from './components/TopbarGamificationHud';
 import { UserAvatar } from './components/UserAvatar';
 import type { LessonTabId } from './components/LessonView';
 import {
   hasAnalyticsConsent,
+  setAnalyticsIdentity,
   subscribeAnalyticsConsent,
-  trackEvent,
   trackPageView,
-} from './utils/analytics';
+  trackPurchaseOnce,
+  trackValueEvent,
+} from './lib/analytics';
 
 const AchievementsModal = lazy(() =>
   import('./components/AchievementsModal').then((m) => ({ default: m.AchievementsModal }))
@@ -310,6 +318,8 @@ export function App() {
     initialUserRef.current = loadCurrentSessionUser();
   }
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(initialUserRef.current);
+  const currentUserRef = useRef<AuthUser | null>(currentUser);
+  currentUserRef.current = currentUser;
   const [envelope, setEnvelope] = useState<ProgressEnvelope>(() => {
     const ownerKey = initialUserRef.current?.id ?? GUEST_OWNER_KEY;
     return {
@@ -328,6 +338,9 @@ export function App() {
   const [cloudRetryNonce, setCloudRetryNonce] = useState(0);
   const [subscription, setSubscription] = useState<SubscriptionRow | null>(null);
   const subscriptionRef = useRef<SubscriptionRow | null>(null);
+  const [entitlementReady, setEntitlementReady] = useState<boolean>(
+    () => !initialUserRef.current
+  );
   const [profile, setProfile] = useState<ProfileRow | null>(null);
   const [onboardingSavingGoal, setOnboardingSavingGoal] = useState<OnboardingGoal | null>(null);
   const [onboardingError, setOnboardingError] = useState<string | null>(null);
@@ -533,6 +546,21 @@ export function App() {
 
   useEffect(() => subscribeAnalyticsConsent(setAnalyticsConsent), []);
 
+  // Keep the analytics identity in sync with the server-derived plan. The
+  // analyticsConsent dependency re-applies the opaque GA4 User-ID when a learner
+  // accepts analytics after an earlier page load.
+  useLayoutEffect(() => {
+    setAnalyticsIdentity(
+      currentUser
+        ? {
+            userId: currentUser.id,
+            userPlan: currentUser.plan === 'bundle' ? 'pro' : 'free',
+            signedUpAt: currentUser.createdAt,
+          }
+        : null
+    );
+  }, [currentUser?.id, currentUser?.plan, currentUser?.createdAt, analyticsConsent]);
+
   useEffect(() => {
     if (!recentXpBurst) return;
     const timer = window.setTimeout(() => setRecentXpBurst(null), 1600);
@@ -543,6 +571,7 @@ export function App() {
   useEffect(() => {
     const userId = currentUser?.id ?? null;
     const generation = ++cloudLoadGenerationRef.current;
+    setEntitlementReady(!userId);
     cloudReadyOwnerRef.current = null;
     cloudSaveVersionRef.current += 1;
     if (cloudSaveTimerRef.current) {
@@ -578,6 +607,7 @@ export function App() {
           : prev
       );
       setProfile(profileResult.data);
+      setEntitlementReady(true);
       setOnboardingError(null);
 
       if (profileResult.error || subscriptionResult.error) {
@@ -893,12 +923,14 @@ export function App() {
   }, [analyticsConsent, route]);
 
   useEffect(() => {
-    if (!analyticsConsent || route.view !== 'lesson' || !route.topicId) return;
-    trackEvent('lesson_start', {
-      lesson_id: route.topicId,
-      lesson_title: TOPIC_MAP[route.topicId]?.title,
+    if (!entitlementReady || route.view !== 'lesson' || !route.topicId) return;
+    const topic = TOPIC_MAP[route.topicId];
+    if (!topic) return;
+    trackValueEvent('lesson_start', {
+      content_id: route.topicId,
+      pillar_id: topic.pillarId,
     });
-  }, [analyticsConsent, route.view, route.topicId]);
+  }, [entitlementReady, route.view, route.topicId]);
 
   useEffect(() => {
     if (!currentUser) return;
@@ -916,7 +948,11 @@ export function App() {
     const createdAt = Date.parse(currentUser.createdAt);
     const isNewUser =
       Number.isFinite(createdAt) && Date.now() - createdAt < 5 * 60 * 1000;
-    trackEvent(isNewUser ? 'sign_up' : 'login', { method: 'google' });
+    if (isNewUser) {
+      trackValueEvent('sign_up', { method: 'google', ...getAttributionParams() });
+    } else {
+      trackValueEvent('login', { method: 'google' });
+    }
   }, [currentUser]);
 
   const toggleSound = useCallback(() => {
@@ -1067,7 +1103,13 @@ export function App() {
   );
 
   const handleAuthSuccess = useCallback(
-    (user: AuthUser, _isNewUser: boolean) => {
+    (user: AuthUser, isNewUser: boolean) => {
+      setAnalyticsIdentity({
+        userId: user.id,
+        userPlan: user.plan === 'bundle' ? 'pro' : 'free',
+        signedUpAt: user.createdAt,
+      });
+      setEntitlementReady(false);
       setCurrentUser(user);
       const nextEnv: ProgressEnvelope = {
         ownerKey: user.id,
@@ -1080,6 +1122,11 @@ export function App() {
       window.location.hash = targetHash;
       setRoute(parseHashRoute());
       window.scrollTo({ top: 0, behavior: 'auto' });
+      if (isNewUser) {
+        trackValueEvent('sign_up', { method: 'email', ...getAttributionParams() });
+      } else {
+        trackValueEvent('login', { method: 'email' });
+      }
     },
     [route.returnHash]
   );
@@ -1096,7 +1143,7 @@ export function App() {
         return;
       }
       setProfile(result.data);
-      trackEvent('onboarding_goal_selected', { goal });
+      trackValueEvent('onboarding_goal_selected', { onboarding_goal: goal });
       if (goal === 'pm-foundations') {
         navigateTopic('1.1', 'study');
       } else if (goal === 'ai-for-pm') {
@@ -1121,11 +1168,13 @@ export function App() {
       window.clearTimeout(cloudSaveTimerRef.current);
       cloudSaveTimerRef.current = null;
     }
+    setAnalyticsIdentity(null);
     signOutSession();
     setToastQueue([]);
     setRecentXpBurst(null);
     setAchievementsModalOpen(false);
     setMobileDrawerOpen(false);
+    setEntitlementReady(true);
     setCurrentUser(null);
     const nextEnv: ProgressEnvelope = {
       ownerKey: GUEST_OWNER_KEY,
@@ -1148,7 +1197,14 @@ export function App() {
         email: currentUser.email,
       });
       if (result.ok) {
-        trackEvent('begin_checkout', { billing_cycle: cycle, plan: 'bundle' });
+        if (result.priceId && typeof result.value === 'number') {
+          trackValueEvent('begin_checkout', {
+            billing_cycle: result.billingCycle ?? cycle,
+            price_id: result.priceId,
+            value: result.value,
+            currency: 'USD',
+          });
+        }
       } else {
         window.alert(result.error ?? 'Could not open Paddle checkout. Please try again.');
       }
@@ -1160,6 +1216,30 @@ export function App() {
     subscriptionRef.current = subscription;
     setSubscription(subscription);
     setCurrentUser((prev) => (prev ? applyEntitlementToUser(prev, subscription) : prev));
+
+    const user = currentUserRef.current;
+    if (!user) return;
+
+    setAnalyticsIdentity({
+      userId: user.id,
+      userPlan: 'pro',
+      signedUpAt: user.createdAt,
+    });
+
+    const transactionId = subscription.paddle_subscription_id;
+    if (!transactionId) return;
+    const cycle: BillingCycle = subscription.billing_cycle === 'yearly' ? 'yearly' : 'monthly';
+    const purchasePrice = getPaddlePurchasePriceDetails(subscription.price_id);
+    const fallbackPrice = getPaddlePriceDetails(cycle);
+    const value = purchasePrice?.value ?? fallbackPrice?.value;
+    if (value === undefined) return;
+
+    void trackPurchaseOnce({
+      transaction_id: transactionId,
+      billing_cycle: purchasePrice?.billingCycle ?? cycle,
+      value,
+      currency: 'USD',
+    });
   }, []);
 
   const handleCheckoutClose = useCallback(() => {
@@ -2001,6 +2081,7 @@ export function App() {
                 isPaddleCheckoutConfigured() ? handleStartCheckout : undefined
               }
               isPro={currentUser?.plan === 'bundle'}
+              entitlementReady={entitlementReady}
             />
           </Suspense>
         </RouteErrorBoundary>
@@ -2293,6 +2374,7 @@ export function App() {
                 key={envelope.ownerKey}
                 currentUser={currentUser}
                 progress={progress}
+                analyticsReady={entitlementReady}
                 onSelectCourse={navigateAiCourse}
                 onRequireSignupPro={(cycle, num) =>
                   navigateAuth(
@@ -2314,6 +2396,7 @@ export function App() {
                 courseNumber={route.aiCourseNumber}
                 currentUser={currentUser}
                 progress={progress}
+                analyticsReady={entitlementReady}
                 onBackToRoadmap={navigateAiHub}
                 onSelectCourse={navigateAiCourse}
                 onMarkVisualStudied={handleMarkAiVisualStudied}

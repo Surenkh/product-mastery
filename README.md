@@ -33,6 +33,7 @@
 ## Key Capabilities
 
 - **Equal-Weight 3-Path Workspace:** Direct switching between **Product Course**, **AI Knowledge Hub**, and **Product Quiz Arena** via a binder-tab sidebar and responsive mobile navigation bar.
+- **Product Analytics:** Consent-gated GA4 value events plus a first-party, RLS-protected `product_events` ledger keyed to the opaque Supabase user id. Tracks activation, mastery, retention, paywall, checkout, and server-confirmed purchase outcomes without PII.
 - **Unified Gamification Engine:**
   - **XP & Product Ranks:** Earn XP from reading lessons, inspecting Practical Examples, studying AI diagrams, passing Quick Checks, clearing 5-question AI Mastery Gates, and solving Arena drills.
   - **Daily Streaks & Auto-Shields:** Tracks current and longest streaks with **2 automatic monthly Auto-Shields** (no manual activation required).
@@ -131,6 +132,9 @@ Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `
   require this migration.
 - Also run [`supabase/migrations/002_subscription_management_urls.sql`](supabase/migrations/002_subscription_management_urls.sql)
   for the subscription-management URL cache columns.
+- Run [`supabase/migrations/003_product_events.sql`](supabase/migrations/003_product_events.sql) for the per-user
+  product analytics ledger. Executive KPI queries are in
+  [`supabase/analytics_queries.sql`](supabase/analytics_queries.sql).
 - Guest progress is merged monotonically into the account on signup/login. Progress is debounced
   to Supabase and flushed on page hide; a visible banner offers Retry if sync fails. Pro
   entitlement is derived only from `subscriptions` (active/trialing, or canceled within the paid
@@ -143,13 +147,19 @@ Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `
 - Deploy `supabase/functions/delete-account` and `supabase/functions/paddle-webhook` after linking
   the Supabase CLI; the webhook must be deployed with `--no-verify-jwt` and configured with the
   `PADDLE_WEBHOOK_SECRET` secret. See [`supabase/README.md`](supabase/README.md) for SQL,
-  deployment, webhook event, and custom-data (`user_id`) instructions.
+  deployment, webhook event, and custom-data (`user_id`) instructions. Redeploy `paddle-webhook`
+  after applying migration 003 so confirmed activations write `purchase_confirmed` into
+  `product_events`.
 - Deploy `supabase/functions/paddle-subscription-links` and set the server-side `PADDLE_API_KEY`
   secret for fresh Paddle management/cancel links. Paddle's current webhook payloads omit
   `management_urls`; the Account page calls this function on demand for active Pro users.
-- GA4 is consent-gated. The app tracks SPA page views and funnel events (`sign_up`, `login`,
-  `onboarding_goal_selected`, `lesson_start`, `lesson_complete`, `quiz_attempt`, `quiz_pass`,
-  `ai_course_complete`, `paywall_view`, `begin_checkout`, `manage_subscription_click`) with no PII.
+- GA4 is consent-gated and uses the opaque Supabase UUID as GA4 `user_id` only when signed in.
+  Value events route through `trackValueEvent` in `src/lib/analytics.ts`: `sign_up`, `login`,
+  `onboarding_goal_selected`, `lesson_start`, `quiz_attempt`, `quiz_pass`, `ai_course_start`,
+  `ai_course_complete`, `arena_session_complete`, `mastery_achieved`, `first_value_achieved`,
+  `paywall_view`, `begin_checkout`, `purchase`, and `manage_subscription_click`. Signed-in events
+  also log to `public.product_events`; `paddle-webhook` writes the authoritative
+  `purchase_confirmed` row. No email, display name, or payment details are sent.
 
 ---
 
