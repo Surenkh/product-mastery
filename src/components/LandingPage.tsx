@@ -100,6 +100,20 @@ const LANDING_FAQS: Array<{ question: string; answer: string }> = [
   },
 ];
 
+const STARTER_PLAN_FEATURES = [
+  'Full Product Course Pillar 1 (Lessons 1.1 to 1.3 + Pillar 1 Capstone)',
+  'AI Knowledge Hub Course 01',
+  '10 fixed repeatable Product Quiz Arena drills',
+  'Cloud progress sync, XP, streaks, and mastery stamps',
+];
+
+const PRO_PLAN_FEATURES = [
+  'All 30 visual AI courses, available immediately',
+  'All live Product Course lessons: Pillars 1 to 3 now, Pillars 4 to 7 included as released',
+  'All 131 Product Quiz Arena drills',
+  'Unified XP, mastery tracking, streaks, and achievements',
+];
+
 function scrollToAnchor(id: string) {
   playPageFlip();
   const el = document.getElementById(id);
@@ -361,7 +375,7 @@ export function LandingPage({
                     onOpenAuth('signup');
                   }}
                 >
-                  <span>Sign Up</span>
+                  <span>Try Free</span>
                 </button>
               </>
             )}
@@ -632,10 +646,11 @@ export function LandingPage({
           aria-labelledby="landing-pricing-heading"
         >
           <div className="landing-section-head landing-section-head-centered">
-            <h2 id="landing-pricing-heading">One plan. Every path.</h2>
+            <h2 id="landing-pricing-heading">Start free. Go Pro when you want every path.</h2>
             <p className="landing-section-lead">
-              Product Mastery Pro includes the Product Course, all 30 AI Knowledge Hub courses, and
-              all 131 Quiz Arena drills. Launch pricing runs through 31 January 2027.
+              Starter is free forever. Product Mastery Pro adds all 30 AI courses, every live
+              Product Course lesson, and all 131 Quiz Arena drills. Founding Launch pricing runs
+              through 31 January 2027.
             </p>
           </div>
 
@@ -685,11 +700,47 @@ export function LandingPage({
             </div>
           </div>
 
-          {/* Single Pro plan */}
-          <div
-            className="landing-pricing-grid"
-            style={{ gridTemplateColumns: 'minmax(0, 560px)', justifyContent: 'center' }}
-          >
+          {/* Starter + Pro comparison */}
+          <div className="landing-pricing-grid">
+            <article className="landing-plan-card landing-plan-card-free">
+              <div className="landing-plan-top">
+                <h3>Starter</h3>
+                <span className="landing-save-pill">Free forever</span>
+              </div>
+              <div className="landing-plan-price-row tabular-nums">
+                <span className="landing-plan-price">$0</span>
+                <span className="landing-plan-cadence">/ forever</span>
+              </div>
+              <span className="landing-plan-subnote">
+                Explore the active learning loop with zero commitment.
+              </span>
+
+              <button
+                type="button"
+                className="btn-secondary landing-plan-btn landing-plan-btn-free"
+                onClick={() => {
+                  if (currentUser) {
+                    onOpenOverview();
+                  } else {
+                    playPageFlip();
+                    onOpenAuth('signup');
+                  }
+                }}
+              >
+                <span>{currentUser ? 'Open Product Course' : 'Try Free'}</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </button>
+
+              <ul className="landing-plan-list">
+                {STARTER_PLAN_FEATURES.map((feat, idx) => (
+                  <li key={feat}>
+                    <Check size={15} className="outcomes-check" aria-hidden="true" />
+                    {idx === 0 ? <strong>{feat}</strong> : <span>{feat}</span>}
+                  </li>
+                ))}
+              </ul>
+            </article>
+
             <article className="landing-plan-card" data-featured="true">
               <span className="landing-plan-sticker">
                 {bundlePricing.savingsBadge
@@ -714,6 +765,9 @@ export function LandingPage({
               <span className="landing-plan-subnote">
                 {bundlePricing.billedNote} · Upgrade or downgrade anytime
               </span>
+              <span className="landing-plan-launch-note">
+                Founding Launch through 31 Jan 2027
+              </span>
 
               <button
                 type="button"
@@ -731,7 +785,7 @@ export function LandingPage({
                 <Sparkles size={15} aria-hidden="true" />
                 <span>
                   {currentUser && !isPro && onStartCheckout
-                    ? `Continue with Pro — ${billingCycle === 'yearly' ? 'Yearly' : 'Monthly'}`
+                    ? `Continue with Pro (${billingCycle === 'yearly' ? 'Yearly' : 'Monthly'})`
                     : currentUser
                       ? isPro
                         ? 'Pro Active · Open Account'
@@ -741,7 +795,7 @@ export function LandingPage({
               </button>
 
               <ul className="landing-plan-list">
-                {SUBSCRIPTION_TIERS.bundle.features.map((feat, idx) => (
+                {PRO_PLAN_FEATURES.map((feat, idx) => (
                   <li key={feat}>
                     <Check size={15} className="outcomes-check" aria-hidden="true" />
                     {idx === 0 ? <strong>{feat}</strong> : <span>{feat}</span>}

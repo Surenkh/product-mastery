@@ -135,6 +135,7 @@ export function LessonView({
           <p className="chapter-tagline">{lesson.tagline}</p>
 
           <div className="chapter-meta-row tabular-nums">
+            <span className="chapter-id-badge chapter-id-badge-mobile">{topic.id}</span>
             <div className="hero-meta-strip">
               <span className="hero-meta-item">
                 <Clock size={14} className="meta-icon-primary" aria-hidden="true" />

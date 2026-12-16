@@ -8,8 +8,12 @@ import {
   Circle,
   Cpu,
   Lock,
+  Moon,
   PanelLeftClose,
   Sparkles,
+  Sun,
+  Volume2,
+  VolumeX,
   X,
   Zap,
 } from 'lucide-react';
@@ -51,8 +55,14 @@ interface SidebarTreeProps {
   currentUser: AuthUser | null;
   collapsed: boolean;
   mobileOpen: boolean;
+  theme: 'light' | 'dark';
+  soundEnabled: boolean;
   onToggleCollapse: () => void;
+  onToggleTheme: () => void;
+  onToggleSound: () => void;
   onCloseMobile: () => void;
+  onOpenSignIn: () => void;
+  onOpenSignUp: () => void;
   onSelectHome: () => void;
   onSelectOverview: () => void;
   onSelectAiHub: () => void;
@@ -80,8 +90,14 @@ export const SidebarTree = memo(function SidebarTree({
   currentUser,
   collapsed,
   mobileOpen,
+  theme,
+  soundEnabled,
   onToggleCollapse,
+  onToggleTheme,
+  onToggleSound,
   onCloseMobile,
+  onOpenSignIn,
+  onOpenSignUp,
   onSelectHome,
   onSelectOverview,
   onSelectAiHub,
@@ -212,6 +228,66 @@ export const SidebarTree = memo(function SidebarTree({
           </button>
         )}
       </div>
+
+      {isMobile && (
+        <>
+          <div className="mobile-drawer-preferences" aria-label="Workspace preferences">
+            <button
+              type="button"
+              className="mobile-pref-btn"
+              aria-pressed={soundEnabled}
+              onClick={onToggleSound}
+            >
+              {soundEnabled ? (
+                <Volume2 size={16} aria-hidden="true" />
+              ) : (
+                <VolumeX size={16} aria-hidden="true" />
+              )}
+              <span>Sound</span>
+              <span className="mobile-pref-state">{soundEnabled ? 'On' : 'Off'}</span>
+            </button>
+            <button
+              type="button"
+              className="mobile-pref-btn"
+              aria-pressed={theme === 'dark'}
+              onClick={onToggleTheme}
+            >
+              {theme === 'dark' ? (
+                <Sun size={16} aria-hidden="true" />
+              ) : (
+                <Moon size={16} aria-hidden="true" />
+              )}
+              <span>Dark mode</span>
+              <span className="mobile-pref-state">{theme === 'dark' ? 'On' : 'Off'}</span>
+            </button>
+          </div>
+
+          {!currentUser && (
+            <div className="mobile-drawer-auth">
+              <button
+                type="button"
+                className="btn-secondary mobile-drawer-auth-btn"
+                onClick={() => {
+                  onOpenSignIn();
+                  onCloseMobile();
+                }}
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                className="btn-primary mobile-drawer-auth-btn"
+                onClick={() => {
+                  onOpenSignUp();
+                  onCloseMobile();
+                }}
+              >
+                Try Free
+              </button>
+            </div>
+          )}
+        </>
+      )}
 
       {/* Equal-Weight 3-Path Subject Binder Tabs */}
       <div className="path-switcher-tabs" role="navigation" aria-label="Learning paths">

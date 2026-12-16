@@ -240,7 +240,7 @@ export function AuthView({
 
       <main className="auth-main">
         <section className="auth-card" aria-labelledby="auth-heading">
-          {/* Sign Up / Sign In Segmented Switch */}
+          {/* Try Free / Sign In Segmented Switch */}
           {!forgotMode && (
             <div className="auth-mode-tabs" role="tablist" aria-label="Account access mode">
               <button
@@ -256,7 +256,7 @@ export function AuthView({
                   }
                 }}
               >
-                Sign Up
+                Try Free
               </button>
               <button
                 type="button"

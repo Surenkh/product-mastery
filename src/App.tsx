@@ -2227,8 +2227,14 @@ export function App() {
         currentUser={currentUser}
         collapsed={sidebarCollapsed}
         mobileOpen={mobileDrawerOpen}
+        theme={theme}
+        soundEnabled={soundEnabled}
         onToggleCollapse={handleToggleSidebar}
+        onToggleTheme={toggleTheme}
+        onToggleSound={toggleSound}
         onCloseMobile={handleCloseMobileDrawer}
+        onOpenSignIn={() => navigateAuth('signin', undefined, currentWorkspaceHash)}
+        onOpenSignUp={() => navigateAuth('signup', undefined, currentWorkspaceHash)}
         onSelectHome={navigateHome}
         onSelectOverview={navigateOverview}
         onSelectAiHub={navigateAiHub}
@@ -2371,13 +2377,22 @@ export function App() {
                 <span className="nav-user-name">{getUserDisplayName(currentUser)}</span>
               </button>
             ) : (
-              <button
-                type="button"
-                className="nav-signin-btn"
-                onClick={() => navigateAuth('signin', undefined, currentWorkspaceHash)}
-              >
-                Sign In
-              </button>
+              <>
+                <button
+                  type="button"
+                  className="nav-signin-btn"
+                  onClick={() => navigateAuth('signin', undefined, currentWorkspaceHash)}
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  className="nav-try-free-btn"
+                  onClick={() => navigateAuth('signup', undefined, currentWorkspaceHash)}
+                >
+                  Try Free
+                </button>
+              </>
             )}
           </div>
 

@@ -204,9 +204,11 @@
 @media (max-width: 960px) {
   .mobile-path-strip {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
-    padding: 6px 10px;
+    align-items: center;
+    height: 36px;
+    padding: 0 8px;
     background: var(--color-topbar);
     border-bottom: 1.5px solid var(--color-border-quiet);
     position: sticky;
@@ -219,7 +221,8 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
-    min-height: 32px;
+    height: 34px;
+    min-height: 34px;
     padding: 4px 6px;
     border-radius: var(--radius-md);
     border: 1.5px solid var(--color-border-quiet);

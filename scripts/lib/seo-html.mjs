@@ -264,7 +264,8 @@ export function renderHeader(currentNav = '') {
         </a>
         <nav class="site-nav" aria-label="Main navigation">
           ${links}
-          <a class="button button--small" href="/#auth/signup">Start free</a>
+          <a href="/#auth/signin">Sign In</a>
+          <a class="button button--small" href="/#auth/signup">Try Free</a>
         </nav>
       </div>
     </header>`;

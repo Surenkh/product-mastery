@@ -1227,6 +1227,19 @@
   margin: var(--space-2) 0;
 }
 
+.landing-plan-card-free {
+  border-top: 4px solid var(--p1-main);
+}
+
+.landing-plan-launch-note {
+  margin-top: -4px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--p1-ink);
+}
+
 .landing-plan-list {
   list-style: none;
   margin: 2px 0 0;
@@ -1307,6 +1320,36 @@
 .nav-signin-btn:hover {
   background: var(--color-surface-sunk);
   border-color: var(--color-ink-border);
+}
+
+.nav-try-free-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--color-ink-border);
+  border-radius: var(--radius-sm);
+  background: var(--pillar-main);
+  color: var(--pillar-btn-text);
+  box-shadow: var(--shadow-xs);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  transition: transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    filter var(--duration-fast) var(--ease-out);
+}
+
+.nav-try-free-btn:hover {
+  filter: brightness(1.05);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-try-free-btn:active {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: var(--shadow-pressed);
 }
 
 .nav-user-chip {
@@ -5679,5 +5722,61 @@
 
   .landing-site-footer {
     padding: 20px 12px 26px;
+  }
+}
+
+@media (max-width: 640px) {
+  .workspace-topbar .nav-try-free-btn {
+    min-height: 32px;
+    padding: 5px 9px;
+    font-size: 0.84rem;
+  }
+
+  .topbar-gamification-hud {
+    gap: 4px;
+  }
+
+  .hud-pill {
+    height: 30px;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 0.72rem;
+  }
+
+  .hud-shield-pips {
+    display: none;
+  }
+
+  .hud-xp-unit {
+    display: inline;
+  }
+
+  .landing-plan-card {
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .landing-plan-subnote {
+    min-height: 0;
+    font-size: 0.8rem;
+  }
+
+  .landing-plan-btn {
+    margin: 4px 0;
+  }
+
+  .landing-plan-launch-note {
+    margin-top: -2px;
+    font-size: 0.74rem;
+  }
+
+  .landing-plan-list {
+    gap: 7px;
+    padding-top: 10px;
+  }
+
+  .landing-plan-list li {
+    font-size: 0.87rem;
+    line-height: 1.4;
   }
 }

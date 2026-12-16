@@ -1,10 +1,11 @@
-import { ArrowRight, Award, BookOpen, CheckCircle2, Compass, Lock, Sparkles } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, CheckCircle2, Lock, Sparkles } from 'lucide-react';
 import { ALL_TOPICS, BOOK_CATALOG, CURRICULUM_PILLARS } from '../data/curriculum';
 import { getPillarCapstone } from '../data/capstones';
 import type { AuthUser } from '../types/auth';
 import type { CourseProgressState } from '../types/course';
 import { canAccessCapstone, canAccessTopic } from '../utils/accessControl';
 import { playPageFlip } from '../utils/soundEngine';
+import { BrandEmblem } from './BrandEmblem';
 
 interface CourseOverviewProps {
   progress: CourseProgressState;
@@ -104,9 +105,7 @@ export function CourseOverview({
       <section className="study-plate">
         <div className="study-plate-head">
           <div className="section-title-group">
-            <span className="section-icon-chip" aria-hidden="true">
-              <Compass size={16} />
-            </span>
+            <BrandEmblem />
             <h2>How the 7 Pillars Connect</h2>
           </div>
           <span className="lab-hint">Click any pillar to jump to its lessons</span>
@@ -490,7 +489,10 @@ export function CourseOverview({
 
                   return (
                     <div key={topic.id} className="pillar-topic-row" data-status={topic.status}>
-                      <div className="topic-row-num">{topic.id}</div>
+                      <div className="topic-row-index">
+                        <span className="topic-row-num">{topic.id}</span>
+                        <span className="topic-row-kind">Lesson</span>
+                      </div>
 
                       <div>
                         <div className="topic-row-title">{topic.title}</div>
@@ -509,7 +511,7 @@ export function CourseOverview({
                         </div>
                       </div>
 
-                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
+                      <div className="topic-row-actions">
                         {isCompleted ? (
                           <>
                             <button
