@@ -32,7 +32,7 @@ export function CheckoutConfirmation({
       attempts += 1;
       const result = await fetchSubscription(userId);
       if (cancelled) return;
-      if (result.data && deriveEntitlement(result.data) === 'pro') {
+      if (result.data && isConfirmedPaddleSubscription(result.data)) {
         setStatus('confirmed');
         onConfirmed(result.data);
         return;
@@ -122,5 +122,19 @@ export function CheckoutConfirmation({
         )}
       </section>
     </div>
+  );
+}
+
+/**
+ * A Founding Beta row is already Pro before checkout, so confirmation must wait
+ * for the real Paddle subscription written by the webhook (a non-null
+ * paddle_subscription_id) rather than for the first pro-entitled row it sees.
+ */
+function isConfirmedPaddleSubscription(subscription: SubscriptionRow): boolean {
+  const status = (subscription.status ?? '').toLowerCase();
+  return (
+    Boolean(subscription.paddle_subscription_id) &&
+    (status === 'active' || status === 'trialing') &&
+    deriveEntitlement(subscription) === 'pro'
   );
 }

@@ -208,8 +208,12 @@ export async function fetchSubscriptionManagementLinks(): Promise<
 }
 
 /**
- * Single source of truth for paid access. active and trialing accounts are Pro;
- * a canceled subscription remains Pro until its paid period actually ends.
+ * Single source of truth for paid access. active accounts are Pro; trialing
+ * accounts are Pro while their period is still open (Paddle trials without an
+ * end date retain the previous Pro behavior), and a canceled subscription
+ * remains Pro until its paid period actually ends. The Founding Beta pass is a
+ * trialing row with a fixed current_period_end and no Paddle subscription id,
+ * so it expires automatically here.
  */
 export function deriveEntitlement(
   subscription: SubscriptionRow | null,
@@ -217,7 +221,12 @@ export function deriveEntitlement(
 ): 'free' | 'pro' {
   if (!subscription) return 'free';
   const status = (subscription.status ?? '').toLowerCase();
-  if (status === 'active' || status === 'trialing') return 'pro';
+  if (status === 'active') return 'pro';
+  if (status === 'trialing') {
+    if (!subscription.current_period_end) return 'pro';
+    const end = Date.parse(subscription.current_period_end);
+    return Number.isFinite(end) && end > now ? 'pro' : 'free';
+  }
   if (status === 'canceled' || status === 'cancelled') {
     const end = subscription.current_period_end
       ? Date.parse(subscription.current_period_end)

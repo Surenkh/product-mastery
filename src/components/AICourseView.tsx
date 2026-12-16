@@ -648,6 +648,7 @@ export function AICourseView({
             }}
             progress={quizProgress}
             isVisible={activeTab === 'quiz'}
+            isSignedIn={Boolean(currentUser)}
             analyticsContext={{
               kind: 'ai_course',
               id: String(course.number),

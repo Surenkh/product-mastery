@@ -34,6 +34,7 @@
 
 - **Equal-Weight 3-Path Workspace:** Direct switching between **Product Course**, **AI Knowledge Hub**, and **Product Quiz Arena** via a binder-tab sidebar and responsive mobile navigation bar.
 - **Product Analytics:** Consent-gated GA4 value events plus a first-party, RLS-protected `product_events` ledger keyed to the opaque Supabase user id. Tracks activation, mastery, retention, paywall, checkout, and server-confirmed purchase outcomes without PII.
+- **Founding Beta Access:** Accounts created before 15 Jan 2027 receive a server-granted full Pro pass through the cutoff, with a dismissible in-app banner, a permanent Account plan badge, and automatic return to Free Tier afterward while all progress and mastery stamps stay saved.
 - **Unified Gamification Engine:**
   - **XP & Product Ranks:** Earn XP from reading lessons, inspecting Practical Examples, studying AI diagrams, passing Quick Checks, clearing 5-question AI Mastery Gates, and solving Arena drills.
   - **Daily Streaks & Auto-Shields:** Tracks current and longest streaks with **2 automatic monthly Auto-Shields** (no manual activation required).
@@ -135,10 +136,13 @@ Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `
 - Run [`supabase/migrations/003_product_events.sql`](supabase/migrations/003_product_events.sql) for the per-user
   product analytics ledger. Executive KPI queries are in
   [`supabase/analytics_queries.sql`](supabase/analytics_queries.sql).
+- Run [`supabase/migrations/004_founding_beta_access.sql`](supabase/migrations/004_founding_beta_access.sql) for the
+  server-side Founding Beta full-access pass. New signups receive a `trialing` / `beta_pass` row through
+  15 Jan 2027; existing non-Paddle accounts are backfilled, and real Paddle subscription rows are never overwritten.
 - Guest progress is merged monotonically into the account on signup/login. Progress is debounced
   to Supabase and flushed on page hide; a visible banner offers Retry if sync fails. Pro
-  entitlement is derived only from `subscriptions` (active/trialing, or canceled within the paid
-  period), never from localStorage.
+  entitlement is derived only from `subscriptions` (active, trialing through `current_period_end`,
+  or canceled within the paid period), never from localStorage.
 - Paddle checkout is wired behind env placeholders. Map the four Paddle Price IDs as:
   `VITE_PADDLE_PRICE_MONTHLY_LAUNCH`, `VITE_PADDLE_PRICE_MONTHLY_LIST`,
   `VITE_PADDLE_PRICE_YEARLY_LAUNCH`, `VITE_PADDLE_PRICE_YEARLY_LIST`. The launch prices are used

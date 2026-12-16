@@ -91,6 +91,7 @@ import { ResetPasswordView } from './components/ResetPasswordView';
 import { RouteErrorBoundary } from './components/RouteErrorBoundary';
 import { SidebarTree } from './components/SidebarTree';
 import { SyncErrorBanner } from './components/SyncErrorBanner';
+import { FoundingBetaBanner } from './components/FoundingBetaBanner';
 import {
   getPaddlePriceDetails,
   getPaddlePurchasePriceDetails,
@@ -660,6 +661,54 @@ export function App() {
       }
     };
   }, [currentUser?.id, cloudRetryNonce, pushToasts]);
+
+  // A trialing entitlement with an explicit end date (including the Founding
+  // Beta pass) should expire even if the tab stays open past the cutoff date.
+  // Refetch the current subscription first so a real Paddle trial that converted
+  // to active during the open session is not incorrectly downgraded. Long
+  // delays are chained because browsers cap a single setTimeout.
+  useEffect(() => {
+    if (!currentUser || !subscription) return;
+    const userId = currentUser.id;
+    const status = (subscription.status ?? '').toLowerCase();
+    if (status !== 'trialing') return;
+    const endsAt = subscription.current_period_end
+      ? Date.parse(subscription.current_period_end)
+      : Number.NaN;
+    if (!Number.isFinite(endsAt) || endsAt <= Date.now()) return;
+
+    let cancelled = false;
+    let timer: number | undefined;
+    const scheduleExpiryCheck = () => {
+      const remaining = endsAt - Date.now();
+      if (remaining <= 0) {
+        void fetchSubscription(userId).then((result) => {
+          if (cancelled || currentUserRef.current?.id !== userId) return;
+          const nextSubscription = result.data ?? subscriptionRef.current;
+          if (nextSubscription) {
+            subscriptionRef.current = nextSubscription;
+            setSubscription(nextSubscription);
+            setCurrentUser((prev) =>
+              prev ? applyEntitlementToUser(prev, nextSubscription) : prev
+            );
+          } else {
+            setCurrentUser((prev) => (prev ? applyEntitlementToUser(prev, null) : prev));
+          }
+        });
+        return;
+      }
+      timer = window.setTimeout(
+        scheduleExpiryCheck,
+        Math.min(remaining + 1_000, 2_000_000_000)
+      );
+    };
+
+    scheduleExpiryCheck();
+    return () => {
+      cancelled = true;
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [currentUser?.id, subscription]);
 
   // Keep a local cache and debounce cloud writes. The first load is handled above.
   useEffect(() => {
@@ -2363,6 +2412,12 @@ export function App() {
         </nav>
 
         <main className="workspace-main">
+          {route.view !== 'account' && (
+            <FoundingBetaBanner
+              userId={currentUser?.id ?? null}
+              subscription={subscription}
+            />
+          )}
           <RouteErrorBoundary>
           <Suspense fallback={<div className="route-loading-card">Turning notebook pages…</div>}>
             <div
@@ -2494,6 +2549,7 @@ export function App() {
                   pillar={activePillar}
                   capstone={activeCapstone}
                   progress={progress.capstones[activePillar.id]}
+                  isSignedIn={Boolean(currentUser)}
                   onSelectOption={(qId, optId) =>
                     updateCapstoneState((selected, checked) => ({
                       selected: { ...selected, [qId]: optId },

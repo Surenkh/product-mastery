@@ -48,6 +48,7 @@ interface NotebookQuizRunnerProps {
   categories?: QuizCategoryMeta[];
   progress?: TopicQuizProgress;
   isVisible?: boolean;
+  isSignedIn?: boolean;
   guestGate?: {
     totalBankCount: number;
     onRequireSignup: () => void;
@@ -206,6 +207,7 @@ export function NotebookQuizRunner({
   categories,
   progress,
   isVisible = true,
+  isSignedIn = false,
   guestGate,
   completionAction,
   renderDoodle,
@@ -687,7 +689,7 @@ export function NotebookQuizRunner({
 
                   <p style={{ fontSize: '1.15rem', maxWidth: '46ch' }}>
                     {passed
-                      ? `You nailed ${correctCount} of ${orderedQuestions.length} questions (pass mark: ${passingPercentage}%). Your mastery stamp is saved in your browser.`
+                      ? `You nailed ${correctCount} of ${orderedQuestions.length} questions (pass mark: ${passingPercentage}%). Your mastery stamp is saved ${isSignedIn ? 'to your account' : 'in your browser'}.`
                       : `You got ${correctCount} of ${orderedQuestions.length} right and need ${passingPercentage}% to pass. Review the book-cited explanations and try a fresh shuffled run!`}
                   </p>
 
@@ -1026,7 +1028,9 @@ export function NotebookQuizRunner({
                     {checkedCount === 0
                       ? subtitle
                       : passed
-                        ? 'Great work — your score is saved in your browser.'
+                        ? isSignedIn
+                          ? 'Great work — your score is saved to your account.'
+                          : 'Great work — your score is saved in your browser.'
                         : allChecked
                           ? `You need ${passingPercentage}% to pass. Read the book-cited explanations below and try again.`
                           : `Aim for at least ${passingPercentage}% correct to pass.`}

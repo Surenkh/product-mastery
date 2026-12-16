@@ -6,6 +6,7 @@ interface CapstoneViewProps {
   pillar: CurriculumPillar;
   capstone: PillarCapstone;
   progress?: TopicQuizProgress;
+  isSignedIn: boolean;
   onSelectOption: (questionId: string, optionId: string) => void;
   onCheckQuestion: (questionId: string) => void;
   onSelectAndCheck: (questionId: string, optionId: string) => void;
@@ -18,6 +19,7 @@ export function CapstoneView({
   pillar,
   capstone,
   progress,
+  isSignedIn,
   onSelectOption,
   onCheckQuestion,
   onSelectAndCheck,
@@ -55,6 +57,7 @@ export function CapstoneView({
         questionPrefix="C"
         progress={progress}
         isVisible={true}
+        isSignedIn={isSignedIn}
         analyticsContext={{ kind: 'capstone', id: pillar.id, pillarId: pillar.id }}
         onSelectOption={onSelectOption}
         onCheckQuestion={onCheckQuestion}

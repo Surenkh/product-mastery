@@ -5,6 +5,7 @@ This folder adds the database schema and three Supabase Edge Functions for Produ
 - `migrations/001_initial_schema.sql` - tables, RLS, triggers, and grants.
 - `migrations/002_subscription_management_urls.sql` - adds Paddle management-link cache columns to `subscriptions`.
 - `migrations/003_product_events.sql` - per-user first-party product analytics ledger with append-only RLS.
+- `migrations/004_founding_beta_access.sql` - server-side Founding Beta full-access pass trigger and backfill (through 2027-01-15T23:59:59Z).
 - `analytics_queries.sql` - executive North Star, activation, retention, funnel, and per-user timeline queries.
 - `functions/paddle-webhook/` - verifies Paddle Billing webhooks and reconciles `public.subscriptions`.
 - `functions/paddle-subscription-links/` - returns fresh Paddle management URLs for the signed-in user.
@@ -21,7 +22,8 @@ The migration is intended to be run by hand in the Supabase Dashboard:
 3. Paste the full contents of `migrations/001_initial_schema.sql` and click **Run**.
 4. Run `migrations/002_subscription_management_urls.sql` in the SQL Editor as well.
 5. Run `migrations/003_product_events.sql` in the SQL Editor as well.
-6. Run them as the project owner / `postgres` (the SQL Editor default), because 001 creates a trigger on `auth.users`.
+6. Run `migrations/004_founding_beta_access.sql` in the SQL Editor as well.
+7. Run them as the project owner / `postgres` (the SQL Editor default), because 001 and 004 create triggers on `auth.users`.
 
 No direct database connection is made by this repository. The script is written to be safe to re-run for the same schema, but it is meant as a one-time initial migration. It also backfills `public.profiles` for auth users that already exist.
 
@@ -40,11 +42,23 @@ What it creates:
 | --- | --- | --- |
 | `public.profiles` | `authenticated`: SELECT and UPDATE own row only | No client INSERT/DELETE policy. Rows are created by the `auth.users` trigger and backfill; deletes come from the auth-user cascade. |
 | `public.user_progress` | `authenticated`: SELECT, INSERT, UPDATE own row only | Supports `upsert(..., { onConflict: 'user_id' })`. No client DELETE. |
-| `public.subscriptions` | `authenticated`: SELECT own row only | No client write grants or policies. Written by the service-role webhook using `onConflict: 'user_id'`. |
+| `public.subscriptions` | `authenticated`: SELECT own row only | No client write grants or policies. Written by the service-role webhook using `onConflict: 'user_id'`, and by the Founding Beta trigger/backfill (status `trialing`, `billing_cycle = beta_pass`, no Paddle IDs) for accounts created before 2027-01-15T23:59:59Z. |
 | `public.product_events` | `authenticated`: SELECT and INSERT own rows only | Append-only: no client UPDATE/DELETE policies. Event props contain no PII. `first_value_achieved` is unique per user; `purchase`/`purchase_confirmed` are unique per transaction. |
 | `public.paddle_webhook_events` | None | RLS enabled with zero policies and privileges revoked from `anon` / `authenticated`; service-role only. |
 
 Also included: a shared `updated_at` trigger on `profiles`, `user_progress`, and `subscriptions`; a profile-creation trigger and one-time backfill; a partial unique index on `subscriptions.paddle_subscription_id`; and defense-in-depth `REVOKE`/`GRANT` statements on top of RLS.
+
+### Founding Beta pass
+
+Migration 004 grants a full-access beta pass to accounts created before **2027-01-15T23:59:59Z**. It is stored as a normal server-side `subscriptions` row (`status = 'trialing'`, `billing_cycle = 'beta_pass'`, `current_period_end = 2027-01-15T23:59:59Z`, `paddle_customer_id = null`, `paddle_subscription_id = null`) and never overwrites a row with a real Paddle subscription id. The app's entitlement check treats the row as Pro only while `current_period_end` is in the future; after that the account returns to Free Tier while `user_progress` remains untouched.
+
+To stop granting the pass to new signups early, run:
+
+```sql
+drop trigger if exists on_auth_user_created_founding_beta on auth.users;
+```
+
+Existing beta passes remain valid through their cutoff; the migration's trigger can be recreated if needed.
 
 ## 2. Environment variables and secrets
 

@@ -286,6 +286,7 @@ export function QuizArenaView({
         questionPrefix="D"
         progress={progress}
         isVisible={true}
+        isSignedIn={!isGuest}
         analyticsContext={{ kind: 'arena', id: isGuest ? 'guest_preview' : filter }}
         guestGate={
           isGuest

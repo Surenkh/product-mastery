@@ -24,6 +24,12 @@ import {
 } from '../lib/cloudData';
 import { compressAvatarFile } from '../utils/avatarImage';
 import { trackValueEvent } from '../lib/analytics';
+import {
+  FOUNDING_BETA_BADGE,
+  FOUNDING_BETA_COPY,
+  FOUNDING_BETA_END_LABEL,
+  isFoundingBetaPass,
+} from '../lib/foundingBeta';
 import { useLocalNow } from '../utils/useLocalNow';
 import {
   evaluateAchievements,
@@ -78,6 +84,7 @@ export function AccountView({
     useState<SubscriptionManagementLinks | null>(null);
   const [managementError, setManagementError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const hasPaddleSubscription = Boolean(subscription?.paddle_subscription_id);
 
   useEffect(() => {
     setFirstName(user.firstName);
@@ -87,7 +94,7 @@ export function AccountView({
   }, [user]);
 
   useEffect(() => {
-    if (user.plan !== 'bundle') {
+    if (user.plan !== 'bundle' || !hasPaddleSubscription) {
       setManagementLinks(null);
       setManagementError(null);
       return;
@@ -124,6 +131,7 @@ export function AccountView({
   }, [
     user.id,
     user.plan,
+    hasPaddleSubscription,
     subscription?.update_payment_method_url,
     subscription?.cancel_url,
   ]);
@@ -242,7 +250,9 @@ export function AccountView({
     setPrivacyError(null);
     setPrivacyMessage(null);
     const confirmed = window.confirm(
-      'Delete your Product Mastery account and cloud progress? This cannot be undone. If you have an active Pro subscription, cancel it in the Paddle customer portal first.'
+      isFoundingBetaPass(subscription)
+        ? 'Delete your Product Mastery account and cloud progress? This cannot be undone. Your Founding Beta access ends immediately.'
+        : 'Delete your Product Mastery account and cloud progress? This cannot be undone. If you have an active Pro subscription, cancel it in the Paddle customer portal first.'
     );
     if (!confirmed) return;
     setPrivacyBusy(true);
@@ -263,6 +273,7 @@ export function AccountView({
   const activeToday = gamification.streak.activeDates.includes(toLocalDateKey(now));
   const weekDays = getThisWeekActivity(gamification.streak, now);
   const subscriptionStatus = (subscription?.status ?? '').toLowerCase();
+  const isFoundingBeta = user.plan === 'bundle' && isFoundingBetaPass(subscription, now);
   const cancellationScheduled =
     user.plan === 'bundle' &&
     (subscriptionStatus === 'canceled' ||
@@ -335,73 +346,103 @@ export function AccountView({
         <div className="account-card-head">
           <h2 id="account-plan-heading">Plan</h2>
           <span className="account-plan-pill" data-plan={user.plan}>
-            {user.plan === 'bundle' ? 'Product Mastery Pro' : 'Starter (Free)'}
+            {isFoundingBeta
+              ? FOUNDING_BETA_BADGE
+              : user.plan === 'bundle'
+                ? 'Product Mastery Pro'
+                : 'Starter (Free)'}
           </span>
         </div>
         {user.plan === 'bundle' ? (
-          <>
-            <div className="account-plan-details">
-              <div>
-                <span>Plan</span>
-                <strong>Product Mastery Pro</strong>
+          isFoundingBeta ? (
+            <>
+              <div className="account-plan-details">
+                <div>
+                  <span>Plan</span>
+                  <strong>Product Mastery Pro</strong>
+                </div>
+                <div>
+                  <span>Access</span>
+                  <strong>Founding Beta</strong>
+                </div>
+                <div>
+                  <span>Beta ends</span>
+                  <strong>{FOUNDING_BETA_END_LABEL}</strong>
+                </div>
               </div>
-              <div>
-                <span>Billing cycle</span>
-                <strong>{user.billingCycle === 'yearly' ? 'Yearly' : 'Monthly'}</strong>
+              <p className="account-lead">{FOUNDING_BETA_COPY}</p>
+            </>
+          ) : (
+            <>
+              <div className="account-plan-details">
+                <div>
+                  <span>Plan</span>
+                  <strong>Product Mastery Pro</strong>
+                </div>
+                <div>
+                  <span>Billing cycle</span>
+                  <strong>{user.billingCycle === 'yearly' ? 'Yearly' : 'Monthly'}</strong>
+                </div>
+                <div>
+                  <span>{periodEndLabel}</span>
+                  <strong>{periodEndFormatted ?? '—'}</strong>
+                </div>
               </div>
-              <div>
-                <span>{periodEndLabel}</span>
-                <strong>{periodEndFormatted ?? '—'}</strong>
-              </div>
-            </div>
-            {cancellationScheduled && periodEndFormatted ? (
-              <p className="account-plan-note">
-                Your subscription is set to cancel. Pro access remains active until{' '}
-                {periodEndFormatted}.
-              </p>
-            ) : null}
-            <p className="account-lead">
-              All live Product Course lessons, all 30 visual AI courses, and all Arena drills are
-              available.
-            </p>
-            <div className="account-plan-links">
-              {managementLinks?.cancel ? (
-                <a
-                  className="btn-primary"
-                  href={managementLinks.cancel}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackValueEvent('manage_subscription_click', { action: 'cancel' })
-                  }
-                >
-                  Manage / Cancel Subscription
-                </a>
+              {cancellationScheduled && periodEndFormatted ? (
+                <p className="account-plan-note">
+                  Your subscription is set to cancel. Pro access remains active until{' '}
+                  {periodEndFormatted}.
+                </p>
               ) : null}
-              {managementLinks?.update_payment_method ? (
-                <a
-                  className="btn-secondary"
-                  href={managementLinks.update_payment_method}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackValueEvent('manage_subscription_click', { action: 'update_payment' })
-                  }
-                >
-                  Update Payment Method
-                </a>
-              ) : null}
-            </div>
-            {!managementLinks && !managementError ? (
-              <p className="account-plan-note">Loading subscription management links…</p>
-            ) : null}
-            {!managementLinks && managementError ? (
-              <p className="account-plan-note" role="status">
-                Subscription management links could not be loaded right now. Please try again
-                shortly or contact support@productmastery.app.
+              <p className="account-lead">
+                All live Product Course lessons, all 30 visual AI courses, and all Arena drills are
+                available.
               </p>
-            ) : null}
-          </>
+              {hasPaddleSubscription ? (
+                <>
+                  <div className="account-plan-links">
+                    {managementLinks?.cancel ? (
+                      <a
+                        className="btn-primary"
+                        href={managementLinks.cancel}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          trackValueEvent('manage_subscription_click', { action: 'cancel' })
+                        }
+                      >
+                        Manage / Cancel Subscription
+                      </a>
+                    ) : null}
+                    {managementLinks?.update_payment_method ? (
+                      <a
+                        className="btn-secondary"
+                        href={managementLinks.update_payment_method}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          trackValueEvent('manage_subscription_click', {
+                            action: 'update_payment',
+                          })
+                        }
+                      >
+                        Update Payment Method
+                      </a>
+                    ) : null}
+                  </div>
+                  {!managementLinks && !managementError ? (
+                    <p className="account-plan-note">Loading subscription management links…</p>
+                  ) : null}
+                  {!managementLinks && managementError ? (
+                    <p className="account-plan-note" role="status">
+                      Subscription management links could not be loaded right now. Please try again
+                      shortly or contact support@productmastery.app.
+                    </p>
+                  ) : null}
+                </>
+              ) : null}
+            </>
+          )
         ) : (
           <>
             <p className="account-lead">
@@ -718,8 +759,9 @@ export function AccountView({
           <h2 id="account-privacy-heading">Data &amp; privacy</h2>
         </div>
         <p className="account-lead">
-          Download a JSON copy of your account and learning data, or permanently delete your
-          account. Deletion also removes your progress; cancel any active Paddle subscription first.
+          {isFoundingBeta
+            ? 'Download a JSON copy of your account and learning data, or permanently delete your account. Deletion also removes your progress and ends your Founding Beta access immediately.'
+            : 'Download a JSON copy of your account and learning data, or permanently delete your account. Deletion also removes your progress; cancel any active Paddle subscription first.'}
         </p>
         {privacyError && (
           <div className="auth-error" role="alert">
