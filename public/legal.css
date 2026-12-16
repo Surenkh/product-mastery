@@ -111,10 +111,23 @@ a:hover {
 
 .brand {
   display: inline-flex;
-  flex-direction: column;
-  gap: 1px;
+  align-items: center;
+  gap: 12px;
   text-decoration: none;
   line-height: 1;
+}
+
+.brand-emblem {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
 }
 
 .brand-name {

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="product-mastery-logo-title">
+  <title id="product-mastery-logo-title">Product Mastery compass mark</title>
+  <defs>
+    <clipPath id="inner-compass-clip">
+      <circle cx="256" cy="256" r="178" />
+    </clipPath>
+  </defs>
+  <circle cx="256" cy="256" r="252" fill="#121713" />
+  <circle cx="256" cy="256" r="214" fill="#ffe94a" />
+  <circle cx="256" cy="256" r="178" fill="#121713" />
+  <circle cx="256" cy="256" r="148" fill="#ffe94a" />
+  <g
+    clip-path="url(#inner-compass-clip)"
+    fill="none"
+    stroke="#121713"
+    stroke-width="18"
+    stroke-linecap="round"
+  >
+    <line x1="436" y1="256" x2="382" y2="256" />
+    <line x1="383.28" y1="383.28" x2="345.1" y2="345.1" />
+    <line x1="256" y1="436" x2="256" y2="382" />
+    <line x1="128.72" y1="383.28" x2="166.9" y2="345.1" />
+    <line x1="76" y1="256" x2="130" y2="256" />
+    <line x1="128.72" y1="128.72" x2="166.9" y2="166.9" />
+    <line x1="256" y1="76" x2="256" y2="130" />
+    <line x1="383.28" y1="128.72" x2="345.1" y2="166.9" />
+  </g>
+  <polygon
+    points="329.54,182.46 282.87,282.87 182.46,329.54 229.13,229.13"
+    fill="#ffe94a"
+    stroke="#121713"
+    stroke-width="22"
+    stroke-linejoin="round"
+  />
+  <circle
+    cx="256"
+    cy="256"
+    r="33"
+    fill="#ffe94a"
+    stroke="#121713"
+    stroke-width="22"
+  />
+</svg>

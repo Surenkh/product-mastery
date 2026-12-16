@@ -857,7 +857,7 @@ export function App() {
     if (route.view === 'home') {
       document.title = isPricingLandingUrl()
         ? 'Pricing | Product Mastery'
-        : 'Product Mastery: Product Management Course, AI Knowledge Hub & Skill Drills';
+        : 'Product Mastery — Interactive Product Management & AI Course';
     } else if (route.view === 'auth') {
       document.title =
         route.authMode === 'signup'

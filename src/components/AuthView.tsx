@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
-  Compass,
   Eye,
   EyeOff,
   Moon,
@@ -21,6 +20,7 @@ import {
 } from '../state/authStore';
 import { trackEvent } from '../utils/analytics';
 import { playPageFlip } from '../utils/soundEngine';
+import { BrandEmblem } from './BrandEmblem';
 
 interface AuthViewProps {
   mode: AuthMode;
@@ -207,9 +207,7 @@ export function AuthView({
               onBack();
             }}
           >
-            <span className="brand-emblem" aria-hidden="true">
-              <Compass size={17} />
-            </span>
+            <BrandEmblem />
             <span className="brand-text-stack">
               <span className="brand-title">Product Mastery</span>
               <span className="brand-sub">BIG FAT PRODUCT NOTES</span>

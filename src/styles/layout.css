@@ -57,24 +57,18 @@
 }
 
 .brand-emblem {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  border: 2px solid var(--color-ink-border);
-  background: var(--note-yellow);
-  color: var(--color-ink-on-sticker);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
-  box-shadow: var(--shadow-xs);
+  filter: drop-shadow(2px 2px 0 var(--color-ink-shadow));
   transition: transform var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-fast) var(--ease-out);
+    filter var(--duration-fast) var(--ease-out);
 }
 
 .brand-mark:hover .brand-emblem {
   transform: translate(-1px, -1px) rotate(-3deg);
-  box-shadow: var(--shadow-sm);
+  filter: drop-shadow(3px 3px 0 var(--color-ink-shadow));
 }
 
 .brand-text-stack {

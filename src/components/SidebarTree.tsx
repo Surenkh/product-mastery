@@ -6,7 +6,6 @@ import {
   ChevronDown,
   ChevronUp,
   Circle,
-  Compass,
   Cpu,
   Lock,
   PanelLeftClose,
@@ -31,6 +30,7 @@ import {
   getPassedAiCourseNumbers,
 } from '../utils/accessControl';
 import { playPageFlip } from '../utils/soundEngine';
+import { BrandEmblem } from './BrandEmblem';
 
 export type WorkspaceView =
   | 'home'
@@ -184,9 +184,7 @@ export const SidebarTree = memo(function SidebarTree({
           }}
           title="Return to Product Mastery Home"
         >
-          <span className="brand-emblem" aria-hidden="true">
-            <Compass size={17} />
-          </span>
+          <BrandEmblem />
           <span className="brand-text-stack">
             <span className="brand-title">Product Mastery</span>
             <span className="brand-sub">BIG FAT PRODUCT NOTES</span>

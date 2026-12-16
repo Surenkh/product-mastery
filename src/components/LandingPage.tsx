@@ -4,7 +4,6 @@ import {
   BookOpen,
   Check,
   Clock,
-  Compass,
   Cpu,
   Moon,
   Sparkles,
@@ -25,6 +24,7 @@ import type { AuthMode, AuthUser, BillingCycle } from '../types/auth';
 import { getUserDisplayName } from '../utils/avatarImage';
 import { shouldAutoScrollToPricing } from '../utils/landingLocation';
 import { playPageFlip } from '../utils/soundEngine';
+import { BrandEmblem } from './BrandEmblem';
 import { LandingAnimatedShowcaseSvg } from './graphics/LandingAnimatedShowcaseSvg';
 import { LandingAiHubMotionSvg } from './graphics/LandingAiHubMotionSvg';
 import { UserAvatar } from './UserAvatar';
@@ -221,9 +221,7 @@ export function LandingPage({
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           >
-            <span className="brand-emblem" aria-hidden="true">
-              <Compass size={17} />
-            </span>
+            <BrandEmblem />
             <span className="brand-text-stack">
               <span className="brand-title">Product Mastery</span>
               <span className="brand-sub">BIG FAT PRODUCT NOTES</span>
