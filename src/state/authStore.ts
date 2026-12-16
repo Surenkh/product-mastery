@@ -9,6 +9,11 @@ import type {
   UpdateProfileInput,
 } from '../types/auth';
 import { pickAvatarColor } from '../utils/avatarImage';
+import {
+  describePasswordRecoveryError,
+  getPasswordResetRedirectUrl,
+  inspectAuthUrl,
+} from '../utils/authRecovery';
 import { supabase } from '../lib/supabase';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -18,24 +23,31 @@ let cachedAuthUser: AuthUser | null = null;
 let cachedAccessToken: string | null = null;
 let authSubscriptionStarted = false;
 let passwordRecoveryPending = false;
+let passwordRecoveryError: string | null = null;
 const passwordRecoveryListeners = new Set<(pending: boolean) => void>();
 
 function notifyPasswordRecovery() {
   for (const listener of passwordRecoveryListeners) listener(passwordRecoveryPending);
 }
 
-export function markPasswordRecoveryPending(): void {
+export function markPasswordRecoveryPending(error?: string | null): void {
   passwordRecoveryPending = true;
+  if (error !== undefined) passwordRecoveryError = error;
   notifyPasswordRecovery();
 }
 
 export function clearPasswordRecoveryPending(): void {
   passwordRecoveryPending = false;
+  passwordRecoveryError = null;
   notifyPasswordRecovery();
 }
 
 export function isPasswordRecoveryPending(): boolean {
   return passwordRecoveryPending;
+}
+
+export function getPasswordRecoveryError(): string | null {
+  return passwordRecoveryError;
 }
 
 export function subscribePasswordRecovery(
@@ -133,29 +145,109 @@ function authError(error: unknown, fallback: string): string {
 }
 
 /**
+ * Capture a recovery link before React or any hash router can replace the URL.
+ * This handles both the legacy implicit hash callback and PKCE links on
+ * /reset-password, including Supabase's expired-link error redirects.
+ */
+export function capturePasswordRecoveryIntentFromUrl(): boolean {
+  if (typeof window === 'undefined') return passwordRecoveryPending;
+
+  const info = inspectAuthUrl(window.location);
+  if (!info.isRecoveryIntent) return false;
+
+  const recoveryError =
+    info.errorDescription || info.errorCode
+      ? describePasswordRecoveryError(info.errorCode, info.errorDescription)
+      : null;
+  markPasswordRecoveryPending(recoveryError);
+  try {
+    window.sessionStorage.setItem('pm_password_recovery', '1');
+  } catch {
+    // Ignore storage access errors.
+  }
+  return true;
+}
+
+function cleanupAuthCallbackUrl(isRecovery: boolean): void {
+  if (typeof window === 'undefined') return;
+  const target = isRecovery ? '/reset-password' : window.location.pathname || '/';
+  try {
+    window.history.replaceState(null, '', target);
+  } catch {
+    // If history is unavailable, at least remove the sensitive hash.
+    window.location.hash = '';
+  }
+}
+
+async function processAuthCallbackFromUrl(): Promise<void> {
+  if (typeof window === 'undefined') return;
+
+  const info = inspectAuthUrl(window.location);
+  if (!info.hasAuthCallbackParams) return;
+
+  const recoveryIntent = info.isRecoveryIntent;
+  if (recoveryIntent && (info.errorDescription || info.errorCode)) {
+    passwordRecoveryError = describePasswordRecoveryError(
+      info.errorCode,
+      info.errorDescription
+    );
+  }
+
+  try {
+    if (info.implicitAccessToken && info.implicitRefreshToken) {
+      const { error } = await supabase.auth.setSession({
+        access_token: info.implicitAccessToken,
+        refresh_token: info.implicitRefreshToken,
+      });
+      if (error && recoveryIntent) {
+        passwordRecoveryError = describePasswordRecoveryError(null, error.message);
+      }
+    } else if (info.implicitAccessToken || info.implicitRefreshToken) {
+      if (recoveryIntent) {
+        passwordRecoveryError = describePasswordRecoveryError(
+          null,
+          'The recovery link is missing its session tokens.'
+        );
+      }
+    } else if (info.pkceCode) {
+      const { data, error } = await supabase.auth.exchangeCodeForSession(info.pkceCode);
+      if (error) {
+        if (recoveryIntent) {
+          passwordRecoveryError = describePasswordRecoveryError(null, error.message);
+        }
+      } else {
+        const redirectType = (data as { redirectType?: string | null }).redirectType;
+        if (redirectType === 'recovery' || recoveryIntent) {
+          markPasswordRecoveryPending();
+        }
+      }
+    }
+  } catch (error) {
+    if (recoveryIntent) {
+      passwordRecoveryError = describePasswordRecoveryError(
+        null,
+        error instanceof Error ? error.message : null
+      );
+    }
+  } finally {
+    cleanupAuthCallbackUrl(recoveryIntent);
+  }
+}
+
+/**
  * Load the persisted Supabase session before the app renders, and keep an
  * in-memory copy for synchronous access during the rest of the session.
  */
 export async function initializeAuth(): Promise<AuthUser | null> {
-  const urlMarker =
-    typeof window !== 'undefined'
-      ? `${window.location.search}${window.location.hash}`
-      : '';
-  if (/(?:[#&?])type=recovery(?:[&=]|$)/.test(urlMarker)) {
-    passwordRecoveryPending = true;
-  }
-  try {
-    const { data, error } = await supabase.auth.getSession();
-    if (error) {
-      cachedAuthUser = null;
-      cachedAccessToken = null;
-    } else {
-      cachedAuthUser = data.session?.user ? mapSupabaseUser(data.session.user) : null;
-      cachedAccessToken = data.session?.access_token ?? null;
+  capturePasswordRecoveryIntentFromUrl();
+  if (typeof window !== 'undefined') {
+    try {
+      if (window.sessionStorage.getItem('pm_password_recovery') === '1') {
+        markPasswordRecoveryPending();
+      }
+    } catch {
+      // Ignore storage access errors.
     }
-  } catch {
-    cachedAuthUser = null;
-    cachedAccessToken = null;
   }
 
   if (!authSubscriptionStarted) {
@@ -168,6 +260,22 @@ export async function initializeAuth(): Promise<AuthUser | null> {
         notifyPasswordRecovery();
       }
     });
+  }
+
+  await processAuthCallbackFromUrl();
+
+  try {
+    const { data, error } = await supabase.auth.getSession();
+    if (error) {
+      cachedAuthUser = null;
+      cachedAccessToken = null;
+    } else {
+      cachedAuthUser = data.session?.user ? mapSupabaseUser(data.session.user) : null;
+      cachedAccessToken = data.session?.access_token ?? null;
+    }
+  } catch {
+    cachedAuthUser = null;
+    cachedAccessToken = null;
   }
 
   return cachedAuthUser;
@@ -339,7 +447,7 @@ export async function requestPasswordReset(
   }
   try {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin,
+      redirectTo: getPasswordResetRedirectUrl(window.location.origin),
     });
     if (error) {
       return {

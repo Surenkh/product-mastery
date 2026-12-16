@@ -59,7 +59,7 @@ flowchart LR
 - **Frontend:** React 19, TypeScript 5.7, Vite 6
 - **Styling:** Custom *Big Fat Product Notebook* CSS token system (`src/styles/tokens.css`, `src/styles/notebook.css`, `src/styles/ai-hub.css`) with zero external UI frameworks
 - **Icons & Graphics:** `lucide-react` + custom hand-inked SVG illustrations and interactive diagrams
-- **Auth:** Supabase Auth (email/password). Production deployment is Cloudflare Pages.
+- **Auth:** Supabase Auth (email/password + Google OAuth). Production deployment is Cloudflare Pages.
 - **CI/CD:** GitHub Actions runs typecheck and production build (`.github/workflows/ci.yml`).
 
 ---
@@ -79,7 +79,10 @@ npm run dev
 npm run typecheck
 npm run build
 
-# 4. Run content & design-token integrity audits (Python 3)
+# 4. Run the password-recovery detection test
+npm run test:recovery
+
+# 5. Run content & design-token integrity audits (Python 3)
 python scripts/audit_main_course.py
 python scripts/audit_quiz_arena.py
 python scripts/audit_ai_hub.py
@@ -102,8 +105,8 @@ Production runs on **Cloudflare Workers Static Assets**:
 - Supabase env vars: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
 - Optional build-time config: `VITE_PADDLE_CLIENT_TOKEN`, `VITE_PADDLE_ENV`, and the four
   `VITE_PADDLE_PRICE_*` IDs described below. Checkout buttons stay hidden until these are set.
-- Optional Google OAuth: set `VITE_ENABLE_GOOGLE_AUTH=true` only after enabling the Google
-  provider in Supabase Auth. The button is hidden by default.
+- Google OAuth is shown by default after enabling the provider in Supabase Auth. Set
+  `VITE_ENABLE_GOOGLE_AUTH=false` to hide it.
 
 Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `/privacy.html`, `/refund.html`, `/contact.html`). Do not use GitHub Pages for the commercial site.
 
@@ -115,8 +118,10 @@ Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `
 - Supabase email confirmation is temporarily disabled for Paddle review; re-enable it (with a
   custom SMTP provider) before public paid launch. Supabase's default SMTP is limited to about two
   messages per hour.
-- The forgot/reset-password flow is wired in the app and will work as soon as custom SMTP (for
-  example Resend) is connected to Supabase Auth; no further app changes are required.
+- The forgot/reset-password flow is wired in the app and now sends recovery links to
+  `/reset-password`. The app handles both PKCE `?code=` callbacks and legacy implicit
+  `#access_token=...&type=recovery` links; make sure `/reset-password` is covered by the
+  Supabase Redirect URLs (the existing `/**` wildcard covers it).
 - In Supabase, set the Site URL to `https://productmastery.app` and add the production origin to
   the redirect URLs.
 - Run [`supabase/migrations/001_initial_schema.sql`](supabase/migrations/001_initial_schema.sql)

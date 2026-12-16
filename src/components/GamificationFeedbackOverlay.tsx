@@ -103,6 +103,40 @@ export function GamificationFeedbackOverlay({
           );
         }
 
+        if (item.kind === 'password-updated') {
+          return (
+            <div
+              key={item.id}
+              className="gamification-toast"
+              data-kind="password-updated"
+              role="status"
+              aria-live="polite"
+            >
+              <div className="gamification-toast-icon-chip">
+                <CheckCircle2 size={24} aria-hidden="true" />
+              </div>
+              <div className="gamification-toast-body">
+                <div className="gamification-toast-kicker">
+                  <span>Account security</span>
+                </div>
+                <strong className="gamification-toast-title">Password updated!</strong>
+                <p className="gamification-toast-desc">
+                  You&apos;re signed in with your new password. Welcome back.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="gamification-toast-close"
+                aria-label="Dismiss notification"
+                onClick={() => onDismiss(item.id)}
+              >
+                <X size={14} aria-hidden="true" />
+              </button>
+              <div className="toast-countdown-bar" aria-hidden="true" />
+            </div>
+          );
+        }
+
         if (item.kind === 'achievement') {
           return (
             <div

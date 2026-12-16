@@ -4,18 +4,25 @@ import { updatePassword } from '../state/authStore';
 import { playPageFlip } from '../utils/soundEngine';
 
 interface ResetPasswordViewProps {
+  initialError?: string | null;
   onComplete: () => void;
+  onRequestNewResetLink: () => void;
   onBackToSignIn: () => void;
 }
 
-export function ResetPasswordView({ onComplete, onBackToSignIn }: ResetPasswordViewProps) {
+export function ResetPasswordView({
+  initialError,
+  onComplete,
+  onRequestNewResetLink,
+  onBackToSignIn,
+}: ResetPasswordViewProps) {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(initialError ?? null);
+  const [linkInvalid, setLinkInvalid] = useState(Boolean(initialError));
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -26,10 +33,22 @@ export function ResetPasswordView({ onComplete, onBackToSignIn }: ResetPasswordV
     setSubmitting(false);
     if (!result.ok) {
       setError(result.error);
+      const lower = result.error.toLowerCase();
+      const isFieldValidation =
+        lower.startsWith('password must') || lower.startsWith('passwords do not match');
+      if (
+        !isFieldValidation &&
+        (lower.includes('session') ||
+          lower.includes('expired') ||
+          lower.includes('invalid') ||
+          lower.includes('auth'))
+      ) {
+        setLinkInvalid(true);
+      }
       return;
     }
     playPageFlip();
-    setSuccess(true);
+    onComplete();
   }
 
   return (
@@ -37,25 +56,25 @@ export function ResetPasswordView({ onComplete, onBackToSignIn }: ResetPasswordV
       <main className="auth-main">
         <section className="auth-card" aria-labelledby="reset-password-heading">
           <div className="auth-head">
-            <h1 id="reset-password-heading">Set a new password</h1>
+            <h1 id="reset-password-heading">Set New Password</h1>
             <p className="auth-sub">
               Choose a password with at least 6 characters. You will stay signed in after saving
               it.
             </p>
           </div>
 
-          {success ? (
+          {linkInvalid ? (
             <>
-              <div className="auth-gate-banner" role="status">
-                <strong>Password updated.</strong> You can continue to your Product Mastery
-                account.
+              <div className="auth-error" role="alert">
+                {error ??
+                  'This password reset link is invalid or has expired. Request a new reset link to continue.'}
               </div>
               <button
                 type="button"
                 className="btn-primary auth-submit-btn"
-                onClick={onComplete}
+                onClick={onRequestNewResetLink}
               >
-                Continue
+                Request a new reset link
               </button>
             </>
           ) : (

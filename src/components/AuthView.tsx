@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Compass,
@@ -32,7 +32,7 @@ interface AuthViewProps {
   onBack: () => void;
 }
 
-const GOOGLE_AUTH_ENABLED = import.meta.env.VITE_ENABLE_GOOGLE_AUTH === 'true';
+const GOOGLE_AUTH_ENABLED = import.meta.env.VITE_ENABLE_GOOGLE_AUTH !== 'false';
 
 function GoogleMark() {
   return (
@@ -73,12 +73,28 @@ export function AuthView({
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<{ message: string; field?: AuthFieldKey } | null>(null);
-  const [resetNotice, setResetNotice] = useState<string | null>(null);
+  const [forgotMode, setForgotMode] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
+  const forgotRouteHandledRef = useRef(false);
 
   useEffect(() => {
     setError(null);
-    setResetNotice(null);
+    setResetSent(false);
+    if (mode !== 'signin') setForgotMode(false);
   }, [mode]);
+
+  useEffect(() => {
+    if (forgotRouteHandledRef.current) return;
+    forgotRouteHandledRef.current = true;
+    try {
+      if (window.sessionStorage.getItem('pm_open_forgot_password') === '1') {
+        window.sessionStorage.removeItem('pm_open_forgot_password');
+        setForgotMode(true);
+      }
+    } catch {
+      // Ignore storage access errors.
+    }
+  }, []);
 
   async function handleEmailSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -106,10 +122,10 @@ export function AuthView({
     onAuthSuccess(res.user, res.isNewUser);
   }
 
-  async function handleForgotPassword() {
+  async function handleForgotPasswordSubmit(e: React.FormEvent) {
+    e.preventDefault();
     if (submitting) return;
     setError(null);
-    setResetNotice(null);
     setSubmitting(true);
     const res = await requestPasswordReset(email);
     setSubmitting(false);
@@ -117,13 +133,27 @@ export function AuthView({
       setError({ message: res.error, field: res.field });
       return;
     }
-    setResetNotice('If an account exists for that email, a password reset link is on its way.');
+    setResetSent(true);
+  }
+
+  function openForgotPassword() {
+    if (submitting) return;
+    setError(null);
+    setResetSent(false);
+    setForgotMode(true);
+  }
+
+  function backToSignInFromForgot() {
+    if (submitting) return;
+    setForgotMode(false);
+    setResetSent(false);
+    setError(null);
+    if (mode !== 'signin') onChangeMode('signin');
   }
 
   async function handleGoogleSignIn() {
     if (submitting) return;
     setError(null);
-    setResetNotice(null);
     setSubmitting(true);
     try {
       window.sessionStorage.setItem('pm_google_auth_pending', '1');
@@ -163,7 +193,7 @@ export function AuthView({
   return (
     <div className="auth-shell">
       <a href="#auth-heading" className="skip-link">
-        Skip to sign in form
+        Skip to account form
       </a>
 
       {/* Slim Distraction-Free Top Bar */}
@@ -215,51 +245,59 @@ export function AuthView({
       <main className="auth-main">
         <section className="auth-card" aria-labelledby="auth-heading">
           {/* Sign Up / Sign In Segmented Switch */}
-          <div className="auth-mode-tabs" role="tablist" aria-label="Account access mode">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'signup'}
-              data-active={mode === 'signup' ? 'true' : undefined}
-              className="auth-mode-tab"
-              onClick={() => {
-                if (mode !== 'signup') {
-                  playPageFlip();
-                  onChangeMode('signup');
-                }
-              }}
-            >
-              Sign Up
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'signin'}
-              data-active={mode === 'signin' ? 'true' : undefined}
-              className="auth-mode-tab"
-              onClick={() => {
-                if (mode !== 'signin') {
-                  playPageFlip();
-                  onChangeMode('signin');
-                }
-              }}
-            >
-              Sign In
-            </button>
-          </div>
+          {!forgotMode && (
+            <div className="auth-mode-tabs" role="tablist" aria-label="Account access mode">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'signup'}
+                data-active={mode === 'signup' ? 'true' : undefined}
+                className="auth-mode-tab"
+                onClick={() => {
+                  if (mode !== 'signup') {
+                    playPageFlip();
+                    onChangeMode('signup');
+                  }
+                }}
+              >
+                Sign Up
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'signin'}
+                data-active={mode === 'signin' ? 'true' : undefined}
+                className="auth-mode-tab"
+                onClick={() => {
+                  if (mode !== 'signin') {
+                    playPageFlip();
+                    onChangeMode('signin');
+                  }
+                }}
+              >
+                Sign In
+              </button>
+            </div>
+          )}
 
           <div className="auth-head">
             <h1 id="auth-heading">
-              {mode === 'signup' ? 'Create Your Free Account' : 'Welcome Back'}
+              {forgotMode
+                ? 'Reset Your Password'
+                : mode === 'signup'
+                  ? 'Create Your Free Account'
+                  : 'Welcome Back'}
             </h1>
             <p className="auth-sub">
-              {mode === 'signup'
-                ? 'Create your free account with email and password. No credit card required.'
-                : 'Sign in to pick up right where you left off across all lessons and drills.'}
+              {forgotMode
+                ? 'Enter the email linked to your account and we will send you a secure reset link.'
+                : mode === 'signup'
+                  ? 'Create your free account with email and password. No credit card required.'
+                  : 'Sign in to pick up right where you left off across all lessons and drills.'}
             </p>
           </div>
 
-          {gateBannerCopy && (
+          {!forgotMode && gateBannerCopy && (
             <div className="auth-gate-banner" role="status">
               <strong>{gateBannerCopy.title}:</strong> {gateBannerCopy.body}
             </div>
@@ -270,131 +308,181 @@ export function AuthView({
               {error.message}
             </div>
           )}
-          {resetNotice && (
-            <div className="auth-gate-banner" role="status">
-              {resetNotice}
-            </div>
-          )}
 
-          {GOOGLE_AUTH_ENABLED && (
-            <>
-              <button
-                type="button"
-                className="auth-google-btn"
-                disabled={submitting}
-                onClick={handleGoogleSignIn}
-              >
-                <GoogleMark />
-                <span>Continue with Google</span>
-              </button>
-              <div className="auth-divider" role="separator" aria-label="or">
-                <span>or continue with email</span>
+          {forgotMode ? (
+            resetSent ? (
+              <div className="auth-gate-banner" role="status">
+                <strong>Check your inbox.</strong> If an account exists for {email}, a password
+                reset link is on its way. Check your inbox and spam folder.
               </div>
+            ) : (
+              <form className="auth-form" onSubmit={handleForgotPasswordSubmit} noValidate>
+                <div className="notebook-field">
+                  <label htmlFor="auth-reset-email">Email</label>
+                  <input
+                    id="auth-reset-email"
+                    type="email"
+                    autoComplete="email"
+                    className="notebook-input"
+                    aria-invalid={error?.field === 'email'}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    required
+                    autoFocus
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="btn-primary auth-submit-btn"
+                  disabled={submitting}
+                >
+                  <span>{submitting ? 'Sending…' : 'Send Reset Link'}</span>
+                </button>
+              </form>
+            )
+          ) : (
+            <>
+              {GOOGLE_AUTH_ENABLED && (
+                <>
+                  <button
+                    type="button"
+                    className="auth-google-btn"
+                    disabled={submitting}
+                    onClick={handleGoogleSignIn}
+                  >
+                    <GoogleMark />
+                    <span>Continue with Google</span>
+                  </button>
+                  <div className="auth-divider" role="separator" aria-label="or">
+                    <span>or continue with email</span>
+                  </div>
+                </>
+              )}
+
+              <form className="auth-form" onSubmit={handleEmailSubmit} noValidate>
+                <div className="notebook-field">
+                  <label htmlFor="auth-email">Email</label>
+                  <input
+                    id="auth-email"
+                    type="email"
+                    autoComplete="email"
+                    className="notebook-input"
+                    aria-invalid={error?.field === 'email'}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    required
+                  />
+                </div>
+
+                <div className="notebook-field">
+                  <label htmlFor="auth-password">Password</label>
+                  <div className="notebook-password-wrap">
+                    <input
+                      id="auth-password"
+                      type={showPassword ? 'text' : 'password'}
+                      autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                      className="notebook-input notebook-input-password"
+                      aria-invalid={error?.field === 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder={mode === 'signup' ? 'At least 6 characters' : 'Your password'}
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="notebook-eye-btn"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      onClick={() => setShowPassword((v) => !v)}
+                    >
+                      {showPassword ? (
+                        <EyeOff size={16} aria-hidden="true" />
+                      ) : (
+                        <Eye size={16} aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                {mode === 'signin' && (
+                  <p className="auth-forgot-row">
+                    <button
+                      type="button"
+                      className="landing-inline-link"
+                      disabled={submitting}
+                      onClick={openForgotPassword}
+                    >
+                      Forgot password?
+                    </button>
+                  </p>
+                )}
+
+                {mode === 'signup' && (
+                  <div className="notebook-field">
+                    <label htmlFor="auth-confirm-password">Confirm Password</label>
+                    <div className="notebook-password-wrap">
+                      <input
+                        id="auth-confirm-password"
+                        type={showConfirmPassword ? 'text' : 'password'}
+                        autoComplete="new-password"
+                        className="notebook-input notebook-input-password"
+                        aria-invalid={error?.field === 'confirmPassword'}
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        placeholder="Re-enter your password"
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="notebook-eye-btn"
+                        aria-label={
+                          showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'
+                        }
+                        onClick={() => setShowConfirmPassword((v) => !v)}
+                      >
+                        {showConfirmPassword ? (
+                          <EyeOff size={16} aria-hidden="true" />
+                        ) : (
+                          <Eye size={16} aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  className="btn-primary auth-submit-btn"
+                  disabled={submitting}
+                >
+                  <span>
+                    {submitting
+                      ? 'Please wait…'
+                      : mode === 'signup'
+                        ? 'Create Free Account'
+                        : 'Sign In'}
+                  </span>
+                </button>
+              </form>
             </>
           )}
 
-          <form className="auth-form" onSubmit={handleEmailSubmit} noValidate>
-            <div className="notebook-field">
-              <label htmlFor="auth-email">Email</label>
-              <input
-                id="auth-email"
-                type="email"
-                autoComplete="email"
-                className="notebook-input"
-                aria-invalid={error?.field === 'email'}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@company.com"
-                required
-              />
-            </div>
-
-            <div className="notebook-field">
-              <label htmlFor="auth-password">Password</label>
-              <div className="notebook-password-wrap">
-                <input
-                  id="auth-password"
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                  className="notebook-input notebook-input-password"
-                  aria-invalid={error?.field === 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder={mode === 'signup' ? 'At least 6 characters' : 'Your password'}
-                  required
-                />
-                <button
-                  type="button"
-                  className="notebook-eye-btn"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  onClick={() => setShowPassword((v) => !v)}
-                >
-                  {showPassword ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
-                </button>
-              </div>
-            </div>
-
-            {mode === 'signin' && (
-              <p className="auth-forgot-row">
+          <p className="auth-switch-note">
+            {forgotMode ? (
+              <>
+                Remembered your password?{' '}
                 <button
                   type="button"
                   className="landing-inline-link"
                   disabled={submitting}
-                  onClick={handleForgotPassword}
+                  onClick={backToSignInFromForgot}
                 >
-                  Forgot password?
+                  Back to Sign In
                 </button>
-              </p>
-            )}
-
-            {mode === 'signup' && (
-              <div className="notebook-field">
-                <label htmlFor="auth-confirm-password">Confirm Password</label>
-                <div className="notebook-password-wrap">
-                  <input
-                    id="auth-confirm-password"
-                    type={showConfirmPassword ? 'text' : 'password'}
-                    autoComplete="new-password"
-                    className="notebook-input notebook-input-password"
-                    aria-invalid={error?.field === 'confirmPassword'}
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Re-enter your password"
-                    required
-                  />
-                  <button
-                    type="button"
-                    className="notebook-eye-btn"
-                    aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
-                    onClick={() => setShowConfirmPassword((v) => !v)}
-                  >
-                    {showConfirmPassword ? (
-                      <EyeOff size={16} aria-hidden="true" />
-                    ) : (
-                      <Eye size={16} aria-hidden="true" />
-                    )}
-                  </button>
-                </div>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              className="btn-primary auth-submit-btn"
-              disabled={submitting}
-            >
-              <span>
-                {submitting
-                  ? 'Please wait…'
-                  : mode === 'signup'
-                    ? 'Create Free Account'
-                    : 'Sign In'}
-              </span>
-            </button>
-          </form>
-
-          <p className="auth-switch-note">
-            {mode === 'signup' ? (
+              </>
+            ) : mode === 'signup' ? (
               <>
                 Already have an account?{' '}
                 <button

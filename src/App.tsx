@@ -28,6 +28,7 @@ import {
 } from './data/capstones/capstoneManifest';
 import {
   clearPasswordRecoveryPending,
+  getPasswordRecoveryError,
   isPasswordRecoveryPending,
   loadCurrentSessionUser,
   signOutSession,
@@ -370,6 +371,27 @@ export function App() {
       playXpSpark();
     }
   }, []);
+
+  // Password recovery normally clears the URL and signs in without a reload.
+  // If no in-memory user is available yet, it falls back to a clean reload;
+  // surface the confirmation toast on that fresh mount.
+  useEffect(() => {
+    let showPasswordUpdatedToast = false;
+    try {
+      if (window.sessionStorage.getItem('pm_password_updated') === '1') {
+        window.sessionStorage.removeItem('pm_password_updated');
+        showPasswordUpdatedToast = true;
+      }
+    } catch {
+      // Ignore storage access errors.
+    }
+    if (showPasswordUpdatedToast) {
+      pushToasts(
+        [{ id: `password-updated-${Date.now()}`, kind: 'password-updated' }],
+        false
+      );
+    }
+  }, [pushToasts]);
 
   const setProgress = useCallback(
     (updater: (prev: CourseProgressState) => CourseProgressState) => {
@@ -1906,28 +1928,52 @@ export function App() {
     } catch {
       // Ignore storage errors.
     }
-    window.history.replaceState(null, '', window.location.pathname);
-    window.location.assign(`${window.location.origin}/#overview`);
-  }, []);
+    window.history.replaceState(null, '', '/');
+    if (!currentUser) {
+      try {
+        window.sessionStorage.setItem('pm_password_updated', '1');
+      } catch {
+        // Ignore storage errors.
+      }
+      window.location.replace(`${window.location.origin}/`);
+      return;
+    }
+    setRoute(createBaseRoute({ view: 'overview' }));
+    pushToasts(
+      [{ id: `password-updated-${Date.now()}`, kind: 'password-updated' }],
+      false
+    );
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [currentUser, pushToasts]);
 
-  const abandonPasswordRecovery = useCallback(() => {
+  const leavePasswordRecovery = useCallback((openForgotPassword: boolean = false) => {
     clearPasswordRecoveryPending();
     try {
       window.sessionStorage.removeItem('pm_password_recovery');
+      if (openForgotPassword) {
+        window.sessionStorage.setItem('pm_open_forgot_password', '1');
+      }
     } catch {
       // Ignore storage errors.
     }
     void signOutSession().finally(() => {
-      window.history.replaceState(null, '', window.location.pathname);
+      window.history.replaceState(null, '', '/');
       window.location.assign(`${window.location.origin}/#auth/signin`);
     });
   }, []);
 
   if (passwordRecovery) {
+    const recoveryError =
+      getPasswordRecoveryError() ??
+      (currentUser
+        ? null
+        : 'This password reset link is invalid or has expired. Request a new reset link to continue.');
     return (
       <ResetPasswordView
+        initialError={recoveryError}
         onComplete={finishPasswordRecovery}
-        onBackToSignIn={abandonPasswordRecovery}
+        onRequestNewResetLink={() => leavePasswordRecovery(true)}
+        onBackToSignIn={() => leavePasswordRecovery(false)}
       />
     );
   }

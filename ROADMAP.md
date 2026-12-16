@@ -5,7 +5,7 @@
 **Repository:** `Surenkh/product-mastery` (`main`)
 **Related documents:** [README.md](README.md), [ARCHITECTURE.md](ARCHITECTURE.md), [CURRICULUM_PROPOSAL.md](CURRICULUM_PROPOSAL.md), [DESIGN.md](DESIGN.md)
 
-**Implementation snapshot (16 Dec 2026, v5.4):** Milestone 1 strategy changed. A static prelaunch/waitlist site is not safe for Paddle Domain Review; the review surface is the live product. The obsolete `prelaunch/` folder was removed. Legal pages now live in [`public/`](public/terms.html) and are built into the app at `/terms.html`, `/privacy.html`, `/refund.html`, and `/contact.html`. Supabase email/password auth replaces the local mock account store and mock Google chooser; the local simulated plan/billing UI was removed from Account and the paid AI gates. Pricing is now one Pro plan at $8.99/month and $7.19/month yearly ($86.28/year) against $13.99/month. GA4 (`G-SRJ6PRJ5EE`) is consent-gated in the shell. `productmastery.app` is live over HTTPS on Cloudflare Workers Static Assets; `support@productmastery.app` routing is active; Supabase “Confirm email” is temporarily OFF for Paddle review. Milestone 2A is implemented (cloud progress sync, guest merge, server-derived Pro entitlement, password reset, export/delete flows, onboarding, Paddle checkout/webhook plumbing). Milestone 2B adds subscription-management links (002 SQL columns plus on-demand Paddle API fetch), SEO/social assets (`/pricing`, sitemap, robots, 1200×630 OG image, canonical and refreshed JSON-LD), consent-gated SPA page views and funnel events, gated Google OAuth, Arena session-aligned grading, Sunday–Saturday “This week” strips with midnight/focus streak reconciliation, and a 375–430px mobile overflow audit. Remaining owner actions: run migration 002, deploy `paddle-subscription-links`, set `PADDLE_API_KEY`, connect Resend SMTP, and add the Paddle token and Price IDs.
+**Implementation snapshot (16 Dec 2026, v5.4):** Milestone 1 strategy changed. A static prelaunch/waitlist site is not safe for Paddle Domain Review; the review surface is the live product. The obsolete `prelaunch/` folder was removed. Legal pages now live in [`public/`](public/terms.html) and are built into the app at `/terms.html`, `/privacy.html`, `/refund.html`, and `/contact.html`. Supabase email/password auth replaces the local mock account store and mock Google chooser; the local simulated plan/billing UI was removed from Account and the paid AI gates. Pricing is now one Pro plan at $8.99/month and $7.19/month yearly ($86.28/year) against $13.99/month. GA4 (`G-SRJ6PRJ5EE`) is consent-gated in the shell. `productmastery.app` is live over HTTPS on Cloudflare Workers Static Assets; `support@productmastery.app` routing is active; Supabase “Confirm email” is temporarily OFF for Paddle review. Milestone 2A is implemented (cloud progress sync, guest merge, server-derived Pro entitlement, password reset, export/delete flows, onboarding, Paddle checkout/webhook plumbing). Milestone 2B adds subscription-management links (002 SQL columns plus on-demand Paddle API fetch), SEO/social assets (`/pricing`, sitemap, robots, 1200×630 OG image, canonical and refreshed JSON-LD), consent-gated SPA page views and funnel events, Google OAuth (now shown by default), Arena session-aligned grading, Sunday–Saturday “This week” strips with midnight/focus streak reconciliation, and a 375–430px mobile overflow audit. The auth polish adds a dedicated Forgot Password request card, `/reset-password` PKCE and legacy implicit recovery handling, and invalid/expired-link recovery. Remaining owner actions: run migration 002, deploy `paddle-subscription-links`, set `PADDLE_API_KEY`, and add the Paddle token and Price IDs.
 
 ---
 
@@ -340,7 +340,7 @@ The remaining launch-critical work is to finish real auth, enforce the free tier
 ### 6.4 Supabase Auth and progress
 
 - Email/password with Supabase Auth. Supabase email confirmation must be temporarily disabled for the Paddle review (or custom SMTP configured) so reviewers can create an account; verification and password reset must be completed before public launch.
-- Google OAuth is out of the launch-critical path; the mock chooser is removed.
+- Google OAuth is configured in Google Cloud + Supabase Auth and shown by default; the mock chooser is removed.
 - Session persistence and refresh; sign out.
 - Account deletion and data export.
 - Cross-device progress sync is implemented against `user_progress` with debounced upserts, page-hide flush, a visible retry banner, and local storage retained only as an offline cache. The migration and RLS must be applied in Supabase before it goes live.
@@ -527,9 +527,9 @@ Current date: Monday 14 December 2026. Target public paid launch: **first full w
 
 ### Dec 16–23 (parallel) — auth, onboarding, progress sync
 
-1. Supabase project, schema, RLS; Resend custom SMTP with SPF/DKIM/DMARC. (Auth and schema SQL are prepared; the migration and Edge Functions still need owner SQL execution/deployment, and SMTP still needs connecting.)
-2. Supabase Auth: email/password signup + verification, password reset, sign out, deletion, export. (Signup/signin, forgot/reset password UI, account deletion, and JSON export are implemented; pending SMTP setup, migration deployment, and the delete-account Edge Function deployment.)
-3. Remove localStorage auth and mock Google chooser — completed in code; real Google OAuth is deferred.
+1. Supabase project, schema, RLS; Resend custom SMTP with SPF/DKIM/DMARC. (Resend SMTP is connected and password-recovery delivery was verified; migration 002 and Edge Function deployment are being applied.)
+2. Supabase Auth: email/password signup + verification, password reset, sign out, deletion, export. (Signup/signin, dedicated forgot-password request, PKCE/implicit reset-password recovery, account deletion, and JSON export are implemented.)
+3. Remove localStorage auth and mock Google chooser — completed in code; real Google OAuth is configured and shown by default.
 4. Cloud progress sync and guest progress merge. (Implemented in code; migration still needs to be run.)
 5. One-step onboarding goal selector and first-action routing. (Implemented; goal is stored in `profiles.onboarding_goal`.)
 6. Remove legacy multi-plan logic and rename the paid plan to Pro.
@@ -681,8 +681,8 @@ If validation fails, iterate on positioning/onboarding/paywall before writing mo
 - Supabase Auth configuration: disable “Confirm email” temporarily for Paddle review OR configure custom SMTP and Site URL.
 - Paddle seller account approval; sandbox API key/client token; live keys; webhook secret; price IDs.
 - GA4 Measurement ID — **received: `G-SRJ6PRJ5EE`**.
-- Google OAuth client ID/secret — deferred; mock path removed.
-- Resend/SMTP credentials.
+- Google OAuth client ID/secret — configured in Google Cloud Console + Supabase Auth.
+- Resend/SMTP credentials — configured; recovery email delivery verified.
 - Support email: `support@productmastery.app` routing is active; outbound branded sending identity still to configure.
 
 **Never paste private API keys, service-role keys, passwords, or card data into chat.**

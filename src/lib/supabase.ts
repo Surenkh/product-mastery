@@ -18,9 +18,10 @@ export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
-    detectSessionInUrl: true,
-    // Browser-only app: keep the implicit URL flow so password-recovery
-    // tokens arrive in the hash and the reset screen can detect them early.
-    flowType: 'implicit',
+    // Auth callbacks are handled once, synchronously during bootstrap in
+    // authStore. PKCE is the primary flow; legacy implicit callback tokens are
+    // still accepted explicitly with auth.setSession().
+    detectSessionInUrl: false,
+    flowType: 'pkce',
   },
 });

@@ -55,6 +55,10 @@ export type GamificationToastItem =
       id: string;
       kind: 'streak-reset';
       previousStreak: number;
+    }
+  | {
+      id: string;
+      kind: 'password-updated';
     };
 
 export interface RankProgressInfo {

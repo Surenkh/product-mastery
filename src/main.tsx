@@ -8,9 +8,16 @@ import './styles/components.css';
 import './styles/platform.css';
 import './styles/ai-hub.css';
 import App from './App';
-import { initializeAuth, markPasswordRecoveryPending } from './state/authStore';
+import {
+  capturePasswordRecoveryIntentFromUrl,
+  initializeAuth,
+  markPasswordRecoveryPending,
+} from './state/authStore';
 
 async function start() {
+  // Must happen synchronously before the auth client or hash router can touch
+  // the URL. Legacy implicit recovery tokens and PKCE ?code= links both count.
+  capturePasswordRecoveryIntentFromUrl();
   try {
     if (window.sessionStorage.getItem('pm_password_recovery') === '1') {
       markPasswordRecoveryPending();
