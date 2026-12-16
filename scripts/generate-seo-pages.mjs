@@ -29,6 +29,19 @@ const AI_TRACK_MODULES = [
   ['/src/data/aiTracks/track5.ts', 'TRACK_5_COURSES'],
 ];
 
+const LESSON_H1_TITLES = {
+  '1.1': 'Feature Factories vs Empowered Teams',
+  '1.2': 'The Product Manager Role',
+  '1.3': 'Vision, Strategy & Outcome OKRs',
+  '2.1': 'Problem Space vs Solution Space',
+  '2.2': 'Market Segmentation & Motivation',
+  '2.3': 'Underserved Needs & Value Propositions',
+  '2.4': 'Customer Discovery Interviews',
+  '3.1': 'Mental Models & Affordances',
+  '3.2': 'Scannable, Error-Proof UX',
+  '3.3': 'Ethical Habit-Forming Products',
+};
+
 function padNumber(value, width = 2) {
   return String(value).padStart(width, '0');
 }
@@ -121,6 +134,204 @@ function renderCtaPanel({ heading, lead, primaryLabel, primaryHref, secondaryLab
           ${secondary}
         </div>
       </section>`;
+}
+
+function wrapSvgLines(value, maxChars, maxLines = 2) {
+  const words = normalizeWhitespace(value).split(' ').filter(Boolean);
+  const lines = [];
+  while (words.length > 0 && lines.length < maxLines) {
+    let line = '';
+    while (words.length > 0) {
+      const next = line ? `${line} ${words[0]}` : words[0];
+      if (next.length > maxChars && line) break;
+      line = next;
+      words.shift();
+    }
+    if (!line) line = words.shift() ?? '';
+    lines.push(line);
+  }
+  if (words.length > 0 && lines.length > 0) {
+    const last = lines.length - 1;
+    lines[last] = `${lines[last].replace(/[.,;:]+$/, '')}…`;
+  }
+  return lines;
+}
+
+function renderSvgLines(lines, x, y, lineHeight, className) {
+  return `<text x="${x}" y="${y}" class="${className}">${lines
+    .map(
+      (line, index) =>
+        `<tspan x="${x}"${index === 0 ? '' : ` dy="${lineHeight}"`}>${esc(line)}</tspan>`
+    )
+    .join('')}</text>`;
+}
+
+function renderNotebookFigure({ title, caption, nodes }) {
+  const count = nodes.length;
+  const gap = count >= 7 ? 12 : count >= 5 ? 18 : count >= 4 ? 22 : 44;
+  const startX = 34;
+  const cardWidth = Math.floor((1000 - startX * 2 - gap * (count - 1)) / count);
+  const cardY = 96;
+  const cardHeight = 116;
+  const centerY = cardY + cardHeight / 2;
+  const firstCenter = startX + cardWidth / 2;
+  const lastCenter = 1000 - startX - cardWidth / 2;
+  const rules = [52, 100, 148, 196]
+    .map((y) => `<line x1="14" y1="${y}" x2="986" y2="${y}" />`)
+    .join('');
+  const cards = nodes
+    .map((node, index) => {
+      const x = startX + index * (cardWidth + gap);
+      const labelChars = Math.max(8, Math.floor(cardWidth / 11));
+      const lines = wrapSvgLines(node.label, labelChars, 2);
+      const badge = node.badge
+        ? `<text x="${x + 14}" y="${cardY + 30}" class="seo-diagram-badge">${esc(node.badge)}</text>`
+        : '';
+      const sub = node.sub
+        ? `<text x="${x + 14}" y="${cardY + cardHeight - 14}" class="seo-diagram-sub">${esc(
+            node.sub
+          )}</text>`
+        : '';
+      return `<g>
+        <rect x="${x}" y="${cardY}" width="${cardWidth}" height="${cardHeight}" rx="10" fill="${
+        node.fill || '#fffdf7'
+      }" class="seo-diagram-card" />
+        <rect x="${x + 12}" y="${cardY + 10}" width="${cardWidth - 24}" height="7" rx="3.5" fill="${
+        node.accent || '#006633'
+      }" />
+        ${badge}
+        ${renderSvgLines(lines, x + 14, cardY + (node.badge ? 58 : 50), 24, 'seo-diagram-label')}
+        ${sub}
+      </g>`;
+    })
+    .join('\n');
+  const ariaLabel = `${title}. ${caption}`;
+
+  return `<figure class="seo-figure">
+        <svg viewBox="0 0 1000 250" role="img" aria-label="${esc(ariaLabel)}" class="seo-diagram${
+          count >= 5 ? ' seo-diagram--dense' : ''
+        }">
+          <title>${esc(title)}</title>
+          <desc>${esc(caption)}</desc>
+          <g class="seo-diagram-rules" aria-hidden="true">${rules}</g>
+          <line x1="24" y1="14" x2="24" y2="236" class="seo-diagram-margin" />
+          <text x="34" y="28" class="seo-diagram-kicker">Product Mastery · Visual guide</text>
+          <text x="34" y="68" class="seo-diagram-title">${esc(title)}</text>
+          <path class="seo-diagram-spine" d="M ${firstCenter} ${centerY} H ${lastCenter}" />
+          ${cards}
+        </svg>
+        <figcaption>${esc(caption)}</figcaption>
+      </figure>`;
+}
+
+function renderProductCourseFigure(pillars, livePillars) {
+  const shortLabels = [
+    'Foundations',
+    'Discovery',
+    'Design',
+    'Validation',
+    'Analytics',
+    'Growth',
+    'Leadership',
+  ];
+  const liveIds = new Set(livePillars.map((pillar) => pillar.id));
+  return renderNotebookFigure({
+    title: 'The 7-pillar Product Management path',
+    caption:
+      'Seven connected pillars: Pillars 1-3 are live today with 10 lessons, while Pillars 4-7 are on the roadmap.',
+    nodes: pillars.map((pillar, index) => ({
+      badge: `P${pillar.number}`,
+      label: shortLabels[index] || pillar.title,
+      sub: liveIds.has(pillar.id) ? 'Live now' : 'Roadmap',
+      fill: liveIds.has(pillar.id) ? '#d4f4be' : '#cceaff',
+      accent: liveIds.has(pillar.id) ? '#006633' : '#005db7',
+    })),
+  });
+}
+
+function renderAiHubFigure(tracks) {
+  const labels = ['Foundations', 'RAG & Memory', 'MCP & Skills', 'Multi-Agent', 'Enterprise AI'];
+  const fills = ['#d4f4be', '#cceaff', '#ffe9bd', '#ffd9ea', '#e8dcff'];
+  const accents = ['#006633', '#005db7', '#9a5200', '#b4236c', '#66429e'];
+  return renderNotebookFigure({
+    title: 'The AI Knowledge Hub in five tracks',
+    caption:
+      'Five connected tracks cover 30 visual AI courses for product managers, from foundations to the enterprise stack.',
+    nodes: tracks.map((track, index) => ({
+      badge: `T${track.number}`,
+      label: labels[index] || track.title,
+      sub: `${padNumber(track.courseNumbers[0])}-${padNumber(
+        track.courseNumbers[track.courseNumbers.length - 1]
+      )}`,
+      fill: fills[index % fills.length],
+      accent: accents[index % accents.length],
+    })),
+  });
+}
+
+function renderQuizArenaFigure() {
+  return renderNotebookFigure({
+    title: 'The Quiz Arena active-recall loop',
+    caption:
+      'Each Arena drill turns a realistic team scenario into a decision, then teaches the reasoning behind every answer choice.',
+    nodes: [
+      {
+        badge: '01',
+        label: 'Read the scenario',
+        sub: 'A real team dilemma',
+        fill: '#d4f4be',
+        accent: '#006633',
+      },
+      {
+        badge: '02',
+        label: 'Choose the best move',
+        sub: 'Four grounded options',
+        fill: '#cceaff',
+        accent: '#005db7',
+      },
+      {
+        badge: '03',
+        label: 'Learn from the explanation',
+        sub: 'Why each option works',
+        fill: '#ffe9bd',
+        accent: '#9a5200',
+      },
+    ],
+  });
+}
+
+function renderLessonFigure(topic, lesson) {
+  const fills = ['#d4f4be', '#cceaff', '#ffd9ea', '#ffe9bd'];
+  const accents = ['#006633', '#005db7', '#b4236c', '#9a5200'];
+  return renderNotebookFigure({
+    title: `Lesson ${topic.id} visual path`,
+    caption: `A preview of Lesson ${topic.id}: ${topic.title}.`,
+    nodes: lesson.chapters.slice(0, 4).map((chapter, index) => ({
+      badge: chapter.number,
+      label: chapter.shortNavLabel || chapter.title,
+      sub: `Chapter ${index + 1}`,
+      fill: fills[index % fills.length],
+      accent: accents[index % accents.length],
+    })),
+  });
+}
+
+function renderAiCourseFigure(meta) {
+  const fills = ['#d4f4be', '#cceaff', '#ffe9bd', '#ffd9ea'];
+  const accents = ['#006633', '#005db7', '#9a5200', '#b4236c'];
+  return renderNotebookFigure({
+    title: `${meta.shortTitle} concept map`,
+    caption: `Key frameworks in AI Course ${padNumber(meta.number)}: ${meta.keyTopics.join(
+      ', '
+    )}.`,
+    nodes: meta.keyTopics.slice(0, 4).map((topic, index) => ({
+      badge: `${index + 1}`.padStart(2, '0'),
+      label: topic,
+      sub: 'Framework',
+      fill: fills[index % fills.length],
+      accent: accents[index % accents.length],
+    })),
+  });
 }
 
 async function loadData() {
@@ -446,7 +657,7 @@ function buildProductHub({
         <header class="seo-hero">
           <div class="seo-hero-copy">
             <p class="seo-kicker">Path 1 · 7-pillar Product Management curriculum</p>
-            <h1>Product Management Course: The 7-Pillar Product Mastery Syllabus</h1>
+            <h1>Product Management Course: 7 Pillars</h1>
             ${renderDirectAnswer(
               `Product Mastery is a structured Product Management course covering ${totalLessonCount} lessons across 7 pillars. ${liveLessonCount} lessons in Pillars 1-3 are live today with ${exampleCount} worked practical examples, while Pillars 4-7 are on the product roadmap.`
             )}
@@ -468,9 +679,10 @@ function buildProductHub({
             ['Live lessons', String(liveLessonCount)],
             ['Estimated live study time', `${totalLiveMinutes} minutes`],
             ['Free access', 'Lesson 1.1 guest preview + Pillar 1 with a free account'],
-            ['Pro access', 'Every live and future Product Course pillar'],
           ])}
         </header>
+
+        ${renderProductCourseFigure(pillars, livePillars)}
 
         <section class="seo-section" aria-labelledby="syllabus-heading">
           <div class="seo-section-head">
@@ -560,6 +772,7 @@ function buildProductHub({
       title,
       description,
       canonicalPath: pathName,
+      ogImagePath: '/og-product-course.png',
       currentNav: 'course',
       jsonLdNodes: [
         buildBreadcrumbList(
@@ -670,9 +883,10 @@ function buildAiHub({ tracks, aiEntries, bundleTier, formatCents }) {
             ['Tracks', String(tracks.length)],
             ['Free preview', 'AI Course 01'],
             ['Mastery checks', '5 questions per course'],
-            ['Pro access', 'Courses 02-30 available immediately'],
           ])}
         </header>
+
+        ${renderAiHubFigure(tracks)}
 
         <section class="seo-section" aria-labelledby="ai-directory-heading">
           <div class="seo-section-head">
@@ -764,6 +978,7 @@ function buildAiHub({ tracks, aiEntries, bundleTier, formatCents }) {
       title,
       description,
       canonicalPath: pathName,
+      ogImagePath: '/og-ai-hub.png',
       currentNav: 'ai',
       jsonLdNodes: [
         buildBreadcrumbList(
@@ -847,7 +1062,7 @@ function buildQuizHub({ livePillars, starterDrills, arenaDrillCount }) {
         <header class="seo-hero">
           <div class="seo-hero-copy">
             <p class="seo-kicker">Path 3 · Product Quiz Arena</p>
-            <h1>Product Management Quiz Arena: ${arenaDrillCount} Scenario Drills</h1>
+            <h1>Product Quiz Arena: ${arenaDrillCount} Scenario Drills</h1>
             ${renderDirectAnswer(
               `The Product Quiz Arena is a scenario-based practice library for product managers. It contains ${arenaDrillCount} interactive drills that test discovery, prioritization, usability, habit design, and AI product judgment, with an explanation for every answer choice.`
             )}
@@ -865,13 +1080,14 @@ function buildQuizHub({ livePillars, starterDrills, arenaDrillCount }) {
             })}
           </div>
           ${renderAtAGlance([
-            ['Format', 'Scenario-based multiple choice with explanations'],
             ['Live drill bank', `${arenaDrillCount} drills`],
             ['Guest access', '5 fixed drills'],
             ['Free account', '10 fixed repeatable drills'],
             ['Pro access', 'All 131 drills'],
           ])}
         </header>
+
+        ${renderQuizArenaFigure()}
 
         <section class="seo-section" aria-labelledby="sample-drill-heading">
           <div class="seo-section-head">
@@ -941,6 +1157,7 @@ function buildQuizHub({ livePillars, starterDrills, arenaDrillCount }) {
       title,
       description,
       canonicalPath: pathName,
+      ogImagePath: '/og-quiz-arena.png',
       currentNav: 'arena',
       jsonLdNodes: [
         buildBreadcrumbList(
@@ -1018,7 +1235,7 @@ function buildLessonEntry({ topic, lesson, pillar, index, entries }) {
         <header class="seo-hero">
           <div class="seo-hero-copy">
             <p class="seo-kicker">Pillar ${pillar.number} · Lesson ${topic.id} · ${topic.estimatedMinutes} min</p>
-            <h1>${esc(topic.title)}</h1>
+            <h1>${esc(LESSON_H1_TITLES[topic.id] ?? topic.title)}</h1>
             ${renderDirectAnswer(topic.skillSummary)}
             ${renderMetaChips([
               `Pillar ${pillar.number}`,
@@ -1034,13 +1251,14 @@ function buildLessonEntry({ topic, lesson, pillar, index, entries }) {
             })}
           </div>
           ${renderAtAGlance([
-            ['Course', 'Product Mastery Product Course'],
             ['Pillar', `Pillar ${pillar.number}: ${pillar.title}`],
             ['Lesson', `${topic.id} of ${pillar.topics.length} in this pillar`],
             ['Estimated time', `${topic.estimatedMinutes} minutes`],
             ['Access', accessLabel],
           ])}
         </header>
+
+        ${renderLessonFigure(topic, lesson)}
 
         <section class="seo-section" aria-labelledby="lesson-concepts-heading">
           <h2 id="lesson-concepts-heading">Key concepts you will master</h2>
@@ -1115,6 +1333,7 @@ function buildLessonEntry({ topic, lesson, pillar, index, entries }) {
       description,
       canonicalPath: pathName,
       ogType: 'article',
+      ogImagePath: '/og-product-course.png',
       currentNav: 'course',
       jsonLdNodes: [
         buildBreadcrumbList(
@@ -1133,7 +1352,7 @@ function buildLessonEntry({ topic, lesson, pillar, index, entries }) {
   };
 }
 
-function buildAiCourseEntry({ meta, content, track, siblings }) {
+function buildAiCourseEntry({ meta, content, track, siblings, bundleTier }) {
   const pathName = aiCoursePath(meta);
   const canonicalUrl = `${SITE_URL}${pathName}`;
   const title = buildAiTitle(meta);
@@ -1211,10 +1430,11 @@ function buildAiCourseEntry({ meta, content, track, siblings }) {
             ['Course', `${number} of 30`],
             ['Track', track.title],
             ['Estimated time', `${meta.estimatedMinutes} minutes`],
-            ['Mastery check', '5 questions inside the app'],
             ['Access', accessLabel],
           ])}
         </header>
+
+        ${renderAiCourseFigure(meta)}
 
         <section class="seo-section" aria-labelledby="ai-why-heading">
           <h2 id="ai-why-heading">Why this matters for product managers</h2>
@@ -1279,6 +1499,30 @@ function buildAiCourseEntry({ meta, content, track, siblings }) {
     teaches: meta.keyTopics,
     timeRequired: isoDuration(meta.estimatedMinutes),
     isAccessibleForFree: meta.number === 1,
+    offers: [
+      ...(meta.number === 1
+        ? [
+            {
+              '@type': 'Offer',
+              name: 'AI Course 01 Free Preview',
+              price: '0',
+              priceCurrency: 'USD',
+              category: 'Free',
+              description:
+                'AI Course 01 is free for everyone. Courses 02-30 are included with Product Mastery Pro.',
+            },
+          ]
+        : []),
+      {
+        '@type': 'Offer',
+        name: 'Product Mastery Pro',
+        price: priceToNumber(bundleTier.monthlyCents),
+        priceCurrency: 'USD',
+        category: 'Subscription',
+        description:
+          'Includes all 30 AI Knowledge Hub courses, all 131 Quiz Arena drills, and every live Product Course lesson.',
+      },
+    ],
     isPartOf: {
       '@type': 'Course',
       '@id': `${SITE_URL}/ai-hub/#course`,
@@ -1306,6 +1550,7 @@ function buildAiCourseEntry({ meta, content, track, siblings }) {
       description,
       canonicalPath: pathName,
       ogType: 'article',
+      ogImagePath: '/og-ai-hub.png',
       currentNav: 'ai',
       jsonLdNodes: [
         buildBreadcrumbList(
@@ -1588,6 +1833,7 @@ async function main() {
       meta: entry.meta,
       content: entry.content,
       track: entry.track,
+      bundleTier,
       siblings: aiEntries.filter(
         (candidate) =>
           candidate.track.id === entry.track.id && candidate.meta.number !== entry.meta.number
@@ -1636,8 +1882,11 @@ async function main() {
     bundleTier,
     lastmod,
     arenaDrillCount: ARENA_DRILL_COUNT,
-  });
-  const llmsFull = buildLlmsFull({ lessonEntries, aiEntries, lastmod });
+  }).replace(/[\u2013\u2014]/g, '-');
+  const llmsFull = buildLlmsFull({ lessonEntries, aiEntries, lastmod }).replace(
+    /[\u2013\u2014]/g,
+    '-'
+  );
 
   await writePublicAndDist('sitemap.xml', sitemap);
   await writePublicAndDist('robots.txt', robots);

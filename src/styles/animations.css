@@ -423,16 +423,15 @@
 }
 
 @keyframes bfnScOpt2Check {
-  0%, 26% { stroke-dashoffset: 102; }
-  33%, 93% { stroke-dashoffset: 0; }
-  98%, 100% { stroke-dashoffset: 102; }
+  0%, 26% { opacity: 0; }
+  33%, 93% { opacity: 1; }
+  98%, 100% { opacity: 0; }
 }
 
 @keyframes bfnScArrow1 {
-  0%, 31% { stroke-dashoffset: 102; opacity: 0; }
-  32% { opacity: 1; }
-  40%, 93% { stroke-dashoffset: 0; opacity: 1; }
-  98%, 100% { stroke-dashoffset: 0; opacity: 0; }
+  0%, 31% { opacity: 0; }
+  40%, 93% { opacity: 1; }
+  98%, 100% { opacity: 0; }
 }
 
 @keyframes bfnScArrow1Head {
@@ -449,10 +448,9 @@
 }
 
 @keyframes bfnScArrow2 {
-  0%, 59% { stroke-dashoffset: 102; opacity: 0; }
-  60% { opacity: 1; }
-  66%, 93% { stroke-dashoffset: 0; opacity: 1; }
-  98%, 100% { stroke-dashoffset: 0; opacity: 0; }
+  0%, 59% { opacity: 0; }
+  66%, 93% { opacity: 1; }
+  98%, 100% { opacity: 0; }
 }
 
 @keyframes bfnScArrow2Head {
@@ -474,24 +472,21 @@
 }
 
 @keyframes bfnScCheckMark {
-  0%, 68% { stroke-dashoffset: 102; opacity: 0; }
-  69% { opacity: 1; }
-  75%, 93% { stroke-dashoffset: 0; opacity: 1; }
-  98%, 100% { stroke-dashoffset: 102; opacity: 0; }
+  0%, 68% { opacity: 0; }
+  75%, 93% { opacity: 1; }
+  98%, 100% { opacity: 0; }
 }
 
 @keyframes bfnScStrikeMain {
-  0%, 73% { stroke-dashoffset: 102; opacity: 0; }
-  74% { opacity: 0.92; }
-  81%, 93% { stroke-dashoffset: 0; opacity: 0.92; }
-  98%, 100% { stroke-dashoffset: 102; opacity: 0; }
+  0%, 73% { opacity: 0; }
+  81%, 93% { opacity: 0.92; }
+  98%, 100% { opacity: 0; }
 }
 
 @keyframes bfnScStrikeEcho {
-  0%, 77% { stroke-dashoffset: 102; opacity: 0; }
-  78% { opacity: 0.56; }
-  84%, 93% { stroke-dashoffset: 0; opacity: 0.56; }
-  98%, 100% { stroke-dashoffset: 102; opacity: 0; }
+  0%, 77% { opacity: 0; }
+  84%, 93% { opacity: 0.56; }
+  98%, 100% { opacity: 0; }
 }
 
 @keyframes bfnScHabitTag {
@@ -513,17 +508,17 @@
 .bfn-sc-opt2-lime { animation: bfnScOpt2Lime 6s ease-in-out infinite; }
 .bfn-sc-opt2-text-idle { animation: bfnScOpt2TextIdle 6s ease-in-out infinite; }
 .bfn-sc-opt2-badge { transform-box: fill-box; transform-origin: center; animation: bfnScOpt2Badge 6s cubic-bezier(0.22, 1.35, 0.36, 1) infinite; }
-.bfn-sc-opt2-check { stroke-dasharray: 102; stroke-dashoffset: 102; animation: bfnScOpt2Check 6s ease-out infinite; }
-.bfn-sc-arrow-1 { stroke-dasharray: 102; stroke-dashoffset: 102; animation: bfnScArrow1 6s ease-out infinite; }
+.bfn-sc-opt2-check { animation: bfnScOpt2Check 6s ease-out infinite; }
+.bfn-sc-arrow-1 { animation: bfnScArrow1 6s ease-out infinite; }
 .bfn-sc-arrow-1-head { animation: bfnScArrow1Head 6s ease-out infinite; }
 .bfn-sc-sticky { transform-box: fill-box; transform-origin: center; animation: bfnScSticky 6s cubic-bezier(0.22, 1.3, 0.36, 1) infinite; }
-.bfn-sc-arrow-2 { stroke-dasharray: 102; stroke-dashoffset: 102; animation: bfnScArrow2 6s ease-out infinite; }
+.bfn-sc-arrow-2 { animation: bfnScArrow2 6s ease-out infinite; }
 .bfn-sc-arrow-2-head { animation: bfnScArrow2Head 6s ease-out infinite; }
 .bfn-sc-check-bg { animation: bfnScCheckBg 6s ease-out infinite; }
 .bfn-sc-check-idle { animation: bfnScCheckIdle 6s ease-out infinite; }
-.bfn-sc-check-mark { stroke-dasharray: 102; stroke-dashoffset: 102; animation: bfnScCheckMark 6s ease-out infinite; }
-.bfn-sc-strike-main { stroke-dasharray: 102; stroke-dashoffset: 102; animation: bfnScStrikeMain 6s ease-out infinite; }
-.bfn-sc-strike-echo { stroke-dasharray: 102; stroke-dashoffset: 102; animation: bfnScStrikeEcho 6s ease-out infinite; }
+.bfn-sc-check-mark { animation: bfnScCheckMark 6s ease-out infinite; }
+.bfn-sc-strike-main { animation: bfnScStrikeMain 6s ease-out infinite; }
+.bfn-sc-strike-echo { animation: bfnScStrikeEcho 6s ease-out infinite; }
 .bfn-sc-habit-tag { animation: bfnScHabitTag 6s ease-out infinite; }
 
 /* Quiz Arena & Artifact Corner Doodle Micro-Motion (`bfn-qd-*`) */

@@ -5473,3 +5473,211 @@
     display: none;
   }
 }
+
+/* Reserve the SVG stage's intrinsic ratio to avoid layout shifts on load. */
+.landing-preview-frame {
+  aspect-ratio: 2 / 1;
+}
+
+.landing-ai-motion-svg {
+  aspect-ratio: 920 / 260;
+}
+
+/* Compact, app-like landing experience for phones. */
+@media (max-width: 640px) {
+  .landing-nav-inner {
+    height: 3.45rem;
+    padding: 0 var(--space-3);
+  }
+
+  .landing-main {
+    gap: 22px;
+    padding: 10px var(--space-3) 34px;
+  }
+
+  .landing-hero-centered {
+    gap: 14px;
+    padding-top: 0;
+  }
+
+  .landing-hero-stack {
+    gap: 10px;
+    max-width: 100%;
+  }
+
+  .landing-hero-title {
+    font-size: clamp(1.75rem, 8vw, 2.1rem);
+    line-height: 1.02;
+    letter-spacing: 0;
+  }
+
+  .landing-hero-sub {
+    max-width: 38ch;
+    font-size: 0.93rem;
+    line-height: 1.42;
+  }
+
+  .landing-hero-ctas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .landing-hero-ctas > button {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 6px;
+    gap: 4px;
+    font-size: 0.84rem;
+    line-height: 1.08;
+    white-space: normal;
+  }
+
+  .landing-hero-ctas > button svg {
+    display: none;
+  }
+
+  .landing-trust-line {
+    font-size: 0.66rem;
+    line-height: 1.3;
+  }
+
+  .landing-preview-stage {
+    gap: 8px;
+  }
+
+  .landing-preview-tabs {
+    gap: 4px;
+  }
+
+  .landing-preview-tab {
+    padding: 4px 7px;
+    font-size: 0.68rem;
+  }
+
+  .landing-preview-caption {
+    padding: 8px 10px;
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+
+  .landing-section {
+    gap: 16px;
+  }
+
+  .landing-section-head h2 {
+    font-size: 1.55rem;
+    line-height: 1.08;
+  }
+
+  .landing-section-lead {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .landing-caption-card,
+  .landing-step-card {
+    padding: 14px;
+    gap: 6px;
+  }
+
+  .landing-caption-card h3,
+  .landing-step-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .landing-caption-card p,
+  .landing-step-card p {
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .landing-path-card-btn {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  .landing-pillars-grid,
+  .landing-value-grid {
+    gap: 10px;
+  }
+
+  .landing-pillar-card {
+    padding: 12px;
+    gap: 7px;
+  }
+
+  .landing-pillar-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .landing-pillar-card p {
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .landing-offer-banner {
+    padding: 9px 11px;
+    gap: 7px 10px;
+  }
+
+  .landing-offer-copy {
+    font-size: 0.82rem;
+    gap: 5px;
+  }
+
+  .landing-offer-label {
+    font-size: 1rem;
+  }
+
+  .landing-timer-chip {
+    min-width: 2.45rem;
+    padding: 2px 5px;
+    font-size: 0.72rem;
+  }
+
+  .landing-plan-card {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .landing-plan-top {
+    min-height: 0;
+  }
+
+  .landing-final-cta {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .landing-final-cta h2 {
+    font-size: 1.45rem;
+  }
+
+  .landing-final-cta p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .landing-faq-item {
+    padding: 10px 12px;
+  }
+
+  .landing-faq-item summary {
+    min-height: 44px;
+    font-size: 1.05rem;
+  }
+
+  .landing-faq-item p {
+    margin-top: 7px;
+    padding-top: 7px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .landing-site-footer {
+    padding: 20px 12px 26px;
+  }
+}

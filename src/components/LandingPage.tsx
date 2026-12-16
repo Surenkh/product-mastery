@@ -128,15 +128,20 @@ function OfferCountdownTimer() {
   const timer = splitRemainingTime(msLeft);
 
   return (
-    <div className="landing-countdown" aria-live="off" aria-label="Launch offer countdown timer">
+    <div
+      className="landing-countdown"
+      aria-live="off"
+      aria-label="Launch offer countdown timer"
+      suppressHydrationWarning
+    >
       <span className="landing-countdown-prefix">Ends in</span>
-      <span className="landing-timer-chip">{timer.days}d</span>
+      <span className="landing-timer-chip" suppressHydrationWarning>{timer.days}d</span>
       <span className="landing-timer-sep" aria-hidden="true">:</span>
-      <span className="landing-timer-chip">{timer.hours}h</span>
+      <span className="landing-timer-chip" suppressHydrationWarning>{timer.hours}h</span>
       <span className="landing-timer-sep" aria-hidden="true">:</span>
-      <span className="landing-timer-chip">{timer.mins}m</span>
+      <span className="landing-timer-chip" suppressHydrationWarning>{timer.mins}m</span>
       <span className="landing-timer-sep" aria-hidden="true">:</span>
-      <span className="landing-timer-chip">{timer.secs}s</span>
+      <span className="landing-timer-chip" suppressHydrationWarning>{timer.secs}s</span>
     </div>
   );
 }
@@ -374,9 +379,8 @@ export function LandingPage({
             </h1>
 
             <p className="landing-hero-sub">
-              Interactive Product Management course and 30-course AI Knowledge Hub built for
-              ambitious Product Managers. Build rare discovery, strategy, and applied AI skills in
-              5 minutes a day—and accelerate your product career.
+              Interactive Product Management course, 30 visual AI courses, and 131 scenario
+              drills. Build discovery, strategy, and applied AI judgment in 5 minutes a day.
             </p>
 
             <div className="landing-hero-ctas">
@@ -606,7 +610,8 @@ export function LandingPage({
                         <span
                           key={topic.id}
                           className="landing-topic-chip"
-                          style={{ opacity: 0.62, cursor: 'default' }}
+                          style={{ cursor: 'default' }}
+                          title="Upcoming lesson"
                         >
                           {topic.id}
                         </span>

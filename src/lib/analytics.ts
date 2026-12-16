@@ -1,4 +1,4 @@
-import { supabase } from './supabase';
+import { getAttributionParams } from './attribution';
 
 export const ANALYTICS_CONSENT_KEY = 'pm_ga_consent_v1';
 export const ANALYTICS_CONSENT_EVENT = 'pm-consent-changed';
@@ -19,6 +19,8 @@ export interface ValueEventPropsMap {
     method: 'email' | 'google';
     utm_source?: string;
     utm_campaign?: string;
+    landing_path?: string;
+    referrer_host?: string;
   };
   login: {
     method?: 'email' | 'google';
@@ -61,6 +63,10 @@ export interface ValueEventPropsMap {
   };
   first_value_achieved: {
     hours_since_signup: number;
+    utm_source?: string;
+    utm_campaign?: string;
+    landing_path?: string;
+    referrer_host?: string;
   };
   paywall_view: {
     paywall_source: string;
@@ -197,6 +203,7 @@ async function insertProductEvent(
   userPlan: AnalyticsUserPlan
 ): Promise<void> {
   try {
+    const { supabase } = await import('./supabase');
     const { error } = await supabase.from('product_events').insert({
       user_id: identity.userId,
       event_name: eventName,
@@ -237,6 +244,7 @@ async function productEventExists(
   transactionId?: string
 ): Promise<boolean> {
   try {
+    const { supabase } = await import('./supabase');
     let query = supabase
       .from('product_events')
       .select('id')
@@ -304,7 +312,7 @@ async function maybeTrackFirstValueAchieved(identity: AnalyticsIdentity | null):
 
     emitValueEvent(
       'first_value_achieved',
-      { hours_since_signup: hoursSinceSignup },
+      { hours_since_signup: hoursSinceSignup, ...getAttributionParams() },
       identity
     );
     markOnce(markerKey);

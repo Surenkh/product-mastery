@@ -12,7 +12,7 @@
       name="keywords"
       content="Product Management course, AI Product Management, AI Knowledge Hub, Large Language Models, RAG vs Long Context, Model Context Protocol, MCP vs API, AI Agent Skills, Agent2Agent protocol, CoALA agent memory, Multi-Agent systems, Spec-Driven Development, Human in the Loop AI, Product Quiz Arena"
     />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://productmastery.app/" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -121,12 +121,9 @@
       name="twitter:description"
       content="Master modern Product Management &amp; AI skills in 5 minutes a day. Interactive PM course, 30 visual AI courses, and 131 scenario drills. Start free."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Source+Code+Pro:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/boogaloo-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/nunito-latin-500-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-code-pro-latin-600-700.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       try {
         var authPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
@@ -192,6 +189,13 @@
         font-size: 0.95rem;
         font-weight: 600;
         line-height: 1.45;
+        box-sizing: border-box;
+        animation: pmConsentIn 220ms ease-out both;
+      }
+      .pm-consent-copy-short,
+      .pm-consent-privacy-short,
+      .pm-consent-accept-short {
+        display: none;
       }
       .pm-consent[hidden] {
         display: none;
@@ -227,11 +231,63 @@
         background: #006633;
         color: #fffdf7;
       }
-      @media (max-width: 560px) {
+      @keyframes pmConsentIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (max-width: 640px) {
         .pm-consent {
-          left: 10px;
-          right: 10px;
+          left: 8px;
+          right: 8px;
           bottom: 10px;
+          max-width: none;
+          padding: 8px 10px;
+          gap: 6px;
+          flex-direction: column;
+          align-items: stretch;
+          border-radius: 12px;
+          box-shadow: 0 3px 0 rgba(18, 23, 19, 0.18);
+          font-size: 0.77rem;
+          line-height: 1.2;
+        }
+        .pm-consent p {
+          flex: none;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .pm-consent-copy-long,
+        .pm-consent-privacy-long,
+        .pm-consent-accept-long {
+          display: none;
+        }
+        .pm-consent-copy-short,
+        .pm-consent-privacy-short,
+        .pm-consent-accept-short {
+          display: inline;
+        }
+        .pm-consent-actions {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 8px;
+          width: 100%;
+        }
+        .pm-consent button {
+          width: 100%;
+          min-height: 44px;
+          padding: 6px 10px;
+          font-size: 0.82rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pm-consent {
+          animation: none;
         }
       }
     </style>
@@ -261,6 +317,7 @@
         "width": 512,
         "height": 512
       },
+      "sameAs": [],
       "description": "Product Mastery publishes an interactive Product Management course, a 30-course visual AI Knowledge Hub, and a 131-drill Product Quiz Arena."
     },
     {
@@ -359,6 +416,7 @@
       "@type": "Course",
       "@id": "https://productmastery.app/#ai-knowledge-hub",
       "name": "AI Knowledge Hub — 30 Visual AI Courses on LLMs, RAG, MCP & AI Agents",
+      "url": "https://productmastery.app/ai-hub/",
       "description": "30 interactive visual AI courses organized into 5 tracks with 150 grounded quiz questions (5 per course). AI Course 01 is free; Courses 02–30 are included with Product Mastery Pro and available immediately.",
       "inLanguage": "en",
       "educationalLevel": "Product Managers, AI Builders, and Technical Leaders",
@@ -370,6 +428,26 @@
         "courseMode": "online",
         "courseWorkload": "PT5H"
       },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "AI Course 01 Free Preview",
+          "price": "0",
+          "priceCurrency": "USD",
+          "category": "Free",
+          "availability": "https://schema.org/InStock",
+          "description": "AI Course 01 is free for everyone. Courses 02–30 are included with Product Mastery Pro."
+        },
+        {
+          "@type": "Offer",
+          "name": "Product Mastery Pro (Monthly or Yearly)",
+          "price": "8.99",
+          "priceCurrency": "USD",
+          "category": "Subscription",
+          "availability": "https://schema.org/InStock",
+          "description": "Product Mastery Pro includes all 30 AI Knowledge Hub courses, all 131 Quiz Arena drills, and every live Product Course lesson."
+        }
+      ],
       "syllabusSections": [
         {
           "@type": "Syllabus",
@@ -470,13 +548,12 @@
       hidden
     >
       <p>
-        We use optional Google Analytics cookies to understand how people use Product Mastery.
-        Nothing non-essential loads unless you accept.
-        <a href="/privacy.html">Privacy Policy</a>
+        <span class="pm-consent-copy-long">We use optional Google Analytics cookies to understand how people use Product Mastery. Nothing non-essential loads unless you accept.</span><span class="pm-consent-copy-short">Optional analytics cookies help us improve.</span>
+        <a href="/privacy.html"><span class="pm-consent-privacy-long">Privacy Policy</span><span class="pm-consent-privacy-short">Privacy</span></a>
       </p>
       <div class="pm-consent-actions">
         <button type="button" class="pm-consent-decline" id="pm-consent-decline">Decline</button>
-        <button type="button" class="pm-consent-accept" id="pm-consent-accept">Accept analytics</button>
+        <button type="button" class="pm-consent-accept" id="pm-consent-accept"><span class="pm-consent-accept-long">Accept analytics</span><span class="pm-consent-accept-short">Accept</span></button>
       </div>
     </div>
     <script>

@@ -2448,7 +2448,7 @@
 }
 
 .ai-motion-rail {
-  animation: aiDashFlow 18s linear infinite;
+  animation: none;
 }
 
 .ai-motion-pulse {
@@ -2459,15 +2459,6 @@
 
 .ai-motion-card-float {
   animation: aiCardBob 4.2s ease-in-out infinite;
-}
-
-@keyframes aiDashFlow {
-  from {
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dashoffset: -280;
-  }
 }
 
 @keyframes aiPulseSoft {
@@ -2731,4 +2722,36 @@
   justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .landing-ai-motion-frame {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 14px;
+  }
+
+  .landing-ai-tracks-grid {
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .landing-ai-track-card {
+    gap: 4px;
+    padding: 10px 12px;
+  }
+
+  .landing-ai-track-card h3 {
+    font-size: 1.02rem;
+  }
+
+  .landing-ai-track-card p {
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .landing-ai-cta-strip {
+    gap: 8px;
+    margin-top: 12px;
+  }
 }

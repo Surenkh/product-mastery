@@ -252,6 +252,9 @@ async function main() {
     if (!(robots.toLowerCase().includes('index') && robots.toLowerCase().includes('follow'))) {
       fail(`${filePath}: robots meta must allow index, follow.`);
     }
+    if (!robots.includes('max-video-preview:-1')) {
+      fail(`${filePath}: robots meta must include max-video-preview:-1.`);
+    }
     if (strict) {
       if (title.length < 50 || title.length > 60) {
         fail(`${filePath}: title length ${title.length} is outside 50-60 characters.`);
@@ -264,8 +267,37 @@ async function main() {
       if (!ogTitle || !ogDescription || !twitterTitle || !twitterDescription) {
         fail(`${filePath}: missing Open Graph or Twitter tags.`);
       }
+      const ogImage = getMeta(source, 'og:image');
+      if (!ogImage) {
+        fail(`${filePath}: missing og:image.`);
+      } else {
+        try {
+          const parsedImage = new URL(ogImage);
+          if (parsedImage.origin !== SITE_URL) {
+            fail(`${filePath}: og:image must use the ${SITE_URL} origin.`);
+          } else if (!distFiles.has(parsedImage.pathname.slice(1))) {
+            fail(`${filePath}: og:image points to a missing file (${ogImage}).`);
+          }
+        } catch {
+          fail(`${filePath}: og:image is not a valid absolute URL (${ogImage}).`);
+        }
+      }
       if (h1Count !== 1) {
         fail(`${filePath}: expected exactly one <h1>, found ${h1Count}.`);
+      }
+
+      if (filePath !== 'index.html') {
+        const figureCount = (source.match(/<figure\b[^>]*class="seo-figure"/gi) ?? []).length;
+        if (figureCount !== 1) {
+          fail(`${filePath}: expected exactly one inline .seo-figure diagram, found ${figureCount}.`);
+        }
+        const mainMatchForFigure = source.match(/<main\b[\s\S]*?<\/main>/i);
+        if (
+          mainMatchForFigure &&
+          !/<figure\b[^>]*class="seo-figure"/i.test(mainMatchForFigure[0])
+        ) {
+          fail(`${filePath}: inline .seo-figure diagram must be inside <main>.`);
+        }
       }
 
       const mainMatch = source.match(/<main\b[\s\S]*?<\/main>/i);
@@ -299,6 +331,31 @@ async function main() {
         for (const node of nodes) {
           if (node['@type'] === 'FAQPage' && !(node.mainEntity?.length > 0)) {
             fail(`${filePath}: FAQPage JSON-LD has no questions.`);
+          }
+        }
+        const organization = nodes.find(
+          (node) => node['@type'] === 'EducationalOrganization'
+        );
+        if (!organization) {
+          fail(`${filePath}: JSON-LD is missing EducationalOrganization.`);
+        } else {
+          if (!organization.logo?.url) {
+            fail(`${filePath}: EducationalOrganization JSON-LD is missing logo.`);
+          }
+          if (!Array.isArray(organization.sameAs)) {
+            fail(`${filePath}: EducationalOrganization JSON-LD must expose a sameAs array.`);
+          }
+        }
+        for (const node of nodes.filter((candidate) => candidate['@type'] === 'Course')) {
+          const courseId = node['@id'] ?? node.name ?? '(unnamed course)';
+          if (!node.hasCourseInstance) {
+            fail(`${filePath}: Course "${courseId}" is missing hasCourseInstance.`);
+          }
+          const offers = Array.isArray(node.offers) ? node.offers : [];
+          if (
+            !offers.some((offer) => String(offer.price) === '8.99' && offer.priceCurrency === 'USD')
+          ) {
+            fail(`${filePath}: Course "${courseId}" is missing a valid USD Pro offer.`);
           }
         }
       }

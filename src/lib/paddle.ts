@@ -1,4 +1,4 @@
-import { initializePaddle, type Paddle } from '@paddle/paddle-js';
+import type { Paddle } from '@paddle/paddle-js';
 import type { BillingCycle } from '../types/auth';
 import { LAUNCH_OFFER_DEADLINE_ISO } from '../data/subscriptions';
 
@@ -112,21 +112,25 @@ export function isPaddleCheckoutConfigured(): boolean {
 async function getPaddle(): Promise<Paddle | undefined> {
   if (!clientToken) return undefined;
   if (!paddlePromise) {
-    paddlePromise = initializePaddle({
-      token: clientToken,
-      environment: getEnvironment(),
-      checkout: {
-        settings: {
-          displayMode: 'overlay',
-          variant: 'one-page',
-          locale: 'en',
-        },
-      },
-    }).catch((error) => {
-      console.error('Paddle.js initialization failed:', error);
-      paddlePromise = null;
-      return undefined;
-    });
+    paddlePromise = import('@paddle/paddle-js')
+      .then(({ initializePaddle }) =>
+        initializePaddle({
+          token: clientToken,
+          environment: getEnvironment(),
+          checkout: {
+            settings: {
+              displayMode: 'overlay',
+              variant: 'one-page',
+              locale: 'en',
+            },
+          },
+        })
+      )
+      .catch((error) => {
+        console.error('Paddle.js initialization failed:', error);
+        paddlePromise = null;
+        return undefined;
+      });
   }
   return paddlePromise;
 }

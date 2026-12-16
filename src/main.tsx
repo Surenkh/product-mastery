@@ -1,5 +1,4 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/animations.css';
@@ -7,44 +6,40 @@ import './styles/layout.css';
 import './styles/components.css';
 import './styles/platform.css';
 import './styles/ai-hub.css';
-import App from './App';
-import { setAnalyticsIdentity } from './lib/analytics';
 import { captureAttributionFromUrl } from './lib/attribution';
-import { normalizeStaticSeoPathToAppHash } from './utils/seoDeepLink';
-import {
-  capturePasswordRecoveryIntentFromUrl,
-  initializeAuth,
-  markPasswordRecoveryPending,
-} from './state/authStore';
+import type { Root } from 'react-dom/client';
 
 async function start() {
   captureAttributionFromUrl();
-  normalizeStaticSeoPathToAppHash();
-  // Must happen synchronously before the auth client or hash router can touch
-  // the URL. Legacy implicit recovery tokens and PKCE ?code= links both count.
-  capturePasswordRecoveryIntentFromUrl();
-  try {
-    if (window.sessionStorage.getItem('pm_password_recovery') === '1') {
-      markPasswordRecoveryPending();
-    }
-  } catch {
-    // Ignore storage access errors.
+  const rootElement = document.getElementById('root')!;
+
+  // The inline head bootstrap hides the prerendered landing shell when the
+  // visitor is signed in, on an app hash route, or on a recovery/auth callback.
+  // Those routes still boot the full workspace immediately.
+  const isGuestLanding = !document.documentElement.classList.contains('pm-hide-prerender');
+
+  if (isGuestLanding) {
+    const { hydrateLandingEntry, mountLandingEntry } = await import('./landing/LandingEntry');
+    let appStarted = false;
+    let hydratedRoot: Root | null = null;
+    const openAppRoute = (hash: string) => {
+      if (hash && window.location.hash !== `#${hash}`) window.location.hash = hash;
+      if (appStarted) return;
+      appStarted = true;
+      void import('./appBootstrap').then(({ startReactApp }) => {
+        if (hydratedRoot) void startReactApp(hydratedRoot);
+      });
+    };
+    hydratedRoot = rootElement.querySelector('.pm-prerender-shell')
+      ? hydrateLandingEntry(rootElement, openAppRoute)
+      : mountLandingEntry(rootElement, openAppRoute);
+    return;
   }
-  const user = await initializeAuth();
-  setAnalyticsIdentity(
-    user
-      ? {
-          userId: user.id,
-          userPlan: user.plan === 'bundle' ? 'pro' : 'free',
-          signedUpAt: user.createdAt,
-        }
-      : null
-  );
-  createRoot(document.getElementById('root')!).render(
-    <StrictMode>
-      <App />
-    </StrictMode>
-  );
+
+  const { createRoot } = await import('react-dom/client');
+  const root = createRoot(rootElement);
+  const { startReactApp } = await import('./appBootstrap');
+  await startReactApp(root);
 }
 
 void start();

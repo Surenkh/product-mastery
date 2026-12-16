@@ -9,14 +9,14 @@ Full Markdown catalog (all 10 live lessons + 30 AI course abstracts): https://pr
 
 ## Learning paths
 
-- [Product Course](https://productmastery.app/product-course/) — 7-pillar Product Management syllabus with 10 live lessons across Pillars 1-3 and a roadmap for Pillars 4-7.
-- [AI Knowledge Hub](https://productmastery.app/ai-hub/) — 30 visual AI-for-product-manager courses across 5 tracks:
+- [Product Course](https://productmastery.app/product-course/) - 7-pillar Product Management syllabus with 10 live lessons across Pillars 1-3 and a roadmap for Pillars 4-7.
+- [AI Knowledge Hub](https://productmastery.app/ai-hub/) - 30 visual AI-for-product-manager courses across 5 tracks:
   - Track 1: AI & Machine Learning Foundations (6 courses)
   - Track 2: Context, Memory & Retrieval (RAG) (6 courses)
   - Track 3: Protocols, Tools & Agent Skills (6 courses)
   - Track 4: Autonomous Agents & Multi-Agent Teams (6 courses)
   - Track 5: Agentic Engineering, Safety & Enterprise Stack (6 courses)
-- [Quiz Arena](https://productmastery.app/quiz-arena/) — 131 scenario-based product management drills with answer explanations and a free guest sample.
+- [Quiz Arena](https://productmastery.app/quiz-arena/) - 131 scenario-based product management drills with answer explanations and a free guest sample.
 
 ## Live Product Course lessons (Pillars 1-3)
 

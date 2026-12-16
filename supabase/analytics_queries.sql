@@ -283,3 +283,69 @@ select
   t.event_props
 from timeline t
 order by t.occurred_at asc;
+
+
+-- ----------------------------------------------------------------------------
+-- 6. Acquisition & Activation by Source / AI Engine & Landing Page
+-- ----------------------------------------------------------------------------
+-- One row per first-touch source + landing page combination. sign_up carries
+-- the first-touch utm_source / utm_campaign / landing_path / referrer_host;
+-- activation is the first first_value_achieved event within 24 hours or 7 days.
+with signups as (
+  select distinct on (pe.user_id)
+    pe.user_id,
+    pe.created_at as signed_up_at,
+    coalesce(nullif(pe.event_props->>'referrer_host', ''), 'unknown') as referrer_host,
+    coalesce(nullif(pe.event_props->>'landing_path', ''), 'unknown') as landing_path,
+    coalesce(nullif(pe.event_props->>'utm_source', ''), '') as utm_source,
+    coalesce(nullif(pe.event_props->>'utm_campaign', ''), '') as utm_campaign
+  from public.product_events pe
+  where pe.event_name = 'sign_up'
+  order by pe.user_id, pe.created_at asc
+),
+first_value as (
+  select
+    pe.user_id,
+    min(pe.created_at) as first_value_at
+  from public.product_events pe
+  where pe.event_name = 'first_value_achieved'
+  group by pe.user_id
+)
+select
+  s.referrer_host,
+  s.landing_path,
+  s.utm_source,
+  s.utm_campaign,
+  count(*) as signups,
+  count(*) filter (
+    where fv.first_value_at is not null
+      and fv.first_value_at <= s.signed_up_at + interval '24 hours'
+  ) as activated_24h,
+  count(*) filter (
+    where fv.first_value_at is not null
+      and fv.first_value_at <= s.signed_up_at + interval '7 days'
+  ) as activated_7d,
+  round(
+    100.0 * count(*) filter (
+      where fv.first_value_at is not null
+        and fv.first_value_at <= s.signed_up_at + interval '24 hours'
+    ) / nullif(count(*), 0),
+    1
+  ) as activation_24h_pct,
+  round(
+    100.0 * count(*) filter (
+      where fv.first_value_at is not null
+        and fv.first_value_at <= s.signed_up_at + interval '7 days'
+    ) / nullif(count(*), 0),
+    1
+  ) as activation_7d_pct,
+  round(
+    avg(extract(epoch from (fv.first_value_at - s.signed_up_at)) / 3600.0)
+      filter (where fv.first_value_at is not null),
+    2
+  ) as avg_hours_to_first_value
+from signups s
+left join first_value fv
+  on fv.user_id = s.user_id
+group by s.referrer_host, s.landing_path, s.utm_source, s.utm_campaign
+order by signups desc, activation_24h_pct desc, s.referrer_host, s.landing_path;

@@ -13,12 +13,65 @@ const FAVICON_LINKS = `
     <link rel="manifest" href="/site.webmanifest" />`;
 
 const FONT_LINKS = `
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Source+Code+Pro:wght@600;700&display=swap"
-      rel="stylesheet"
-    />`;
+    <link rel="preload" href="/fonts/boogaloo-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/nunito-latin-500-800.woff2" as="font" type="font/woff2" crossorigin />`;
+
+const SAME_AS = (process.env.SEO_SAME_AS || '')
+  .split(',')
+  .map((value) => value.trim())
+  .filter((value) => /^https:\/\//i.test(value));
+
+const REFERRER_ATTRIBUTION_SCRIPT = `
+    <script>
+      (function () {
+        try {
+          var key = 'pm_attribution_v1';
+          var stored = {};
+          try {
+            var raw = window.sessionStorage.getItem(key);
+            if (raw) stored = JSON.parse(raw) || {};
+          } catch (error) {}
+
+          var host = '';
+          try {
+            host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : '';
+          } catch (error) {}
+          var referrerHost = 'other';
+          if (
+            !host ||
+            host === 'productmastery.app' ||
+            host.slice(-19) === '.productmastery.app'
+          ) {
+            referrerHost = 'direct';
+          } else {
+            var labels = host.split('.');
+            if (labels.indexOf('google') !== -1) referrerHost = 'google.com';
+            else if (labels.indexOf('bing') !== -1) referrerHost = 'bing.com';
+            else if (
+              labels.indexOf('chatgpt') !== -1 ||
+              host === 'chat.openai.com'
+            )
+              referrerHost = 'chatgpt.com';
+            else if (labels.indexOf('perplexity') !== -1) referrerHost = 'perplexity.ai';
+            else if (labels.indexOf('claude') !== -1) referrerHost = 'claude.ai';
+            else if (labels.indexOf('linkedin') !== -1 || host === 'lnkd.in')
+              referrerHost = 'linkedin.com';
+          }
+          if (!stored.referrer_host) stored.referrer_host = referrerHost;
+
+          var path = (window.location.pathname || '/').replace(/\\/index\\.html$/, '/');
+          if (!stored.landing_path) stored.landing_path = path;
+
+          var params = new URLSearchParams(window.location.search || '');
+          var source = (params.get('utm_source') || '').trim().slice(0, 120);
+          var campaign = (params.get('utm_campaign') || '').trim().slice(0, 120);
+          if (source) stored.utm_source = source;
+          if (campaign) stored.utm_campaign = campaign;
+
+          window.sessionStorage.setItem(key, JSON.stringify(stored));
+        } catch (error) {}
+      })();
+    </script>`;
 
 export function escapeHtml(value) {
   return String(value)
@@ -120,6 +173,7 @@ export function organizationNode() {
       width: 512,
       height: 512,
     },
+    sameAs: SAME_AS,
     description:
       'Product Mastery publishes an interactive Product Management course, a 30-course visual AI Knowledge Hub, and a 131-drill Product Quiz Arena.',
   };
@@ -280,6 +334,7 @@ export function renderPage({
   description,
   canonicalPath,
   ogType = 'website',
+  ogImagePath = '/og-image.png',
   currentNav = '',
   jsonLdNodes,
   body,
@@ -300,7 +355,7 @@ export function renderPage({
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
 ${FAVICON_LINKS}
     <meta name="theme-color" content="#006633" />
@@ -309,7 +364,7 @@ ${FAVICON_LINKS}
     <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
-    <meta property="og:image" content="${SITE_URL}/og-image.png" />
+    <meta property="og:image" content="${SITE_URL}${ogImagePath}" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -318,11 +373,12 @@ ${FAVICON_LINKS}
     <meta name="twitter:url" content="${escapeHtml(canonicalUrl)}" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(description)}" />
-    <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
+    <meta name="twitter:image" content="${SITE_URL}${ogImagePath}" />
 ${FONT_LINKS}
     <link rel="stylesheet" href="/legal.css" />
     <link rel="stylesheet" href="/seo.css" />
     ${jsonLd}
+    ${REFERRER_ATTRIBUTION_SCRIPT}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

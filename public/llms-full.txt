@@ -1,4 +1,4 @@
-# Product Mastery — Full Content Catalog
+# Product Mastery - Full Content Catalog
 
 > Clean Markdown abstracts for AI agents and LLM search engines. Every live Product Course lesson and all 30 AI Knowledge Hub courses are listed with their canonical URLs. Published 2026-12-16.
 
@@ -6,9 +6,9 @@ Canonical site: https://productmastery.app/
 Concise index: https://productmastery.app/llms.txt
 Sitemap: https://productmastery.app/sitemap.xml
 
-## Product Course — 10 live lessons
+## Product Course - 10 live lessons
 
-### Lesson 1.1 — From Scientific Management & Feature Factories to Empowered Product Teams
+### Lesson 1.1 - From Scientific Management & Feature Factories to Empowered Product Teams
 
 - Canonical URL: https://productmastery.app/lessons/topic-1-1/
 - Pillar: Pillar 1: Product Foundations, Operating Models & The Product Role
@@ -21,7 +21,7 @@ Sitemap: https://productmastery.app/sitemap.xml
   - Apply Dual-Track Continuous Discovery and Delivery to resolve Value, Usability, Feasibility, and Business Viability risks before writing production code.
 - Public takeaway: Map your last 3 shipped features against the Feature Factory cascade vs. Dual-Track Discovery.
 
-### Lesson 1.2 — Defining the Product Manager Role, Four Deep Competencies & Cross-Functional Boundaries
+### Lesson 1.2 - Defining the Product Manager Role, Four Deep Competencies & Cross-Functional Boundaries
 
 - Canonical URL: https://productmastery.app/lessons/topic-1-2/
 - Pillar: Pillar 1: Product Foundations, Operating Models & The Product Role
@@ -34,7 +34,7 @@ Sitemap: https://productmastery.app/sitemap.xml
   - Adapt how you work as a company scales from Startup to Growth-Stage to Enterprise, and distinguish decision scope across the career ladder from Associate Product Manager to Director and VP.
 - Public takeaway: Block 30 minutes at the start of every workday to inspect usage analytics, funnel drops, and live experiment results yourself.
 
-### Lesson 1.3 — Product Vision, Strategy, Principles & Outcome-Driven OKRs
+### Lesson 1.3 - Product Vision, Strategy, Principles & Outcome-Driven OKRs
 
 - Canonical URL: https://productmastery.app/lessons/topic-1-3/
 - Pillar: Pillar 1: Product Foundations, Operating Models & The Product Role
@@ -47,7 +47,7 @@ Sitemap: https://productmastery.app/sitemap.xml
   - Design team-level Objectives and Key Results (OKRs) across all four outcome families, tracked weekly through Monday Commitments without output checklists, functional silos, or sandbagging.
 - Public takeaway: Attach the target business metric (baseline and goal) to every item currently sitting on your team’s roadmap, and schedule a post-launch outcome readout for your last release.
 
-### Lesson 2.1 — Problem Space vs. Solution Space & The Customer Development Model
+### Lesson 2.1 - Problem Space vs. Solution Space & The Customer Development Model
 
 - Canonical URL: https://productmastery.app/lessons/topic-2-1/
 - Pillar: Pillar 2: Customer Discovery, Problem Space & Value Proposition
@@ -60,7 +60,7 @@ Sitemap: https://productmastery.app/sitemap.xml
   - Screen prospects on Blank’s 5-level Earlyvangelist Pain Scale and write falsifiable Problem Statements tied to measurable Desired Outcomes (specific target shifts in user or business behavior).
 - Public takeaway: Rewrite your top 3 roadmap items strictly in Problem Space ("what" customer benefit) with zero UI or tech terms ("how"), and name the non-software incumbent (like pen and paper) you truly compete against.
 
-### Lesson 2.2 — Market Segmentation, Target Customers & Human Motivation Hierarchies
+### Lesson 2.2 - Market Segmentation, Target Customers & Human Motivation Hierarchies
 
 - Canonical URL: https://productmastery.app/lessons/topic-2-2/
 - Pillar: Pillar 2: Customer Discovery, Problem Space & Value Proposition
@@ -73,7 +73,7 @@ Sitemap: https://productmastery.app/sitemap.xml
   - Classify Existing, Low-Cost Resegmented, Niche Resegmented, and New Market Types, aligning positioning diagrams and cash runway to each.
 - Public takeaway: Rewrite your primary target segment using Behavioral and Needs-Based criteria rather than demographics alone, and verify every persona uses real individual attributes (no "2.3 children" averages).
 
-### Lesson 2.3 — Prioritizing Underserved Needs & Crafting Differentiated Value Propositions
+### Lesson 2.3 - Prioritizing Underserved Needs & Crafting Differentiated Value Propositions
 
 - Canonical URL: https://productmastery.app/lessons/topic-2-3/
 - Pillar: Pillar 2: Customer Discovery, Problem Space & Value Proposition
@@ -86,7 +86,7 @@ Sitemap: https://productmastery.app/sitemap.xml
   - Select the right framing document (Opportunity Assessment, Customer Letter, or Startup Canvas) and test Value Risk before optimizing secondary business-model boxes.
 - Public takeaway: Plot your top 8 to 10 customer needs on Importance vs. Satisfaction (starting at Sample Size of Zero if needed), compute I × (1 − S) for each, and cut low-importance distractions.
 
-### Lesson 2.4 — Conducting Unbiased Customer Discovery Interviews & Field Research
+### Lesson 2.4 - Conducting Unbiased Customer Discovery Interviews & Field Research
 
 - Canonical URL: https://productmastery.app/lessons/topic-2-4/
 - Pillar: Pillar 2: Customer Discovery, Problem Space & Value Proposition
@@ -99,7 +99,7 @@ Sitemap: https://productmastery.app/sitemap.xml
   - Separate polite compliments from hard behavioral evidence using workarounds, Customer Misbehavior, Honest Wrap-Up checks, and Blank’s Two-Hand Verification Gate.
 - Public takeaway: Kill the Scheduling Trap today: auto-book 2 to 3 qualified 1-on-1 target-user slots every week (with a 10% no-show cushion) attended live by Product Manager, Designer, and a rotating Engineer.
 
-### Lesson 3.1 — Mental Models, Affordances, Signifiers & Bridging the Gulfs of Action
+### Lesson 3.1 - Mental Models, Affordances, Signifiers & Bridging the Gulfs of Action
 
 - Canonical URL: https://productmastery.app/lessons/topic-3-1/
 - Pillar: Pillar 3: Human-Centered Design, Usability & Habit Psychology
@@ -112,20 +112,20 @@ Sitemap: https://productmastery.app/sitemap.xml
   - Build UX bottom-up across Dan Olsen’s four-layer UX Design Iceberg, draft real-copy divergent wireframes, and avoid featuritis and local-maxima hill climbing.
 - Public takeaway: Watch three first-time users across Norman’s Seven Stages, logging every Gulf of Execution hesitation and every Gulf of Evaluation pause slower than 0.1 seconds.
 
-### Lesson 3.2 — Designing for Scannability, Error Prevention & Rapid Usability Testing
+### Lesson 3.2 - Designing for Scannability, Error Prevention & Rapid Usability Testing
 
 - Canonical URL: https://productmastery.app/lessons/topic-3-2/
 - Pillar: Pillar 3: Human-Centered Design, Usability & Habit Psychology
 - Estimated time: 28 minutes
 - Access: Included with Product Mastery Pro
-- Summary: Run Krug’s Trunk Test and DIY 3–5 user usability sessions, distinguish Slips from Mistakes, and separate Usability bugs from PMF failures.
+- Summary: Run Krug’s Trunk Test and DIY 3-5 user usability sessions, distinguish Slips from Mistakes, and separate Usability bugs from PMF failures.
 - Key concepts:
   - Apply Krug’s Three Facts of Life, Three Laws, Billboard Design 101, the 6-question Trunk Test, and Reservoir of Goodwill across web, mobile, and accessible experiences.
   - Diagnose Slips versus Mistakes via Five Whys, deploy Swiss Cheese layers (constraints, Undo, Sensibility Checks, cautious confirmation dialogs), and apply the Double-Diamond process.
   - End opinion deadlocks with rapid live usability testing while separating UX friction from Product-Market Fit value via Olsen’s three buckets and Cagan’s four value currencies.
 - Public takeaway: Print three deep pages and run Krug’s 6-question Trunk Test at arm’s length, verifying every page name matches the clicked link wording.
 
-### Lesson 3.3 — Engineering Ethical Habit-Forming Products (The Hook Model)
+### Lesson 3.3 - Engineering Ethical Habit-Forming Products (The Hook Model)
 
 - Canonical URL: https://productmastery.app/lessons/topic-3-3/
 - Pillar: Pillar 3: Human-Centered Design, Usability & Habit Psychology
@@ -138,9 +138,9 @@ Sitemap: https://productmastery.app/sitemap.xml
   - Audit loops via Eyal’s Manipulation Matrix and Norman’s moral design lens before running Identify-Codify-Modify Habit Tests.
 - Public takeaway: Plot your workflow on Frequency vs. Perceived Utility to confirm Habit Zone fit rather than an infrequent purchase.
 
-## AI Knowledge Hub — 30 visual AI courses
+## AI Knowledge Hub - 30 visual AI courses
 
-#### AI Course 01 — Machine Learning: A Guide to ML, AI, & Deep Learning
+#### AI Course 01 - Machine Learning: A Guide to ML, AI, & Deep Learning
 
 - Canonical URL: https://productmastery.app/ai-courses/01-machine-learning-ai-deep-learning-guide/
 - Track: Track 1: AI & Machine Learning Foundations
@@ -149,7 +149,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: AI, ML & Deep Learning; Self-Supervised Learning; Autoencoders & RL; Post-Training RLHF
 - Product decision takeaway: Scope to the Simplest Paradigm That Fits Your Data and Output: Use Supervised ML for labeled numbers or tags, Semi-Supervised when annotation budgets are tight, Unsupervised for discovery or compression, RL for sequential reward loops, and Self-Supervised Transformers with post-training alignment only for open-ended unstructured tasks.
 
-#### AI Course 02 — Predictive vs. Generative AI: How They Work & When to Use Each
+#### AI Course 02 - Predictive vs. Generative AI: How They Work & When to Use Each
 
 - Canonical URL: https://productmastery.app/ai-courses/02-predictive-vs-generative-ai/
 - Track: Track 1: AI & Machine Learning Foundations
@@ -158,7 +158,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Scores vs Artifacts; Tabular & Time Series; Transformers & Diffusion; Hybrid Churn Workflows
 - Product decision takeaway: Assign Risk Scoring to Predictive Models and Creation to Generative Models: Use Gradient Boosting, Random Forests, or Time Series models for auditable scores, labels, and numeric forecasts over structured tables; reserve Transformers and Diffusion models for unstructured creation; chain them so predictive gates trigger targeted generation.
 
-#### AI Course 03 — Inside a Neuron: Building Blocks of a Neural Network
+#### AI Course 03 - Inside a Neuron: Building Blocks of a Neural Network
 
 - Canonical URL: https://productmastery.app/ai-courses/03-inside-a-neuron-neural-network-building-blocks/
 - Track: Track 1: AI & Machine Learning Foundations
@@ -167,7 +167,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Scaling & Encoding; Weights & Bias; ReLU vs Sigmoid; Loss & Backpropagation
 - Product decision takeaway: Own Feature Hygiene, Target Metrics, and Reproducible Experiment Tracking: In model design reviews, verify that continuous inputs are scaled uniformly, categorical IDs are encoded rather than normalized as numbers, the loss function matches business cost, and every training run is logged for auditability before launch.
 
-#### AI Course 04 — Scaling AI Model Training with Synthetic Data Generation (SDG)
+#### AI Course 04 - Scaling AI Model Training with Synthetic Data Generation (SDG)
 
 - Canonical URL: https://productmastery.app/ai-courses/04-synthetic-data-generation-sdg/
 - Track: Track 1: AI & Machine Learning Foundations
@@ -176,7 +176,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: RAG vs Fine-Tuning; Docling & PII Scrubbing; Seed Q&A Scaling; Judge Bias & Calibration
 - Product decision takeaway: Treat Synthetic Data as a Redacted, Calibrated, Version-Controlled Pipeline: Use RAG when facts change rapidly; use SDG fine-tuning when you need compact models with strict behavior. Always parse layouts accurately, run explicit PII redaction separate from local hosting, and calibrate cross-family Judge filters with human spot-checks.
 
-#### AI Course 05 — Neuro-Symbolic AI: Bridging Reasoning & Neural Networks
+#### AI Course 05 - Neuro-Symbolic AI: Bridging Reasoning & Neural Networks
 
 - Canonical URL: https://productmastery.app/ai-courses/05-neurosymbolic-ai-reasoning-neural-networks/
 - Track: Track 1: AI & Machine Learning Foundations
@@ -185,7 +185,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: First-Order Logic Rules; Symbol Grounding; Belief Revision vs Meta-Learning; Rule Maintenance Costs
 - Product decision takeaway: Use Neuro-Symbolic AI Only Where Auditable Rules Justify Maintenance Cost: Pair neural perception with First-Order Logic when regulations require deterministic constraint checks and proof traces; invest in symbol-grounding thresholds and rule-base testing; use simpler ML or LLMs when audit proofs are unnecessary.
 
-#### AI Course 06 — Calibrated Decision Engines: Jev & RLCD
+#### AI Course 06 - Calibrated Decision Engines: Jev & RLCD
 
 - Canonical URL: https://productmastery.app/ai-courses/06-calibrated-decision-engines-jev-rlcd/
 - Track: Track 1: AI & Machine Learning Foundations
@@ -194,7 +194,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Probability Calibration; RLCD & Single-Pass Encoders; Choice / Score / Noul; Horizontal Stack Alternatives
 - Product decision takeaway: Pair Sub-Second Calibrated Gates with Frontier Models Only Where Generation Pays: Use calibrated single-pass decision models (RLCD engines like Jev/Laya or fine-tuned temperature-scaled encoders) for high-volume routing, triage, and moderation thresholds; reserve auto-regressive frontier models for open-ended reasoning and writing.
 
-#### AI Course 07 — AI Agents vs. LLMs: Single Calls, Workflows & Autonomous Loops
+#### AI Course 07 - AI Agents vs. LLMs: Single Calls, Workflows & Autonomous Loops
 
 - Canonical URL: https://productmastery.app/ai-courses/07-ai-agents-vs-llms/
 - Track: Track 2: Context, Memory & Retrieval (RAG)
@@ -203,7 +203,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Autonomy Spectrum; Prompt Chaining & Routing; Blast Radius & Approvals; Feature Scoring Rubric
 - Product decision takeaway: Start with a Single Call, Graduate to Workflows, Gate Autonomous Agents: Use a single LLM call for stateless generation, a deterministic workflow for predictable multi-step pipelines, and an autonomous agent only for open-ended tasks where step count varies at runtime.
 
-#### AI Course 08 — Is RAG Still Needed? Long Context Windows vs. Retrieval
+#### AI Course 08 - Is RAG Still Needed? Long Context Windows vs. Retrieval
 
 - Canonical URL: https://productmastery.app/ai-courses/08-is-rag-still-needed-long-context/
 - Track: Track 2: Context, Memory & Retrieval (RAG)
@@ -212,7 +212,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Prompt & Context Caching; Re-Ranker & Vector DB; Hybrid RAG + Long Context; Attention Dilution & Scale
 - Product decision takeaway: Use Cached Long Context for Bounded Synthesis; Use RAG or Hybrid for Scale: Pick cached long context for whole-document reasoning over stable, bounded files. Pick RAG or Hybrid retrieval when traffic is high, buried precision matters, or the corpus exceeds one prompt window.
 
-#### AI Course 09 — Multimodal RAG: Text, Images, Audio & Shared Vector Spaces
+#### AI Course 09 - Multimodal RAG: Text, Images, Audio & Shared Vector Spaces
 
 - Canonical URL: https://productmastery.app/ai-courses/09-multimodal-rag-vector-databases/
 - Track: Track 2: Context, Memory & Retrieval (RAG)
@@ -221,7 +221,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Text-ify & OCR Limits; Hybrid MLLM Bottleneck; CLIP vs. ColPali Patches; Storage & Recall Sizing
 - Product decision takeaway: Match Visual Retrieval Complexity to Document Density: Use Text-Only RAG for prose, Hybrid MLLM plus structured OCR when captions and text extraction are reliable, and ColPali visual patch retrieval when dense tables or schematics drive answer quality.
 
-#### AI Course 10 — The Four Types of Memory Every AI Agent Needs (CoALA)
+#### AI Course 10 - The Four Types of Memory Every AI Agent Needs (CoALA)
 
 - Canonical URL: https://productmastery.app/ai-courses/10-four-types-of-ai-agent-memory-coala/
 - Track: Track 2: Context, Memory & Retrieval (RAG)
@@ -230,7 +230,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: CoALA Four-Store Taxonomy; Theory vs. Markdown Patterns; Distillation & Forgetting; Archetype Memory Budgets
 - Product decision takeaway: Right-Size Your Memory Stores and Design Forgetting Before Storage: Map each agent archetype to the exact CoALA stores it needs, start with lightweight backends like Markdown or structured records, and enforce distillation plus expiration on Episodic data.
 
-#### AI Course 11 — ADK vs. RAG: Orchestration Frameworks & Retrieval Layers
+#### AI Course 11 - ADK vs. RAG: Orchestration Frameworks & Retrieval Layers
 
 - Canonical URL: https://productmastery.app/ai-courses/11-adk-vs-rag-choosing-ai-stack/
 - Track: Track 2: Context, Memory & Retrieval (RAG)
@@ -239,7 +239,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Framework vs. Retrieval; SequentialAgent & LlmAgent; RAG as an ADK Tool; Deterministic Code Gates
 - Product decision takeaway: Treat RAG as a Knowledge Tool Inside Your ADK Orchestration Harness: Use pure RAG for read-only grounded answers, standard backend code for fully deterministic scripts, and an ADK calling RAG as a tool when agents must act on changing unstructured policies.
 
-#### AI Course 12 — Skills vs. MCP vs. RAG vs. Memory: Complete Context Map
+#### AI Course 12 - Skills vs. MCP vs. RAG vs. Memory: Complete Context Map
 
 - Canonical URL: https://productmastery.app/ai-courses/12-skills-vs-mcp-vs-rag-vs-memory/
 - Track: Track 2: Context, Memory & Retrieval (RAG)
@@ -248,7 +248,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Four-Channel Routing; Skills & MCP Pairing; RAG vs. Memory Ownership; Memory Poisoning Defense
 - Product decision takeaway: Route Context Across Four Channels and Gate Every Memory Write: Assign procedures to Skills, live queries to MCP, curated documentation to RAG, and validated experiential lessons to Memory instead of stuffing raw files into the initial prompt.
 
-#### AI Course 13 — MCP vs. API: The "USB-C" Standard for AI Integrations
+#### AI Course 13 - MCP vs. API: The "USB-C" Standard for AI Integrations
 
 - Canonical URL: https://productmastery.app/ai-courses/13-mcp-vs-api-usbc-standard/
 - Track: Track 3: Protocols, Tools & Agent Skills
@@ -257,7 +257,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Host, Client & Server; stdio & Streamable HTTP; Tools, Resources, Prompts; API Wrapper Pattern
 - Product decision takeaway: Wrap Shared APIs Once Behind Scoped MCP Servers: Expose multi-agent enterprise systems through thin MCP Servers over Streamable HTTP with OAuth and read/write scope separation, while keeping core business logic inside your existing APIs.
 
-#### AI Course 14 — What AI Agent Skills Are & How They Work (SKILL.md)
+#### AI Course 14 - What AI Agent Skills Are & How They Work (SKILL.md)
 
 - Canonical URL: https://productmastery.app/ai-courses/14-what-ai-agent-skills-are-skill-md/
 - Track: Track 3: Protocols, Tools & Agent Skills
@@ -266,7 +266,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: SKILL.md YAML Spec; 3-Tier Progressive Disclosure; Git Audit & Injection Defense; agentskills.io Standard
 - Product decision takeaway: Codify Repeatable Playbooks in Git-Reviewed SKILL.md Folders: Store multi-step company procedures in lowercase-keyed SKILL.md directories with precise description triggers so Progressive Disclosure scales to hundreds of workflows while every change passes Git review.
 
-#### AI Course 15 — MCP vs. Skills: Choosing the Right Context Engineering Tool
+#### AI Course 15 - MCP vs. Skills: Choosing the Right Context Engineering Tool
 
 - Canonical URL: https://productmastery.app/ai-courses/15-mcp-vs-skills-context-engineering/
 - Track: Track 3: Protocols, Tools & Agent Skills
@@ -275,7 +275,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: 4-Question Routing Rubric; Permissioned MCP Data; Git-Versioned SKILL.md; Hybrid Production Stack
 - Product decision takeaway: Route Live Auth to MCP and Repeatable Rules to SKILL.md: Use MCP Servers when a workflow requires permissioned live external state or OAuth isolation, use SKILL.md when the goal is repeatable procedural consistency, and pair both in end-to-end agents.
 
-#### AI Course 16 — CLI vs. MCP: Token Tax, Real-World Benchmarks & Governance
+#### AI Course 16 - CLI vs. MCP: Token Tax, Real-World Benchmarks & Governance
 
 - Canonical URL: https://productmastery.app/ai-courses/16-cli-vs-mcp-token-tax-benchmarks/
 - Track: Track 3: Protocols, Tools & Agent Skills
@@ -284,7 +284,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Schema Tax & Deferred Loading; head -n & Exit Codes; Headless Fetch & OAuth; CLI Sandboxing & HITL
 - Product decision takeaway: Pair Sandboxed CLI with Narrowly Scoped MCP Servers: Route local file, text, and Git work to sandboxed CLI with head -n output caps and HITL approvals, and pay the MCP token budget only where headless abstractions, OAuth, or server audit trails pay back.
 
-#### AI Course 17 — Agentic Storage: Solving Stateless AI Limits with MCP
+#### AI Course 17 - Agentic Storage: Solving Stateless AI Limits with MCP
 
 - Canonical URL: https://productmastery.app/ai-courses/17-agentic-storage-llms-mcp-safety/
 - Track: Track 3: Protocols, Tools & Agent Skills
@@ -293,7 +293,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Stateless Context vs Storage; Object vs Block/NAS; Confused Deputy Defense; Deterministic Policy Gates
 - Product decision takeaway: Enforce Storage Safety in Server Code, Never in Prompts Alone: Expose persistent agent storage through scoped MCP primitives (list_directory, read_file, write_file, soft delete_file) protected by immutable versioning, strict path sandboxing, and deterministic server-side policy gates.
 
-#### AI Course 18 — A2A Protocol (Agent2Agent): How AI Agents Collaborate
+#### AI Course 18 - A2A Protocol (Agent2Agent): How AI Agents Collaborate
 
 - Canonical URL: https://productmastery.app/ai-courses/18-a2a-protocol-agent2agent-collaboration/
 - Track: Track 3: Protocols, Tools & Agent Skills
@@ -302,7 +302,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Well-Known Agent Cards; Task Lifecycle States; SSE & Webhook Push; Opaque IP & MCP Split
 - Product decision takeaway: Expose Partner Agents Through Well-Known Opaque Agent Cards: Publish accurate Agent Cards at /.well-known/agent-card.json with OAuth security schemes, explicit task lifecycle handling, and structured Artifacts so partner agents collaborate without seeing your internal stack.
 
-#### AI Course 19 — AI Model vs. Agentic Harness: Beyond the "Brain in a Jar"
+#### AI Course 19 - AI Model vs. Agentic Harness: Beyond the "Brain in a Jar"
 
 - Canonical URL: https://productmastery.app/ai-courses/19-ai-model-vs-agentic-harness/
 - Track: Track 4: Autonomous Agents & Multi-Agent Teams
@@ -311,7 +311,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Brain in a Jar; Tools & Sandboxes; Context Compaction; Plan-Act-Observe Verification
 - Product decision takeaway: Fix the Harness Before Swapping the Model: Measure tool error rates, context compaction ratios, and automated verification pass rates before paying for a larger frontier model.
 
-#### AI Course 20 — Google ADK: Building Production Agents Beyond Raw Prompts
+#### AI Course 20 - Google ADK: Building Production Agents Beyond Raw Prompts
 
 - Canonical URL: https://productmastery.app/ai-courses/20-adk-building-autonomous-ai-agents/
 - Track: Track 4: Autonomous Agents & Multi-Agent Teams
@@ -320,7 +320,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: LlmAgent & Runner; SessionService State; Callback Guardrails; Trajectory Evals
 - Product decision takeaway: Enforce Hard Limits in ADK Callbacks, Not Prompts: Use LlmAgent for ambiguous reasoning and tool selection, but enforce spend caps, kill switches, and approval pauses in deterministic before_tool_callback code.
 
-#### AI Course 21 — Inside OpenClaw: Hub-and-Spoke Agents & the ReAct Loop
+#### AI Course 21 - Inside OpenClaw: Hub-and-Spoke Agents & the ReAct Loop
 
 - Canonical URL: https://productmastery.app/ai-courses/21-openclaw-hub-spoke-agentic-loop/
 - Track: Track 4: Autonomous Agents & Multi-Agent Teams
@@ -329,7 +329,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: ReAct Thought-Action-Observation; Gateway Hub-and-Spoke; AGENTS.md & SKILL.md; Docker Sandbox Isolation
 - Product decision takeaway: Route Channels Through One Gateway and Containerize Execution: Use a single-agent ReAct loop with Smart-Context SKILL.md loading and a hard step cap, while isolating all terminal and file tools inside Docker.
 
-#### AI Course 22 — MCP & A2A Together: Vertical Tools and Horizontal Delegation
+#### AI Course 22 - MCP & A2A Together: Vertical Tools and Horizontal Delegation
 
 - Canonical URL: https://productmastery.app/ai-courses/22-a2a-vs-mcp-complementary-protocols/
 - Track: Track 4: Autonomous Agents & Multi-Agent Teams
@@ -338,7 +338,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Vertical MCP vs Horizontal A2A; Streamable HTTP & OAuth 2.1; A2A Task Lifecycle; Retail Restocking Flow
 - Product decision takeaway: Keep Tools Vertical in MCP and Delegation Horizontal in A2A: Connect each agent to its private data and APIs over MCP (stdio or Streamable HTTP), and coordinate cross-boundary peer agents over A2A Agent Cards and stateful tasks.
 
-#### AI Course 23 — Multi-Agent Team Patterns, Right-Sizing & Operational Resilience
+#### AI Course 23 - Multi-Agent Team Patterns, Right-Sizing & Operational Resilience
 
 - Canonical URL: https://productmastery.app/ai-courses/23-building-a-team-of-ai-agents/
 - Track: Track 4: Autonomous Agents & Multi-Agent Teams
@@ -347,7 +347,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Start With One Agent; 4 Multi-Agent Topologies; Model Right-Sizing Math; Timeouts & Circuit Breakers
 - Product decision takeaway: Start With One Agent, Right-Size Roles, and Code Your Retries: Ship v1 with a single well-tooled agent, adopt multi-agent topologies only when clear bottlenecks appear, right-size models per role, and enforce timeouts in harness code.
 
-#### AI Course 24 — Hierarchical AI Agents: Solving Context Dilution & Tool Saturation
+#### AI Course 24 - Hierarchical AI Agents: Solving Context Dilution & Tool Saturation
 
 - Canonical URL: https://productmastery.app/ai-courses/24-hierarchical-ai-agents-separation-of-concerns/
 - Track: Track 4: Autonomous Agents & Multi-Agent Teams
@@ -356,7 +356,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Context Dilution & Lost-in-Middle; 3-Tier Agent Org; Contextual Packets; Telephone Game Trade-Off
 - Product decision takeaway: Prune Context Packets and Enforce Typed Handoff Schemas: Adopt a three-tier hierarchy when one agent hits Tool Saturation or middle-context drift, pairing scoped specialist tools with validated JSON handoff contracts.
 
-#### AI Course 25 — Spec-Driven Development vs. Vibe Coding
+#### AI Course 25 - Spec-Driven Development vs. Vibe Coding
 
 - Canonical URL: https://productmastery.app/ai-courses/25-spec-driven-development-vs-vibe-coding/
 - Track: Track 5: Agentic Engineering, Safety & Enterprise Stack
@@ -365,7 +365,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Vibe Coding Limits; Two-Gate SDD; Acceptance Criteria & Non-Goals; Specs vs. Tests
 - Product decision takeaway: Spec Before Syntax in Production: Use Vibe Coding only for disposable prototypes; require a reviewed markdown spec with acceptance criteria, edge cases, non-goals, and a verification plan before generating production code.
 
-#### AI Course 26 — 5 Concepts to Know for Coding with AI Agents
+#### AI Course 26 - 5 Concepts to Know for Coding with AI Agents
 
 - Canonical URL: https://productmastery.app/ai-courses/26-five-concepts-coding-with-ai-agents/
 - Track: Track 5: Agentic Engineering, Safety & Enterprise Stack
@@ -374,7 +374,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Architect & Conductor; Loop & Context Engineering; KV-Cache Fundamentals; Ephemeral Sandboxes
 - Product decision takeaway: Engineer the Harness, Isolate the Sandbox: Pair coding agents with curated context, bounded test-fix loops, and disposable network-restricted containers holding only short-lived branch tokens.
 
-#### AI Course 27 — Agentic Coding: How AI Agents Modernize Legacy Codebases
+#### AI Course 27 - Agentic Coding: How AI Agents Modernize Legacy Codebases
 
 - Canonical URL: https://productmastery.app/ai-courses/27-agentic-coding-legacy-modernization/
 - Track: Track 5: Agentic Engineering, Safety & Enterprise Stack
@@ -383,7 +383,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Strangler Fig Seams; Characterization Test Risks; Idempotent Shadow Parity; Rollback & Human Gates
 - Product decision takeaway: Isolate Seams, Prove Parity, Rehearse Rollback: Modernize legacy systems one Strangler Fig slice at a time by auditing characterization tests for old bugs, isolating non-idempotent writes during shadow parity, and keeping a fast human-owned rollback switch.
 
-#### AI Course 28 — Human-in-the-Loop (HITL): Oversight, Guardrails & Maturity
+#### AI Course 28 - Human-in-the-Loop (HITL): Oversight, Guardrails & Maturity
 
 - Canonical URL: https://productmastery.app/ai-courses/28-human-in-the-loop-hitl-ai-systems/
 - Track: Track 5: Agentic Engineering, Safety & Enterprise Stack
@@ -392,7 +392,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: HITL / HOTL / HOOTL; Active Learning & RLHF; Confidence Calibration; Automation Bias Controls
 - Product decision takeaway: Calibrate Thresholds and Audit the Humans: Use risk-tiered Approval Gates for irreversible actions, calibrate routing scores against real holdout data instead of raw LLM self-ratings, and test reviewers continuously for automation bias.
 
-#### AI Course 29 — AI Models as a Service (MaaS): Enterprise Privacy & Gateways
+#### AI Course 29 - AI Models as a Service (MaaS): Enterprise Privacy & Gateways
 
 - Canonical URL: https://productmastery.app/ai-courses/29-ai-models-as-a-service-maas/
 - Track: Track 5: Agentic Engineering, Safety & Enterprise Stack
@@ -401,7 +401,7 @@ Sitemap: https://productmastery.app/sitemap.xml
 - Key frameworks: Hybrid MaaS Gateway; Eval-Gated Model Swaps; GPU Utilization & TCO; vLLM / KServe + K8s
 - Product decision takeaway: Centralize the Gateway, Prove the Break-Even: Route all teams through one hybrid API Gateway with per-app quotas and eval-gated model swaps, and self-host dedicated GPUs only when steady utilization or strict air-gapping justifies full TCO.
 
-#### AI Course 30 — The AI Infrastructure Layer: Accelerators, Fabric, Storage & MLOps
+#### AI Course 30 - The AI Infrastructure Layer: Accelerators, Fabric, Storage & MLOps
 
 - Canonical URL: https://productmastery.app/ai-courses/30-ai-infrastructure-layer-pipelines-mlops/
 - Track: Track 5: Agentic Engineering, Safety & Enterprise Stack

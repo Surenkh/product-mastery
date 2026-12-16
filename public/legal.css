@@ -1,6 +1,46 @@
 /* Product Mastery — public legal pages
    Brand: Big Fat Product Notebook. Shared styling for Terms, Privacy, Refund, and Contact. */
 
+@font-face {
+  font-family: 'Boogaloo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/boogaloo-latin-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('/fonts/nunito-latin-500-800.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/nunito-latin-italic-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/fonts/source-code-pro-latin-600-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin-italic-400-500.woff2') format('woff2');
+}
+
 :root {
   --desk: #eef4f8;
   --paper: #fffdf7;
