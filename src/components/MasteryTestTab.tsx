@@ -66,6 +66,7 @@ export function MasteryTestTab({
       progress={quizProgress}
       isVisible={isVisible}
       isSignedIn={!isGuest}
+      mobileStickyFooter
       analyticsContext={{ kind: 'lesson', id: lesson.topicId, pillarId }}
       completionAction={
         shouldGateNext && nextTopicId && onSelectTopic

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   BookOpen,
   Cpu,
   Home,
@@ -94,6 +95,7 @@ import { ReadingProgressBar } from './components/ReadingProgressBar';
 import { ResetPasswordView } from './components/ResetPasswordView';
 import { RouteErrorBoundary } from './components/RouteErrorBoundary';
 import { SidebarTree } from './components/SidebarTree';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { SyncErrorBanner } from './components/SyncErrorBanner';
 import { FoundingBetaBanner } from './components/FoundingBetaBanner';
 import {
@@ -105,6 +107,7 @@ import {
 import { getAttributionParams } from './lib/attribution';
 import { TopbarGamificationHud, type XpBurstState } from './components/TopbarGamificationHud';
 import { UserAvatar } from './components/UserAvatar';
+import { isFoundingBetaPass } from './lib/foundingBeta';
 import type { LessonTabId } from './components/LessonView';
 import {
   hasAnalyticsConsent,
@@ -149,6 +152,19 @@ const AICourseView = lazy(() =>
 
 type ThemeMode = 'light' | 'dark';
 const THEME_STORAGE_KEY = 'pm_mastery_theme_v1';
+
+const MOBILE_LESSON_LABELS: Record<string, string> = {
+  '1.1': 'Empowered Teams',
+  '1.2': 'Product Role',
+  '1.3': 'Vision & OKRs',
+  '2.1': 'Problem Space',
+  '2.2': 'Segmentation',
+  '2.3': 'Value Props',
+  '2.4': 'Discovery',
+  '3.1': 'Mental Models',
+  '3.2': 'Usability',
+  '3.3': 'Habit Design',
+};
 
 interface RouteState {
   view:
@@ -317,6 +333,38 @@ export function App() {
   const [soundEnabled, setSoundEnabledState] = useState<boolean>(() => getSoundEnabled());
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [arenaDrillActive, setArenaDrillActive] = useState(false);
+  const [arenaExitSignal, setArenaExitSignal] = useState(0);
+
+  const showMobileBottomNav =
+    route.view === 'overview' ||
+    route.view === 'ai-hub' ||
+    route.view === 'account' ||
+    (route.view === 'arena' && !arenaDrillActive);
+  const isMobileFocusedView =
+    route.view === 'lesson' ||
+    route.view === 'ai-course' ||
+    route.view === 'capstone' ||
+    (route.view === 'arena' && arenaDrillActive);
+  const showMobileFocusBar =
+    route.view === 'lesson' ||
+    route.view === 'capstone' ||
+    (route.view === 'arena' && arenaDrillActive);
+
+  useEffect(() => {
+    if (route.view !== 'arena' && arenaDrillActive) {
+      setArenaDrillActive(false);
+    }
+  }, [route.view, arenaDrillActive]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('pm-mobile-has-nav', showMobileBottomNav);
+    root.classList.toggle('pm-mobile-has-focus-bar', showMobileFocusBar);
+    return () => {
+      root.classList.remove('pm-mobile-has-nav', 'pm-mobile-has-focus-bar');
+    };
+  }, [showMobileBottomNav, showMobileFocusBar]);
 
   const initialUserRef = useRef<AuthUser | null | undefined>(undefined);
   if (initialUserRef.current === undefined) {
@@ -2206,6 +2254,73 @@ export function App() {
 
   const activeQuizProgress = route.topicId ? progress.quizzes[route.topicId] : undefined;
   const currentWorkspaceHash = getCurrentWorkspaceHash(route);
+  const isFoundingBeta = isFoundingBetaPass(subscription);
+  const mobileNavPath: 'course' | 'ai' | 'arena' | null =
+    route.view === 'overview'
+      ? 'course'
+      : route.view === 'ai-hub'
+        ? 'ai'
+        : route.view === 'arena'
+          ? 'arena'
+          : null;
+  const aiCourseProgress =
+    route.view === 'ai-course' && route.aiCourseNumber
+      ? progress.aiCourses?.[route.aiCourseNumber]
+      : undefined;
+  const mobileTopbarTitle = (() => {
+    if (route.view === 'overview') {
+      return { kicker: 'Course Home', title: 'Product Mastery' };
+    }
+    if (route.view === 'ai-hub') {
+      return { kicker: 'Path 2', title: `AI Hub · ${AI_TOTAL_COURSES} Courses` };
+    }
+    if (route.view === 'ai-course' && route.aiCourseNumber) {
+      const meta = AI_COURSE_MAP[route.aiCourseNumber];
+      const progressLabel = aiCourseProgress?.passed
+        ? 'Passed'
+        : `${aiCourseProgress?.bestScore ?? 0}/${aiCourseProgress?.totalQuestions ?? 5}`;
+      return {
+        kicker: `AI Course ${String(route.aiCourseNumber).padStart(2, '0')} · ${progressLabel}`,
+        title: meta?.shortTitle ?? 'AI Course',
+      };
+    }
+    if (route.view === 'arena') {
+      return {
+        kicker: arenaDrillActive ? 'Focus Mode' : 'Practice Hub',
+        title: 'Quiz Arena',
+      };
+    }
+    if (route.view === 'lesson' && activeTopic) {
+      return {
+        kicker: `Lesson ${activeTopic.id}`,
+        title: MOBILE_LESSON_LABELS[activeTopic.id] ?? activeTopic.title,
+      };
+    }
+    if (route.view === 'capstone' && activePillar) {
+      return {
+        kicker: `Pillar ${activePillar.number} Capstone`,
+        title: 'Synthesis',
+      };
+    }
+    if (route.view === 'account') {
+      return { kicker: 'Workspace', title: 'Account' };
+    }
+    return { kicker: 'Workspace', title: 'Product Mastery' };
+  })();
+  const handleMobileFocusBack = () => {
+    playPageFlip();
+    if (route.view === 'lesson' || route.view === 'capstone') {
+      navigateOverview();
+      return;
+    }
+    if (route.view === 'ai-course') {
+      navigateAiHub();
+      return;
+    }
+    if (route.view === 'arena' && arenaDrillActive) {
+      setArenaExitSignal((value) => value + 1);
+    }
+  };
   const onboardingDismissed = currentUser
     ? onboardingDismissedUserId === currentUser.id ||
       hasDismissedOnboarding(currentUser.id)
@@ -2233,6 +2348,7 @@ export function App() {
         onToggleTheme={toggleTheme}
         onToggleSound={toggleSound}
         onCloseMobile={handleCloseMobileDrawer}
+        onOpenAccount={navigateAccount}
         onOpenSignIn={() => navigateAuth('signin', undefined, currentWorkspaceHash)}
         onOpenSignUp={() => navigateAuth('signup', undefined, currentWorkspaceHash)}
         onSelectHome={navigateHome}
@@ -2248,7 +2364,10 @@ export function App() {
         className="workspace-column"
         data-pillar={activePillar?.id ?? (route.view === 'ai-hub' || route.view === 'ai-course' ? 'pillar-5' : 'pillar-1')}
       >
-        <header className="workspace-topbar">
+        <header
+          className="workspace-topbar"
+          data-mobile-focus={isMobileFocusedView ? 'true' : undefined}
+        >
           <div className="topbar-left">
             {sidebarCollapsed && (
               <button
@@ -2258,6 +2377,23 @@ export function App() {
                 onClick={() => setSidebarCollapsed(false)}
               >
                 <PanelLeftOpen size={17} aria-hidden="true" />
+              </button>
+            )}
+
+            {isMobileFocusedView && (
+              <button
+                type="button"
+                className="icon-action-btn mobile-focus-back-btn"
+                aria-label={
+                  route.view === 'ai-course'
+                    ? 'Back to AI Knowledge Hub'
+                    : route.view === 'arena'
+                      ? 'Exit active Arena drill'
+                      : 'Back to Course Home'
+                }
+                onClick={handleMobileFocusBack}
+              >
+                <ArrowLeft size={18} aria-hidden="true" />
               </button>
             )}
 
@@ -2323,6 +2459,10 @@ export function App() {
                 </>
               )}
             </nav>
+            <div className="mobile-topbar-title" title={mobileTopbarTitle.title}>
+              <span className="mobile-topbar-kicker">{mobileTopbarTitle.kicker}</span>
+              <span className="mobile-topbar-name">{mobileTopbarTitle.title}</span>
+            </div>
           </div>
 
           <div className="topbar-right">
@@ -2459,6 +2599,7 @@ export function App() {
                 key={envelope.ownerKey}
                 currentUser={currentUser}
                 progress={progress}
+                isFoundingBeta={isFoundingBeta}
                 analyticsReady={entitlementReady}
                 onSelectCourse={navigateAiCourse}
                 onRequireSignupPro={(cycle, num) =>
@@ -2609,6 +2750,8 @@ export function App() {
                 key={envelope.ownerKey}
                 currentUser={currentUser}
                 progress={progress.arena}
+                onDrillActiveChange={setArenaDrillActive}
+                exitLobbySignal={arenaExitSignal}
                 onSelectOption={(qId, optId, questionIds) =>
                   updateArenaState((selected, checked) => ({
                     selected: { ...selected, [qId]: optId },
@@ -2655,6 +2798,23 @@ export function App() {
           </RouteErrorBoundary>
         </main>
       </div>
+
+      {showMobileBottomNav && (
+        <MobileBottomNav
+          activePath={mobileNavPath}
+          drawerOpen={mobileDrawerOpen}
+          mapLabel={route.view === 'ai-hub' ? 'Tracks' : 'Map'}
+          onOpenCourse={navigateOverview}
+          onOpenAiHub={navigateAiHub}
+          onOpenArena={() => {
+            if (route.view === 'arena') {
+              setArenaExitSignal((value) => value + 1);
+            }
+            navigateArena();
+          }}
+          onOpenDrawer={() => setMobileDrawerOpen(true)}
+        />
+      )}
 
       <GamificationFeedbackOverlay
         notifications={toastQueue}

@@ -3644,3 +3644,617 @@
     font-size: 0.9rem;
   }
 }
+
+/* ─── Mobile Lesson, Quiz Runner and Course Overview Polish ─── */
+.overview-mobile-progress,
+.study-mobile-map,
+.lesson-mobile-stepper,
+.uxcel-feedback-tip--mobile,
+.uxcel-next-mobile,
+.uxcel-scenario-top,
+.uxcel-clue-toggle {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .overview-mobile-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 11px 12px;
+    border: 1.5px solid var(--color-ink-border);
+    border-radius: 12px;
+    background: var(--slab-gold-bg);
+    box-shadow: 2px 2px 0 var(--color-ink-shadow);
+  }
+
+  .overview-mobile-progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .overview-mobile-progress-label,
+  .overview-mobile-progress-value {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .overview-mobile-progress-label {
+    letter-spacing: 0.04em;
+    color: var(--color-ink);
+  }
+
+  .overview-mobile-progress-value {
+    color: var(--color-ink-secondary);
+    white-space: nowrap;
+  }
+
+  .overview-mobile-progress-track {
+    height: 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-ink-border);
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .overview-mobile-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--slab-gold-bar);
+    transition: width var(--duration-slow) var(--ease-out);
+  }
+
+  .overview-pillar-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+
+  .legend-jump-pill {
+    width: 100%;
+    min-height: 36px;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 6px 7px;
+    border-width: 1.5px;
+    box-shadow: 2px 2px 0 var(--color-ink-shadow);
+    font-size: 0.64rem;
+    line-height: 1.1;
+  }
+
+  .visual-stage {
+    display: none;
+  }
+
+  .study-mobile-map {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .study-mobile-pillar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'top arrow'
+      'meta arrow';
+    align-items: center;
+    gap: 2px 8px;
+    width: 100%;
+    padding: 9px 10px;
+    border: 1.5px solid var(--pillar-border);
+    border-radius: 10px;
+    background: var(--pillar-tint);
+    color: var(--color-ink);
+    box-shadow: 2px 2px 0 var(--color-ink-shadow);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .study-mobile-pillar-top {
+    grid-area: top;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .study-mobile-pillar-num {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 6px;
+    border: 1.5px solid var(--color-ink-border);
+    border-radius: 5px;
+    background: var(--pillar-main);
+    color: var(--pillar-btn-text);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+  }
+
+  .study-mobile-pillar-title {
+    min-width: 0;
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    line-height: 1.15;
+    color: var(--pillar-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .study-mobile-pillar-meta {
+    grid-area: meta;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--color-ink-secondary);
+  }
+
+  .study-mobile-pillar > svg {
+    grid-area: arrow;
+    color: var(--pillar-ink);
+  }
+
+  .chapter-jump-bar {
+    top: var(--topbar-height);
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+
+  .chapter-jump-pill {
+    min-height: 36px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    scroll-snap-align: start;
+  }
+
+  .chapter-hero,
+  .reading-sheet {
+    padding: 14px 12px 14px 27px;
+  }
+
+  .chapter-hero::before,
+  .reading-sheet::before,
+  .uxcel-sheet::before {
+    left: 16px;
+  }
+
+  .reading-sheet {
+    border-width: 1.5px;
+    box-shadow: 2px 2px 0 var(--color-ink-shadow);
+  }
+
+  .quick-check-box {
+    padding: 12px;
+    border-width: 1.5px;
+    border-radius: 12px;
+    box-shadow: 2px 2px 0 var(--color-ink-shadow);
+  }
+
+  .quick-check-top {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .quick-check-prompt {
+    font-size: 1.02rem;
+    line-height: 1.35;
+  }
+
+  .quick-check-options {
+    gap: 7px;
+  }
+
+  .quick-check-opt {
+    min-height: 44px;
+    padding: 9px 10px;
+    border-width: 1.5px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    line-height: 1.35;
+  }
+
+  .quick-check-feedback {
+    margin-top: 10px;
+    padding: 10px;
+    font-size: 0.84rem;
+  }
+
+  .mistake-strip {
+    padding: 12px;
+    border-left-width: 4px;
+    border-radius: 12px;
+  }
+
+  .mistake-pair {
+    gap: 8px;
+  }
+
+  .mistake-col {
+    padding: 10px;
+    border-left-width: 3px;
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+
+  .mistake-title {
+    font-size: 1.08rem;
+  }
+
+  .mistake-symptom {
+    font-size: 0.86rem;
+    line-height: 1.42;
+  }
+
+  .lesson-mobile-stepper {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    border-top: 2px solid var(--color-ink-border);
+    background: var(--color-surface);
+    box-shadow: 0 -3px 0 var(--color-ink-shadow);
+  }
+
+  .lesson-mobile-step-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1.5px solid var(--color-border-card);
+    border-radius: 9px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .lesson-mobile-step-btn--primary {
+    border-color: var(--color-ink-border);
+    background: var(--note-yellow);
+    box-shadow: 2px 2px 0 var(--color-ink-shadow);
+  }
+
+  .lesson-mobile-step-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .lesson-mobile-step-status {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--color-ink-secondary);
+    white-space: nowrap;
+  }
+
+  .quiz-mode-bar {
+    position: sticky;
+    top: var(--topbar-height);
+    z-index: 20;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 6px 8px;
+    border-width: 1.5px;
+    border-radius: 12px;
+    box-shadow: 2px 2px 0 var(--color-ink-shadow);
+  }
+
+  .quiz-mode-bar .quiz-mode-switch {
+    flex: 0 0 auto;
+    gap: 2px;
+  }
+
+  .quiz-mode-bar .quiz-mode-btn {
+    gap: 4px;
+    min-height: 36px;
+    padding: 4px 7px;
+    border-width: 1.5px;
+    font-size: 0.78rem;
+  }
+
+  .quiz-mode-bar .quiz-mode-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .quiz-mode-bar .uxcel-progress-wrap {
+    flex: 1 1 auto;
+    order: 0;
+    min-width: 36px;
+    gap: 0;
+  }
+
+  .quiz-mode-bar .uxcel-seg-track {
+    height: 14px;
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .quiz-mode-bar .quiz-runner-actions {
+    width: auto;
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 4px;
+  }
+
+  .quiz-mode-bar .quiz-runner-actions[data-all-checked='true'] .uxcel-reset-btn {
+    display: none;
+  }
+
+  .quiz-mode-bar .uxcel-stepper {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .quiz-mode-bar .uxcel-stepper-btn {
+    display: none;
+  }
+
+  .quiz-mode-bar .uxcel-stepper-count {
+    min-width: 0;
+    padding: 0 2px;
+    font-size: 0.66rem;
+    white-space: nowrap;
+  }
+
+  .uxcel-sheet-body {
+    gap: 12px;
+    padding: 14px 12px 14px 26px;
+  }
+
+  .uxcel-q-head {
+    gap: 6px;
+  }
+
+  .uxcel-q-prompt {
+    font-size: 1.15rem;
+    line-height: 1.28;
+  }
+
+  .uxcel-grid {
+    gap: 10px;
+  }
+
+  .uxcel-scenario-card {
+    gap: 8px;
+    padding: 10px;
+    border-width: 1.5px;
+    border-radius: 12px;
+    box-shadow: 2px 2px 0 var(--color-ink-shadow);
+  }
+
+  .uxcel-scenario-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .uxcel-scenario-kicker {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border: 1.2px solid var(--color-border-card);
+    border-radius: 999px;
+    background: var(--color-surface-sunk);
+    color: var(--color-ink-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .uxcel-clue-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 4px 8px;
+    border: 1.5px solid var(--color-ink-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--p5-ink);
+    box-shadow: 1.5px 1.5px 0 var(--color-ink-shadow);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .uxcel-sketch-frame {
+    padding: 8px;
+  }
+
+  .uxcel-sketch-frame svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .uxcel-clue-box {
+    padding: 10px 12px;
+    border-left-width: 3px;
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+
+  .uxcel-clue-title {
+    font-size: 0.88rem;
+  }
+
+  .uxcel-hint-toggle {
+    font-size: 0.82rem;
+  }
+
+  .uxcel-options-col {
+    gap: 8px;
+  }
+
+  .uxcel-opt-card {
+    gap: 9px;
+    min-height: 48px;
+    padding: 10px 12px;
+    border-width: 1.5px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    line-height: 1.36;
+  }
+
+  .uxcel-keycap {
+    width: 26px;
+    height: 26px;
+    border-width: 1.5px;
+    font-size: 0.72rem;
+  }
+
+  .uxcel-distractor-details {
+    padding: 9px 10px;
+    font-size: 0.84rem;
+  }
+
+  .uxcel-distractor-details summary {
+    font-size: 0.9rem;
+  }
+
+  .uxcel-feedback-tip--desktop {
+    display: none;
+  }
+
+  .uxcel-feedback-tip--mobile {
+    display: inline;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-ink-secondary);
+  }
+
+  .uxcel-next-desktop {
+    display: none;
+  }
+
+  .uxcel-next-mobile {
+    display: inline;
+  }
+
+  .uxcel-feedback-footer[data-mobile-sticky='true'] {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    border-top: 2px solid var(--color-ink-border);
+    border-radius: 0;
+    box-shadow: 0 -3px 0 var(--color-ink-shadow);
+  }
+
+  .uxcel-feedback-footer[data-mobile-sticky='true'] .uxcel-feedback-copy {
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 8px;
+  }
+
+  .uxcel-feedback-footer[data-mobile-sticky='true'] .uxcel-feedback-title {
+    margin-bottom: 1px;
+    font-size: 1rem;
+  }
+
+  .uxcel-feedback-footer[data-mobile-sticky='true'] .uxcel-feedback-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+
+  .uxcel-feedback-footer[data-mobile-sticky='true'] > div:last-child {
+    flex-shrink: 0;
+  }
+
+  .uxcel-feedback-footer[data-mobile-sticky='true'] .btn-primary,
+  .uxcel-feedback-footer[data-mobile-sticky='true'] .btn-secondary {
+    min-height: 44px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+
+  .uxcel-complete-card {
+    gap: 12px;
+    padding: 14px 12px 18px 26px;
+  }
+
+  .uxcel-complete-banner {
+    gap: 10px;
+    max-width: 100%;
+    padding: 14px 12px;
+    border-width: 1.5px;
+    box-shadow: 2px 2px 0 var(--color-ink-shadow);
+  }
+
+  .uxcel-complete-banner p {
+    font-size: 0.88rem !important;
+    line-height: 1.42;
+  }
+
+  .uxcel-complete-score-title {
+    font-size: 1.22rem !important;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .uxcel-complete-banner .mastered-stamp {
+    font-size: 1rem;
+  }
+
+  .uxcel-complete-banner > div:last-child {
+    width: 100%;
+  }
+
+  .uxcel-complete-banner .btn-primary,
+  .uxcel-complete-banner .btn-secondary {
+    flex-shrink: 1;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .uxcel-part-stickers {
+    gap: 6px;
+  }
+
+  .uxcel-part-sticker {
+    font-size: 0.66rem;
+    padding: 3px 7px;
+  }
+}

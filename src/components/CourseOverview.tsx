@@ -39,6 +39,8 @@ export function CourseOverview({
 }: CourseOverviewProps) {
   const completedTopics = ALL_TOPICS.filter((t) => t.status === 'completed');
   const masteredTopics = completedTopics.filter((t) => progress.quizzes[t.id]?.passed);
+  const masteryPct =
+    completedTopics.length > 0 ? Math.round((masteredTopics.length / completedTopics.length) * 100) : 0;
   const canonicalBooksCount = Object.keys(BOOK_CATALOG).length;
 
   function scrollToPillar(pillarId: string) {
@@ -49,6 +51,28 @@ export function CourseOverview({
 
   return (
     <div className="overview-container">
+      <aside className="overview-mobile-progress" aria-label="Course mastery progress">
+        <div className="overview-mobile-progress-top">
+          <span className="overview-mobile-progress-label">COURSE MASTERY</span>
+          <span className="overview-mobile-progress-value tabular-nums">
+            {masteryPct}% · {masteredTopics.length}/{completedTopics.length} mastered
+          </span>
+        </div>
+        <div
+          className="overview-mobile-progress-track"
+          role="progressbar"
+          aria-valuenow={masteryPct}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Course mastery"
+        >
+          <div
+            className="overview-mobile-progress-fill"
+            style={{ width: `${masteryPct}%` }}
+          />
+        </div>
+      </aside>
+
       {/* Vivid Overview Hero */}
       <header className="overview-hero">
         <h1 id="main-heading" tabIndex={-1}>
@@ -449,6 +473,34 @@ export function CourseOverview({
               );
             })()}
           </svg>
+        </div>
+        <div className="study-mobile-map" aria-label="7-pillar product management curriculum map">
+          {CURRICULUM_PILLARS.map((pillar) => {
+            const meta = PILLAR_META[pillar.id];
+            const readyCount = pillar.topics.filter((topic) => topic.status === 'completed').length;
+            return (
+              <button
+                key={pillar.id}
+                type="button"
+                className="study-mobile-pillar"
+                data-pillar={pillar.id}
+                onClick={() => scrollToPillar(pillar.id)}
+              >
+                <span className="study-mobile-pillar-top">
+                  <span className="study-mobile-pillar-num tabular-nums">
+                    {String(pillar.number).padStart(2, '0')}
+                  </span>
+                  <span className="study-mobile-pillar-title">{meta.short}</span>
+                </span>
+                <span className="study-mobile-pillar-meta">
+                  {pillar.companionNote ? 'Companion foundation' : `Stage ${pillar.number <= 3 ? 1 : 2}`}
+                  {' · '}
+                  {readyCount}/{pillar.topics.length} ready
+                </span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </button>
+            );
+          })}
         </div>
       </section>
 

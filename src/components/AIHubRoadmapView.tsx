@@ -42,6 +42,7 @@ function loadInitialOpenTracks(): Record<string, boolean> {
 interface AIHubRoadmapViewProps {
   currentUser: AuthUser | null;
   progress: CourseProgressState;
+  isFoundingBeta?: boolean;
   analyticsReady?: boolean;
   onSelectCourse: (courseNumber: number) => void;
   onRequireSignupPro: (cycle: BillingCycle, targetCourseNumber?: number) => void;
@@ -52,6 +53,7 @@ interface AIHubRoadmapViewProps {
 export function AIHubRoadmapView({
   currentUser,
   progress,
+  isFoundingBeta = false,
   analyticsReady = true,
   onSelectCourse,
   onRequireSignupPro,
@@ -82,6 +84,13 @@ export function AIHubRoadmapView({
 
   const progressPct = Math.round((passedCount / AI_TOTAL_COURSES) * 100);
   const modalCourseMeta = proModalCourse ? AI_COURSE_MAP[proModalCourse] : null;
+  const accessStatusLabel = !currentUser
+    ? 'Free preview · Course 01 open'
+    : isFoundingBeta
+      ? 'Founding Beta · All 30 courses open'
+      : userIsPro
+        ? 'Pro Active · All 30 Courses Open'
+        : 'Free account · Course 01 open';
 
   function toggleTrack(trackId: string) {
     playPageFlip();
@@ -121,6 +130,15 @@ export function AIHubRoadmapView({
     <div className="ai-roadmap-page" data-path="ai">
       {/* Compact Violet-Accented Roadmap Hero */}
       <header className="ai-hub-hero">
+        <div className="ai-hub-mobile-top">
+          <span className="ai-hub-mobile-path">
+            <Cpu size={13} aria-hidden="true" />
+            <span>PATH 2 · {AI_TOTAL_COURSES} COURSES</span>
+          </span>
+          <span className="ai-hub-mobile-progress tabular-nums">
+            {passedCount} / {AI_TOTAL_COURSES} passed
+          </span>
+        </div>
         <div className="ai-hub-hero-left">
           <div className="ai-hub-kicker">
             <Cpu size={14} aria-hidden="true" />
@@ -128,8 +146,14 @@ export function AIHubRoadmapView({
           </div>
           <h1>AI Knowledge Hub</h1>
           <p>
-            Master modern AI systems—from Machine Learning fundamentals and RAG to MCP, Agent Skills,
-            Multi-Agent teams, and Enterprise Infrastructure. Every course ends with a 5-question mastery gate.
+            <span className="ai-hub-copy-desktop">
+              Master modern AI systems—from Machine Learning fundamentals and RAG to MCP, Agent Skills,
+              Multi-Agent teams, and Enterprise Infrastructure. Every course ends with a 5-question mastery gate.
+            </span>
+            <span className="ai-hub-copy-mobile">
+              30 visual AI courses from ML foundations to enterprise AI. Every course ends with a
+              5-question mastery gate.
+            </span>
           </p>
         </div>
 
@@ -189,7 +213,10 @@ export function AIHubRoadmapView({
           </div>
           <div className="ai-hub-tier-pill" data-pro={userIsPro ? 'true' : 'false'}>
             <Sparkles size={13} aria-hidden="true" />
-            <span>{userIsPro ? 'Pro Active · All 30 Courses Open' : 'Course 01 Free · Courses 02–30 Pro'}</span>
+            <span className="ai-hub-tier-copy-desktop">
+              {userIsPro ? 'Pro Active · All 30 Courses Open' : 'Course 01 Free · Courses 02–30 Pro'}
+            </span>
+            <span className="ai-hub-tier-copy-mobile">{accessStatusLabel}</span>
           </div>
         </div>
       </header>
@@ -226,7 +253,10 @@ export function AIHubRoadmapView({
                   <span className="ai-track-pip">{track.shortLabel}</span>
                   <div>
                     <h2>
-                      Track {String(track.number).padStart(2, '0')}: {track.title}
+                      <span className="ai-track-title-prefix">
+                        Track {String(track.number).padStart(2, '0')}:{' '}
+                      </span>
+                      {track.title}
                     </h2>
                     <p>{track.subtitle}</p>
                   </div>
@@ -291,6 +321,19 @@ export function AIHubRoadmapView({
                                 <span>LOCKED</span>
                               </span>
                             )}
+                            <span className="ai-course-mobile-badge" data-state={status}>
+                              {status === 'free-preview'
+                                ? 'FREE PREVIEW'
+                                : status === 'completed'
+                                  ? 'PASSED'
+                                  : status === 'pro-locked'
+                                    ? 'PRO'
+                                    : status === 'sequential-locked'
+                                      ? 'LOCKED'
+                                      : isFoundingBeta
+                                        ? 'FOUNDING BETA'
+                                        : 'PRO'}
+                            </span>
                           </div>
                           <AiCourseCardThumbSvg
                             kind={meta.diagramKind}

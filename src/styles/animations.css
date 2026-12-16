@@ -1094,3 +1094,11 @@
   .bfn-qd-rec { opacity: 1 !important; transform: none !important; }
   .bfn-sc-sticky { transform: rotate(-1deg) !important; }
 }
+
+@media (max-width: 767px) {
+  /* Keep fixed mobile bottom bars viewport-anchored: the finished view animation's
+     identity transform otherwise becomes a containing block for fixed descendants. */
+  .view-enter {
+    animation: none;
+  }
+}

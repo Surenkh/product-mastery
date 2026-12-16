@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   Check,
   ClipboardList,
@@ -296,6 +297,10 @@ export function StudyTab({
   const totalChecklist = lesson.actionChecklist.items.length;
   const checklistPct = totalChecklist > 0 ? Math.round((checkedCount / totalChecklist) * 100) : 0;
   const nextTopic = lesson.nextTopicId ? TOPIC_MAP[lesson.nextTopicId] : undefined;
+  const sectionIds = ['sec-intro', ...lesson.chapters.map((chapter) => chapter.id), 'sec-apply'];
+  const activeSectionIndex = Math.max(0, sectionIds.indexOf(activeSectionId));
+  const previousSection = sectionIds[activeSectionIndex - 1];
+  const nextSection = sectionIds[activeSectionIndex + 1];
 
   function handleChecklistToggle(itemId: string, currentlyChecked: boolean) {
     if (!currentlyChecked) {
@@ -690,6 +695,40 @@ export function StudyTab({
           </div>
         )}
       </footer>
+
+      <div className="lesson-mobile-stepper" role="navigation" aria-label="Lesson sections">
+        <button
+          type="button"
+          className="lesson-mobile-step-btn"
+          disabled={!previousSection}
+          onClick={() => previousSection && jumpToSection(previousSection)}
+        >
+          <ArrowLeft size={15} aria-hidden="true" />
+          <span>Prev</span>
+        </button>
+        <span className="lesson-mobile-step-status tabular-nums">
+          Section {activeSectionIndex + 1} / {sectionIds.length}
+        </span>
+        {nextSection ? (
+          <button
+            type="button"
+            className="lesson-mobile-step-btn lesson-mobile-step-btn--primary"
+            onClick={() => jumpToSection(nextSection)}
+          >
+            <span>Next</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="lesson-mobile-step-btn lesson-mobile-step-btn--primary"
+            onClick={onStartMasteryTest}
+          >
+            <span>Practice Quiz</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </button>
+        )}
+      </div>
     </div>
   );
 }

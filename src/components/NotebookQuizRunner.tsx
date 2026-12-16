@@ -49,6 +49,8 @@ interface NotebookQuizRunnerProps {
   progress?: TopicQuizProgress;
   isVisible?: boolean;
   isSignedIn?: boolean;
+  mobileStickyFooter?: boolean;
+  onActiveFocusChange?: (active: boolean) => void;
   guestGate?: {
     totalBankCount: number;
     onRequireSignup: () => void;
@@ -208,6 +210,8 @@ export function NotebookQuizRunner({
   progress,
   isVisible = true,
   isSignedIn = false,
+  mobileStickyFooter = false,
+  onActiveFocusChange,
   guestGate,
   completionAction,
   renderDoodle,
@@ -247,6 +251,7 @@ export function NotebookQuizRunner({
   });
   const [showCompletion, setShowCompletion] = useState<boolean>(false);
   const [showHint, setShowHint] = useState<boolean>(false);
+  const [showClue, setShowClue] = useState<boolean>(true);
   const [lastWrongId, setLastWrongId] = useState<string | null>(null);
 
   // Reset runner view cleanly when switching lessons or capstones
@@ -255,6 +260,7 @@ export function NotebookQuizRunner({
     setCurrentIndex(firstUnchecked >= 0 ? firstUnchecked : 0);
     setShowCompletion(false);
     setShowHint(false);
+    setShowClue(true);
     setLastWrongId(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quizKey]);
@@ -262,6 +268,15 @@ export function NotebookQuizRunner({
   // Keep index within bounds if questions change
   const safeIndex = Math.min(currentIndex, Math.max(0, orderedQuestions.length - 1));
   const currentQ = orderedQuestions[safeIndex];
+
+  useEffect(() => {
+    setShowClue(true);
+  }, [currentQ?.id]);
+
+  const isActiveFocus = mode === 'focus' && Boolean(currentQ) && !showCompletion;
+  useEffect(() => {
+    onActiveFocusChange?.(isActiveFocus);
+  }, [isActiveFocus, onActiveFocusChange]);
 
   const { checkedCount, correctCount, answeredUncheckedCount } = useMemo(() => {
     let checked = 0;
@@ -592,7 +607,7 @@ export function NotebookQuizRunner({
           )}
         </div>
 
-        <div className="quiz-runner-actions">
+        <div className="quiz-runner-actions" data-all-checked={allChecked ? 'true' : undefined}>
           {mode === 'focus' && currentQ && (
             <div className="uxcel-stepper" role="group" aria-label="Step between questions">
               <button
@@ -677,6 +692,7 @@ export function NotebookQuizRunner({
                     </div>
                   ) : (
                     <div
+                      className="uxcel-complete-score-title"
                       style={{
                         fontFamily: 'var(--font-display)',
                         fontSize: '1.8rem',
@@ -770,17 +786,44 @@ export function NotebookQuizRunner({
                   <div className="uxcel-grid">
                     {/* Left Column: Hand-Drawn Sketch + Scenario / Clue Card */}
                     <aside className="uxcel-scenario-card">
+                      <div className="uxcel-scenario-top">
+                        <span className="uxcel-scenario-kicker">
+                          {categories?.find((category) => category.key === currentQ.category)?.title ??
+                            DEFAULT_CATEGORY_LABEL[currentQ.category]}
+                        </span>
+                        <button
+                          type="button"
+                          className="uxcel-clue-toggle"
+                          aria-expanded={showClue}
+                          aria-controls={`uxcel-clue-${currentQ.id}`}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            playPageFlip();
+                            setShowClue((visible) => !visible);
+                          }}
+                        >
+                          {showClue ? 'Hide Clue' : 'Show Clue'}
+                        </button>
+                      </div>
                       <div className="uxcel-sketch-frame">
                         {renderDoodle ? renderDoodle(currentQ) : <CategoryDoodle category={currentQ.category} />}
                       </div>
 
                       {currentQ.contextBox ? (
-                        <div className="uxcel-clue-box">
+                        <div
+                          className="uxcel-clue-box"
+                          id={`uxcel-clue-${currentQ.id}`}
+                          hidden={!showClue}
+                        >
                           <span className="uxcel-clue-title">{currentQ.contextBox.label}</span>
                           <p>{currentQ.contextBox.content}</p>
                         </div>
                       ) : (
-                        <div className="uxcel-clue-box">
+                        <div
+                          className="uxcel-clue-box"
+                          id={`uxcel-clue-${currentQ.id}`}
+                          hidden={!showClue}
+                        >
                           <span className="uxcel-clue-title">
                             {(studyClues ?? DEFAULT_STUDY_CLUE)[currentQ.category].title}
                           </span>
@@ -909,11 +952,13 @@ export function NotebookQuizRunner({
                 <div
                   className="uxcel-feedback-footer"
                   data-state={currentChecked ? (currentIsCorrect ? 'correct' : 'wrong') : undefined}
+                  data-mobile-sticky={mobileStickyFooter ? 'true' : undefined}
                 >
                   {!currentChecked ? (
                     <>
                       <div className="uxcel-feedback-copy">
                         <span
+                          className="uxcel-feedback-tip uxcel-feedback-tip--desktop"
                           style={{
                             fontFamily: 'var(--font-mono)',
                             fontSize: '0.78rem',
@@ -922,6 +967,9 @@ export function NotebookQuizRunner({
                           }}
                         >
                           Tip: Press keys 1–4 to pick an answer
+                        </span>
+                        <span className="uxcel-feedback-tip uxcel-feedback-tip--mobile">
+                          Tap an answer to check it.
                         </span>
                       </div>
                       <div style={{ display: 'flex', gap: 8 }}>
@@ -985,7 +1033,12 @@ export function NotebookQuizRunner({
                         <button type="button" className="btn-primary" onClick={handleContinue}>
                           <span>
                             {safeIndex < orderedQuestions.length - 1
-                              ? 'Continue'
+                              ? (
+                                  <>
+                                    <span className="uxcel-next-desktop">Continue</span>
+                                    <span className="uxcel-next-mobile">Next</span>
+                                  </>
+                                )
                               : !allChecked
                                 ? 'Next Unanswered'
                                 : guestGate

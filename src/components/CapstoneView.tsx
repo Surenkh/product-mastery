@@ -58,6 +58,7 @@ export function CapstoneView({
         progress={progress}
         isVisible={true}
         isSignedIn={isSignedIn}
+        mobileStickyFooter
         analyticsContext={{ kind: 'capstone', id: pillar.id, pillarId: pillar.id }}
         onSelectOption={onSelectOption}
         onCheckQuestion={onCheckQuestion}

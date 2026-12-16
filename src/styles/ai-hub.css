@@ -2758,3 +2758,451 @@
     margin-top: 12px;
   }
 }
+
+/* ─── Mobile AI Hub Directory, Course Cards and Focused AI Course ─── */
+.ai-hub-mobile-top,
+.ai-course-mobile-badge,
+.ai-hub-copy-mobile,
+.ai-hub-tier-copy-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mobile-path-strip {
+    display: none;
+  }
+
+  .ai-roadmap-page,
+  .ai-course-page {
+    gap: 14px;
+    padding: 0 0 16px;
+  }
+
+  .ai-hub-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px 12px 14px 27px;
+    border: 1.5px solid var(--color-ink-border);
+    border-top: 4px solid var(--p5-main);
+    border-radius: 14px;
+    background-color: var(--color-surface);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent calc(var(--ruled-step) - 1px),
+      var(--color-ruled-line) calc(var(--ruled-step) - 1px),
+      var(--color-ruled-line) var(--ruled-step)
+    );
+    background-position: 0 18px;
+    box-shadow: 2px 2px 0 var(--color-ink-shadow);
+    overflow: hidden;
+  }
+
+  .ai-hub-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 16px;
+    width: 2px;
+    background: var(--color-margin-pink);
+    pointer-events: none;
+  }
+
+  .ai-hub-hero > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ai-hub-mobile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ai-hub-mobile-path {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--p5-ink);
+  }
+
+  .ai-hub-mobile-progress {
+    padding: 2px 6px;
+    border: 1.2px solid var(--color-ink-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+
+  .ai-hub-kicker {
+    display: none;
+  }
+
+  .ai-hub-hero h1 {
+    margin: 0 0 5px;
+    font-size: 1.72rem;
+    line-height: 1;
+  }
+
+  .ai-hub-hero p {
+    display: block;
+    overflow: visible;
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+
+  .ai-hub-copy-desktop {
+    display: none;
+  }
+
+  .ai-hub-copy-mobile {
+    display: inline;
+  }
+
+  .ai-hub-hero-stats {
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .ai-hub-stat-box {
+    display: none;
+  }
+
+  .ai-hub-tier-pill {
+    justify-content: center;
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 0.62rem;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .ai-hub-tier-copy-desktop {
+    display: none;
+  }
+
+  .ai-hub-tier-copy-mobile {
+    display: inline;
+  }
+
+  .ai-tracks-list {
+    gap: 12px;
+  }
+
+  .ai-track-section {
+    border-width: 1.5px;
+    border-radius: 14px;
+    box-shadow: 2px 2px 0 var(--color-ink-shadow);
+  }
+
+  .ai-track-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 12px;
+  }
+
+  .ai-track-header-left {
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .ai-track-pip {
+    width: 30px;
+    height: 30px;
+    border-width: 1.5px;
+    font-size: 0.7rem;
+  }
+
+  .ai-track-header h2 {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.18;
+  }
+
+  .ai-track-title-prefix {
+    display: none;
+  }
+
+  .ai-track-header p {
+    display: none;
+  }
+
+  .ai-track-header-right {
+    width: auto;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .ai-track-tally {
+    padding: 2px 6px;
+    border-width: 1.2px;
+    font-size: 0.62rem;
+    white-space: nowrap;
+  }
+
+  .ai-track-chevron {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ai-track-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .ai-course-card {
+    border-width: 1.5px;
+    border-radius: 14px;
+    box-shadow: 2px 2px 0 var(--color-ink-shadow);
+  }
+
+  .ai-course-card-visual {
+    gap: 5px;
+    padding: 8px 10px;
+  }
+
+  .ai-course-card-top {
+    gap: 6px;
+  }
+
+  .ai-course-card-num {
+    padding: 1px 6px;
+    border-width: 1.2px;
+    font-size: 0.68rem;
+  }
+
+  .ai-course-card-top > .ai-badge-free,
+  .ai-course-card-top > .ai-badge-next,
+  .ai-course-card-top > .ai-badge-passed,
+  .ai-course-card-top > .ai-badge-pro,
+  .ai-course-card-top > .ai-badge-locked {
+    display: none;
+  }
+
+  .ai-course-mobile-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border: 1.2px solid var(--color-ink-border);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .ai-course-mobile-badge[data-state='free-preview'] {
+    background: var(--slab-lime-bg);
+    color: var(--p1-ink);
+  }
+
+  .ai-course-mobile-badge[data-state='completed'] {
+    background: var(--p1-tint);
+    color: var(--p1-ink);
+  }
+
+  .ai-course-mobile-badge[data-state='pro-locked'],
+  .ai-course-mobile-badge[data-state='unlocked'] {
+    background: var(--p5-tint);
+    color: var(--p5-ink);
+  }
+
+  .ai-course-mobile-badge[data-state='sequential-locked'] {
+    background: var(--color-surface-sunk);
+    color: var(--color-ink-muted);
+  }
+
+  .ai-card-thumb-svg {
+    width: 100%;
+    max-height: none;
+    height: auto;
+  }
+
+  .ai-course-card-body {
+    gap: 4px;
+    padding: 10px 12px;
+  }
+
+  .ai-course-card-title {
+    font-size: 1.02rem;
+    line-height: 1.16;
+  }
+
+  .ai-course-card-tagline {
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+
+  .ai-course-card-tags {
+    display: none;
+  }
+
+  .ai-course-card-footer {
+    gap: 6px;
+    padding: 7px 12px 9px;
+  }
+
+  .ai-course-card-meta {
+    font-size: 0.64rem;
+    white-space: nowrap;
+  }
+
+  .ai-card-cta {
+    min-height: 44px;
+    padding: 7px 11px;
+    font-size: 0.78rem;
+  }
+
+  .ai-seq-notice {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+  }
+
+  .ai-course-utility-bar {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
+  .ai-course-utility-bar .ai-back-link {
+    display: none;
+  }
+
+  .ai-course-utility-pills {
+    gap: 6px;
+  }
+
+  .ai-course-num-chip {
+    font-size: 0.6rem;
+  }
+
+  .ai-course-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .ai-course-tabs .lesson-tab-btn {
+    justify-content: center;
+    gap: 5px;
+    min-height: 42px;
+    padding: 7px 6px;
+    border-width: 1.5px;
+    box-shadow: 2px 2px 0 var(--color-ink-shadow);
+    font-size: 0.82rem;
+  }
+
+  .ai-reading-sheet {
+    gap: 16px;
+    padding: 14px 12px 18px 27px;
+    border-width: 1.5px;
+    box-shadow: 2px 2px 0 var(--color-ink-shadow);
+  }
+
+  .ai-course-header {
+    gap: 8px;
+  }
+
+  .ai-course-meta-line {
+    gap: 5px;
+    font-size: 0.64rem;
+  }
+
+  .ai-course-header h1 {
+    font-size: 1.55rem;
+    line-height: 1.08;
+  }
+
+  .ai-course-lead {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .ai-builder-why-box {
+    padding: 10px 12px;
+    border-left-width: 4px;
+  }
+
+  .ai-builder-why-box p {
+    font-size: 0.84rem;
+    line-height: 1.42;
+  }
+
+  .ai-poster-stage {
+    gap: 10px;
+    padding: 12px;
+    border-width: 1.5px;
+  }
+
+  .ai-poster-header {
+    gap: 8px;
+  }
+
+  .ai-poster-title {
+    font-size: 1.12rem;
+  }
+
+  .ai-poster-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .ai-poster-formula {
+    padding: 8px 10px;
+    font-size: 0.74rem;
+    line-height: 1.35;
+  }
+
+  .ai-visual-study-btn,
+  .ai-visual-studied-pill {
+    min-height: 36px;
+  }
+
+  .ai-sections-stack {
+    gap: 16px;
+  }
+
+  .ai-concept-section {
+    gap: 10px;
+  }
+
+  .ai-concept-section[data-variant='marker-tracks'],
+  .ai-concept-section[data-variant='sticky-board'],
+  .ai-concept-section[data-variant='bridge-split'] {
+    padding: 14px;
+  }
+
+  .ai-concept-section h2 {
+    font-size: 1.15rem;
+    line-height: 1.16;
+  }
+
+  .ai-concept-body {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .ai-quiz-wrap {
+    gap: 14px;
+  }
+}

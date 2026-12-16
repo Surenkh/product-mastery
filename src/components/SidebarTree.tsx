@@ -61,6 +61,7 @@ interface SidebarTreeProps {
   onToggleTheme: () => void;
   onToggleSound: () => void;
   onCloseMobile: () => void;
+  onOpenAccount: () => void;
   onOpenSignIn: () => void;
   onOpenSignUp: () => void;
   onSelectHome: () => void;
@@ -96,6 +97,7 @@ export const SidebarTree = memo(function SidebarTree({
   onToggleTheme,
   onToggleSound,
   onCloseMobile,
+  onOpenAccount,
   onOpenSignIn,
   onOpenSignUp,
   onSelectHome,
@@ -721,6 +723,27 @@ export const SidebarTree = memo(function SidebarTree({
             })}
           </nav>
         </>
+      )}
+
+      {isMobile && (
+        <div className="mobile-drawer-footer">
+          <button
+            type="button"
+            className="mobile-drawer-account-btn"
+            onClick={() => {
+              onOpenAccount();
+              onCloseMobile();
+            }}
+          >
+            Account
+          </button>
+          <nav className="mobile-drawer-legal" aria-label="Legal and support">
+            <a href="/terms.html">Terms</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/refund.html">Refunds</a>
+            <a href="/contact.html">Contact</a>
+          </nav>
+        </div>
       )}
     </>
   );

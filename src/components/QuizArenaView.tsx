@@ -59,6 +59,8 @@ function drawRandomSessionDrills(
 interface QuizArenaViewProps {
   currentUser: AuthUser | null;
   progress?: TopicQuizProgress;
+  onDrillActiveChange?: (active: boolean) => void;
+  exitLobbySignal?: number;
   onSelectOption: (questionId: string, optionId: string, questionIds?: string[]) => void;
   onCheckQuestion: (questionId: string, questionIds?: string[]) => void;
   onSelectAndCheck: (
@@ -80,6 +82,8 @@ const DRILL_BY_ID: Record<string, StandaloneQuizDrill> = Object.fromEntries(
 export function QuizArenaView({
   currentUser,
   progress,
+  onDrillActiveChange,
+  exitLobbySignal = 0,
   onSelectOption,
   onCheckQuestion,
   onSelectAndCheck,
@@ -92,10 +96,29 @@ export function QuizArenaView({
   const [filter, setFilter] = useState<ArenaFilter>('all');
   const [filterMenuOpen, setFilterMenuOpen] = useState(false);
   const [sessionSeed, setSessionSeed] = useState(0);
+  const [mobileLobby, setMobileLobby] = useState<boolean>(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+  );
+  const [runnerFocusActive, setRunnerFocusActive] = useState(false);
   const filterWrapRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<TopicQuizProgress | undefined>(progress);
   progressRef.current = progress;
   const isGuest = !currentUser;
+
+  const arenaDrillActive = !mobileLobby && runnerFocusActive;
+
+  useEffect(() => {
+    onDrillActiveChange?.(arenaDrillActive);
+    return () => {
+      if (arenaDrillActive) onDrillActiveChange?.(false);
+    };
+  }, [arenaDrillActive, onDrillActiveChange]);
+
+  useEffect(() => {
+    if (exitLobbySignal > 0) {
+      setMobileLobby(true);
+    }
+  }, [exitLobbySignal]);
 
   useEffect(() => {
     if (!filterMenuOpen) return;
@@ -162,7 +185,11 @@ export function QuizArenaView({
     filterOptions.find((opt) => opt.id === filter)?.label ?? `All (${baseVisibleDrills.length})`;
 
   return (
-    <div className="arena-container">
+    <div
+      className="arena-container"
+      data-mobile-lobby={mobileLobby ? 'true' : 'false'}
+      data-mobile-active={mobileLobby ? 'false' : 'true'}
+    >
       {/* Compact Unified Arena Header & Pillar Filter / Guest Preview Banner */}
       <header className="arena-compact-header" aria-label="Product Quiz Arena overview and filters">
         <div className="arena-compact-top">
@@ -272,8 +299,34 @@ export function QuizArenaView({
         )}
       </header>
 
+      <section className="arena-mobile-start" aria-label="Start a Quiz Arena session">
+        <span className="arena-mobile-start-kicker">Focus Session</span>
+        <h2>
+          {isGuest
+            ? `${sessionDrills.length} free starter drills`
+            : `${sessionDrills.length} drills ready`}
+        </h2>
+        <p>
+          {isGuest
+            ? `Answer one drill at a time. Create a free account after the preview to unlock ${FREE_ACCOUNT_ARENA_DRILL_IDS.length} repeatable drills.`
+            : 'Answer one drill at a time with instant explanations. Your progress is saved as you go.'}
+        </p>
+        <button
+          type="button"
+          className="btn-primary arena-mobile-start-btn"
+          onClick={() => {
+            playPageFlip();
+            setMobileLobby(false);
+          }}
+        >
+          <span>{isGuest ? 'Start Free Preview' : 'Start Session'}</span>
+          <ArrowRight size={15} aria-hidden="true" />
+        </button>
+      </section>
+
       {/* Interactive Uxcel-Style Drill Runner */}
-      <NotebookQuizRunner
+      <div className="arena-runner-wrap">
+        <NotebookQuizRunner
         quizKey={isGuest ? 'arena-guest-fixed-5' : `arena-${filter}-s${sessionSeed}`}
         title={
           isGuest
@@ -285,8 +338,10 @@ export function QuizArenaView({
         passingPercentage={80}
         questionPrefix="D"
         progress={progress}
-        isVisible={true}
+        isVisible={!mobileLobby}
         isSignedIn={!isGuest}
+        mobileStickyFooter
+        onActiveFocusChange={setRunnerFocusActive}
         analyticsContext={{ kind: 'arena', id: isGuest ? 'guest_preview' : filter }}
         guestGate={
           isGuest
@@ -352,7 +407,8 @@ export function QuizArenaView({
         }
         onCheckAll={() => onCheckAll(sessionIds)}
         onReset={() => onReset(sessionIds)}
-      />
+        />
+      </div>
 
       {/* Slim 1-Line Roadmap Footer */}
       <footer className="arena-footer-note" aria-label="Full Quiz Arena roadmap">
