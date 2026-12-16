@@ -86,6 +86,10 @@ import {
 import { GamificationFeedbackOverlay } from './components/GamificationFeedbackOverlay';
 import { CheckoutConfirmation } from './components/CheckoutConfirmation';
 import { OnboardingGoalPicker } from './components/OnboardingGoalPicker';
+import {
+  hasDismissedOnboarding,
+  markOnboardingDismissed,
+} from './lib/onboardingDismissal';
 import { ReadingProgressBar } from './components/ReadingProgressBar';
 import { ResetPasswordView } from './components/ResetPasswordView';
 import { RouteErrorBoundary } from './components/RouteErrorBoundary';
@@ -345,6 +349,7 @@ export function App() {
   const [profile, setProfile] = useState<ProfileRow | null>(null);
   const [onboardingSavingGoal, setOnboardingSavingGoal] = useState<OnboardingGoal | null>(null);
   const [onboardingError, setOnboardingError] = useState<string | null>(null);
+  const [onboardingDismissedUserId, setOnboardingDismissedUserId] = useState<string | null>(null);
   const [passwordRecovery, setPasswordRecovery] = useState<boolean>(() =>
     isPasswordRecoveryPending()
   );
@@ -1203,6 +1208,12 @@ export function App() {
     },
     [currentUser, onboardingSavingGoal, navigateTopic, navigateAiCourse, navigateArena]
   );
+
+  const handleOnboardingClose = useCallback(() => {
+    if (!currentUser) return;
+    markOnboardingDismissed(currentUser.id);
+    setOnboardingDismissedUserId(currentUser.id);
+  }, [currentUser]);
 
   const handleLogout = useCallback(() => {
     const env = envelopeRef.current;
@@ -2195,6 +2206,10 @@ export function App() {
 
   const activeQuizProgress = route.topicId ? progress.quizzes[route.topicId] : undefined;
   const currentWorkspaceHash = getCurrentWorkspaceHash(route);
+  const onboardingDismissed = currentUser
+    ? onboardingDismissedUserId === currentUser.id ||
+      hasDismissedOnboarding(currentUser.id)
+    : false;
 
   return (
     <>
@@ -2653,11 +2668,16 @@ export function App() {
           onClose={handleCheckoutClose}
         />
       )}
-      {currentUser && profile && !profile.onboarding_goal && !checkoutConfirmOpen && (
+      {currentUser &&
+        profile &&
+        !profile.onboarding_goal &&
+        !checkoutConfirmOpen &&
+        !onboardingDismissed && (
         <OnboardingGoalPicker
           onSelect={(goal) => {
             void handleOnboardingGoal(goal);
           }}
+          onClose={handleOnboardingClose}
           savingGoal={onboardingSavingGoal}
           error={onboardingError}
         />
