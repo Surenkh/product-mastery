@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Product Mastery — Interactive Product Management &amp; AI Course</title>
+    <title>Product Mastery — Product Management &amp; AI Training</title>
     <meta
       name="description"
       content="Master modern Product Management &amp; AI skills in 5 minutes a day. Interactive PM course, 30 visual AI courses, and 131 scenario drills. Start free."
@@ -20,12 +20,80 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#006633" />
+    <style>
+      html.pm-hide-prerender #root > .pm-prerender-shell {
+        display: none;
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var path = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+          var hashPath = (window.location.hash || '')
+            .replace(/^#\/?/, '')
+            .split('?')[0]
+            .toLowerCase();
+          var isLandingPath =
+            path === '/' || path === '/pricing' || path === '/index.html';
+          var isLandingHash =
+            path === '/pricing' ||
+            !hashPath ||
+            hashPath === 'home' ||
+            hashPath === 'pricing';
+          var hasSession = false;
+          var hasRecovery = false;
+          var authMarker = (window.location.search || '') + (window.location.hash || '');
+          var hasAuthMarker = /(?:^|[?&#])(?:code|error|error_code|error_description|access_token|refresh_token|token_hash|type)=/i.test(
+            authMarker
+          );
+          try {
+            if (window.localStorage.getItem('pm_mastery_theme_v1') === 'dark') {
+              document.documentElement.setAttribute('data-theme', 'dark');
+            }
+          } catch (themeError) {
+            // Ignore storage access errors.
+          }
+          try {
+            for (var index = 0; index < window.localStorage.length; index += 1) {
+              var key = window.localStorage.key(index);
+              if (
+                key &&
+                key.indexOf('sb-') === 0 &&
+                key.indexOf('-auth-token') !== -1
+              ) {
+                hasSession = true;
+                break;
+              }
+            }
+          } catch (storageError) {
+            // Ignore storage access errors.
+          }
+          try {
+            hasRecovery =
+              window.sessionStorage.getItem('pm_password_recovery') === '1';
+          } catch (storageError) {
+            // Ignore storage access errors.
+          }
+          if (
+            !isLandingPath ||
+            !isLandingHash ||
+            hasSession ||
+            hasRecovery ||
+            hasAuthMarker
+          ) {
+            document.documentElement.classList.add('pm-hide-prerender');
+          }
+        } catch (error) {
+          document.documentElement.classList.add('pm-hide-prerender');
+        }
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Product Mastery" />
     <meta property="og:url" content="https://productmastery.app/" />
     <meta
       property="og:title"
-      content="Product Mastery — Interactive Product Management &amp; AI Course"
+      content="Product Mastery — Product Management &amp; AI Training"
     />
     <meta
       property="og:description"
@@ -37,7 +105,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Product Mastery — Interactive Product Management &amp; AI Course"
+      content="Product Mastery — Product Management &amp; AI Training"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://productmastery.app/" />
@@ -47,7 +115,7 @@
     />
     <meta
       name="twitter:title"
-      content="Product Mastery — Interactive Product Management &amp; AI Course"
+      content="Product Mastery — Product Management &amp; AI Training"
     />
     <meta
       name="twitter:description"
@@ -370,6 +438,18 @@
             "@type": "Answer",
             "text": "Passive videos are hard to apply on Monday morning. Product Mastery teaches rare, high-leverage product operating models and real production AI architectures through interactive visual diagrams, worked workplace artifacts, 5-question unlock gates, and pencil action playbooks."
           }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://productmastery.app/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://productmastery.app/"
         }
       ]
     }

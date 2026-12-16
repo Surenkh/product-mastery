@@ -1,0 +1,56 @@
+# Product Mastery
+
+> Product Mastery is an interactive learning platform for practicing product managers: a 7-pillar Product Management course, a 30-course visual AI Knowledge Hub with 150 quiz questions across 5 tracks, and a 131-drill Product Quiz Arena.
+
+Last updated: 2026-12-16
+Canonical site: https://productmastery.app/
+Sitemap: https://productmastery.app/sitemap.xml
+Full Markdown catalog (all 10 live lessons + 30 AI course abstracts): https://productmastery.app/llms-full.txt
+
+## Learning paths
+
+- [Product Course](https://productmastery.app/product-course/) — 7-pillar Product Management syllabus with 10 live lessons across Pillars 1-3 and a roadmap for Pillars 4-7.
+- [AI Knowledge Hub](https://productmastery.app/ai-hub/) — 30 visual AI-for-product-manager courses across 5 tracks:
+  - Track 1: AI & Machine Learning Foundations (6 courses)
+  - Track 2: Context, Memory & Retrieval (RAG) (6 courses)
+  - Track 3: Protocols, Tools & Agent Skills (6 courses)
+  - Track 4: Autonomous Agents & Multi-Agent Teams (6 courses)
+  - Track 5: Agentic Engineering, Safety & Enterprise Stack (6 courses)
+- [Quiz Arena](https://productmastery.app/quiz-arena/) — 131 scenario-based product management drills with answer explanations and a free guest sample.
+
+## Live Product Course lessons (Pillars 1-3)
+
+- [Lesson 1.1: From Scientific Management & Feature Factories to Empowered Product Teams](https://productmastery.app/lessons/topic-1-1/)
+- [Lesson 1.2: Defining the Product Manager Role, Four Deep Competencies & Cross-Functional Boundaries](https://productmastery.app/lessons/topic-1-2/)
+- [Lesson 1.3: Product Vision, Strategy, Principles & Outcome-Driven OKRs](https://productmastery.app/lessons/topic-1-3/)
+- [Lesson 2.1: Problem Space vs. Solution Space & The Customer Development Model](https://productmastery.app/lessons/topic-2-1/)
+- [Lesson 2.2: Market Segmentation, Target Customers & Human Motivation Hierarchies](https://productmastery.app/lessons/topic-2-2/)
+- [Lesson 2.3: Prioritizing Underserved Needs & Crafting Differentiated Value Propositions](https://productmastery.app/lessons/topic-2-3/)
+- [Lesson 2.4: Conducting Unbiased Customer Discovery Interviews & Field Research](https://productmastery.app/lessons/topic-2-4/)
+- [Lesson 3.1: Mental Models, Affordances, Signifiers & Bridging the Gulfs of Action](https://productmastery.app/lessons/topic-3-1/)
+- [Lesson 3.2: Designing for Scannability, Error Prevention & Rapid Usability Testing](https://productmastery.app/lessons/topic-3-2/)
+- [Lesson 3.3: Engineering Ethical Habit-Forming Products (The Hook Model)](https://productmastery.app/lessons/topic-3-3/)
+
+## Pricing and access
+
+- Starter (free): Product Course Pillar 1 (lessons 1.1-1.3 plus the Pillar 1 capstone), AI Course 01, and 10 fixed repeatable Quiz Arena drills. No credit card required.
+- Product Mastery Pro: $8.99/month or $7.19/month when billed yearly ($86.28/year). Includes all 30 AI Knowledge Hub courses, all 131 Quiz Arena drills, every live Product Course lesson, and future Product Course pillars as they ship.
+- Launch offer runs through 31 January 2027. The regular monthly list price is $13.99/month.
+
+## Key URLs
+
+- [Home](https://productmastery.app/)
+- [Product Course](https://productmastery.app/product-course/)
+- [AI Knowledge Hub](https://productmastery.app/ai-hub/)
+- [Quiz Arena](https://productmastery.app/quiz-arena/)
+- [Pricing](https://productmastery.app/#pricing)
+- [Sitemap](https://productmastery.app/sitemap.xml)
+- [llms-full.txt](https://productmastery.app/llms-full.txt)
+
+## Legal and support
+
+- [Terms of Service](https://productmastery.app/terms.html)
+- [Privacy Policy](https://productmastery.app/privacy.html)
+- [Refund Policy](https://productmastery.app/refund.html)
+- [Contact](https://productmastery.app/contact.html)
+- Email: support@productmastery.app

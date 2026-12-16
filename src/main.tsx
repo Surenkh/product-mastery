@@ -10,6 +10,7 @@ import './styles/ai-hub.css';
 import App from './App';
 import { setAnalyticsIdentity } from './lib/analytics';
 import { captureAttributionFromUrl } from './lib/attribution';
+import { normalizeStaticSeoPathToAppHash } from './utils/seoDeepLink';
 import {
   capturePasswordRecoveryIntentFromUrl,
   initializeAuth,
@@ -18,6 +19,7 @@ import {
 
 async function start() {
   captureAttributionFromUrl();
+  normalizeStaticSeoPathToAppHash();
   // Must happen synchronously before the auth client or hash router can touch
   // the URL. Legacy implicit recovery tokens and PKCE ?code= links both count.
   capturePasswordRecoveryIntentFromUrl();

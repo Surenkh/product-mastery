@@ -33,3 +33,6 @@ jobs:
 
       - name: Build production bundle
         run: npm run build
+
+      - name: Audit SEO and GEO output
+        run: npm run audit:seo
