@@ -67,8 +67,8 @@ export const SUBSCRIPTION_TIERS: Record<UserPlan, SubscriptionTierSpec> = {
     yearlyTotalDiscountPct: 60,
     rank: 1,
     features: [
-      'All 7 Product Pillars & 25 ordered lessons',
-      'Interactive diagrams & 41 worked Practical Examples',
+      'All 7 Product Pillars & 25 planned lessons (10 live today)',
+      'Interactive diagrams & 59 live worked Practical Examples',
       'Chapter Quick Checks & Pillar Capstones',
       'Includes free AI Course 01 preview & 5 starter drills',
     ],

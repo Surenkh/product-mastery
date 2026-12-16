@@ -50,6 +50,11 @@ export type GamificationToastItem =
       id: string;
       kind: 'progress-merged';
       message: string;
+    }
+  | {
+      id: string;
+      kind: 'streak-reset';
+      previousStreak: number;
     };
 
 export interface RankProgressInfo {
@@ -84,6 +89,7 @@ export interface DayActivityNode {
   dateKey: string;
   weekdayShort: string;
   isToday: boolean;
+  isFuture: boolean;
   status: 'active' | 'shielded' | 'missed' | 'pending';
 }
 
@@ -362,23 +368,28 @@ export function reconcileStreak(streak: StreakState, now: Date = new Date()): St
   };
 }
 
-export function getLast7DaysActivity(streak: StreakState, now: Date = new Date()): DayActivityNode[] {
+export function getThisWeekActivity(streak: StreakState, now: Date = new Date()): DayActivityNode[] {
   const today = toLocalDateKey(now);
   const activeSet = new Set(streak.activeDates);
   const shieldSet = new Set(streak.shieldDates);
   const days: DayActivityNode[] = [];
+  const todayMs = parseDateKeyUtcMs(today);
+  const todayDate = todayMs !== null ? new Date(todayMs) : now;
+  const sundayOffset = todayDate.getUTCDay();
+  const weekStart = addDaysToDateKey(today, -sundayOffset);
 
-  for (let delta = -6; delta <= 0; delta++) {
-    const dateKey = addDaysToDateKey(today, delta);
+  for (let offset = 0; offset < 7; offset++) {
+    const dateKey = addDaysToDateKey(weekStart, offset);
     const ms = parseDateKeyUtcMs(dateKey);
     const d = ms !== null ? new Date(ms) : now;
     const weekdayShort = d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }).slice(0, 2);
-    const isToday = delta === 0;
+    const isToday = dateKey === today;
+    const isFuture = dateKey > today;
     let status: DayActivityNode['status'] = 'missed';
     if (activeSet.has(dateKey)) status = 'active';
     else if (shieldSet.has(dateKey)) status = 'shielded';
-    else if (isToday) status = 'pending';
-    days.push({ dateKey, weekdayShort, isToday, status });
+    else if (isToday || isFuture) status = 'pending';
+    days.push({ dateKey, weekdayShort, isToday, isFuture, status });
   }
   return days;
 }

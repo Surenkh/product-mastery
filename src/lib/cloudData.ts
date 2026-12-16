@@ -24,6 +24,13 @@ export interface SubscriptionRow {
   current_period_end: string | null;
   cancel_at_period_end: boolean;
   updated_at: string;
+  update_payment_method_url?: string | null;
+  cancel_url?: string | null;
+}
+
+export interface SubscriptionManagementLinks {
+  update_payment_method: string | null;
+  cancel: string | null;
 }
 
 export interface CloudResult<T> {
@@ -159,15 +166,45 @@ export async function fetchSubscription(
 ): Promise<CloudResult<SubscriptionRow>> {
   const { data, error } = await supabase
     .from('subscriptions')
-    .select(
-      'user_id, paddle_customer_id, paddle_subscription_id, status, price_id, billing_cycle, current_period_end, cancel_at_period_end, updated_at'
-    )
+    // select('*') keeps the client compatible if the management-URL migration
+    // is applied after this build.
+    .select('*')
     .eq('user_id', userId)
     .maybeSingle();
   if (error) {
     return { data: null, error: formatCloudError(error, 'Could not load subscription status.') };
   }
   return { data: (data as SubscriptionRow | null) ?? null, error: null };
+}
+
+export async function fetchSubscriptionManagementLinks(): Promise<
+  CloudResult<SubscriptionManagementLinks>
+> {
+  const { data, error } = await supabase.functions.invoke(
+    'paddle-subscription-links',
+    { method: 'POST' }
+  );
+  if (error) {
+    return {
+      data: null,
+      error: formatCloudError(error, 'Could not load subscription management links.'),
+    };
+  }
+  const payload = data as { management_urls?: Partial<SubscriptionManagementLinks> } | null;
+  const urls = payload?.management_urls;
+  if (!urls) {
+    return {
+      data: null,
+      error: 'Paddle did not return subscription management links.',
+    };
+  }
+  return {
+    data: {
+      update_payment_method: urls.update_payment_method ?? null,
+      cancel: urls.cancel ?? null,
+    },
+    error: null,
+  };
 }
 
 /**

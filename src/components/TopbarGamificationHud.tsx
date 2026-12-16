@@ -4,11 +4,12 @@ import { MAX_MONTHLY_SHIELDS, XP_VALUES } from '../data/gamification';
 import type { CourseProgressState } from '../types/course';
 import {
   getAvailableShields,
-  getLast7DaysActivity,
+  getThisWeekActivity,
   getRankProgress,
   normalizeGamificationState,
   toLocalDateKey,
 } from '../utils/gamificationEngine';
+import { useLocalNow } from '../utils/useLocalNow';
 import { playPageFlip } from '../utils/soundEngine';
 import {
   AutoShieldSvg,
@@ -50,6 +51,7 @@ export function TopbarGamificationHud({
   const [openMenu, setOpenMenu] = useState<'streak' | 'xp' | null>(null);
   const [shieldTipOpen, setShieldTipOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const now = useLocalNow();
 
   // Smooth rolling XP counter
   useEffect(() => {
@@ -99,14 +101,13 @@ export function TopbarGamificationHud({
 
   const rankInfo = useMemo(() => getRankProgress(gamification.xp), [gamification.xp]);
   const { activeToday, availableShields, weekDays } = useMemo(() => {
-    const now = new Date();
     const todayKey = toLocalDateKey(now);
     return {
       activeToday: gamification.streak.activeDates.includes(todayKey),
       availableShields: getAvailableShields(gamification.streak, now),
-      weekDays: getLast7DaysActivity(gamification.streak, now),
+      weekDays: getThisWeekActivity(gamification.streak, now),
     };
-  }, [gamification.streak]);
+  }, [gamification.streak, now]);
 
   function toggleMenu(menu: 'streak' | 'xp') {
     playPageFlip();
@@ -245,7 +246,8 @@ export function TopbarGamificationHud({
             </div>
 
             <div className="hud-week-card">
-              <div className="hud-week-row" aria-label="Last 7 days activity">
+              <span className="hud-week-caption">This week</span>
+              <div className="hud-week-row" aria-label="This week activity, Sunday to Saturday">
                 {weekDays.map((day, idx) => (
                   <div
                     key={day.dateKey}
@@ -253,7 +255,10 @@ export function TopbarGamificationHud({
                     style={{ '--stagger-i': idx } as React.CSSProperties}
                     data-status={day.status}
                     data-today={day.isToday ? 'true' : undefined}
-                    title={`${day.dateKey}: ${day.status}`}
+                    data-future={day.isFuture ? 'true' : undefined}
+                    title={`${day.dateKey}: ${
+                      day.isFuture ? 'upcoming' : day.isToday ? 'today' : day.status
+                    }`}
                   >
                     <span className="hud-week-dot">
                       {day.status === 'active' ? (

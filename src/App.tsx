@@ -94,6 +94,12 @@ import { isPaddleCheckoutConfigured, startPaddleCheckout } from './lib/paddle';
 import { TopbarGamificationHud, type XpBurstState } from './components/TopbarGamificationHud';
 import { UserAvatar } from './components/UserAvatar';
 import type { LessonTabId } from './components/LessonView';
+import {
+  hasAnalyticsConsent,
+  subscribeAnalyticsConsent,
+  trackEvent,
+  trackPageView,
+} from './utils/analytics';
 
 const AchievementsModal = lazy(() =>
   import('./components/AchievementsModal').then((m) => ({ default: m.AchievementsModal }))
@@ -177,6 +183,18 @@ function getCurrentWorkspaceHash(r: RouteState): string | null {
     return r.tab === 'test' ? `topic/${r.topicId}/test` : `topic/${r.topicId}`;
   }
   return null;
+}
+
+function getAnalyticsRoutePath(r: RouteState): string {
+  const workspaceHash = getCurrentWorkspaceHash(r);
+  if (workspaceHash) return `/#${workspaceHash}`;
+  if (r.view === 'auth') return `/#auth/${r.authMode}`;
+  if (r.view === 'home') {
+    return window.location.pathname.replace(/\/+$/, '').toLowerCase() === '/pricing'
+      ? '/pricing'
+      : '/';
+  }
+  return '/';
 }
 
 function createBaseRoute(overrides: Partial<RouteState> = {}): RouteState {
@@ -307,6 +325,7 @@ export function App() {
   const [achievementsModalOpen, setAchievementsModalOpen] = useState(false);
   const [cloudSyncError, setCloudSyncError] = useState<string | null>(null);
   const [cloudRetryNonce, setCloudRetryNonce] = useState(0);
+  const [subscription, setSubscription] = useState<SubscriptionRow | null>(null);
   const subscriptionRef = useRef<SubscriptionRow | null>(null);
   const [profile, setProfile] = useState<ProfileRow | null>(null);
   const [onboardingSavingGoal, setOnboardingSavingGoal] = useState<OnboardingGoal | null>(null);
@@ -321,6 +340,9 @@ export function App() {
       return false;
     }
   });
+  const [analyticsConsent, setAnalyticsConsent] = useState<boolean>(() =>
+    hasAnalyticsConsent()
+  );
   const cloudReadyOwnerRef = useRef<string | null>(null);
   const cloudLoadGenerationRef = useRef(0);
   const cloudSaveTimerRef = useRef<number | null>(null);
@@ -487,6 +509,8 @@ export function App() {
 
   useEffect(() => subscribePasswordRecovery(setPasswordRecovery), []);
 
+  useEffect(() => subscribeAnalyticsConsent(setAnalyticsConsent), []);
+
   useEffect(() => {
     if (!recentXpBurst) return;
     const timer = window.setTimeout(() => setRecentXpBurst(null), 1600);
@@ -506,6 +530,7 @@ export function App() {
 
     if (!userId) {
       subscriptionRef.current = null;
+      setSubscription(null);
       setProfile(null);
       setOnboardingError(null);
       setCloudSyncError(null);
@@ -524,6 +549,7 @@ export function App() {
       if (cloudLoadGenerationRef.current !== generation) return;
 
       subscriptionRef.current = subscriptionResult.data;
+      setSubscription(subscriptionResult.data);
       setCurrentUser((prev) =>
         prev && prev.id === userId
           ? applyEntitlementToUser(prev, subscriptionResult.data)
@@ -639,8 +665,7 @@ export function App() {
     };
   }, []);
 
-  // Auto-apply monthly streak shields (strictly max 2/month) on load or account switch
-  useEffect(() => {
+  const reconcileCurrentStreak = useCallback(() => {
     const current = envelopeRef.current;
     const norm = normalizeGamificationState(current.data.gamification);
     const reconciled = reconcileStreak(norm.streak);
@@ -673,7 +698,63 @@ export function App() {
         false
       );
     }
-  }, [envelope.ownerKey, pushToasts]);
+    if (reconciled.wasReset) {
+      pushToasts(
+        [
+          {
+            id: `streak-reset-${now.toISOString().slice(0, 10)}-${reconciled.previousStreak}`,
+            kind: 'streak-reset',
+            previousStreak: reconciled.previousStreak,
+          },
+        ],
+        false
+      );
+    }
+  }, [pushToasts]);
+
+  // Reconcile on load/account switch, at local midnight, and when the tab
+  // returns to focus so shield application and streak-loss feedback are timely.
+  useEffect(() => {
+    reconcileCurrentStreak();
+  }, [
+    envelope.ownerKey,
+    envelope.data.gamification?.streak.lastActiveDate,
+    envelope.data.gamification?.streak.currentStreak,
+    reconcileCurrentStreak,
+  ]);
+
+  useEffect(() => {
+    let midnightTimer: number | null = null;
+
+    function scheduleMidnightCheck() {
+      if (midnightTimer !== null) window.clearTimeout(midnightTimer);
+      const now = new Date();
+      const nextMidnight = new Date(now);
+      nextMidnight.setHours(24, 0, 0, 50);
+      midnightTimer = window.setTimeout(() => {
+        reconcileCurrentStreak();
+        scheduleMidnightCheck();
+      }, Math.max(1000, nextMidnight.getTime() - now.getTime()));
+    }
+
+    function onFocus() {
+      reconcileCurrentStreak();
+    }
+    function onVisibilityChange() {
+      if (document.visibilityState === 'visible') reconcileCurrentStreak();
+    }
+
+    scheduleMidnightCheck();
+    window.addEventListener('focus', onFocus);
+    window.addEventListener('pageshow', onFocus);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      if (midnightTimer !== null) window.clearTimeout(midnightTimer);
+      window.removeEventListener('focus', onFocus);
+      window.removeEventListener('pageshow', onFocus);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [reconcileCurrentStreak]);
 
   // Auth & Unregistered Lesson/Capstone Route Guards
   useEffect(() => {
@@ -780,6 +861,41 @@ export function App() {
       document.title = `${topic.id} ${topic.title} — ${tabLabel} | Product Mastery`;
     }
   }, [route]);
+
+  useEffect(() => {
+    if (!analyticsConsent) return;
+    trackPageView({
+      path: getAnalyticsRoutePath(route),
+      view: route.view,
+    });
+  }, [analyticsConsent, route]);
+
+  useEffect(() => {
+    if (!analyticsConsent || route.view !== 'lesson' || !route.topicId) return;
+    trackEvent('lesson_start', {
+      lesson_id: route.topicId,
+      lesson_title: TOPIC_MAP[route.topicId]?.title,
+    });
+  }, [analyticsConsent, route.view, route.topicId]);
+
+  useEffect(() => {
+    if (!currentUser) return;
+    let pendingGoogleAuth = false;
+    try {
+      pendingGoogleAuth =
+        window.sessionStorage.getItem('pm_google_auth_pending') === '1';
+      if (pendingGoogleAuth) {
+        window.sessionStorage.removeItem('pm_google_auth_pending');
+      }
+    } catch {
+      // Ignore storage errors.
+    }
+    if (!pendingGoogleAuth || currentUser.provider !== 'google') return;
+    const createdAt = Date.parse(currentUser.createdAt);
+    const isNewUser =
+      Number.isFinite(createdAt) && Date.now() - createdAt < 5 * 60 * 1000;
+    trackEvent(isNewUser ? 'sign_up' : 'login', { method: 'google' });
+  }, [currentUser]);
 
   const toggleSound = useCallback(() => {
     setSoundEnabledState((prev) => {
@@ -958,6 +1074,7 @@ export function App() {
         return;
       }
       setProfile(result.data);
+      trackEvent('onboarding_goal_selected', { goal });
       if (goal === 'pm-foundations') {
         navigateTopic('1.1', 'study');
       } else if (goal === 'ai-for-pm') {
@@ -1008,7 +1125,9 @@ export function App() {
         userId: currentUser.id,
         email: currentUser.email,
       });
-      if (!result.ok) {
+      if (result.ok) {
+        trackEvent('begin_checkout', { billing_cycle: cycle, plan: 'bundle' });
+      } else {
         window.alert(result.error ?? 'Could not open Paddle checkout. Please try again.');
       }
     },
@@ -1017,6 +1136,7 @@ export function App() {
 
   const handleCheckoutConfirmed = useCallback((subscription: SubscriptionRow) => {
     subscriptionRef.current = subscription;
+    setSubscription(subscription);
     setCurrentUser((prev) => (prev ? applyEntitlementToUser(prev, subscription) : prev));
   }, []);
 
@@ -1433,21 +1553,32 @@ export function App() {
       updater: (
         selected: Record<string, string>,
         checked: Record<string, boolean>
-      ) => { selected: Record<string, string>; checked: Record<string, boolean> }
+      ) => { selected: Record<string, string>; checked: Record<string, boolean> },
+      questionIds?: string[]
     ) => {
       const correctMap = ARENA_CORRECT_MAP;
+      const sessionCorrectMap = questionIds?.length
+        ? Object.fromEntries(
+            questionIds
+              .filter((id) => Object.prototype.hasOwnProperty.call(ARENA_CORRECT_MAP, id))
+              .map((id) => [id, ARENA_CORRECT_MAP[id]])
+          )
+        : correctMap;
       commitProgressWithXp((prev) => {
         const existing = prev.arena;
         const next = updater(
           { ...(existing?.selectedAnswers ?? {}) },
           { ...(existing?.checkedQuestions ?? {}) }
         );
-        const stats = computeQuizStats(next.selected, next.checked, correctMap, 80);
+        const stats = computeQuizStats(next.selected, next.checked, sessionCorrectMap, 80);
         const nextState: CourseProgressState = {
           ...prev,
           arena: {
             ...stats,
-            bestScore: Math.max(existing?.bestScore ?? 0, stats.bestScore),
+            bestScore: Math.min(
+              Math.max(existing?.bestScore ?? 0, stats.bestScore),
+              stats.totalQuestions
+            ),
             passed: Boolean(
               (existing?.totalQuestions === stats.totalQuestions && existing.passed) || stats.passed
             ),
@@ -1586,6 +1717,13 @@ export function App() {
     setProgress((prev) => {
       const existing = prev.arena;
       const targetIds = questionIds ? new Set(questionIds) : null;
+      const resetCorrectMap = targetIds?.size
+        ? Object.fromEntries(
+            [...targetIds]
+              .filter((id) => Object.prototype.hasOwnProperty.call(correctMap, id))
+              .map((id) => [id, correctMap[id]])
+          )
+        : correctMap;
       const isFullReset = !targetIds || targetIds.size >= ARENA_DRILL_COUNT;
 
       const nextSelected: Record<string, string> = {};
@@ -1600,12 +1738,15 @@ export function App() {
         }
       }
 
-      const stats = computeQuizStats(nextSelected, nextChecked, correctMap, 80);
+      const stats = computeQuizStats(nextSelected, nextChecked, resetCorrectMap, 80);
       return {
         ...prev,
         arena: {
           ...stats,
-          bestScore: Math.max(existing?.bestScore ?? 0, stats.bestScore),
+          bestScore: Math.min(
+            Math.max(existing?.bestScore ?? 0, stats.bestScore),
+            stats.totalQuestions
+          ),
           passed: Boolean(
             (existing?.totalQuestions === stats.totalQuestions && existing.passed) || stats.passed
           ),
@@ -2181,6 +2322,7 @@ export function App() {
                 onLogout={handleLogout}
                 onBackToCourse={navigateOverview}
                 onOpenAllAchievements={() => setAchievementsModalOpen(true)}
+                subscription={subscription}
                 onStartCheckout={
                   isPaddleCheckoutConfigured() ? handleStartCheckout : undefined
                 }
@@ -2252,23 +2394,23 @@ export function App() {
                 key={envelope.ownerKey}
                 currentUser={currentUser}
                 progress={progress.arena}
-                onSelectOption={(qId, optId) =>
+                onSelectOption={(qId, optId, questionIds) =>
                   updateArenaState((selected, checked) => ({
                     selected: { ...selected, [qId]: optId },
                     checked,
-                  }))
+                  }), questionIds)
                 }
-                onCheckQuestion={(qId) =>
+                onCheckQuestion={(qId, questionIds) =>
                   updateArenaState((selected, checked) => ({
                     selected,
                     checked: { ...checked, [qId]: true },
-                  }))
+                  }), questionIds)
                 }
-                onSelectAndCheck={(qId, optId) =>
+                onSelectAndCheck={(qId, optId, questionIds) =>
                   updateArenaState((selected, checked) => ({
                     selected: { ...selected, [qId]: optId },
                     checked: { ...checked, [qId]: true },
-                  }))
+                  }), questionIds)
                 }
                 onCheckAll={(questionIds) =>
                   updateArenaState((selected, checked) => {
@@ -2278,7 +2420,7 @@ export function App() {
                       if (!allowed || allowed.has(qId)) nextChecked[qId] = true;
                     }
                     return { selected, checked: nextChecked };
-                  })
+                  }, questionIds)
                 }
                 onReset={handleResetArena}
                 onOpenTopic={(id) => navigateTopic(id, 'study')}

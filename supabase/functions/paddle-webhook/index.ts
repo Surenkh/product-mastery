@@ -270,6 +270,10 @@ function readBillingCycle(data: JsonRecord): string | null {
   return BILLING_CYCLE_BY_INTERVAL[normalized] ?? normalized;
 }
 
+function readManagementUrls(data: JsonRecord): JsonRecord | null {
+  return isRecord(data.management_urls) ? data.management_urls : null;
+}
+
 async function releaseEventClaim(
   supabase: SupabaseClient,
   eventId: string,
@@ -449,8 +453,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
     const currentBillingPeriod = isRecord(data.current_billing_period)
       ? data.current_billing_period
       : null;
+    const managementUrls = readManagementUrls(data);
 
-    const row = {
+    const row: Record<string, unknown> = {
       user_id: rawUserId,
       paddle_customer_id: nonEmptyString(data.customer_id),
       paddle_subscription_id: subscriptionId,
@@ -465,6 +470,16 @@ Deno.serve(async (req: Request): Promise<Response> => {
       cancel_at_period_end: scheduledChange?.action === "cancel",
       updated_at: new Date().toISOString(),
     };
+
+    // Paddle's current webhook payloads typically omit management_urls; this
+    // defensive extraction preserves URLs if a payload does include them,
+    // while leaving previously stored values untouched when they are absent.
+    if (managementUrls) {
+      row.update_payment_method_url = nonEmptyString(
+        managementUrls.update_payment_method,
+      );
+      row.cancel_url = nonEmptyString(managementUrls.cancel);
+    }
 
     const { error: upsertError } = await supabase
       .from("subscriptions")

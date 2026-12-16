@@ -63,6 +63,7 @@ export function MasteryTestTab({
       categories={CATEGORY_META}
       progress={quizProgress}
       isVisible={isVisible}
+      analyticsContext={{ kind: 'lesson', id: lesson.topicId }}
       completionAction={
         shouldGateNext && nextTopicId && onSelectTopic
           ? {

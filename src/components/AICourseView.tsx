@@ -629,6 +629,7 @@ export function AICourseView({
             }}
             progress={quizProgress}
             isVisible={activeTab === 'quiz'}
+            analyticsContext={{ kind: 'ai_course', id: String(course.number) }}
             completionAction={
               isPassed && nextMeta && userIsPro
                 ? {

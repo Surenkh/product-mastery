@@ -17,7 +17,9 @@ import {
   registerWithEmail,
   requestPasswordReset,
   signInWithEmail,
+  signInWithGoogle,
 } from '../state/authStore';
+import { trackEvent } from '../utils/analytics';
 import { playPageFlip } from '../utils/soundEngine';
 
 interface AuthViewProps {
@@ -28,6 +30,31 @@ interface AuthViewProps {
   onChangeMode: (mode: AuthMode) => void;
   onAuthSuccess: (user: AuthUser, isNewUser: boolean) => void;
   onBack: () => void;
+}
+
+const GOOGLE_AUTH_ENABLED = import.meta.env.VITE_ENABLE_GOOGLE_AUTH === 'true';
+
+function GoogleMark() {
+  return (
+    <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" focusable="false">
+      <path
+        fill="#4285F4"
+        d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.4c-.5 2.9-2.2 5.4-4.8 7.1l7.7 6c4.5-4.2 6.8-10.3 6.8-17.1z"
+      />
+      <path
+        fill="#34A853"
+        d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.7 2.2-8.2 2.2-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M10.5 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-8-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.5 10.7l8-6.2z"
+      />
+      <path
+        fill="#EA4335"
+        d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.5 13.3l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"
+      />
+    </svg>
+  );
 }
 
 export function AuthView({
@@ -75,6 +102,7 @@ export function AuthView({
     }
 
     playPageFlip();
+    trackEvent(res.isNewUser ? 'sign_up' : 'login');
     onAuthSuccess(res.user, res.isNewUser);
   }
 
@@ -90,6 +118,28 @@ export function AuthView({
       return;
     }
     setResetNotice('If an account exists for that email, a password reset link is on its way.');
+  }
+
+  async function handleGoogleSignIn() {
+    if (submitting) return;
+    setError(null);
+    setResetNotice(null);
+    setSubmitting(true);
+    try {
+      window.sessionStorage.setItem('pm_google_auth_pending', '1');
+    } catch {
+      // The redirect still works without the analytics hint.
+    }
+    const res = await signInWithGoogle();
+    setSubmitting(false);
+    if (!res.ok) {
+      try {
+        window.sessionStorage.removeItem('pm_google_auth_pending');
+      } catch {
+        // Ignore storage errors.
+      }
+      setError({ message: res.error, field: res.field ?? 'form' });
+    }
   }
 
   const gateBannerCopy =
@@ -224,6 +274,23 @@ export function AuthView({
             <div className="auth-gate-banner" role="status">
               {resetNotice}
             </div>
+          )}
+
+          {GOOGLE_AUTH_ENABLED && (
+            <>
+              <button
+                type="button"
+                className="auth-google-btn"
+                disabled={submitting}
+                onClick={handleGoogleSignIn}
+              >
+                <GoogleMark />
+                <span>Continue with Google</span>
+              </button>
+              <div className="auth-divider" role="separator" aria-label="or">
+                <span>or continue with email</span>
+              </div>
+            </>
           )}
 
           <form className="auth-form" onSubmit={handleEmailSubmit} noValidate>

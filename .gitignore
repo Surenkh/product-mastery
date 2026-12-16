@@ -34,3 +34,6 @@ Thumbs.db
 # Cloudflare Wrangler local state
 .wrangler/
 .dev.vars
+
+# Supabase CLI local link state
+supabase/.temp/

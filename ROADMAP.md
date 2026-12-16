@@ -1,11 +1,11 @@
-# Product Mastery — Launch Roadmap v5.3 (Live App Review Strategy)
+# Product Mastery — Launch Roadmap v5.4 (Live App Review Strategy)
 
 **Status:** Owner decisions applied; execution plan for a January 2027 launch and the 31 January campaign  
-**Date:** 15 December 2026
+**Date:** 16 December 2026
 **Repository:** `Surenkh/product-mastery` (`main`)
 **Related documents:** [README.md](README.md), [ARCHITECTURE.md](ARCHITECTURE.md), [CURRICULUM_PROPOSAL.md](CURRICULUM_PROPOSAL.md), [DESIGN.md](DESIGN.md)
 
-**Implementation snapshot (15 Dec 2026, v5.3):** Milestone 1 strategy changed. A static prelaunch/waitlist site is not safe for Paddle Domain Review; the review surface is the live product. The obsolete `prelaunch/` folder was removed. Legal pages now live in [`public/`](public/terms.html) and are built into the app at `/terms.html`, `/privacy.html`, `/refund.html`, and `/contact.html`. Supabase email/password auth replaces the local mock account store and mock Google chooser; the local simulated plan/billing UI was removed from Account and the paid AI gates. Pricing is now one Pro plan at $8.99/month and $7.19/month yearly ($86.28/year) against $13.99/month. GA4 (`G-SRJ6PRJ5EE`) is consent-gated in the shell. `productmastery.app` is live over HTTPS on Cloudflare Workers Static Assets; `support@productmastery.app` routing is active; Supabase “Confirm email” is temporarily OFF for Paddle review. Milestone 2A code is in place: the initial Supabase SQL migration and Edge Function scaffolding are prepared, cross-device progress sync with monotonic guest merge is wired, Pro entitlement is derived from `subscriptions`, and forgot/reset password, JSON export, account deletion, goal onboarding, error recovery, and Paddle checkout/webhook plumbing are implemented. Remaining actions: run the migration, deploy the two Edge Functions, connect Resend SMTP, and add the Paddle sandbox token and four Price IDs.
+**Implementation snapshot (16 Dec 2026, v5.4):** Milestone 1 strategy changed. A static prelaunch/waitlist site is not safe for Paddle Domain Review; the review surface is the live product. The obsolete `prelaunch/` folder was removed. Legal pages now live in [`public/`](public/terms.html) and are built into the app at `/terms.html`, `/privacy.html`, `/refund.html`, and `/contact.html`. Supabase email/password auth replaces the local mock account store and mock Google chooser; the local simulated plan/billing UI was removed from Account and the paid AI gates. Pricing is now one Pro plan at $8.99/month and $7.19/month yearly ($86.28/year) against $13.99/month. GA4 (`G-SRJ6PRJ5EE`) is consent-gated in the shell. `productmastery.app` is live over HTTPS on Cloudflare Workers Static Assets; `support@productmastery.app` routing is active; Supabase “Confirm email” is temporarily OFF for Paddle review. Milestone 2A is implemented (cloud progress sync, guest merge, server-derived Pro entitlement, password reset, export/delete flows, onboarding, Paddle checkout/webhook plumbing). Milestone 2B adds subscription-management links (002 SQL columns plus on-demand Paddle API fetch), SEO/social assets (`/pricing`, sitemap, robots, 1200×630 OG image, canonical and refreshed JSON-LD), consent-gated SPA page views and funnel events, gated Google OAuth, Arena session-aligned grading, Sunday–Saturday “This week” strips with midnight/focus streak reconciliation, and a 375–430px mobile overflow audit. Remaining owner actions: run migration 002, deploy `paddle-subscription-links`, set `PADDLE_API_KEY`, connect Resend SMTP, and add the Paddle token and Price IDs.
 
 ---
 
@@ -463,7 +463,7 @@ paddle_events (
 
 - Cloudflare Pages handles static delivery, TLS, custom domains, redirects, and headers (via `_headers`/`_redirects`).
 - SEO basics are supported, but hosting alone does not produce rankings. Add canonical tags, OG image, `og:url`, `robots.txt`, `sitemap.xml`, accurate JSON-LD, Google Search Console verification, and GA4/Search Console linking.
-- The current `index.html` structured data is stale (25 lessons/41 examples vs 10 live/59 examples); update it.
+- The `index.html` structured data was refreshed in v5.4 to the live counts (10 live lessons, 59 worked examples, 30 AI courses, 131 Arena drills), with canonical, OG/Twitter tags, `robots.txt`, sitemap, and a branded 1200×630 OG image.
 - Hash routing limits indexing of individual lessons. Path-based routes + prerendering is a post-validation SEO project if organic search becomes a primary channel.
 - Initial growth relies on organic social/community and paid conversion; SEO is a longer-term compounding channel.
 - Disable the GitHub Pages workflow after Cloudflare Pages is live. Keep GitHub for code, pull requests, and CI.

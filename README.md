@@ -102,6 +102,8 @@ Production runs on **Cloudflare Workers Static Assets**:
 - Supabase env vars: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
 - Optional build-time config: `VITE_PADDLE_CLIENT_TOKEN`, `VITE_PADDLE_ENV`, and the four
   `VITE_PADDLE_PRICE_*` IDs described below. Checkout buttons stay hidden until these are set.
+- Optional Google OAuth: set `VITE_ENABLE_GOOGLE_AUTH=true` only after enabling the Google
+  provider in Supabase Auth. The button is hidden by default.
 
 Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `/privacy.html`, `/refund.html`, `/contact.html`). Do not use GitHub Pages for the commercial site.
 
@@ -122,6 +124,8 @@ Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `
   `user_progress`, `subscriptions` (read-only for clients), and the service-role webhook ledger,
   with RLS and the signup trigger. Cross-device progress sync and server-derived Pro access
   require this migration.
+- Also run [`supabase/migrations/002_subscription_management_urls.sql`](supabase/migrations/002_subscription_management_urls.sql)
+  for the subscription-management URL cache columns.
 - Guest progress is merged monotonically into the account on signup/login. Progress is debounced
   to Supabase and flushed on page hide; a visible banner offers Retry if sync fails. Pro
   entitlement is derived only from `subscriptions` (active/trialing, or canceled within the paid
@@ -135,6 +139,12 @@ Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `
   the Supabase CLI; the webhook must be deployed with `--no-verify-jwt` and configured with the
   `PADDLE_WEBHOOK_SECRET` secret. See [`supabase/README.md`](supabase/README.md) for SQL,
   deployment, webhook event, and custom-data (`user_id`) instructions.
+- Deploy `supabase/functions/paddle-subscription-links` and set the server-side `PADDLE_API_KEY`
+  secret for fresh Paddle management/cancel links. Paddle's current webhook payloads omit
+  `management_urls`; the Account page calls this function on demand for active Pro users.
+- GA4 is consent-gated. The app tracks SPA page views and funnel events (`sign_up`, `login`,
+  `onboarding_goal_selected`, `lesson_start`, `lesson_complete`, `quiz_attempt`, `quiz_pass`,
+  `ai_course_complete`, `paywall_view`, `begin_checkout`, `manage_subscription_click`) with no PII.
 
 ---
 

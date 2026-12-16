@@ -66,6 +66,43 @@ export function GamificationFeedbackOverlay({
           );
         }
 
+        if (item.kind === 'streak-reset') {
+          return (
+            <div
+              key={item.id}
+              className="gamification-toast"
+              data-kind="streak-reset"
+              role="status"
+              aria-live="polite"
+            >
+              <div className="gamification-toast-icon-chip">
+                <StreakFlameSvg active={false} size={26} />
+              </div>
+              <div className="gamification-toast-body">
+                <div className="gamification-toast-kicker">
+                  <span>Welcome back</span>
+                </div>
+                <strong className="gamification-toast-title">
+                  Your {item.previousStreak}-day streak ended
+                </strong>
+                <p className="gamification-toast-desc">
+                  No pressure — today is a fresh page. One lesson or one quick drill starts a new
+                  streak.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="gamification-toast-close"
+                aria-label="Dismiss notification"
+                onClick={() => onDismiss(item.id)}
+              >
+                <X size={14} aria-hidden="true" />
+              </button>
+              <div className="toast-countdown-bar" aria-hidden="true" />
+            </div>
+          );
+        }
+
         if (item.kind === 'achievement') {
           return (
             <div

@@ -59,9 +59,13 @@ function drawRandomSessionDrills(
 interface QuizArenaViewProps {
   currentUser: AuthUser | null;
   progress?: TopicQuizProgress;
-  onSelectOption: (questionId: string, optionId: string) => void;
-  onCheckQuestion: (questionId: string) => void;
-  onSelectAndCheck: (questionId: string, optionId: string) => void;
+  onSelectOption: (questionId: string, optionId: string, questionIds?: string[]) => void;
+  onCheckQuestion: (questionId: string, questionIds?: string[]) => void;
+  onSelectAndCheck: (
+    questionId: string,
+    optionId: string,
+    questionIds?: string[]
+  ) => void;
   onCheckAll: (questionIds?: string[]) => void;
   onReset: (questionIds?: string[]) => void;
   onOpenTopic: (topicId: string) => void;
@@ -282,6 +286,7 @@ export function QuizArenaView({
         questionPrefix="D"
         progress={progress}
         isVisible={true}
+        analyticsContext={{ kind: 'arena', id: isGuest ? 'guest_preview' : filter }}
         guestGate={
           isGuest
             ? {
@@ -337,9 +342,13 @@ export function QuizArenaView({
             </button>
           );
         }}
-        onSelectOption={onSelectOption}
-        onCheckQuestion={onCheckQuestion}
-        onSelectAndCheck={onSelectAndCheck}
+        onSelectOption={(questionId, optionId) =>
+          onSelectOption(questionId, optionId, sessionIds)
+        }
+        onCheckQuestion={(questionId) => onCheckQuestion(questionId, sessionIds)}
+        onSelectAndCheck={(questionId, optionId) =>
+          onSelectAndCheck(questionId, optionId, sessionIds)
+        }
         onCheckAll={() => onCheckAll(sessionIds)}
         onReset={() => onReset(sessionIds)}
       />

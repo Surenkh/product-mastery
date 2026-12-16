@@ -1,6 +1,7 @@
 import type { User } from '@supabase/supabase-js';
 import type {
   AuthResult,
+  AuthFieldKey,
   AuthUser,
   AvatarColor,
   RegisterEmailInput,
@@ -258,6 +259,33 @@ export async function signInWithEmail(input: SignInEmailInput): Promise<AuthResu
     return { ok: true, user: cachedAuthUser, isNewUser: false };
   } catch (error) {
     return { ok: false, error: authError(error, 'Could not sign you in.'), field: 'form' };
+  }
+}
+
+export async function signInWithGoogle(): Promise<{
+  ok: true;
+} | { ok: false; error: string; field?: AuthFieldKey }> {
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.origin,
+      },
+    });
+    if (error) {
+      return {
+        ok: false,
+        error: authError(error, 'Could not start Google sign-in.'),
+        field: 'form',
+      };
+    }
+    return { ok: true };
+  } catch (error) {
+    return {
+      ok: false,
+      error: authError(error, 'Could not start Google sign-in.'),
+      field: 'form',
+    };
   }
 }
 

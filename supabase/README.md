@@ -1,9 +1,11 @@
 # Supabase backend scaffolding
 
-This folder adds the database schema and two Supabase Edge Functions for Product Mastery:
+This folder adds the database schema and three Supabase Edge Functions for Product Mastery:
 
 - `migrations/001_initial_schema.sql` - tables, RLS, triggers, and grants.
+- `migrations/002_subscription_management_urls.sql` - adds Paddle management-link cache columns to `subscriptions`.
 - `functions/paddle-webhook/` - verifies Paddle Billing webhooks and reconciles `public.subscriptions`.
+- `functions/paddle-subscription-links/` - returns fresh Paddle management URLs for the signed-in user.
 - `functions/delete-account/` - deletes the signed-in user's own account.
 
 Nothing here is applied automatically. No secrets or real project keys are stored in this folder.
@@ -15,7 +17,8 @@ The migration is intended to be run by hand in the Supabase Dashboard:
 1. Open the Supabase project referenced by `VITE_SUPABASE_URL`.
 2. Go to **SQL Editor -> New query**.
 3. Paste the full contents of `migrations/001_initial_schema.sql` and click **Run**.
-4. Run it as the project owner / `postgres` (the SQL Editor default), because it creates a trigger on `auth.users`.
+4. Run `migrations/002_subscription_management_urls.sql` in the SQL Editor as well.
+5. Run them as the project owner / `postgres` (the SQL Editor default), because 001 creates a trigger on `auth.users`.
 
 No direct database connection is made by this repository. The script is written to be safe to re-run for the same schema, but it is meant as a one-time initial migration. It also backfills `public.profiles` for auth users that already exist.
 
@@ -45,20 +48,24 @@ Supabase automatically injects these standard Edge Function variables:
 
 | Variable | Used by | Purpose |
 | --- | --- | --- |
-| `SUPABASE_URL` | both functions | Project API URL. |
-| `SUPABASE_ANON_KEY` | `delete-account` | Validates the caller's access token via `auth.getUser(token)`. |
-| `SUPABASE_SERVICE_ROLE_KEY` | both functions | Service-role client for RLS-bypassing writes and `auth.admin.deleteUser()`. |
+| `SUPABASE_URL` | all functions | Project API URL. |
+| `SUPABASE_ANON_KEY` | `delete-account`, `paddle-subscription-links` | Validates the caller's access token via `auth.getUser(token)`. |
+| `SUPABASE_SERVICE_ROLE_KEY` | all functions | Service-role client for RLS-bypassing reads/writes and `auth.admin.deleteUser()`. |
 
-Newer Supabase projects may expose the newer key dictionaries instead. Both functions automatically fall back to the `"default"` entry of `SUPABASE_PUBLISHABLE_KEYS` (for anon) and `SUPABASE_SECRET_KEYS` (for service role) when the legacy variable above is absent.
+Newer Supabase projects may expose the newer key dictionaries instead. All three functions automatically fall back to the `"default"` entry of `SUPABASE_PUBLISHABLE_KEYS` (for anon) and `SUPABASE_SECRET_KEYS` (for service role) when the legacy variable above is absent.
 
 Set this secret manually:
 
 | Secret | Value |
 | --- | --- |
 | `PADDLE_WEBHOOK_SECRET` | The endpoint secret key of the Paddle notification destination (not a Paddle API key and not the client-side token). |
+| `PADDLE_API_KEY` | Paddle Billing API key used by `paddle-subscription-links` to fetch fresh subscription management URLs. |
+| `PADDLE_API_ENV` (optional) | `sandbox` or `production`; inferred from the API key prefix when omitted. |
 
 ```sh
 supabase secrets set PADDLE_WEBHOOK_SECRET="<paddle-endpoint-secret-key>"
+supabase secrets set PADDLE_API_KEY="<paddle-billing-api-key>"
+supabase secrets set PADDLE_API_ENV="sandbox"   # or production
 ```
 
 The app's publishable key (`VITE_SUPABASE_PUBLISHABLE_KEY`) is a public browser key and is separate from these server-side secrets. Never put the service-role/secret key or `PADDLE_WEBHOOK_SECRET` in a `VITE_*` variable, client code, or version control.
@@ -76,16 +83,21 @@ Deploy:
 
 ```sh
 supabase functions deploy paddle-webhook --no-verify-jwt
+supabase functions deploy paddle-subscription-links
 supabase functions deploy delete-account
 ```
 
 - `paddle-webhook` must skip the platform JWT check because Paddle cannot send a Supabase JWT. If the CLI version asks for confirmation, confirm the deployment (or manage `verify_jwt` through `supabase/config.toml`). It authenticates every request with the Paddle signature instead.
+- `paddle-subscription-links` keeps the default platform JWT verification enabled and also validates the caller's token. It uses `PADDLE_API_KEY` to fetch temporary Paddle management URLs.
 - `delete-account` keeps the default platform JWT verification enabled and also validates the token inside the function.
 
 Function URLs:
 
 - Paddle webhook: `https://<project-ref>.supabase.co/functions/v1/paddle-webhook`
+- Subscription links: `https://<project-ref>.supabase.co/functions/v1/paddle-subscription-links`
 - Delete account: `https://<project-ref>.supabase.co/functions/v1/delete-account`
+
+**Paddle management URLs:** Paddle currently omits `management_urls` from subscription webhook payloads and treats its management links as temporary. The webhook still defensively stores these fields if a payload includes them, but the Account page calls `paddle-subscription-links` to fetch fresh links with `PADDLE_API_KEY` whenever it opens for a Pro user.
 
 ## 4. Paddle notification destination
 

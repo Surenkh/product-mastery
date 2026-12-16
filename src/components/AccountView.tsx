@@ -14,12 +14,21 @@ import type { AuthUser, BillingCycle } from '../types/auth';
 import type { CourseProgressState } from '../types/course';
 import { updateProfile } from '../state/authStore';
 import { clearProgress } from '../state/progressStore';
-import { deleteMyAccount, fetchProfile, fetchSubscription } from '../lib/cloudData';
+import {
+  deleteMyAccount,
+  fetchProfile,
+  fetchSubscription,
+  fetchSubscriptionManagementLinks,
+  type SubscriptionManagementLinks,
+  type SubscriptionRow,
+} from '../lib/cloudData';
 import { compressAvatarFile } from '../utils/avatarImage';
+import { trackEvent } from '../utils/analytics';
+import { useLocalNow } from '../utils/useLocalNow';
 import {
   evaluateAchievements,
   getAvailableShields,
-  getLast7DaysActivity,
+  getThisWeekActivity,
   getRankProgress,
   normalizeGamificationState,
   toLocalDateKey,
@@ -43,6 +52,7 @@ interface AccountViewProps {
   onBackToCourse: () => void;
   onOpenAllAchievements: () => void;
   onStartCheckout?: (cycle: BillingCycle) => void;
+  subscription: SubscriptionRow | null;
 }
 
 export function AccountView({
@@ -53,6 +63,7 @@ export function AccountView({
   onBackToCourse,
   onOpenAllAchievements,
   onStartCheckout,
+  subscription,
 }: AccountViewProps) {
   const [firstName, setFirstName] = useState(user.firstName);
   const [lastName, setLastName] = useState(user.lastName);
@@ -63,6 +74,9 @@ export function AccountView({
   const [privacyBusy, setPrivacyBusy] = useState(false);
   const [privacyError, setPrivacyError] = useState<string | null>(null);
   const [privacyMessage, setPrivacyMessage] = useState<string | null>(null);
+  const [managementLinks, setManagementLinks] =
+    useState<SubscriptionManagementLinks | null>(null);
+  const [managementError, setManagementError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -71,6 +85,48 @@ export function AccountView({
     setPhotoUrl(user.photoUrl);
     setError(null);
   }, [user]);
+
+  useEffect(() => {
+    if (user.plan !== 'bundle') {
+      setManagementLinks(null);
+      setManagementError(null);
+      return;
+    }
+
+    let cancelled = false;
+    const stored: SubscriptionManagementLinks | null = subscription
+      ? {
+          update_payment_method: subscription.update_payment_method_url ?? null,
+          cancel: subscription.cancel_url ?? null,
+        }
+      : null;
+    const hasStoredLinks = Boolean(
+      stored?.update_payment_method || stored?.cancel
+    );
+    if (stored && hasStoredLinks) setManagementLinks(stored);
+    setManagementError(null);
+
+    void fetchSubscriptionManagementLinks().then((result) => {
+      if (cancelled) return;
+      if (result.data && (result.data.update_payment_method || result.data.cancel)) {
+        setManagementLinks(result.data);
+        setManagementError(null);
+      } else if (!hasStoredLinks) {
+        setManagementError(
+          result.error ?? 'Subscription management links are not available yet.'
+        );
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    user.id,
+    user.plan,
+    subscription?.update_payment_method_url,
+    subscription?.cancel_url,
+  ]);
 
   const isDirty =
     firstName.trim() !== user.firstName ||
@@ -200,12 +256,33 @@ export function AccountView({
     onLogout();
   }
 
-  const now = new Date();
+  const now = useLocalNow();
   const gamification = normalizeGamificationState(progress.gamification, now);
   const rank = getRankProgress(gamification.xp);
   const shieldsLeft = getAvailableShields(gamification.streak, now);
   const activeToday = gamification.streak.activeDates.includes(toLocalDateKey(now));
-  const weekDays = getLast7DaysActivity(gamification.streak, now);
+  const weekDays = getThisWeekActivity(gamification.streak, now);
+  const subscriptionStatus = (subscription?.status ?? '').toLowerCase();
+  const cancellationScheduled =
+    user.plan === 'bundle' &&
+    (subscriptionStatus === 'canceled' ||
+      subscriptionStatus === 'cancelled' ||
+      Boolean(subscription?.cancel_at_period_end));
+  const periodEndIso = user.renewalDate ?? subscription?.current_period_end ?? null;
+  const periodEndFormatted =
+    periodEndIso && !Number.isNaN(Date.parse(periodEndIso))
+      ? new Date(periodEndIso).toLocaleDateString(undefined, {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+        })
+      : null;
+  const periodEndLabel =
+    subscriptionStatus === 'trialing'
+      ? 'Trial ends'
+      : cancellationScheduled
+        ? 'Access ends'
+        : 'Renews';
   const allAchievements = evaluateAchievements(progress, now);
   const unlockedBadges = allAchievements.filter((a) => a.unlocked);
   const lockedByProgress = allAchievements
@@ -263,21 +340,69 @@ export function AccountView({
         </div>
         {user.plan === 'bundle' ? (
           <>
-            <p className="account-lead">
-              Pro is active. Your subscription is billed{' '}
-              {user.billingCycle === 'yearly' ? 'yearly' : 'monthly'}.
-              {user.renewalDate
-                ? ` Current period ends ${new Date(user.renewalDate).toLocaleDateString(undefined, {
-                    year: 'numeric',
-                    month: 'short',
-                    day: 'numeric',
-                  })}.`
-                : ''}
-            </p>
+            <div className="account-plan-details">
+              <div>
+                <span>Plan</span>
+                <strong>Product Mastery Pro</strong>
+              </div>
+              <div>
+                <span>Billing cycle</span>
+                <strong>{user.billingCycle === 'yearly' ? 'Yearly' : 'Monthly'}</strong>
+              </div>
+              <div>
+                <span>{periodEndLabel}</span>
+                <strong>{periodEndFormatted ?? '—'}</strong>
+              </div>
+            </div>
+            {cancellationScheduled && periodEndFormatted ? (
+              <p className="account-plan-note">
+                Your subscription is set to cancel. Pro access remains active until{' '}
+                {periodEndFormatted}.
+              </p>
+            ) : null}
             <p className="account-lead">
               All live Product Course lessons, all 30 visual AI courses, and all Arena drills are
               available.
             </p>
+            <div className="account-plan-links">
+              {managementLinks?.cancel ? (
+                <a
+                  className="btn-primary"
+                  href={managementLinks.cancel}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('manage_subscription_click', { action: 'manage_or_cancel' })
+                  }
+                >
+                  Manage / Cancel Subscription
+                </a>
+              ) : null}
+              {managementLinks?.update_payment_method ? (
+                <a
+                  className="btn-secondary"
+                  href={managementLinks.update_payment_method}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('manage_subscription_click', {
+                      action: 'update_payment_method',
+                    })
+                  }
+                >
+                  Update Payment Method
+                </a>
+              ) : null}
+            </div>
+            {!managementLinks && !managementError ? (
+              <p className="account-plan-note">Loading subscription management links…</p>
+            ) : null}
+            {!managementLinks && managementError ? (
+              <p className="account-plan-note" role="status">
+                Subscription management links could not be loaded right now. Please try again
+                shortly or contact support@productmastery.app.
+              </p>
+            ) : null}
           </>
         ) : (
           <>
@@ -505,8 +630,8 @@ export function AccountView({
             </div>
           </div>
 
-          <div className="account-week-row" aria-label="Last 7 days learning streak">
-            <span className="account-week-label">Last 7 days</span>
+          <div className="account-week-row" aria-label="This week learning activity, Sunday to Saturday">
+            <span className="account-week-label">This week</span>
             <div className="account-week-pills">
               {weekDays.map((day) => (
                 <span
@@ -514,7 +639,10 @@ export function AccountView({
                   className="account-week-pill"
                   data-status={day.status}
                   data-today={day.isToday ? 'true' : undefined}
-                  title={`${day.dateKey}: ${day.status}`}
+                  data-future={day.isFuture ? 'true' : undefined}
+                  title={`${day.dateKey}: ${
+                    day.isFuture ? 'upcoming' : day.isToday ? 'today' : day.status
+                  }`}
                 >
                   <span>{day.weekdayShort}</span>
                   {day.status === 'active' ? (

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -22,6 +22,12 @@ import {
   playWrongThud,
 } from '../utils/soundEngine';
 import { CitationList } from './CitationList';
+import { trackEvent } from '../utils/analytics';
+
+export type QuizAnalyticsContext = {
+  kind: 'lesson' | 'capstone' | 'ai_course' | 'arena';
+  id?: string;
+};
 
 export interface QuizCategoryMeta {
   key: QuestionCategory;
@@ -53,6 +59,7 @@ interface NotebookQuizRunnerProps {
   renderScenarioFooter?: (question: QuizQuestion) => ReactNode;
   studyClues?: Record<QuestionCategory, { title: string; copy: string }>;
   hintToggleLabels?: { show: string; hide: string };
+  analyticsContext?: QuizAnalyticsContext;
   onSelectOption: (questionId: string, optionId: string) => void;
   onCheckQuestion: (questionId: string) => void;
   onSelectAndCheck: (questionId: string, optionId: string) => void;
@@ -203,6 +210,7 @@ export function NotebookQuizRunner({
   renderScenarioFooter,
   studyClues,
   hintToggleLabels,
+  analyticsContext,
   onSelectOption,
   onCheckQuestion,
   onSelectAndCheck,
@@ -279,6 +287,38 @@ export function NotebookQuizRunner({
     orderedQuestions.length > 0 ? Math.round((checkedCount / orderedQuestions.length) * 100) : 0;
   const allChecked = checkedCount === orderedQuestions.length && orderedQuestions.length > 0;
   const passed = allChecked && pct >= passingPercentage;
+  const previousAllCheckedRef = useRef(allChecked);
+
+  // Report a completed attempt once per all-checked transition. Persisted
+  // completed attempts do not re-fire when the learner reopens the quiz.
+  useEffect(() => {
+    const wasAllChecked = previousAllCheckedRef.current;
+    previousAllCheckedRef.current = allChecked;
+    if (!analyticsContext || !allChecked || wasAllChecked) return;
+
+    const baseParams = {
+      quiz_kind: analyticsContext.kind,
+      quiz_id: analyticsContext.id,
+      question_count: orderedQuestions.length,
+      correct_count: correctCount,
+      score_percent: pct,
+    };
+    trackEvent('quiz_attempt', baseParams);
+    if (!passed) return;
+    trackEvent('quiz_pass', baseParams);
+    if (analyticsContext.kind === 'lesson') {
+      trackEvent('lesson_complete', {
+        lesson_id: analyticsContext.id,
+        score_percent: pct,
+      });
+    }
+    if (analyticsContext.kind === 'ai_course') {
+      trackEvent('ai_course_complete', {
+        course_number: analyticsContext.id,
+        score_percent: pct,
+      });
+    }
+  }, [allChecked, analyticsContext, correctCount, orderedQuestions.length, passed, pct]);
 
   const questionNumbers = useMemo(() => {
     const map: Record<string, number> = {};

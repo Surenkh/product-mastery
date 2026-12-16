@@ -55,6 +55,7 @@ export function CapstoneView({
         questionPrefix="C"
         progress={progress}
         isVisible={true}
+        analyticsContext={{ kind: 'capstone', id: pillar.id }}
         onSelectOption={onSelectOption}
         onCheckQuestion={onCheckQuestion}
         onSelectAndCheck={onSelectAndCheck}

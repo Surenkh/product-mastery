@@ -9,6 +9,7 @@ interface ImportMetaEnv {
   readonly VITE_PADDLE_PRICE_MONTHLY_LIST?: string;
   readonly VITE_PADDLE_PRICE_YEARLY_LAUNCH?: string;
   readonly VITE_PADDLE_PRICE_YEARLY_LIST?: string;
+  readonly VITE_ENABLE_GOOGLE_AUTH?: string;
 }
 
 interface ImportMeta {

@@ -8,6 +8,7 @@ import {
 } from '../data/subscriptions';
 import type { AuthUser } from '../types/auth';
 import { playHighlighterSwipe } from '../utils/soundEngine';
+import { trackEvent } from '../utils/analytics';
 
 interface AIProGateCardProps {
   currentUser: AuthUser | null;
@@ -42,6 +43,13 @@ export function AIProGateCard({
     }, 1000);
     return () => window.clearInterval(id);
   }, [deadline]);
+
+  useEffect(() => {
+    trackEvent('paywall_view', {
+      source: targetCourseNumber ? 'ai_course' : 'ai_hub',
+      target_course: targetCourseNumber,
+    });
+  }, [targetCourseNumber]);
 
   const time = splitRemainingTime(msLeft);
   const price = getPriceSummary('bundle', cycle);
