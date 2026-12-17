@@ -1,7 +1,7 @@
 import type { BillingCycle } from '../types/auth';
 import { supabase } from './supabase';
 
-export const POLAR_MONTHLY_LAUNCH_DEADLINE_ISO = '2027-01-15T23:59:59Z';
+export const POLAR_MONTHLY_LAUNCH_DEADLINE_ISO = '2027-01-31T23:59:59Z';
 export const POLAR_YEARLY_LAUNCH_DEADLINE_ISO = '2027-01-31T23:59:59Z';
 
 export type PolarPriceTier = 'launch' | 'list';

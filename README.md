@@ -152,8 +152,8 @@ Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `
   or canceled within the paid period), never from localStorage.
 - Polar checkout is server-driven. `polar-checkout` verifies the Supabase user JWT, maps
   `billingCycle` to `POLAR_PRODUCT_MONTHLY_LAUNCH` / `POLAR_PRODUCT_YEARLY_LAUNCH` (with
-  `POLAR_PRODUCT_MONTHLY_LIST` after 2027-01-15 and `POLAR_PRODUCT_YEARLY_LIST` after 2027-01-31
-  as fallbacks), and creates the Polar Checkout Session with `external_customer_id = user.id`,
+  `POLAR_PRODUCT_MONTHLY_LIST` and `POLAR_PRODUCT_YEARLY_LIST` after 2027-01-31 as fallbacks),
+  and creates the Polar Checkout Session with `external_customer_id = user.id`,
   `customer_email`, `metadata.user_id` and the `?checkout=success` return URL. The browser only
   receives `{ url }`.
 - After returning from Polar checkout, `CheckoutConfirmation` polls `public.subscriptions` until

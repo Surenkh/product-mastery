@@ -91,7 +91,7 @@ Set these Polar secrets manually:
 | `POLAR_API_ENV` | `sandbox` to use `https://sandbox-api.polar.sh/v1`; `production` (default when omitted) to use `https://api.polar.sh/v1`. |
 | `POLAR_WEBHOOK_SECRET` | Webhook endpoint secret from Polar (`whsec_...`). Used by `polar-webhook` for Standard Webhooks HMAC-SHA256 verification. |
 | `POLAR_PRODUCT_MONTHLY_LAUNCH` | Polar product ID for Product Mastery Pro monthly at the Founding Launch price ($8.99/mo). |
-| `POLAR_PRODUCT_MONTHLY_LIST` | Polar product ID for Product Mastery Pro monthly list price ($13.99/mo), used after 2027-01-15T23:59:59Z. |
+| `POLAR_PRODUCT_MONTHLY_LIST` | Polar product ID for Product Mastery Pro monthly list price ($13.99/mo), used after 2027-01-31T23:59:59Z. |
 | `POLAR_PRODUCT_YEARLY_LAUNCH` | Polar product ID for Product Mastery Pro yearly at the Founding Launch price ($86.28/yr). |
 | `POLAR_PRODUCT_YEARLY_LIST` | Polar product ID for Product Mastery Pro yearly list price ($167.88/yr), used after 2027-01-31T23:59:59Z. |
 

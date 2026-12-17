@@ -16,7 +16,7 @@
 //   POLAR_API_ENV             - "sandbox" or "production" (default production)
 //   POLAR_PRODUCT_MONTHLY_LAUNCH
 //   POLAR_PRODUCT_YEARLY_LAUNCH
-//   POLAR_PRODUCT_MONTHLY_LIST (optional fallback after 2027-01-15T23:59:59Z)
+//   POLAR_PRODUCT_MONTHLY_LIST (optional fallback after 2027-01-31T23:59:59Z)
 //   POLAR_PRODUCT_YEARLY_LIST  (optional fallback after 2027-01-31T23:59:59Z)
 //
 // Deploy (keep the default platform JWT verification):
@@ -43,10 +43,11 @@ import {
 type BillingCycle = "monthly" | "yearly";
 type ProductTier = "launch" | "list";
 
-// Monthly keeps the Founding Launch product through 15 Jan 2027; yearly keeps
-// it through the end of the campaign on 31 Jan 2027. List products are the
-// fallback after those cutoffs in the matching environment variables.
-const MONTHLY_LAUNCH_ENDS_AT_MS = Date.parse("2027-01-15T23:59:59Z");
+// Both monthly and yearly keep the Founding Launch products through the end
+// of the campaign on 31 Jan 2027 (the free Founding Beta pass ends 15 Jan
+// 2027 and is unrelated to pricing). List products are the fallback after
+// this cutoff in the matching environment variables.
+const MONTHLY_LAUNCH_ENDS_AT_MS = Date.parse("2027-01-31T23:59:59Z");
 const YEARLY_LAUNCH_ENDS_AT_MS = Date.parse("2027-01-31T23:59:59Z");
 
 const PRODUCT_ENV_BY_CYCLE: Record<
