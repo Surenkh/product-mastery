@@ -328,6 +328,7 @@ function loadInitialTheme(): ThemeMode {
 
 export function App() {
   const [route, setRoute] = useState<RouteState>(() => parseHashRoute());
+  const lastTrackedPageRef = useRef<string | null>(null);
   const [theme, setTheme] = useState<ThemeMode>(() => loadInitialTheme());
   const [soundEnabled, setSoundEnabledState] = useState<boolean>(() => getSoundEnabled());
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -517,6 +518,24 @@ export function App() {
     },
     [pushToasts]
   );
+
+  const trackStudyCompleteOnce = useCallback((topicId: string) => {
+    const markerKey = `pm_study_complete_v1_${envelopeRef.current.ownerKey}_${topicId}`;
+    try {
+      if (window.localStorage.getItem(markerKey) === '1') return;
+    } catch {
+      // Best-effort dedupe; still send the event if storage is unavailable.
+    }
+    trackValueEvent('lesson_study_complete', {
+      content_id: topicId,
+      pillar_id: TOPIC_MAP[topicId]?.pillarId,
+    });
+    try {
+      window.localStorage.setItem(markerKey, '1');
+    } catch {
+      // Ignore storage errors.
+    }
+  }, []);
 
   const [loadedLesson, setLoadedLesson] = useState<LessonContent | undefined>(() =>
     route.topicId ? getCachedLessonContent(route.topicId) : undefined
@@ -1030,11 +1049,17 @@ export function App() {
   }, [route]);
 
   useEffect(() => {
-    if (!analyticsConsent) return;
-    trackPageView({
-      path: getAnalyticsRoutePath(route),
-      view: route.view,
-    });
+    if (!analyticsConsent) {
+      lastTrackedPageRef.current = null;
+      return;
+    }
+    const path = getAnalyticsRoutePath(route);
+    const routeKey = `${path}|${route.view}`;
+    // Tab switches update both the hash and local route state. De-duplicate
+    // those consecutive identical route states so one navigation is one page_view.
+    if (lastTrackedPageRef.current === routeKey) return;
+    lastTrackedPageRef.current = routeKey;
+    trackPageView({ path, view: route.view });
   }, [analyticsConsent, route]);
 
   useEffect(() => {
@@ -1511,6 +1536,11 @@ export function App() {
           playSparkIfNoMajor: true,
         };
       });
+      trackValueEvent('practical_example_opened', {
+        content_id: tid,
+        pillar_id: TOPIC_MAP[tid]?.pillarId,
+        example_key: slug.slice(0, 100),
+      });
     },
     [route.topicId, commitProgressWithXp]
   );
@@ -1519,6 +1549,7 @@ export function App() {
     (itemId: string) => {
       if (!route.topicId) return;
       const tid = route.topicId;
+      let studyCompleted = false;
       commitProgressWithXp((prev) => {
         const current = prev.playbookChecks[tid] ?? {};
         const nextVal = !current[itemId];
@@ -1547,6 +1578,7 @@ export function App() {
                 nextState.quickChecks[tid]?.[c.quickCheck.id] === c.quickCheck.correctOptionId
             );
             if (allPlaybookDone && allQcsDone) {
+              studyCompleted = true;
               xpRequests.push({
                 key: `study:${tid}`,
                 amount: XP_VALUES.lessonStudyComplete,
@@ -1557,14 +1589,23 @@ export function App() {
         }
         return { nextState, xpRequests };
       });
+      if (studyCompleted) trackStudyCompleteOnce(tid);
     },
-    [route.topicId, activeLesson, commitProgressWithXp]
+    [route.topicId, activeLesson, commitProgressWithXp, trackStudyCompleteOnce]
   );
 
   const handleSelectQuickCheck = useCallback(
     (checkId: string, optionId: string) => {
       if (!route.topicId) return;
       const tid = route.topicId;
+      const targetChapter =
+        activeLesson && activeLesson.topicId === tid
+          ? activeLesson.chapters.find((c) => c.quickCheck?.id === checkId)
+          : undefined;
+      const isCorrect = Boolean(
+        targetChapter?.quickCheck && targetChapter.quickCheck.correctOptionId === optionId
+      );
+      let studyCompleted = false;
       commitProgressWithXp((prev) => {
         const current = prev.quickChecks[tid] ?? {};
         const nextQuickTopic = { ...current, [checkId]: optionId };
@@ -1577,8 +1618,7 @@ export function App() {
         };
         const xpRequests: XpAwardRequest[] = [];
         if (activeLesson && activeLesson.topicId === tid) {
-          const targetChapter = activeLesson.chapters.find((c) => c.quickCheck?.id === checkId);
-          if (targetChapter?.quickCheck && targetChapter.quickCheck.correctOptionId === optionId) {
+          if (targetChapter?.quickCheck && isCorrect) {
             xpRequests.push({
               key: `qc:${tid}:${checkId}`,
               amount: XP_VALUES.quickCheck,
@@ -1591,6 +1631,7 @@ export function App() {
               Boolean(nextState.playbookChecks[tid]?.[item.id])
             );
             if (allQcsDone && allPlaybookDone) {
+              studyCompleted = true;
               xpRequests.push({
                 key: `study:${tid}`,
                 amount: XP_VALUES.lessonStudyComplete,
@@ -1601,8 +1642,15 @@ export function App() {
         }
         return { nextState, xpRequests };
       });
+      trackValueEvent('quick_check_answered', {
+        content_id: tid,
+        pillar_id: TOPIC_MAP[tid]?.pillarId,
+        chapter_id: checkId,
+        correct: isCorrect,
+      });
+      if (studyCompleted) trackStudyCompleteOnce(tid);
     },
-    [route.topicId, activeLesson, commitProgressWithXp]
+    [route.topicId, activeLesson, commitProgressWithXp, trackStudyCompleteOnce]
   );
 
   const handleResetQuickCheck = useCallback(
@@ -1979,8 +2027,10 @@ export function App() {
 
   const handleMarkAiVisualStudied = useCallback(
     (courseNumber: number) => {
+      let firstVisualStudy = false;
       commitProgressWithXp((prev) => {
         const already = Boolean(prev.aiVisualsStudied?.[courseNumber]);
+        if (!already) firstVisualStudy = true;
         const nextState: CourseProgressState = already
           ? prev
           : {
@@ -2003,6 +2053,12 @@ export function App() {
           playSparkIfNoMajor: true,
         };
       });
+      if (firstVisualStudy) {
+        trackValueEvent('ai_visual_studied', {
+          content_id: String(courseNumber),
+          track_id: getTrackForCourse(courseNumber)?.id,
+        });
+      }
     },
     [commitProgressWithXp]
   );

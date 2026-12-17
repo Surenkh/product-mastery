@@ -1,0 +1,129 @@
+.pm-consent {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  border: 2px solid #121713;
+  border-radius: 12px;
+  background: #fffdf7;
+  box-shadow: 0 6px 0 rgba(18, 23, 19, 0.18);
+  color: #121713;
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+  box-sizing: border-box;
+  animation: pmConsentIn 220ms ease-out both;
+}
+
+.pm-consent[hidden] {
+  display: none;
+}
+
+.pm-consent p {
+  flex: 1 1 360px;
+  margin: 0;
+}
+
+.pm-consent a {
+  color: #005db7;
+  font-weight: 800;
+}
+
+.pm-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pm-consent button {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 2px solid #121713;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pm-consent .pm-consent-decline {
+  background: #fffdf7;
+  color: #121713;
+}
+
+.pm-consent .pm-consent-accept {
+  background: #006633;
+  color: #fffdf7;
+}
+
+.footer-links .footer-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer-links .footer-link-button:hover {
+  text-decoration: underline;
+}
+
+@keyframes pmConsentIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .pm-consent {
+    left: 8px;
+    right: 8px;
+    bottom: 10px;
+    max-width: none;
+    padding: 8px 10px;
+    gap: 6px;
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 12px;
+    box-shadow: 0 3px 0 rgba(18, 23, 19, 0.18);
+    font-size: 0.77rem;
+    line-height: 1.2;
+  }
+  .pm-consent p {
+    flex: none;
+  }
+  .pm-consent-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+  }
+  .pm-consent button {
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-consent {
+    animation: none;
+  }
+}

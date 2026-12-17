@@ -175,6 +175,12 @@ Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `
   `paywall_view`, `begin_checkout`, `purchase`, and `manage_subscription_click`. Signed-in events
   also log to `public.product_events`; `polar-webhook` writes the authoritative
   `purchase_confirmed` row. No email, display name, or payment details are sent.
+  The prioritized activity/funnel instrumentation also emits `sign_up_started`, `quiz_started`,
+  `practical_example_opened`, `quick_check_answered`, `lesson_study_complete`, and
+  `ai_visual_studied`. Every signed-in value event carries `user_plan`, and `user_plan` is also
+  set as a GA4 user property. Generated SEO pages use the shared consent-gated loader in
+  `public/pm-consent.js`; the tracked product flows live in GA4 Explore as five saved funnel
+  explorations (`01 Signup to First Value` through `05 Quiz Arena Mastery`).
 
 Legal pages in `public/` (Terms, Privacy, Refund, Contact) name **Polar (Polar Software, Inc., polar.sh)** as Merchant of Record and include `support@polar.sh` for Polar order/billing support alongside `support@productmastery.app`.
 

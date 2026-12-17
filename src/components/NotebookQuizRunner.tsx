@@ -307,6 +307,35 @@ export function NotebookQuizRunner({
   const allChecked = checkedCount === orderedQuestions.length && orderedQuestions.length > 0;
   const passed = allChecked && pct >= passingPercentage;
   const previousAllCheckedRef = useRef(allChecked);
+  const quizStartedKeyRef = useRef<string | null>(null);
+  const analyticsKind = analyticsContext?.kind;
+  const analyticsId = analyticsContext?.id ?? 'unknown';
+  const analyticsPillarId = analyticsContext?.pillarId;
+  const analyticsTrackId = analyticsContext?.trackId;
+
+  // A quiz "starts" when its runner actually becomes visible (the first
+  // question screen), not when a hidden tab mounts. This gives the learning
+  // funnels a real drop-off step between opening a path and completing it.
+  useEffect(() => {
+    if (!analyticsKind || !isVisible) return;
+    if (quizStartedKeyRef.current === quizKey) return;
+    quizStartedKeyRef.current = quizKey;
+    trackValueEvent('quiz_started', {
+      content_id: analyticsId,
+      content_path:
+        analyticsKind === 'ai_course' ? 'ai' : analyticsKind === 'arena' ? 'arena' : 'product',
+      content_type: analyticsKind,
+      ...(analyticsPillarId ? { pillar_id: analyticsPillarId } : {}),
+      ...(analyticsTrackId ? { track_id: analyticsTrackId } : {}),
+    });
+  }, [
+    analyticsKind,
+    analyticsId,
+    analyticsPillarId,
+    analyticsTrackId,
+    isVisible,
+    quizKey,
+  ]);
 
   // Report a completed attempt once per all-checked transition. Persisted
   // completed attempts do not re-fire when the learner reopens the quiz.
@@ -316,6 +345,12 @@ export function NotebookQuizRunner({
     if (!analyticsContext || !allChecked || wasAllChecked) return;
 
     const contentId = analyticsContext.id ?? 'unknown';
+    const contentPath =
+      analyticsContext.kind === 'ai_course'
+        ? 'ai'
+        : analyticsContext.kind === 'arena'
+          ? 'arena'
+          : 'product';
 
     if (analyticsContext.kind === 'arena') {
       trackValueEvent('arena_session_complete', {
@@ -336,6 +371,8 @@ export function NotebookQuizRunner({
       content_id: contentId,
       score_pct: pct,
       passed,
+      content_path: contentPath,
+      content_type: analyticsContext.kind,
     });
     if (!passed) return;
 
@@ -343,6 +380,8 @@ export function NotebookQuizRunner({
       content_id: contentId,
       pillar_id: analyticsContext.pillarId,
       score_pct: pct,
+      content_path: contentPath,
+      content_type: analyticsContext.kind,
     });
 
     if (analyticsContext.kind === 'ai_course') {

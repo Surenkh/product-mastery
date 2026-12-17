@@ -22,6 +22,10 @@ export interface ValueEventPropsMap {
     landing_path?: string;
     referrer_host?: string;
   };
+  sign_up_started: {
+    method: 'email' | 'google';
+    entry_point?: string;
+  };
   login: {
     method?: 'email' | 'google';
   };
@@ -32,15 +36,41 @@ export interface ValueEventPropsMap {
     content_id: string;
     pillar_id: string;
   };
+  practical_example_opened: {
+    content_id: string;
+    pillar_id?: string;
+    example_key: string;
+  };
+  quick_check_answered: {
+    content_id: string;
+    pillar_id?: string;
+    chapter_id: string;
+    correct: boolean;
+  };
+  lesson_study_complete: {
+    content_id: string;
+    pillar_id?: string;
+  };
+  quiz_started: {
+    content_id: string;
+    content_path: 'product' | 'ai' | 'arena';
+    content_type: 'lesson' | 'capstone' | 'ai_course' | 'arena';
+    pillar_id?: string;
+    track_id?: string;
+  };
   quiz_attempt: {
     content_id: string;
     score_pct: number;
     passed: boolean;
+    content_path?: 'product' | 'ai' | 'arena';
+    content_type?: 'lesson' | 'capstone' | 'ai_course' | 'arena';
   };
   quiz_pass: {
     content_id: string;
     pillar_id?: string;
     score_pct: number;
+    content_path?: 'product' | 'ai' | 'arena';
+    content_type?: 'lesson' | 'capstone' | 'ai_course' | 'arena';
   };
   ai_course_start: {
     content_id: string;
@@ -51,6 +81,10 @@ export interface ValueEventPropsMap {
     content_id: string;
     track_id: string;
     score_pct: number;
+  };
+  ai_visual_studied: {
+    content_id: string;
+    track_id?: string;
   };
   arena_session_complete: {
     session_size: number;
@@ -95,18 +129,6 @@ export type ValueEventName = keyof ValueEventPropsMap;
 interface GtagWindow extends Window {
   gtag?: (...args: unknown[]) => void;
 }
-
-// Events that explicitly carry the plan in their taxonomy payload. The table's
-// user_plan column is populated for every row regardless of this set.
-const USER_PLAN_EVENT_NAMES = new Set<ValueEventName>([
-  'lesson_start',
-  'quiz_attempt',
-  'quiz_pass',
-  'ai_course_start',
-  'ai_course_complete',
-  'arena_session_complete',
-  'paywall_view',
-]);
 
 const PURCHASE_ONCE_STORAGE_PREFIX = 'pm_purchase_once_';
 const FIRST_VALUE_ONCE_STORAGE_PREFIX = 'pm_first_value_once_';
@@ -180,11 +202,15 @@ function applyGa4UserId(userId: string | null): void {
   if (!gtag) return;
   if (userId) {
     gtag('set', { user_id: userId });
+    gtag('set', 'user_properties', {
+      user_plan: currentIdentity?.userPlan ?? 'free',
+    });
     ga4UserIdWasSet = true;
   } else if (ga4UserIdWasSet) {
     // Clear a previous user's User-ID on sign-out; never send one for a
     // visitor who has not signed in.
     gtag('set', { user_id: null });
+    gtag('set', 'user_properties', { user_plan: null });
     ga4UserIdWasSet = false;
   }
 }
@@ -267,7 +293,7 @@ function emitValueEvent<K extends ValueEventName>(
   identity: AnalyticsIdentity | null
 ): void {
   const eventProps = cleanProps(props as Record<string, EventPropValue>);
-  if (identity && USER_PLAN_EVENT_NAMES.has(name)) {
+  if (identity) {
     eventProps.user_plan = identity.userPlan;
   }
 

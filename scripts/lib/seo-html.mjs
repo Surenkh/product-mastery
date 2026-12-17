@@ -288,6 +288,7 @@ export function renderFooter() {
             <a href="/contact.html">Contact</a>
             <a href="/sitemap.xml">Sitemap</a>
             <a href="/llms.txt">LLM Index</a>
+            <button type="button" class="footer-link-button" onclick="if (window.pmOpenConsent) window.pmOpenConsent()">Cookie settings</button>
           </div>
           <p class="footer-copy">© 2026 Product Mastery. Big Fat Product Notes. All rights reserved.</p>
         </div>
@@ -378,8 +379,10 @@ ${FAVICON_LINKS}
 ${FONT_LINKS}
     <link rel="stylesheet" href="/legal.css" />
     <link rel="stylesheet" href="/seo.css" />
+    <link rel="stylesheet" href="/pm-consent.css" />
     ${jsonLd}
     ${REFERRER_ATTRIBUTION_SCRIPT}
+    <script src="/pm-consent.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

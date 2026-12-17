@@ -19,6 +19,7 @@ import {
   signInWithGoogle,
 } from '../state/authStore';
 import { playPageFlip } from '../utils/soundEngine';
+import { trackValueEvent } from '../lib/analytics';
 import { BrandEmblem } from './BrandEmblem';
 
 interface AuthViewProps {
@@ -100,6 +101,12 @@ export function AuthView({
     if (submitting) return;
     setError(null);
     setSubmitting(true);
+    if (mode === 'signup') {
+      trackValueEvent('sign_up_started', {
+        method: 'email',
+        entry_point: gateReason ?? 'direct',
+      });
+    }
 
     const res =
       mode === 'signup'
@@ -153,6 +160,12 @@ export function AuthView({
     if (submitting) return;
     setError(null);
     setSubmitting(true);
+    if (mode === 'signup') {
+      trackValueEvent('sign_up_started', {
+        method: 'google',
+        entry_point: gateReason ?? 'direct',
+      });
+    }
     try {
       window.sessionStorage.setItem('pm_google_auth_pending', '1');
     } catch {
