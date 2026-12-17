@@ -62,8 +62,6 @@ interface SidebarTreeProps {
   onToggleSound: () => void;
   onCloseMobile: () => void;
   onOpenAccount: () => void;
-  onOpenSignIn: () => void;
-  onOpenSignUp: () => void;
   onSelectHome: () => void;
   onSelectOverview: () => void;
   onSelectAiHub: () => void;
@@ -98,8 +96,6 @@ export const SidebarTree = memo(function SidebarTree({
   onToggleSound,
   onCloseMobile,
   onOpenAccount,
-  onOpenSignIn,
-  onOpenSignUp,
   onSelectHome,
   onSelectOverview,
   onSelectAiHub,
@@ -212,7 +208,7 @@ export const SidebarTree = memo(function SidebarTree({
         {isMobile ? (
           <button
             type="button"
-            className="icon-action-btn"
+            className="icon-action-btn mobile-drawer-close-btn"
             aria-label="Close workspace menu"
             onClick={onCloseMobile}
             autoFocus
@@ -232,63 +228,36 @@ export const SidebarTree = memo(function SidebarTree({
       </div>
 
       {isMobile && (
-        <>
-          <div className="mobile-drawer-preferences" aria-label="Workspace preferences">
-            <button
-              type="button"
-              className="mobile-pref-btn"
-              aria-pressed={soundEnabled}
-              onClick={onToggleSound}
-            >
-              {soundEnabled ? (
-                <Volume2 size={16} aria-hidden="true" />
-              ) : (
-                <VolumeX size={16} aria-hidden="true" />
-              )}
-              <span>Sound</span>
-              <span className="mobile-pref-state">{soundEnabled ? 'On' : 'Off'}</span>
-            </button>
-            <button
-              type="button"
-              className="mobile-pref-btn"
-              aria-pressed={theme === 'dark'}
-              onClick={onToggleTheme}
-            >
-              {theme === 'dark' ? (
-                <Sun size={16} aria-hidden="true" />
-              ) : (
-                <Moon size={16} aria-hidden="true" />
-              )}
-              <span>Dark mode</span>
-              <span className="mobile-pref-state">{theme === 'dark' ? 'On' : 'Off'}</span>
-            </button>
-          </div>
-
-          {!currentUser && (
-            <div className="mobile-drawer-auth">
-              <button
-                type="button"
-                className="btn-secondary mobile-drawer-auth-btn"
-                onClick={() => {
-                  onOpenSignIn();
-                  onCloseMobile();
-                }}
-              >
-                Sign In
-              </button>
-              <button
-                type="button"
-                className="btn-primary mobile-drawer-auth-btn"
-                onClick={() => {
-                  onOpenSignUp();
-                  onCloseMobile();
-                }}
-              >
-                Try Free
-              </button>
-            </div>
-          )}
-        </>
+        <div className="mobile-drawer-preferences" aria-label="Workspace preferences">
+          <button
+            type="button"
+            className="mobile-pref-btn"
+            aria-pressed={soundEnabled}
+            aria-label={soundEnabled ? 'Mute notebook sound effects' : 'Enable notebook sound effects'}
+            title={soundEnabled ? 'Sound: On' : 'Sound: Off'}
+            onClick={onToggleSound}
+          >
+            {soundEnabled ? (
+              <Volume2 size={16} aria-hidden="true" />
+            ) : (
+              <VolumeX size={16} aria-hidden="true" />
+            )}
+          </button>
+          <button
+            type="button"
+            className="mobile-pref-btn"
+            aria-pressed={theme === 'dark'}
+            aria-label={theme === 'dark' ? 'Switch to light notebook desk' : 'Switch to dark night desk'}
+            title={theme === 'dark' ? 'Dark mode: On' : 'Dark mode: Off'}
+            onClick={onToggleTheme}
+          >
+            {theme === 'dark' ? (
+              <Sun size={16} aria-hidden="true" />
+            ) : (
+              <Moon size={16} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       )}
 
       {/* Equal-Weight 3-Path Subject Binder Tabs */}

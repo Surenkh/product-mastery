@@ -1398,6 +1398,15 @@
   font-size: 1.08rem;
 }
 
+.citation-close-btn {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-block-size: 0;
+  flex: 0 0 28px;
+  border-width: 1.5px;
+}
+
 /* ─── Reference Ending: Author Comparison & Animated Pencil Playbook ─── */
 .reference-heading {
   font-size: 1.75rem;

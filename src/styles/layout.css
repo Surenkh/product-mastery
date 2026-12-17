@@ -491,11 +491,14 @@
 /* Circular Sticker Icon Buttons (Sidebar Toggle, Sound Toggle, Theme Toggle) */
 .icon-action-btn,
 .theme-toggle-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 36px;
   height: 36px;
+  min-block-size: 0;
+  aspect-ratio: 1 / 1;
   padding: 0;
   border-radius: var(--radius-pill);
   border: 2px solid var(--color-ink-border);
@@ -789,27 +792,33 @@
 }
 
 .mobile-drawer-preferences {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   gap: 8px;
-  padding: 0 var(--space-4) 10px;
+  padding: 8px var(--space-4) 10px;
 }
 
 .mobile-pref-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 40px;
-  padding: 7px 8px;
+  width: 36px;
+  height: 36px;
+  min-block-size: 0;
+  padding: 0;
   border: 1.5px solid var(--color-border-card);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-ink);
   box-shadow: var(--shadow-xs);
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 800;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .mobile-pref-btn[aria-pressed='true'] {
@@ -817,25 +826,25 @@
   background: var(--note-sky);
 }
 
-.mobile-pref-state {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  color: var(--color-ink-muted);
+.mobile-pref-btn:hover {
+  background: var(--note-yellow);
+  color: var(--color-ink-on-sticker);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-sm);
 }
 
-.mobile-drawer-auth {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  padding: 0 var(--space-4) 10px;
+.mobile-pref-btn:active {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: var(--shadow-pressed);
 }
 
-.mobile-drawer-auth-btn {
-  width: 100%;
-  min-height: 40px;
-  justify-content: center;
-  padding: 7px 8px;
-  font-size: 0.84rem;
+.mobile-drawer-close-btn {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-block-size: 0;
+  border-radius: var(--radius-pill);
+  flex: 0 0 auto;
 }
 
 @media (max-width: 640px) {
@@ -855,7 +864,6 @@
 
   .workspace-topbar .breadcrumb-nav,
   .workspace-topbar .topbar-right > .theme-toggle-btn,
-  .workspace-topbar .nav-signin-btn,
   .workspace-topbar .topbar-mastery-pill {
     display: none;
   }
@@ -910,7 +918,8 @@
 
 @media (max-width: 767px) {
   .workspace-main {
-    padding: 10px 8px calc(104px + env(safe-area-inset-bottom));
+    --workspace-gutter-x: 8px;
+    padding: 10px var(--workspace-gutter-x) calc(104px + env(safe-area-inset-bottom));
   }
 
   .workspace-topbar {
@@ -919,14 +928,13 @@
   }
 
   .workspace-topbar .topbar-left {
-    flex: 1 1 auto;
+    flex: 1 1 0;
     min-width: 0;
     gap: 6px;
   }
 
   .workspace-topbar .breadcrumb-nav,
   .workspace-topbar .topbar-right > .theme-toggle-btn,
-  .workspace-topbar .nav-signin-btn,
   .workspace-topbar .topbar-mastery-pill,
   .workspace-topbar .mobile-path-strip {
     display: none;

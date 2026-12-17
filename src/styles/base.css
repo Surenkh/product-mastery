@@ -202,8 +202,6 @@ strong {
 }
 
 @media (pointer: coarse) {
-  .icon-action-btn,
-  .theme-toggle-btn,
   .lesson-tab,
   .chapter-jump-pill,
   .btn-primary,
@@ -215,6 +213,18 @@ strong {
   .uxcel-opt-card,
   .uxcel-pip-btn {
     min-block-size: 44px;
+  }
+
+  /* Keep icon buttons perfectly round while preserving a 44px touch target. */
+  .icon-action-btn::after,
+  .theme-toggle-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
   }
 }
 

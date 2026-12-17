@@ -416,19 +416,8 @@ export function StudyTab({
                   return (
                     <div className="quick-check-box" aria-live="polite">
                       <div className="quick-check-top">
-                        <p className="quick-check-prompt" style={{ margin: 0, flex: 1 }}>
-                          {qc.prompt}
-                        </p>
-                        <div
-                          className="quick-check-meta"
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 8,
-                            flexShrink: 0,
-                            marginLeft: 'auto',
-                          }}
-                        >
+                        <p className="quick-check-prompt">{qc.prompt}</p>
+                        <div className="quick-check-top-actions">
                           <span
                             className="inline-xp-chip tabular-nums"
                             data-earned={qcEarned ? 'true' : undefined}

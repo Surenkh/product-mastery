@@ -28,11 +28,19 @@ export function CitationList({ citations }: CitationListProps) {
       }
     };
 
+    // On mobile the citation opens as a fixed bottom sheet; dismiss it when the
+    // reader scrolls so it never keeps covering the lesson content.
+    const handleScroll = () => {
+      if (window.innerWidth <= 767) setActiveIndex(null);
+    };
+
     document.addEventListener('mousedown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       document.removeEventListener('mousedown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, [activeIndex]);
 
@@ -89,8 +97,7 @@ export function CitationList({ citations }: CitationListProps) {
             <span>{activeBook.fullTitle}</span>
             <button
               type="button"
-              className="icon-action-btn"
-              style={{ width: 24, height: 24 }}
+              className="icon-action-btn citation-close-btn"
               aria-label="Close source details"
               onClick={() => setActiveIndex(null)}
             >

@@ -6,6 +6,7 @@ import './styles/layout.css';
 import './styles/components.css';
 import './styles/platform.css';
 import './styles/ai-hub.css';
+import './styles/mobile.css';
 import { captureAttributionFromUrl } from './lib/attribution';
 import type { Root } from 'react-dom/client';
 

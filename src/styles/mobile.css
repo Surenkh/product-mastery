@@ -1,0 +1,555 @@
+/*
+ * Mobile polish layer — loaded last so mobile fixes override legacy breakpoints
+ * without changing desktop. Structural mobile: <=767px; compact scale: <=640px.
+ */
+
+@media (max-width: 767px) {
+  :root {
+    --ruled-step: 26px;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  /* ─── Workspace topbar: keep Sign In + Try Free outside the drawer ─── */
+  .workspace-topbar .topbar-left {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .workspace-topbar .topbar-right {
+    gap: 4px;
+  }
+
+  .workspace-topbar .nav-signin-btn,
+  .workspace-topbar .nav-try-free-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 5px 9px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .workspace-topbar .nav-signin-btn {
+    border: 1.5px solid var(--color-border-card);
+    background: transparent;
+  }
+
+  .workspace-topbar .icon-action-btn,
+  .workspace-topbar .theme-toggle-btn {
+    width: 34px;
+    height: 34px;
+    min-block-size: 0;
+  }
+
+  .topbar-gamification-hud {
+    gap: 4px;
+  }
+
+  .hud-pill {
+    height: 30px;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 0.72rem;
+  }
+
+  .hud-shield-pips,
+  .hud-xp-unit {
+    display: none;
+  }
+
+  /* ─── Notebook sheets: full-bleed mobile paper with tighter ruling ─── */
+  .workspace-main {
+    --mobile-gutter: var(--workspace-gutter-x, 8px);
+    padding-left: var(--mobile-gutter);
+    padding-right: var(--mobile-gutter);
+  }
+
+  .lesson-container .chapter-hero,
+  .lesson-container .reading-sheet,
+  .lesson-container .uxcel-sheet,
+  .ai-course-page .ai-reading-sheet,
+  .overview-hero {
+    margin-inline: calc(var(--mobile-gutter) * -1);
+    border-inline-width: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .lesson-container .chapter-hero,
+  .lesson-container .reading-sheet,
+  .ai-course-page .ai-reading-sheet {
+    padding: 14px 12px 16px 22px;
+  }
+
+  .lesson-container .chapter-hero::before,
+  .lesson-container .reading-sheet::before,
+  .lesson-container .uxcel-sheet::before,
+  .ai-course-page .ai-reading-sheet::before {
+    left: 12px;
+  }
+
+  .overview-hero {
+    padding: 16px 12px 16px 22px;
+  }
+
+  .overview-hero::before {
+    left: 12px;
+  }
+
+  /* AI Hub / Arena paper heroes follow the same full-bleed notebook edge. */
+  .ai-roadmap-page,
+  .ai-course-page,
+  .arena-container {
+    --mobile-gutter: var(--workspace-gutter-x, 8px);
+  }
+
+  .ai-roadmap-page .ai-hub-hero,
+  .arena-container .arena-mobile-start {
+    margin-inline: calc(var(--mobile-gutter) * -1);
+    border-inline-width: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding-left: 22px;
+    padding-right: 12px;
+  }
+
+  .ai-roadmap-page .ai-hub-hero::before,
+  .arena-container .arena-mobile-start::before {
+    left: 12px;
+  }
+
+  /* ─── Practical Example card stacks instead of squeezing its title ─── */
+  .practical-example-btn {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    grid-template-areas:
+      'icon text'
+      'tail tail';
+    align-items: start;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+  }
+
+  .practical-example-icon-chip {
+    grid-area: icon;
+  }
+
+  .practical-example-text {
+    grid-area: text;
+  }
+
+  .practical-example-tail {
+    grid-area: tail;
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px 8px;
+  }
+
+  .practical-example-arrow {
+    margin-left: auto;
+  }
+
+  .practical-example-title,
+  .practical-example-kicker {
+    overflow-wrap: anywhere;
+  }
+
+  /* ─── Citation / reference popovers become fixed bottom sheets ─── */
+  .reading-section {
+    z-index: auto;
+  }
+
+  .citation-drawer,
+  .source-books-popover {
+    position: fixed;
+    top: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: min(55svh, 24rem);
+    overflow-y: auto;
+    z-index: 80;
+    border-radius: var(--radius-lg);
+    overflow-wrap: anywhere;
+  }
+
+  .citation-drawer[data-align='right'] {
+    left: 12px !important;
+    right: 12px !important;
+  }
+
+  .citation-drawer-head {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .citation-drawer-head > span:first-child {
+    min-width: 0;
+    flex: 1 1 12rem;
+  }
+
+  .example-modal-citations .citation-drawer {
+    top: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  /* ─── Up Next, study handoff, and quick check stack cleanly ─── */
+  .up-next-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .up-next-left {
+    flex: none;
+    width: 100%;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .up-next-title {
+    font-size: 1.08rem;
+    line-height: 1.15;
+  }
+
+  .up-next-sub {
+    -webkit-line-clamp: 3;
+  }
+
+  .up-next-row > .btn-primary {
+    width: 100%;
+    white-space: normal;
+    line-height: 1.15;
+  }
+
+  .up-next-row > .topic-upcoming-pill {
+    align-self: flex-start;
+  }
+
+  .study-handoff-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .study-handoff-banner .btn-primary {
+    width: 100%;
+    white-space: normal;
+    line-height: 1.15;
+  }
+
+  .quick-check-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .quick-check-top .quick-check-prompt {
+    flex: none;
+    width: 100%;
+  }
+
+  .quick-check-top .quick-check-top-actions {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  /* ─── Mobile landing scale system: one type, card and control rhythm ─── */
+  .landing-shell {
+    --landing-m-gutter: 12px;
+    --landing-m-section-gap: 26px;
+    --landing-m-card-pad: 16px;
+    --landing-m-card-gap: 10px;
+    --landing-m-radius: var(--radius-md);
+    --landing-m-h2: 1.5rem;
+    --landing-m-h3: 1.1rem;
+    --landing-m-body: 0.9rem;
+    --landing-m-body-lh: 1.45;
+    --landing-m-meta: 0.68rem;
+    --landing-m-control-h: 44px;
+    --landing-m-control-font: 0.88rem;
+  }
+
+  .landing-shell .landing-nav-inner {
+    height: 3.45rem;
+    padding: 0 var(--landing-m-gutter);
+    gap: 8px;
+  }
+
+  .landing-shell .landing-nav .brand-mark {
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 8px;
+  }
+
+  .landing-shell .landing-nav .brand-text-stack {
+    min-width: 0;
+  }
+
+  .landing-shell .landing-nav .brand-title {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1.05rem;
+  }
+
+  .landing-shell .landing-nav .brand-sub {
+    display: none;
+  }
+
+  .landing-shell .landing-nav-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .landing-shell .landing-nav-actions .theme-toggle-btn {
+    width: 34px;
+    height: 34px;
+    min-block-size: 0;
+  }
+
+  .landing-shell .landing-nav-actions .nav-signin-btn,
+  .landing-shell .landing-nav-actions .btn-primary {
+    min-height: 36px;
+    padding: 6px 9px;
+    font-size: 0.82rem;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .landing-shell .landing-main {
+    gap: var(--landing-m-section-gap);
+    padding: 10px var(--landing-m-gutter) 34px;
+  }
+
+  .landing-shell .landing-hero-centered {
+    gap: 14px;
+    padding-top: 0;
+  }
+
+  .landing-shell .landing-hero-stack {
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .landing-shell .landing-hero-title {
+    width: 100%;
+    font-size: clamp(1.75rem, 8vw, 2.1rem);
+    line-height: 1.04;
+    letter-spacing: 0;
+  }
+
+  .landing-shell .landing-hero-sub {
+    max-width: 38ch;
+    font-size: 0.93rem;
+    line-height: 1.42;
+  }
+
+  .landing-shell .landing-trust-line {
+    font-size: var(--landing-m-meta);
+    line-height: 1.35;
+  }
+
+  .landing-shell .landing-hero-ctas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .landing-shell .landing-hero-ctas > button,
+  .landing-shell .landing-path-card-btn,
+  .landing-shell .landing-ai-cta-strip > button,
+  .landing-shell .landing-plan-btn,
+  .landing-shell .landing-free-strip .btn-secondary {
+    width: 100%;
+    min-height: var(--landing-m-control-h);
+    padding: 8px 14px;
+    gap: 6px;
+    border-radius: var(--radius-md);
+    font-size: var(--landing-m-control-font);
+    line-height: 1.15;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .landing-shell .landing-hero-ctas > button svg {
+    display: inline-block;
+  }
+
+  .landing-shell .landing-path-card-btn {
+    align-self: stretch;
+  }
+
+  .landing-shell .landing-ai-cta-strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .landing-shell .landing-preview-stage {
+    gap: 8px;
+  }
+
+  .landing-shell .landing-preview-tabs {
+    gap: 4px;
+  }
+
+  .landing-shell .landing-preview-tab {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+
+  .landing-shell .landing-preview-caption {
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+
+  .landing-shell .landing-section {
+    gap: 16px;
+  }
+
+  .landing-shell .landing-section-head h2,
+  .landing-shell .landing-final-cta h2 {
+    font-size: var(--landing-m-h2);
+    line-height: 1.1;
+  }
+
+  .landing-shell .landing-section-lead {
+    font-size: var(--landing-m-body);
+    line-height: var(--landing-m-body-lh);
+  }
+
+  .landing-shell .landing-caption-card,
+  .landing-shell .landing-step-card,
+  .landing-shell .landing-pillar-card,
+  .landing-shell .landing-ai-track-card,
+  .landing-shell .landing-plan-card,
+  .landing-shell .landing-faq-item,
+  .landing-shell .landing-final-cta {
+    padding: var(--landing-m-card-pad);
+    border-radius: var(--landing-m-radius);
+    gap: var(--landing-m-card-gap);
+  }
+
+  .landing-shell .landing-caption-card h3,
+  .landing-shell .landing-step-card h3,
+  .landing-shell .landing-pillar-card h3,
+  .landing-shell .landing-ai-track-card h3,
+  .landing-shell .landing-plan-top h3 {
+    font-size: var(--landing-m-h3);
+    line-height: 1.2;
+  }
+
+  .landing-shell .landing-caption-card p,
+  .landing-shell .landing-step-card p,
+  .landing-shell .landing-pillar-card p,
+  .landing-shell .landing-ai-track-card p,
+  .landing-shell .landing-faq-item p {
+    font-size: var(--landing-m-body);
+    line-height: var(--landing-m-body-lh);
+  }
+
+  .landing-shell .landing-value-grid,
+  .landing-shell .landing-pillars-grid,
+  .landing-shell .landing-ai-tracks-grid,
+  .landing-shell .landing-steps-grid {
+    gap: var(--landing-m-card-gap);
+  }
+
+  .landing-shell .landing-ai-tracks-grid {
+    margin-top: 12px;
+  }
+
+  .landing-shell .landing-plan-card {
+    padding: var(--landing-m-card-pad);
+    gap: var(--landing-m-card-gap);
+  }
+
+  .landing-shell .landing-plan-price {
+    font-size: 2.25rem;
+  }
+
+  .landing-shell .landing-plan-price-row {
+    flex-wrap: wrap;
+  }
+
+  .landing-shell .landing-plan-list {
+    gap: 7px;
+    padding-top: 10px;
+  }
+
+  .landing-shell .landing-plan-list li {
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+
+  .landing-shell .landing-plan-subnote {
+    min-height: 0;
+    font-size: 0.82rem;
+  }
+
+  .landing-shell .landing-plan-launch-note {
+    margin-top: -2px;
+    font-size: 0.74rem;
+  }
+
+  .landing-shell .landing-final-cta {
+    gap: 12px;
+  }
+
+  .landing-shell .landing-final-cta p {
+    font-size: var(--landing-m-body);
+    line-height: var(--landing-m-body-lh);
+  }
+
+  .landing-shell .landing-faq-item {
+    padding: 10px 12px;
+  }
+
+  .landing-shell .landing-faq-item summary {
+    min-height: 44px;
+    font-size: 1.05rem;
+  }
+
+  .landing-shell .landing-site-footer {
+    padding: 20px 12px 26px;
+  }
+
+  .landing-shell .landing-unified-caption {
+    margin-top: 12px;
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+}

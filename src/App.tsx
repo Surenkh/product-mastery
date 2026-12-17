@@ -2343,8 +2343,6 @@ export function App() {
         onToggleSound={toggleSound}
         onCloseMobile={handleCloseMobileDrawer}
         onOpenAccount={navigateAccount}
-        onOpenSignIn={() => navigateAuth('signin', undefined, currentWorkspaceHash)}
-        onOpenSignUp={() => navigateAuth('signup', undefined, currentWorkspaceHash)}
         onSelectHome={navigateHome}
         onSelectOverview={navigateOverview}
         onSelectAiHub={navigateAiHub}
