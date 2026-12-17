@@ -48,7 +48,8 @@ function renderChapterBlock(
   block: ChapterBlock,
   key: string,
   openedExamples: Record<string, boolean>,
-  onOpenExample: (example: PracticalExample, heading: string) => void
+  onOpenExample: (example: PracticalExample, heading: string) => void,
+  showXp: boolean
 ) {
   switch (block.type) {
     case 'quote':
@@ -114,12 +115,14 @@ function renderChapterBlock(
                     <span className="practical-example-title">{block.practicalExample.title}</span>
                   </span>
                   <span className="practical-example-tail">
-                    <span
-                      className="inline-xp-chip tabular-nums"
-                      data-earned={exampleEarned ? 'true' : undefined}
-                    >
-                      {exampleEarned ? `✓ +${XP_VALUES.practicalExample} XP` : `+${XP_VALUES.practicalExample} XP`}
-                    </span>
+                    {showXp && (
+                      <span
+                        className="inline-xp-chip tabular-nums"
+                        data-earned={exampleEarned ? 'true' : undefined}
+                      >
+                        {exampleEarned ? `✓ +${XP_VALUES.practicalExample} XP` : `+${XP_VALUES.practicalExample} XP`}
+                      </span>
+                    )}
                     <span className="practical-example-kind">
                       {getArtifactKindLabel(block.practicalExample.artifactKind)}
                     </span>
@@ -398,10 +401,16 @@ export function StudyTab({
 
               <div className="chapter-flow">
                 {ch.blocks.map((block, idx) =>
-                  renderChapterBlock(block, `${ch.id}-blk-${idx}`, openedExamples, (example, heading) => {
-                    onInspectPracticalExample?.(example.title);
-                    setActiveExample({ example, heading });
-                  })
+                  renderChapterBlock(
+                    block,
+                    `${ch.id}-blk-${idx}`,
+                    openedExamples,
+                    (example, heading) => {
+                      onInspectPracticalExample?.(example.title);
+                      setActiveExample({ example, heading });
+                    },
+                    !isGuest
+                  )
                 )}
 
                 {/* 1-Question Active-Recall Quick Check (Shuffled Options + Sound Effects) */}
@@ -418,12 +427,14 @@ export function StudyTab({
                       <div className="quick-check-top">
                         <p className="quick-check-prompt">{qc.prompt}</p>
                         <div className="quick-check-top-actions">
-                          <span
-                            className="inline-xp-chip tabular-nums"
-                            data-earned={qcEarned ? 'true' : undefined}
-                          >
-                            {qcEarned ? `✓ +${XP_VALUES.quickCheck} XP` : `+${XP_VALUES.quickCheck} XP`}
-                          </span>
+                          {!isGuest && (
+                            <span
+                              className="inline-xp-chip tabular-nums"
+                              data-earned={qcEarned ? 'true' : undefined}
+                            >
+                              {qcEarned ? `✓ +${XP_VALUES.quickCheck} XP` : `+${XP_VALUES.quickCheck} XP`}
+                            </span>
+                          )}
                           {qcAnswered && (
                             <button
                               type="button"

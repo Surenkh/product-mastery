@@ -15,6 +15,7 @@ interface AICourseDiagramProps {
   spec: AiDiagramSpec;
   courseNumber: number;
   studied: boolean;
+  showXp?: boolean;
   onInspectVisual?: () => void;
 }
 
@@ -65,6 +66,7 @@ export function AICourseDiagram({
   spec,
   courseNumber,
   studied,
+  showXp = true,
   onInspectVisual,
 }: AICourseDiagramProps) {
   const [selectedId, setSelectedId] = useState<string>(spec.nodes[0]?.id ?? '');
@@ -324,7 +326,7 @@ export function AICourseDiagram({
           {studied ? (
             <span className="ai-visual-studied-pill">
               <CheckCircle2 size={14} aria-hidden="true" />
-              <span>Visual Studied (+15 XP)</span>
+              <span>{showXp ? 'Visual Studied (+15 XP)' : 'Visual Studied'}</span>
             </span>
           ) : (
             <button
@@ -335,7 +337,7 @@ export function AICourseDiagram({
                 onInspectVisual?.();
               }}
             >
-              <span>Mark Studied (+15 XP)</span>
+              <span>{showXp ? 'Mark Studied (+15 XP)' : 'Mark Studied'}</span>
             </button>
           )}
           {!inModal ? (

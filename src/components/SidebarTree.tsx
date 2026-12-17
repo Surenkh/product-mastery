@@ -445,7 +445,11 @@ export const SidebarTree = memo(function SidebarTree({
               </div>
               <div className="sidebar-progress-sub">
                 {arenaSolved}/{ARENA_DRILL_COUNT} solved
-                {arenaAttempted > 0 ? ` · ${arenaAccuracy}% accuracy` : ' · +20 XP / drill'}
+                {arenaAttempted > 0
+                  ? ` · ${arenaAccuracy}% accuracy`
+                  : currentUser
+                    ? ' · +20 XP / drill'
+                    : ''}
               </div>
             </div>
           </div>

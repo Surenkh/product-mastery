@@ -483,6 +483,19 @@ export function App() {
     ) => {
       const current = envelopeRef.current;
       const { nextState, xpRequests, playSparkIfNoMajor = false } = mutator(current.data);
+
+      // Guests can save learning/practice progress locally, but XP, streaks,
+      // rank, achievements and their toasts are registered-account only.
+      if (!currentUserRef.current) {
+        const guestEnv: ProgressEnvelope = {
+          ownerKey: current.ownerKey,
+          data: nextState,
+        };
+        envelopeRef.current = guestEnv;
+        setEnvelope(guestEnv);
+        return;
+      }
+
       const result = applyXpActions(nextState, xpRequests);
       const updatedEnv: ProgressEnvelope = {
         ownerKey: current.ownerKey,
@@ -819,6 +832,7 @@ export function App() {
   }, []);
 
   const reconcileCurrentStreak = useCallback(() => {
+    if (!currentUserRef.current) return;
     const current = envelopeRef.current;
     const norm = normalizeGamificationState(current.data.gamification);
     const reconciled = reconcileStreak(norm.streak);
@@ -1394,7 +1408,7 @@ export function App() {
 
   // Silently sync pre-existing Quick Check / Quiz answers for lazy-loaded lessons without popup spam
   useEffect(() => {
-    if (!activeLesson) return;
+    if (!activeLesson || !currentUser) return;
     const current = envelopeRef.current;
     const tid = activeLesson.topicId;
     const prevGamification = normalizeGamificationState(current.data.gamification);
@@ -1469,7 +1483,7 @@ export function App() {
     };
     envelopeRef.current = finalEnv;
     setEnvelope(finalEnv);
-  }, [activeLesson, envelope.ownerKey]);
+  }, [activeLesson, envelope.ownerKey, currentUser]);
 
   const handleInspectPracticalExample = useCallback(
     (exampleTitle: string) => {

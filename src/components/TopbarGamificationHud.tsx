@@ -41,6 +41,7 @@ function formatDays(n: number): string {
 export function TopbarGamificationHud({
   progress,
   recentXpBurst,
+  isGuest = false,
 }: TopbarGamificationHudProps) {
   const gamification = useMemo(
     () => normalizeGamificationState(progress.gamification),
@@ -114,6 +115,9 @@ export function TopbarGamificationHud({
     setShieldTipOpen(false);
     setOpenMenu((prev) => (prev === menu ? null : menu));
   }
+
+  // Streaks, XP and rank are registered-account features only.
+  if (isGuest) return null;
 
   return (
     <div className="topbar-gamification-hud" ref={wrapRef}>
