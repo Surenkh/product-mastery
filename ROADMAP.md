@@ -1,11 +1,11 @@
-# Product Mastery — Launch Roadmap v5.4 (Live App Review Strategy)
+# Product Mastery — Launch Roadmap v5.5 (Polar Billing Swap)
 
 **Status:** Owner decisions applied; execution plan for a January 2027 launch and the 31 January campaign  
-**Date:** 16 December 2026
+**Date:** 17 December 2026
 **Repository:** `Surenkh/product-mastery` (`main`)
 **Related documents:** [README.md](README.md), [ARCHITECTURE.md](ARCHITECTURE.md), [CURRICULUM_PROPOSAL.md](CURRICULUM_PROPOSAL.md), [DESIGN.md](DESIGN.md)
 
-**Implementation snapshot (16 Dec 2026, v5.4):** Milestone 1 strategy changed. A static prelaunch/waitlist site is not safe for Paddle Domain Review; the review surface is the live product. The obsolete `prelaunch/` folder was removed. Legal pages now live in [`public/`](public/terms.html) and are built into the app at `/terms.html`, `/privacy.html`, `/refund.html`, and `/contact.html`. Supabase email/password auth replaces the local mock account store and mock Google chooser; the local simulated plan/billing UI was removed from Account and the paid AI gates. Pricing is now one Pro plan at $8.99/month and $7.19/month yearly ($86.28/year) against $13.99/month. GA4 (`G-SRJ6PRJ5EE`) is consent-gated in the shell. `productmastery.app` is live over HTTPS on Cloudflare Workers Static Assets; `support@productmastery.app` routing is active; Supabase “Confirm email” is temporarily OFF for Paddle review. Milestone 2A is implemented (cloud progress sync, guest merge, server-derived Pro entitlement, password reset, export/delete flows, onboarding, Paddle checkout/webhook plumbing). Milestone 2B adds subscription-management links (002 SQL columns plus on-demand Paddle API fetch), SEO/social assets (`/pricing`, sitemap, robots, 1200×630 OG image, canonical and refreshed JSON-LD), consent-gated SPA page views and funnel events, Google OAuth (now shown by default), Arena session-aligned grading, Sunday–Saturday “This week” strips with midnight/focus streak reconciliation, and a 375–430px mobile overflow audit. The auth polish adds a dedicated Forgot Password request card, `/reset-password` PKCE and legacy implicit recovery handling, and invalid/expired-link recovery. Brand identity now ships a transparent compass SVG, multiresolution favicon suite, web manifest, unified header mark, and refreshed OG card with WebSite/EducationalOrganization schema. Remaining owner actions: run migration 002, deploy `paddle-subscription-links`, set `PADDLE_API_KEY`, and add the Paddle token and Price IDs.
+**Implementation snapshot (17 Dec 2026, v5.5):** Paddle rejected our Armenia KYC application, so the Merchant of Record moved to **Polar (Polar Software, Inc., polar.sh)**. Legal pages now live in [`public/`](public/terms.html) and are built into the app at `/terms.html`, `/privacy.html`, `/refund.html`, and `/contact.html`; they name Polar as Merchant of Record and list `support@polar.sh` alongside `support@productmastery.app`, while keeping the operator details (`Suren Khachatryan, Individual / Sole Trader, Yerevan, Republic of Armenia`), the 14-day first-purchase refund policy, and the $8.99/month / $86.28/year Founding Launch pricing through 31 Jan 2027 unchanged. Migration [`005_polar_billing.sql`](supabase/migrations/005_polar_billing.sql) additively adds `billing_provider`, `polar_customer_id`, `polar_subscription_id`, `polar_product_id`, the service-role-only `billing_webhook_events` idempotency ledger, and a strengthened Founding Beta guard that never overwrites a Polar or legacy Paddle subscription. Three Edge Functions implement server-side Polar checkout (`polar-checkout`), signature-verified idempotent webhook reconciliation (`polar-webhook --no-verify-jwt`), and one-click customer portal sessions (`polar-customer-portal`). The obsolete Paddle JS helper/scripts, `@paddle/paddle-js` dependency, and Paddle Edge Functions were removed. Frontend checkout CTAs are gated behind `VITE_BILLING_ENABLED=true` (hidden until Polar approves; testable locally with Polar Sandbox). Returning from checkout (`?checkout=success`) shows “Confirming your Pro access…” until `public.subscriptions` reflects a real `polar_subscription_id` with `active` status, then fires the deduped `purchase` event and unlocks immediately. Active Polar subscribers see billing cycle, renewal date and **Manage Subscription**; Founding Beta users (`beta_pass` with no `polar_subscription_id`) keep the Founding Beta badge with no portal links. Supabase Auth, Progress Sync, Founding Beta, SEO/GEO, GA4 and first-party product analytics remain intact. Remaining owner actions: run migration 005, set the Polar secrets/product IDs, deploy the three Polar functions + `delete-account` (and delete the obsolete Paddle functions), test in Polar Sandbox, then enable `VITE_BILLING_ENABLED` after approval.
 
 ---
 
@@ -23,11 +23,11 @@ On 14 December 2026 the owner confirmed the following and asked for suggestions 
 ### What was accepted from V2
 
 - Cloudflare Pages Free instead of GitHub Pages.
-- Domain + legal pages + a real working product for Paddle review, not a waitlist or “coming soon” site.
-- Paddle as primary payment provider; Creem backup; never start on Lemon Squeezy.
-- Paddle legal requirements: Terms with seller legal name/brand and Merchant of Record notice; public Terms, Privacy, Refund, Pricing, Contact; prices match catalog.
+- Domain + legal pages + a real working product for Polar review, not a waitlist or “coming soon” site.
+- Polar (Polar Software, Inc., polar.sh) as primary payment provider; Creem backup; never start on Lemon Squeezy. Paddle was rejected on Armenia KYC.
+- Polar legal requirements: Terms with seller legal name/brand and Merchant of Record notice (`support@polar.sh` for order/billing support); public Terms, Privacy, Refund, Pricing, Contact; prices match catalog.
 - Branded outbound email (Cloudflare routing alone is receive-only).
-- Paddle payout/swift fee awareness and annual-plan efficiency.
+- Polar payout fee awareness and annual-plan efficiency.
 - ICP, onboarding, acquisition channels, and numeric validation gates before Pillars 4–7.
 - P0/P1 UX split.
 - Post-checkout entitlement confirmation state; Supabase 7-day pause mitigation.
@@ -42,15 +42,14 @@ On 14 December 2026 the owner confirmed the following and asked for suggestions 
 
 ### Critical corrections retained from v3
 
-- **Paddle Domain Review needs a live, working product.** A prelaunch, waitlist-only, or placeholder site creates rejection risk. Remove mock auth and simulated paid-plan logic from the app, then submit the real app.
+- **Polar review needs a live, working product.** A prelaunch, waitlist-only, or placeholder site creates rejection risk. Remove mock auth and simulated paid-plan logic from the app, then submit the real app.
 - Keep v1's engineering detail (schema, RLS, webhook handling, env vars, tests) alongside V2's product discipline.
-- Paddle's Armenia seller eligibility should be confirmed during signup; the supported-country API is primarily customer-sales coverage.
-- Paddle SWIFT payout fee is $/€/£15 when payout currency differs from the local bank currency; confirm the Armenian bank setup.
+- Polar is our selected Merchant of Record after Paddle rejected our Armenia KYC application; keep production checkout gated (`VITE_BILLING_ENABLED` unset/false) until Polar approves our organization, and confirm payout details/fees in the Polar dashboard.
 - Validation gates need minimum sample sizes and exact definitions.
 
 ### What v1 got wrong
 
-1. Put Cloudflare/domain in Phase 4 while asking Paddle verification to start earlier — a circular dependency.
+1. Put Cloudflare/domain in Phase 4 while asking provider verification to start earlier — a circular dependency.
 2. Did not define an ICP, onboarding, acquisition channels, or numeric go/no-go gates.
 3. Treated the launch price as compatible with Google Ads without testing unit economics.
 4. Suggested hard sequential locks for paying adults without a skip/test-out or guided alternative.
@@ -70,7 +69,7 @@ Move from a polished front-end prototype to a live, legally compliant paid produ
 
 - captures real accounts and syncs progress across devices;
 - enforces Free and Pro limits server-side;
-- charges through Paddle with a clean checkout, webhook, cancellation, and refund lifecycle;
+- charges through Polar with a clean checkout, webhook, cancellation, and refund lifecycle;
 - measures the activation and conversion funnel with GA4;
 - validates demand before investing in Product Course Pillars 4–7;
 - launches in the first full week of January 2027 and runs the launch campaign through 31 January 2027.
@@ -95,7 +94,7 @@ This is stronger and more honest than leading with “25 lessons” or a generic
 
 ### 2.2 First 500 users: organic, not Google Ads
 
-At $8.99/month, Paddle's 5% + $0.50 fee is a ~10.6% effective fee on monthly transactions (net ~$8.04 before tax/SWIFT). That is much healthier than a very low price, but Google Ads for PM/AI-course keywords would still likely have a CAC that exceeds early LTV. Therefore:
+At $8.99/month, Merchant of Record fees materially reduce monthly net revenue; confirm Polar's current fee schedule before modeling paid acquisition. That price is much healthier than a very low price, but Google Ads for PM/AI-course keywords would still likely have a CAC that exceeds early LTV. Therefore:
 
 - **Do not run Google Ads at launch.** The owner's instinct to spend on ads is understandable, but the unit economics must be proven first.
 - Initial channels:
@@ -208,15 +207,14 @@ Pass the Practice Quiz at 80% (the app's existing `passingPercentage = 80`). Thi
 | Monthly charged price | $8.99/month | “Save 36%” |
 | Yearly list price | $167.88/year ($13.99/month) | Crossed out beside the yearly price |
 | Yearly charged price | $86.28/year ($7.19/month) | Extra 20% off the real $8.99 monthly price; “Save 49%” |
-| Effective Paddle fee at $8.99 | ~$0.95 (5% + $0.50) | ~10.6% of monthly revenue |
-| Effective Paddle fee at $86.28 | ~$4.81 (5% + $0.50) | ~5.6% of annual revenue; annual is far more fee-efficient |
-| SWIFT payout fee | $/€/£15 per international transfer | Applies when payout currency differs from the local bank currency; confirm for the Armenian bank |
+| Merchant of Record fee | Confirm Polar's current schedule | Model both monthly and annual fees before paid acquisition |
+| Payout fees | Confirm Polar's current payout schedule | Check thresholds and currency conversion for the Armenian bank |
 
 ### 5.2 Discount display implementation
 
-- Create four Paddle prices: monthly list $13.99, monthly promo $8.99, yearly list $167.88, yearly promo $86.28.
-- The landing, pricing, auth, account, paywall, and email copy must show the list price as crossed out and the actual charge as the main price. Checkout must use the promo price ID while the campaign is active.
-- The campaign configuration stores list price, charged price, billing label, and end timestamp. The crossed-out price is UI copy; the actual payment is always the Paddle price.
+- Create four Polar products: monthly list $13.99, monthly launch $8.99, yearly list $167.88, yearly launch $86.28. Their product IDs are server-side Supabase secrets (`POLAR_PRODUCT_MONTHLY_LAUNCH`, `POLAR_PRODUCT_MONTHLY_LIST`, `POLAR_PRODUCT_YEARLY_LAUNCH`, `POLAR_PRODUCT_YEARLY_LIST`), never browser config.
+- The landing, pricing, auth, account, paywall, and email copy must show the list price as crossed out and the actual charge as the main price. Checkout uses the launch product ID while its campaign is active and the list product ID after the cutoff (monthly 2027-01-15T23:59:59Z, yearly 2027-01-31T23:59:59Z).
+- The campaign configuration stores list price, charged price, billing label, and end timestamp. The crossed-out price is UI copy; the actual payment is always the Polar product selected server-side.
 - No `localStorage` timer. The countdown comes from the configured end timestamp.
 - After expiry, the site switches to the next configured campaign or to standard $13.99 / $167.88 pricing. Existing subscribers keep the price they purchased.
 
@@ -224,7 +222,7 @@ Pass the Practice Quiz at 80% (the app's existing `passingPercentage = 80`). Thi
 
 The owner has chosen the always-discounted UXcel-style presentation with a **$13.99 list price and $8.99 charged price**. The Product Lead recommendation is to make the $13.99 price real and defensible:
 
-- **Legal/reference-price risk:** displaying a crossed-out $13.99 on day one when it has never been available can be treated as misleading in some jurisdictions. Paddle reviews the storefront before approval.
+- **Legal/reference-price risk:** displaying a crossed-out $13.99 on day one when it has never been available can be treated as misleading in some jurisdictions. Polar reviews the storefront before approval.
 - **Mitigation:** make $13.99 a genuine purchasable standard price after the launch validation period; publish clear offer terms; ensure the countdown is genuine; avoid resetting it per visitor; consider legal review for target markets.
 - **Alternative if risk needs to be removed later:** call it “Launch price $8.99 vs standard $13.99 when the full curriculum launches.” The pricing UI should be configurable so the owner can switch framing without a rewrite.
 
@@ -233,18 +231,18 @@ This is a documented product recommendation, not a change to the owner's instruc
 ### 5.4 Campaign deadline
 
 - **Owner-confirmed (changed from 31 December):** **31 January 2027**. For implementation, use **31 January 2027, 23:59:59 UTC** unless the owner specifies another timezone.
-- This resolves the main V2 deadline criticism: Paddle review, holidays, and launch can fit inside January, and January is a strong EdTech/career acquisition month.
-- Target public launch in the **first full week of January 2027** so the campaign runs for several weeks. If Paddle approval takes longer, launch as soon as approved; finish the campaign on 31 January.
+- This resolves the main V2 deadline criticism: provider review, holidays, and launch can fit inside January, and January is a strong EdTech/career acquisition month.
+- Target public launch in the **first full week of January 2027** so the campaign runs for several weeks. If Polar approval takes longer, launch as soon as approved; finish the campaign on 31 January.
 - The deadline must be a fixed configured timestamp; do not reset it in localStorage.
 - After the deadline, switch to the next configured campaign or standard price. Do not show an expired countdown.
 - Existing subscribers keep the price they purchased.
-- **Delivery risk:** 31 January is attainable, but Paddle Domain Review, identity verification, and DNS propagation remain external dependencies. Submit on Day 1–2 and track the go/no-go checkpoints in Section 10.
+- **Delivery risk:** 31 January is attainable, but Polar organization review/KYC and DNS propagation remain external dependencies. The Paddle Armenia KYC rejection already consumed time; keep checkout hidden until Polar approves and track the go/no-go checkpoints in Section 10.
 
 ### 5.5 Refund and cancellation terms
 
-- Include a clear refund policy of at least 14 days (confirm Paddle's current review requirement); ensure consumers can cancel/renew through Paddle's customer portal.
+- Include a clear refund policy of at least 14 days (the first-purchase 14-day policy is live); ensure consumers can cancel/renew through Polar's customer portal and can contact `support@polar.sh` for order/billing support.
 - Disclose auto-renewal, cancellation timing, billing cycle, taxes, and how to contact support.
-- Refund handling first version: manual through Paddle dashboard, documented in the Refund Policy.
+- Refund handling first version: manual through the Polar dashboard, documented in the Refund Policy.
 
 ### 5.6 Price recommendation and willingness-to-pay test
 
@@ -252,9 +250,9 @@ This is a documented product recommendation, not a change to the owner's instruc
 
 Why $8.99 is a sound starting price:
 
-- Paddle's fixed $0.50 means $8.99 nets about **$8.04/month** before tax/SWIFT, versus ~$4.24 at $4.99. That gives room to learn whether paid acquisition can ever work and makes the annual plan genuinely valuable.
+- At $8.99/month, Polar's Merchant of Record fee still leaves room to learn whether paid acquisition can ever work and makes the annual plan genuinely valuable; recompute net revenue with Polar's live fee schedule before ads.
 - It is still well below Uxcel's example (monthly $24, annual $9.38/month), so Product Mastery stays affordable.
-- Annual billing should be the default selection (as in the Uxcel modal): it improves cash flow, cuts the effective Paddle fee to ~5.6%, and locks in commitment.
+- Annual billing should be the default selection (as in the Uxcel modal): it improves cash flow, reduces per-transaction fee drag, and locks in commitment.
 - It is a launch/validation price, not a permanent ceiling; the product is still in beta, but the price should not be so low that it signals low value.
 
 Why $13.99 still matters:
@@ -277,14 +275,9 @@ Why $13.99 still matters:
 - If a higher price causes a sharp conversion drop, settle at the highest price that still grows revenue per visitor and keeps refunds low. A common outcome is to keep $13.99 standard and run rotating campaigns below it.
 - The long-term standard price can be raised later once the curriculum and outcomes justify it; do not promise a permanent lifetime price unless intended.
 
-#### Economics at each proposed price (excluding tax/VAT/FX and the $15 SWIFT payout fee)
+#### Economics at each proposed price (excluding tax/VAT/FX and payout fees)
 
-| Monthly price | Paddle fee (monthly) | Net monthly | Yearly (20% off) | Paddle fee (yearly) | Net yearly |
-|---:|---:|---:|---:|---:|---:|
-| $8.99 | $0.95 | ~$8.04 | $86.28 | $4.81 | ~$81.47 |
-| $9.99 | $1.00 | ~$8.99 | $95.88 | $5.29 | ~$90.59 |
-| $11.99 | $1.10 | ~$10.89 | $115.08 | $6.25 | ~$108.83 |
-| $13.99 | $1.20 | ~$12.79 | $134.28 | $7.21 | ~$127.07 |
+The Paddle-era fee illustrations are superseded by Polar's Merchant of Record schedule. Before paid acquisition, model net revenue at each proposed price with the live Polar fee schedule (monthly and annual), including tax handling and payout/FX costs, and confirm annual-plan efficiency.
 
 **Pricing display:** the owner's instruction is to show the **$13.99 list price crossed out against $8.99**. The product should also have a genuine $13.99 price in the catalog (even if later tests first charge $9.99/$11.99) so the crossed-out reference becomes defensible rather than remaining permanently fictional.
 
@@ -300,13 +293,13 @@ Why $13.99 still matters:
 | Repository / CI | GitHub + GitHub Actions | $0 |
 | Auth + database + functions | Supabase Free | $0; Pro $25/month when needed |
 | Transactional email | Resend Free custom SMTP | $0 (3,000 emails/month, 100/day) |
-| Payments | Paddle Billing (Merchant of Record) | 5% + $0.50 per transaction |
+| Payments | Polar (Merchant of Record) | Confirm Polar's current MoR fee schedule |
 | Analytics | GA4 | $0 |
 | Domain | Existing `productmastery.app` | already owned |
 
 GitHub Pages must be disabled/removed for the commercial product. Cloudflare Pages Free: 500 builds/month, 1 concurrent build, 100 custom domains, 20,000 files, 25 MiB per file. Domain apex on Cloudflare Pages requires the domain to be a Cloudflare zone and the registrar nameservers to point to Cloudflare.
 
-### 6.2 Live product for Paddle review (critical v5.2 correction)
+### 6.2 Live product for Polar review (critical v5.2 correction)
 
 The current repository previously contained:
 
@@ -325,21 +318,21 @@ The live app for review must include:
 - public contact details reachable from the homepage;
 - no waitlist-only or “coming soon” pages.
 
-The remaining launch-critical work is to finish real auth, enforce the free tier, deploy the app, and submit that live app to Paddle. Paddle checkout/API keys are added after the seller account exists; domain review can run before live checkout is enabled.
+The remaining launch-critical work is to finish real auth, enforce the free tier, deploy the app, and submit that live app to Polar. Polar product IDs/API tokens stay server-side; production checkout stays hidden behind `VITE_BILLING_ENABLED` until Polar approves the organization.
 
 ### 6.3 Domain, DNS, and email
 
 - Registrar step: change nameservers for `productmastery.app` to Cloudflare (required for apex custom domain on Cloudflare Pages).
-- Cloudflare Pages: connect GitHub repo, build command `npm run build`, output `dist`, environment variables for Supabase/Paddle/GA4.
+- Cloudflare Pages: connect GitHub repo, build command `npm run build`, output `dist`, environment variables for Supabase/Polar billing flag/GA4.
 - Add `www.productmastery.app` and redirect to apex.
 - Cloudflare Email Routing: forward `support@productmastery.app` to the owner's inbox (receive only).
 - Outbound support: configure Resend SMTP and/or a branded sending identity (e.g., Gmail “Send mail as” via SMTP) so replies are sent from `support@productmastery.app`, not a personal Gmail. Alternatively use a proper mailbox provider later.
 - Add SPF/DKIM/DMARC records on the domain for deliverability.
-- Verify DNS and HTTPS before submitting Paddle Domain Review.
+- Verify DNS and HTTPS before submitting Polar organization review.
 
 ### 6.4 Supabase Auth and progress
 
-- Email/password with Supabase Auth. Supabase email confirmation must be temporarily disabled for the Paddle review (or custom SMTP configured) so reviewers can create an account; verification and password reset must be completed before public launch.
+- Email/password with Supabase Auth. Supabase email confirmation must be temporarily disabled for the Polar review (or custom SMTP configured) so reviewers can create an account; verification and password reset must be completed before public launch.
 - Google OAuth is configured in Google Cloud + Supabase Auth and shown by default; the mock chooser is removed.
 - Session persistence and refresh; sign out.
 - Account deletion and data export.
@@ -374,23 +367,28 @@ user_progress (
 -- Server-managed subscriptions: read-only to users via RLS
 subscriptions (
   user_id uuid primary key references auth.users(id) on delete cascade,
-  provider text not null default 'paddle',
-  customer_id text,
-  subscription_id text unique,
+  billing_provider text default 'polar',       -- NULL for Founding Beta beta_pass rows
+  polar_customer_id text,
+  polar_subscription_id text unique,
+  polar_product_id text,
+  paddle_customer_id text,                     -- legacy rows, preserved
+  paddle_subscription_id text,                 -- legacy rows, preserved
   price_id text,
-  billing_cycle text check (billing_cycle in ('monthly','yearly')),
-  status text not null,
+  billing_cycle text,                          -- monthly, yearly, or beta_pass
+  status text,
   current_period_end timestamptz,
   cancel_at_period_end boolean default false,
-  management_url text,
   updated_at timestamptz default now()
 );
 
--- Paddle webhook idempotency log
-paddle_events (
-  event_id text primary key,
+-- Billing webhook idempotency log (service_role only)
+billing_webhook_events (
+  provider text not null default 'polar',
+  event_id text not null,
   event_type text not null,
-  processed_at timestamptz default now()
+  payload jsonb,
+  processed_at timestamptz default now(),
+  primary key (provider, event_id)
 );
 ```
 
@@ -399,17 +397,19 @@ paddle_events (
 - One email can have only one active Pro subscription. Block duplicate checkout when an active subscription exists.
 - Keep `user_progress` simple for MVP; do not store plan or entitlement inside it.
 
-### 6.6 Paddle integration
+### 6.6 Polar integration
 
-- Paddle Billing (not Classic).
-- Checkout: Paddle.js overlay; require signed-in user; prefill email; pass Supabase user ID in `custom_data`. Verify the user with Supabase JWT in any server call.
-- Webhook endpoint: Supabase Edge Function; verify Paddle signature; log event ID for idempotency; handle at least `subscription.activated`, `subscription.updated`, `subscription.canceled`, `subscription.past_due`, `subscription.paused`, `subscription.resumed`; reconcile on every event.
-- Link user via `custom_data.user_id` (or provider customer ID) from the webhook; do not rely on email alone.
-- Post-checkout race: after Paddle's checkout overlay closes, show “Confirming your Pro access…” and poll/read Realtime until the DB reflects Pro (max ~15 seconds), with a manual refresh/fallback after timeout.
-- Existing Pro users see “Manage Subscription” (Paddle customer portal/management links), never a checkout CTA.
-- Required Paddle secrets: API key (server), webhook signing secret (server), client-side token (public), price IDs.
-- Build and test entirely in Paddle Sandbox first. Live prices, keys, and webhook destinations must be recreated in the live account.
-- Paddle prices: monthly list $13.99, monthly promo $8.99, yearly list $167.88, yearly promo $86.28. Use a config to select the active checkout prices.
+- Polar Billing (Polar Software, Inc. as Merchant of Record) via REST API at `https://api.polar.sh/v1` (production) or `https://sandbox-api.polar.sh/v1` (sandbox via `POLAR_API_ENV` and `POLAR_ACCESS_TOKEN`).
+- Checkout: `polar-checkout` Supabase Edge Function verifies the signed-in user's Supabase JWT, accepts `{ billingCycle: 'monthly' | 'yearly' }`, maps it to server-side product IDs (`POLAR_PRODUCT_MONTHLY_LAUNCH` / `POLAR_PRODUCT_YEARLY_LAUNCH`, with `POLAR_PRODUCT_MONTHLY_LIST` after 2027-01-15 and `POLAR_PRODUCT_YEARLY_LIST` after 2027-01-31), and calls `POST /v1/checkouts/` with `external_customer_id: user.id`, `customer_email: user.email`, `metadata: { user_id, billing_cycle }`, and `success_url: 'https://productmastery.app/?checkout=success&checkout_id={CHECKOUT_ID}'` (localhost origin allowed for local testing). It returns `{ url }`; the browser never sees product IDs or the access token.
+- Browser gate: Pro purchase CTAs are shown only when `VITE_BILLING_ENABLED=true`. Keep it unset/false in production until Polar approves the organization; use Polar Sandbox locally.
+- Webhook endpoint: `polar-webhook` Edge Function deployed with `--no-verify-jwt`. It verifies Polar's Standard Webhooks HMAC-SHA256 signature (`webhook-id`, `webhook-timestamp`, `webhook-signature` against `POLAR_WEBHOOK_SECRET`), records the event ID in `public.billing_webhook_events` for idempotency, and handles `subscription.created`, `subscription.active`, `subscription.updated`, `subscription.canceled`, `subscription.revoked`, and `subscription.uncanceled`.
+- Link user via `external_customer_id` / `customer.external_id` or `metadata.user_id` from the webhook; validate as UUID; never link accounts by email alone.
+- Webhook reconciliation upserts `public.subscriptions` (`status` active/trialing/canceled, `current_period_end`, `cancel_at_period_end`, `polar_customer_id`, `polar_subscription_id`, `polar_product_id`, `billing_cycle`) and writes `purchase_confirmed` to `public.product_events` once per `polar_subscription_id`.
+- Post-checkout race: returning via `?checkout=success` shows “Confirming your Pro access…” and polls `public.subscriptions` until a real `polar_subscription_id` with `active` status appears, then fires the deduped `purchase` event (keyed by `polar_subscription_id`) and unlocks Pro immediately; timeout offers retry/contact fallback.
+- Active Polar subscribers see billing cycle, renewal date, and **Manage Subscription** calling `polar-customer-portal` (`POST /v1/customer-sessions/`, returns `{ customer_portal_url }` for cancellation, card updates and invoices). Founding Beta users (`beta_pass` with no `polar_subscription_id`) keep the Founding Beta badge and no portal links.
+- Required secrets: `POLAR_ACCESS_TOKEN`, `POLAR_API_ENV`, `POLAR_WEBHOOK_SECRET`, and the four `POLAR_PRODUCT_*` IDs (server-side only). Browser env: `VITE_BILLING_ENABLED`.
+- Build and test entirely in Polar Sandbox first. Live products, token, webhook endpoint/secret, and product IDs must be recreated in the live organization.
+- Products: monthly list $13.99, monthly launch $8.99, yearly list $167.88, yearly launch $86.28. Product selection is server-side; list products are the fallback after the launch cutoffs.
 
 ### 6.7 Content protection
 
@@ -427,7 +427,7 @@ paddle_events (
 
 ---
 
-## 7. Paddle Onboarding and Compliance Checklist
+## 7. Polar Onboarding and Compliance Checklist
 
 ### 7.1 Before submitting Domain Review
 
@@ -435,28 +435,27 @@ paddle_events (
 - [ ] Pricing page shows accurate prices and product scope.
 - [ ] Public Terms of Service, Privacy Policy, Refund Policy, and Contact/Support pages linked in navigation/footer.
 - [ ] Terms include the seller's **legal name** (or sole-proprietor brand/legal name) and business details.
-- [ ] Terms include the Paddle Merchant of Record notice (recommended wording):
-  > “Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.”
+- [ ] Terms include the Polar Merchant of Record notice (live wording):
+  > “Our order process is conducted by our online reseller Polar Software, Inc. (Polar, polar.sh). Polar is the Merchant of Record for all our orders. Polar provides all customer service inquiries and handles returns. For order or billing support, contact Polar at support@polar.sh.”
 - [ ] Contact email reachable from homepage.
 - [ ] No mock Google login, no simulated payments, no fake countdown.
 - [ ] Product description clearly states what is included and what is coming (Pillars 4–7).
-- [ ] Refund policy (at least 14 days; confirm Paddle review requirements).
+- [ ] Refund policy (14-day first-purchase refund is live; keep operator details and `support@polar.sh` / `support@productmastery.app` support paths).
 - [ ] Clear subscription renewal, cancellation, and tax disclosure.
 - [ ] Legal pages are not behind login.
 
-### 7.2 Paddle account setup
+### 7.2 Polar organization setup
 
-- [ ] Create Paddle seller account.
-- [ ] Submit domain review.
-- [ ] Complete business/identity verification (legal name, address, ID, proof of address as requested).
-- [ ] Connect bank/payout account; configure payout threshold (recommend $200+ until volume makes the $15 SWIFT fee negligible; confirm actual fee with Paddle).
-- [ ] Create sandbox product/prices and test checkout/webhooks.
-- [ ] Recreate product/prices/keys in live account after approval.
-- [ ] Create webhook destination and store signing secret in Supabase secrets.
-- [ ] Generate server API key and public client-side token.
-- [ ] Run one real live test transaction and a refund test.
+- [ ] Create/confirm Polar organization (Polar Software, Inc. as Merchant of Record); Paddle is no longer used after its Armenia KYC rejection.
+- [ ] Complete Polar organization review/verification (legal name, address, ID, proof of address as requested).
+- [ ] Connect bank/payout account; confirm payout threshold, currency and fees in Polar.
+- [ ] Create Sandbox products/prices for monthly/yearly launch and list, and test checkout/webhooks with `POLAR_API_ENV=sandbox`.
+- [ ] Recreate products/prices/token/webhook endpoint in the live organization after approval.
+- [ ] Create webhook endpoint (Raw, API version 2026-10) for `subscription.created`, `subscription.active`, `subscription.updated`, `subscription.canceled`, `subscription.revoked`, `subscription.uncanceled`; store `POLAR_WEBHOOK_SECRET`.
+- [ ] Set `POLAR_ACCESS_TOKEN`, `POLAR_API_ENV`, and the four `POLAR_PRODUCT_*` secrets; deploy `polar-checkout`, `polar-webhook --no-verify-jwt`, `polar-customer-portal`, `delete-account`; remove obsolete Paddle functions.
+- [ ] Keep `VITE_BILLING_ENABLED` unset/false until Polar approves; then enable it and run one real live test transaction and a refund test.
 
-**Information needed from the owner:** legal entity type and exact legal name, business address, support email, and (if applicable) registration/tax details. These go in the legal pages and Paddle verification. Never paste private API keys or card data into chat.
+**Information needed from the owner:** legal entity type and exact legal name, business address, support email, and (if applicable) registration/tax details. These go in the legal pages and Polar verification. Never paste private API keys or card data into chat.
 
 ---
 
@@ -492,7 +491,7 @@ paddle_events (
 3. Welcome-back/streak-at-risk animations and midnight rollover refinement.
 4. Richer mobile/polish passes and onboarding refinement.
 
-**Why this split:** the owner specifically wanted the UX fixes, and they will still be delivered. Making HUD animation polish block Paddle revenue is not a good trade. P0 items affect trust, data loss, or payments.
+**Why this split:** the owner specifically wanted the UX fixes, and they will still be delivered. Making HUD animation polish block Polar revenue is not a good trade. P0 items affect trust, data loss, or payments.
 
 ### 9.3 Product UX recommendation
 
@@ -502,28 +501,28 @@ paddle_events (
 
 ---
 
-## 10. Execution Order — Milestone 1: Paddle-Ready Launch Surface
+## 10. Execution Order — Milestone 1: Polar-Ready Launch Surface
 
-**Milestone 1 scope:** real working app on `productmastery.app` (not a prelaunch/waitlist site), real Supabase email/password sign-up, free-tier enforcement, legal pages, final pricing, GA4 base, and Paddle Domain Review submitted. Paddle checkout and server-side entitlements follow while review runs.
+**Milestone 1 scope:** real working app on `productmastery.app` (not a prelaunch/waitlist site), real Supabase email/password sign-up, free-tier enforcement, legal pages, final pricing, GA4 base, and Polar organization review submitted. Polar checkout and server-side entitlements follow while review runs.
 
-Current date: Monday 14 December 2026. Target public paid launch: **first full week of January 2027 (Jan 5–8 target)**, with the campaign ending **31 January 2027, 23:59:59 UTC**. Dates are targets; Paddle review and DNS propagation are external. The deadline now allows a real launch window instead of a holiday sprint.
+Current date: Thursday 17 December 2026. Paddle rejected our Armenia KYC application; Polar is now the Merchant of Record. Target public paid launch: **first full week of January 2027 (Jan 5–8 target)**, with the campaign ending **31 January 2027, 23:59:59 UTC**. Dates are targets; Polar review and DNS propagation are external. Keep checkout CTAs hidden until Polar approves.
 
 ### Dec 14–15 (Mon–Tue) — unblock everything
 
-- Legal entity is not registered yet; v5.2 legal pages use **Suren Khachatryan, Individual, Yerevan, Republic of Armenia**, with temporary contact `support@productmastery.app`. Confirm this exact legal name/address for Paddle identity verification; register an IE later and update the pages.
+- Legal entity is not registered yet; legal pages use **Suren Khachatryan, Individual / Sole Trader, Yerevan, Republic of Armenia**, with contact `support@productmastery.app` and Polar order/billing support `support@polar.sh`. Confirm this exact legal name/address for Polar verification; register an IE later and update the pages.
 - Supabase project URL and publishable key received (`gdgxhievebeatzplwpnm`); GA4 ID received (`G-SRJ6PRJ5EE`). **Do not paste secret/service-role keys in chat.**
-- Create/confirm Cloudflare, Paddle, and Resend accounts. Current registrar nameservers are Spaceship (`launch1.spaceship.net`, `launch2.spaceship.net`); change to Cloudflare nameservers once the Cloudflare zone exists.
+- Create/confirm Cloudflare, Polar, and Resend accounts. Current registrar nameservers are Spaceship (`launch1.spaceship.net`, `launch2.spaceship.net`); change to Cloudflare nameservers once the Cloudflare zone exists.
 - Change `productmastery.app` nameservers at the registrar to Cloudflare (or start the DNS change).
-- Begin Paddle seller account setup; collect product/price details.
+- Begin Polar organization setup/review; collect product/price details.
 - Confirm the remaining open product decisions: paid sequence start point, Skip/Test Out, and visitor preview.
 
-### Dec 15–17 (Tue–Thu) — critical path: live app + Paddle submission
+### Dec 15–17 (Tue–Thu) — critical path: live app + Polar submission
 
 - Deploy the **real app** to Cloudflare Pages: landing, working free sign-up, Pillar 1 + AI Course 01 + 10 Arena drills, pricing, Terms, Privacy, Refund, Contact.
-- Include the seller legal name/brand and the Paddle Merchant of Record notice in Terms.
+- Include the seller legal name/brand and the Polar Merchant of Record notice in Terms (with `support@polar.sh`).
 - Use `support@productmastery.app` (Cloudflare Email Routing is active).
 - Add GA4 base tag + consent, Search Console, canonical/OG/sitemap basics.
-- Submit Paddle Domain Review, identity verification, and bank/payout setup.
+- Submit Polar organization review, identity verification, and bank/payout setup.
 - **Do not submit a prelaunch, waitlist-only, or mock-auth build.**
 
 ### Dec 16–23 (parallel) — auth, onboarding, progress sync
@@ -535,19 +534,19 @@ Current date: Monday 14 December 2026. Target public paid launch: **first full w
 5. One-step onboarding goal selector and first-action routing. (Implemented; goal is stored in `profiles.onboarding_goal`.)
 6. Remove legacy multi-plan logic and rename the paid plan to Pro.
 
-### Dec 18–30 — entitlements, access rules, P0, Paddle sandbox
+### Dec 18–30 — entitlements, access rules, P0, Polar sandbox
 
 1. Free/Pro entitlements from the server; free = Pillar 1 + AI 01 + 10 fixed drills; Pro = all three paths.
 2. Product Course sequential unlocks (plus Skip/Test Out if approved); AI and Arena immediately open for Pro.
 3. Remove the GitHub Pages workflow; production deployment through Cloudflare.
 4. P0 UX fixes from Section 9 (mock removal, stale copy, notification timer, chunk-load error boundary, sync error, Arena progress alignment).
-5. Paddle Sandbox: products/prices, Paddle.js overlay checkout, Supabase Edge Function webhook with signature verification/idempotency, post-checkout confirmation state, customer portal link.
-6. Campaign config with real end timestamp `2027-01-31T23:59:59Z`; list/promo price IDs.
+5. Polar Sandbox: products/prices, server-side `polar-checkout` Checkout Session, `polar-webhook --no-verify-jwt` with Standard Webhooks signature verification/idempotency, post-checkout confirmation state, `polar-customer-portal` Manage Subscription flow.
+6. Campaign config with real end timestamp `2027-01-31T23:59:59Z`; launch/list Polar product IDs in Supabase secrets; `VITE_BILLING_ENABLED=true` only for Sandbox/local or after approval.
 
 ### Dec 31–Jan 4 — holiday buffer, QA, closed beta, production switch
 
-- If Paddle approves: switch live, recreate prices/webhooks/keys, run a real test purchase and refund, enable public paid traffic.
-- If pending: escalate to Paddle support; use Creem only if it can be ready faster.
+- If Polar approves: switch live, recreate products/webhooks/token, run a real test purchase and refund, enable `VITE_BILLING_ENABLED` and public paid traffic.
+- If pending: escalate to Polar support; use Creem only if it can be ready faster.
 - End-to-end tests in sandbox: signup, verify, reset, guest merge, free gates, Pro gates, monthly/yearly checkout, webhook delay, cancellation, deletion.
 - Verify GA4 events in DebugView.
 - Invite 20–30 beta users; fix only P0 issues.
@@ -570,17 +569,17 @@ Current date: Monday 14 December 2026. Target public paid launch: **first full w
 
 | Checkpoint | Requirement | If missed |
 |---|---|---|
-| Dec 17 | Working app live + Paddle Domain Review submitted | At risk; submit next working day; finish Paddle checkout while review runs |
+| Dec 17 | Working app live + Polar organization review submitted | At risk; submit next working day; finish Polar checkout while review runs |
 | Dec 23 | Auth + entitlements happy path working | Cut non-essential scope (Google OAuth, extra GA4 events); do not cut P0/trust fixes |
-| Dec 30 | Paddle sandbox checkout/webhook end-to-end passing | Escalate; do not launch live checkout without test pass |
-| Jan 4 | Paddle live approval or clear path | Launch later in January when approved; keep campaign deadline unless owner changes it |
+| Dec 30 | Polar sandbox checkout/webhook end-to-end passing | Escalate; do not launch live checkout without test pass |
+| Jan 4 | Polar live approval or clear path | Launch later in January when approved; keep campaign deadline unless owner changes it |
 | Jan 8 | Public launch target | Launch ASAP after; if launch occurs after Jan 20, owner decides whether to keep or replace the Jan 31 campaign |
 
 ### Minimum paid-launch scope if the schedule slips
 
 Must ship:
 
-- Cloudflare Pages + legal pages + Paddle approval;
+- Cloudflare Pages + legal pages + Polar approval;
 - email/password auth with verification, reset, sign out, deletion;
 - server-side Free/Pro entitlements;
 - free/pro access rules + one Pro plan;
@@ -594,20 +593,20 @@ Can slip to v1.1 only with owner approval:
 - guest merge edge cases beyond new-signup merge;
 - onboarding goal selector if it threatens the payment path (but it is strongly recommended for activation).
 
-**Critical path:** legal pages + domain → Paddle Domain Review → Paddle approval → live payments. No engineering work can shorten Paddle's external review; start it on Day 1–2. The 31 January deadline provides buffer, but do not use it as an excuse to delay submission.
+**Critical path:** legal pages + domain → Polar organization review → Polar approval → live payments. No engineering work can shorten Polar's external review; submit immediately. The 31 January deadline provides buffer, but do not use it as an excuse to delay submission.
 
 ---
 
 ## 11. QA / Test Plan
 
 - Unit tests: entitlement mapping, progress merge, XP dedupe, version/default seed determinism, 80% mastery rules, guest merge.
-- Integration: Paddle webhook signature verification, idempotency, out-of-order events, subscription status transitions.
+- Integration: Polar Standard Webhooks signature verification, `billing_webhook_events` idempotency, out-of-order events, subscription status transitions (`created`/`active`/`updated`/`canceled`/`revoked`/`uncanceled`).
 - E2E (Playwright or equivalent):
   - visitor → Lesson 1.1 → signup → email verification → Pillar 1 access;
   - AI Course 01 access for free; AI 02 gated for free; all open for Pro;
   - Arena 10 fixed for free; full set for Pro;
   - Google OAuth signup/login;
-  - monthly and yearly checkout in Paddle Sandbox;
+  - monthly and yearly checkout in Polar Sandbox;
   - webhook delay shows confirmation state, then Pro unlocks;
   - cancel → access retained until period end → downgrade;
   - account deletion and export;
@@ -637,17 +636,17 @@ If validation fails, iterate on positioning/onboarding/paywall before writing mo
 
 | Risk | Mitigation |
 |---|---|
-| Paddle verification/review delays | Live app + legal pages on Day 1; submit early; build in parallel; backup Creem |
-| Paddle website rejection due to mock/demo content | Never expose mock auth/simulated payments on review domain |
-| Paddle legal requirements | Legal name in Terms, MoR notice, Privacy/Refund/Pricing/Contact, accurate pricing; complete KYC |
+| Polar verification/review delays | Live app + legal pages on Day 1; submit early; build in parallel; backup Creem |
+| Polar website rejection due to mock/demo content | Never expose mock auth/simulated payments on review domain |
+| Polar legal requirements | Legal name in Terms, Polar MoR notice with `support@polar.sh`, Privacy/Refund/Pricing/Contact, accurate pricing; complete KYC after the Paddle rejection |
 | Currency/payout fees erode revenue | Annual plan, payout threshold, fee-aware pricing; confirm $15 SWIFT fee |
 | Supabase Free pauses | Daily health check; upgrade to Pro before public paid traffic/first paying cohort |
 | Webhook race | Confirmation state + polling/Realtime + manual retry |
 | Free tier bypass | Server-derived entitlement and DB RLS; client gating is UX only |
 | Full content piracy | Accept for validation; upgrade content delivery at ≥50 paying users |
 | Low conversion / expensive ads | Organic-only until gates; no Google Ads at launch |
-| Seasonal/holiday delays | Paddle submitted Dec 15–17, sandbox/QA during the holidays, Jan 5–8 public launch target, Jan 31 campaign end |
-| Owner deadline vs external approval | Start Paddle verification immediately; daily follow-up; if approval slips past Jan 4, launch as soon as approved and review campaign window with owner |
+| Seasonal/holiday delays | Polar submitted Dec 17, sandbox/QA during the holidays, Jan 5–8 public launch target, Jan 31 campaign end |
+| Owner deadline vs external approval | Start Polar verification immediately; daily follow-up; if approval slips past Jan 4, launch as soon as approved and review campaign window with owner |
 | Crossed-out reference price compliance | Make $13.99 a real standard price after validation, clear offer terms, genuine countdown, legal review as advised; switchable campaign framing |
 | Two harnesses drift | Keep this ROADMAP.md as source of truth and update it before each task |
 
@@ -668,19 +667,19 @@ If validation fails, iterate on positioning/onboarding/paywall before writing mo
 1. **Sequential Product Course + free Pillar 1:** confirm paid sequential gating begins at Pillar 2 (free Pillar 1 stays fully open) — recommended — or reduce free to Lesson 1.1 so 1.1→1.2 gating applies consistently.
 2. **Skip / Test Out option:** approve adding a mastery-based skip to the sequential Pro Product Course (recommended to reduce adult-learner friction).
 3. **Visitor preview:** confirm visitors get only Lesson 1.1 preview and must create a free account for AI Course 01 and the 10 fixed drills. (Current code: guests get Lesson 1.1, AI Course 01, and 5 starter Arena drills; free accounts get Pillar 1, AI Course 01, and 10 fixed drills.)
-4. **Fallback if Paddle approval slips past Jan 4:** launch later in January as soon as approved, or run a free-account beta first; owner decides if the campaign window needs a new end date.
+4. **Fallback if Polar approval slips past Jan 4:** launch later in January as soon as approved, or run a free-account beta first; owner decides if the campaign window needs a new end date.
 5. **Validation gates:** approve the targets and minimum sample sizes in Section 3.
 6. **Price ladder:** approve the post-launch $9.99 → $11.99 → $13.99 new-customer tests in Section 5.6 (existing subscribers grandfathered).
 
 ### Accounts and information needed
 
-- Confirm the legal name used in the pages (`Suren Khachatryan`) and business address for Paddle identity verification. No legal entity currently exists; register the IE later and replace legal pages then.
+- Confirm the legal name used in the pages (`Suren Khachatryan, Individual / Sole Trader`) and business address for Polar identity verification. No legal entity currently exists; register the IE later and replace legal pages then.
 - Domain registrar/DNS access or change nameservers from Spaceship (`launch1.spaceship.net`, `launch2.spaceship.net`) to Cloudflare, required for apex custom domain on Cloudflare Pages.
 - Cloudflare account/Pages access.
 - GitHub push access to the repository.
 - Supabase project URL and publishable key — **received**; service-role keys and other secrets configured inside Supabase, not pasted in chat.
-- Supabase Auth configuration: disable “Confirm email” temporarily for Paddle review OR configure custom SMTP and Site URL.
-- Paddle seller account approval; sandbox API key/client token; live keys; webhook secret; price IDs.
+- Supabase Auth configuration: disable “Confirm email” temporarily for Polar review OR configure custom SMTP and Site URL.
+- Polar organization approval; `POLAR_ACCESS_TOKEN`, `POLAR_WEBHOOK_SECRET`, `POLAR_API_ENV`, sandbox/live product IDs; replace Paddle secrets.
 - GA4 Measurement ID — **received: `G-SRJ6PRJ5EE`**.
 - Google OAuth client ID/secret — configured in Google Cloud Console + Supabase Auth.
 - Resend/SMTP credentials — configured; recovery email delivery verified.
@@ -693,7 +692,7 @@ If validation fails, iterate on positioning/onboarding/paywall before writing mo
 ## 15. Definition of Done — First Paid Launch
 
 - Real working app is live on `productmastery.app` over HTTPS with legal pages, accurate pricing, and a functioning free sign-up.
-- Paddle domain/account verification approved; live product, prices, webhook, customer portal work.
+- Polar organization verification approved; live products, prices, webhook, customer portal work; Paddle functions removed.
 - Real email/password auth with verification and reset; Google OAuth if in launch scope; no mock auth.
 - Progress sync and guest merge work across devices.
 - Server-side Free/Pro entitlements; Free is Pillar 1 + AI Course 01 + 10 fixed repeatable Arena drills; Pro includes all three paths with Product Course sequential unlocking and Skip/Test Out if approved.
@@ -703,7 +702,7 @@ If validation fails, iterate on positioning/onboarding/paywall before writing mo
 - GA4 events + consent live; UTM and first-touch source trackable.
 - No stale claims, fake timers, or simulated payment copy.
 - Tests, build, typecheck, and audits pass in CI.
-- Support email is monitored; legal pages include seller identity and Paddle MoR notice.
+- Support email is monitored; legal pages include seller identity and Polar MoR notice with `support@polar.sh`.
 
 ---
 
@@ -724,21 +723,16 @@ If validation fails, iterate on positioning/onboarding/paywall before writing mo
 ## 17. References
 
 - [GitHub Pages limits and commercial-use restriction](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
-- [Paddle pricing](https://www.paddle.com/pricing)
-- [Paddle supported countries](https://developer.paddle.com/api-reference/countries/list-countries/)
-- [Paddle go-live checklist](https://developer.paddle.com/build/go-live-checklist)
-- [Paddle Domain Review requirements](https://www.paddle.com/help/start/account-verification/what-is-domain-verification)
-- [Paddle Business Identification](https://www.paddle.com/help/start/account-verification/what-is-business-verification)
-- [Paddle payout fees](https://www.paddle.com/help/manage/get-paid/is-there-a-fee-taken-for-payouts)
-- [Paddle payouts timing/threshold](https://www.paddle.com/help/manage/get-paid/when-and-how-do-i-get-paid)
-- [Paddle overlay checkout](https://developer.paddle.com/build/checkout/build-overlay-checkout/)
-- [Paddle customer portal](https://developer.paddle.com/changelog/2024/customer-portal/)
-- [Paddle subscription webhooks](https://developer.paddle.com/webhooks/subscriptions/subscription-activated/)
-- [Armenia-based seller Paddle onboarding experience](https://habr.com/en/articles/1011226/)
+- [Polar API reference](https://polar.sh/docs/api-reference)
+- [Polar Checkout Sessions](https://polar.sh/docs/features/checkout/session)
+- [Polar webhook delivery and signatures](https://polar.sh/docs/integrate/webhooks/delivery)
+- [Polar webhook events](https://polar.sh/docs/integrate/webhooks/events)
+- [Polar customer portal](https://polar.sh/docs/features/customer-portal/navigate-customers)
+- [Polar Sandbox](https://polar.sh/docs/integrate/sandbox)
+- [Polar pricing](https://polar.sh/resources/pricing)
 - [Lemon Squeezy wind-down notice](https://docs.lemonsqueezy.com/migration/faq)
 - [Creem pricing](https://www.creem.io/pricing)
 - [Creem supported countries](https://docs.creem.io/merchant-of-record/supported-countries)
-- [Polar pricing](https://polar.sh/resources/pricing)
 - [GitHub Pages custom domain setup](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 - [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/)
 - [Cloudflare Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)

@@ -86,7 +86,7 @@ export interface ValueEventPropsMap {
     currency: 'USD';
   };
   manage_subscription_click: {
-    action: 'cancel' | 'update_payment';
+    action: 'manage' | 'cancel' | 'update_payment';
   };
 }
 
@@ -323,7 +323,7 @@ async function maybeTrackFirstValueAchieved(identity: AnalyticsIdentity | null):
 
 /**
  * Client-side purchase event with idempotency across refreshes and tabs. The
- * server-side purchase_confirmed event is written by paddle-webhook.
+ * server-side purchase_confirmed event is written by polar-webhook.
  */
 export async function trackPurchaseOnce(
   props: ValueEventPropsMap['purchase']

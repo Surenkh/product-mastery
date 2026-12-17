@@ -2,7 +2,7 @@
 -- Product Mastery - executive KPI queries
 -- ============================================================================
 -- Run individual queries in the Supabase SQL Editor against the project that
--- has migrations 003_product_events.sql (and the paddle-webhook purchase event)
+-- has migrations 003 and 005 (and the polar-webhook purchase event)
 -- applied. Tables are read as the project owner, so RLS does not restrict these
 -- reporting queries.
 --
@@ -241,7 +241,10 @@ timeline as (
     'subscription_snapshot' as event_name,
     'pro' as user_plan,
     jsonb_build_object(
-      'subscription_id', s.paddle_subscription_id,
+      'subscription_id', coalesce(s.polar_subscription_id, s.paddle_subscription_id),
+      'billing_provider', s.billing_provider,
+      'polar_subscription_id', s.polar_subscription_id,
+      'polar_product_id', s.polar_product_id,
       'status', s.status,
       'billing_cycle', s.billing_cycle,
       'price_id', s.price_id,

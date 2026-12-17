@@ -1,4 +1,4 @@
-/** True for the dedicated Paddle verification path, with or without a trailing slash. */
+/** True for the dedicated pricing path, with or without a trailing slash. */
 export function isPricingLandingPath(): boolean {
   if (typeof window === 'undefined') return false;
   const pathname = window.location.pathname.replace(/\/+$/, '').toLowerCase();

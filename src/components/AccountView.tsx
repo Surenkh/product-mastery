@@ -16,10 +16,9 @@ import { updateProfile } from '../state/authStore';
 import { clearProgress } from '../state/progressStore';
 import {
   deleteMyAccount,
+  fetchPolarCustomerPortalUrl,
   fetchProfile,
   fetchSubscription,
-  fetchSubscriptionManagementLinks,
-  type SubscriptionManagementLinks,
   type SubscriptionRow,
 } from '../lib/cloudData';
 import { compressAvatarFile } from '../utils/avatarImage';
@@ -80,11 +79,10 @@ export function AccountView({
   const [privacyBusy, setPrivacyBusy] = useState(false);
   const [privacyError, setPrivacyError] = useState<string | null>(null);
   const [privacyMessage, setPrivacyMessage] = useState<string | null>(null);
-  const [managementLinks, setManagementLinks] =
-    useState<SubscriptionManagementLinks | null>(null);
-  const [managementError, setManagementError] = useState<string | null>(null);
+  const [portalBusy, setPortalBusy] = useState(false);
+  const [portalError, setPortalError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const hasPaddleSubscription = Boolean(subscription?.paddle_subscription_id);
+  const hasPolarSubscription = Boolean(subscription?.polar_subscription_id);
 
   useEffect(() => {
     setFirstName(user.firstName);
@@ -94,47 +92,25 @@ export function AccountView({
   }, [user]);
 
   useEffect(() => {
-    if (user.plan !== 'bundle' || !hasPaddleSubscription) {
-      setManagementLinks(null);
-      setManagementError(null);
+    setPortalBusy(false);
+    setPortalError(null);
+  }, [user.id, subscription?.polar_subscription_id]);
+
+  async function handleManageSubscription() {
+    if (portalBusy) return;
+    setPortalBusy(true);
+    setPortalError(null);
+    const result = await fetchPolarCustomerPortalUrl();
+    if (result.data?.customer_portal_url) {
+      trackValueEvent('manage_subscription_click', { action: 'manage' });
+      window.location.assign(result.data.customer_portal_url);
       return;
     }
-
-    let cancelled = false;
-    const stored: SubscriptionManagementLinks | null = subscription
-      ? {
-          update_payment_method: subscription.update_payment_method_url ?? null,
-          cancel: subscription.cancel_url ?? null,
-        }
-      : null;
-    const hasStoredLinks = Boolean(
-      stored?.update_payment_method || stored?.cancel
+    setPortalBusy(false);
+    setPortalError(
+      result.error ?? 'Could not open the Polar subscription management portal.'
     );
-    if (stored && hasStoredLinks) setManagementLinks(stored);
-    setManagementError(null);
-
-    void fetchSubscriptionManagementLinks().then((result) => {
-      if (cancelled) return;
-      if (result.data && (result.data.update_payment_method || result.data.cancel)) {
-        setManagementLinks(result.data);
-        setManagementError(null);
-      } else if (!hasStoredLinks) {
-        setManagementError(
-          result.error ?? 'Subscription management links are not available yet.'
-        );
-      }
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [
-    user.id,
-    user.plan,
-    hasPaddleSubscription,
-    subscription?.update_payment_method_url,
-    subscription?.cancel_url,
-  ]);
+  }
 
   const isDirty =
     firstName.trim() !== user.firstName ||
@@ -252,7 +228,7 @@ export function AccountView({
     const confirmed = window.confirm(
       isFoundingBetaPass(subscription)
         ? 'Delete your Product Mastery account and cloud progress? This cannot be undone. Your Founding Beta access ends immediately.'
-        : 'Delete your Product Mastery account and cloud progress? This cannot be undone. If you have an active Pro subscription, cancel it in the Paddle customer portal first.'
+        : 'Delete your Product Mastery account and cloud progress? This cannot be undone. If you have an active Pro subscription, cancel it in the Polar customer portal first.'
     );
     if (!confirmed) return;
     setPrivacyBusy(true);
@@ -398,45 +374,24 @@ export function AccountView({
                 All live Product Course lessons, all 30 visual AI courses, and all Arena drills are
                 available.
               </p>
-              {hasPaddleSubscription ? (
+              {hasPolarSubscription ? (
                 <>
                   <div className="account-plan-links">
-                    {managementLinks?.cancel ? (
-                      <a
-                        className="btn-primary"
-                        href={managementLinks.cancel}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() =>
-                          trackValueEvent('manage_subscription_click', { action: 'cancel' })
-                        }
-                      >
-                        Manage / Cancel Subscription
-                      </a>
-                    ) : null}
-                    {managementLinks?.update_payment_method ? (
-                      <a
-                        className="btn-secondary"
-                        href={managementLinks.update_payment_method}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() =>
-                          trackValueEvent('manage_subscription_click', {
-                            action: 'update_payment',
-                          })
-                        }
-                      >
-                        Update Payment Method
-                      </a>
-                    ) : null}
+                    <button
+                      type="button"
+                      className="btn-primary"
+                      disabled={portalBusy}
+                      onClick={() => {
+                        void handleManageSubscription();
+                      }}
+                    >
+                      {portalBusy ? 'Opening Polar portal…' : 'Manage Subscription'}
+                    </button>
                   </div>
-                  {!managementLinks && !managementError ? (
-                    <p className="account-plan-note">Loading subscription management links…</p>
-                  ) : null}
-                  {!managementLinks && managementError ? (
+                  {portalError ? (
                     <p className="account-plan-note" role="status">
-                      Subscription management links could not be loaded right now. Please try again
-                      shortly or contact support@productmastery.app.
+                      {portalError} Please try again shortly or contact
+                      support@productmastery.app.
                     </p>
                   ) : null}
                 </>
@@ -761,7 +716,7 @@ export function AccountView({
         <p className="account-lead">
           {isFoundingBeta
             ? 'Download a JSON copy of your account and learning data, or permanently delete your account. Deletion also removes your progress and ends your Founding Beta access immediately.'
-            : 'Download a JSON copy of your account and learning data, or permanently delete your account. Deletion also removes your progress; cancel any active Paddle subscription first.'}
+            : 'Download a JSON copy of your account and learning data, or permanently delete your account. Deletion also removes your progress; cancel any active Polar subscription first.'}
         </p>
         {privacyError && (
           <div className="auth-error" role="alert">

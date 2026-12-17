@@ -16,8 +16,12 @@ export interface ProfileRow {
 
 export interface SubscriptionRow {
   user_id: string;
-  paddle_customer_id: string | null;
-  paddle_subscription_id: string | null;
+  billing_provider?: string | null;
+  polar_customer_id?: string | null;
+  polar_subscription_id?: string | null;
+  polar_product_id?: string | null;
+  paddle_customer_id?: string | null;
+  paddle_subscription_id?: string | null;
   status: string | null;
   price_id: string | null;
   billing_cycle: string | null;
@@ -26,11 +30,6 @@ export interface SubscriptionRow {
   updated_at: string;
   update_payment_method_url?: string | null;
   cancel_url?: string | null;
-}
-
-export interface SubscriptionManagementLinks {
-  update_payment_method: string | null;
-  cancel: string | null;
 }
 
 export interface CloudResult<T> {
@@ -177,42 +176,35 @@ export async function fetchSubscription(
   return { data: (data as SubscriptionRow | null) ?? null, error: null };
 }
 
-export async function fetchSubscriptionManagementLinks(): Promise<
-  CloudResult<SubscriptionManagementLinks>
+export async function fetchPolarCustomerPortalUrl(): Promise<
+  CloudResult<{ customer_portal_url: string }>
 > {
-  const { data, error } = await supabase.functions.invoke(
-    'paddle-subscription-links',
-    { method: 'POST' }
-  );
+  const { data, error } = await supabase.functions.invoke('polar-customer-portal', {
+    method: 'POST',
+    body: { origin: window.location.origin },
+  });
   if (error) {
     return {
       data: null,
-      error: formatCloudError(error, 'Could not load subscription management links.'),
+      error: formatCloudError(error, 'Could not open the subscription management portal.'),
     };
   }
-  const payload = data as { management_urls?: Partial<SubscriptionManagementLinks> } | null;
-  const urls = payload?.management_urls;
-  if (!urls) {
+  const url = (data as { customer_portal_url?: unknown } | null)?.customer_portal_url;
+  if (typeof url !== 'string' || !url) {
     return {
       data: null,
-      error: 'Paddle did not return subscription management links.',
+      error: 'Polar did not return a customer portal URL.',
     };
   }
-  return {
-    data: {
-      update_payment_method: urls.update_payment_method ?? null,
-      cancel: urls.cancel ?? null,
-    },
-    error: null,
-  };
+  return { data: { customer_portal_url: url }, error: null };
 }
 
 /**
  * Single source of truth for paid access. active accounts are Pro; trialing
- * accounts are Pro while their period is still open (Paddle trials without an
+ * accounts are Pro while their period is still open (Polar trials without an
  * end date retain the previous Pro behavior), and a canceled subscription
  * remains Pro until its paid period actually ends. The Founding Beta pass is a
- * trialing row with a fixed current_period_end and no Paddle subscription id,
+ * trialing row with a fixed current_period_end and no Polar subscription id,
  * so it expires automatically here.
  */
 export function deriveEntitlement(

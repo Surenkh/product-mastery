@@ -32,7 +32,7 @@ export function CheckoutConfirmation({
       attempts += 1;
       const result = await fetchSubscription(userId);
       if (cancelled) return;
-      if (result.data && isConfirmedPaddleSubscription(result.data)) {
+      if (result.data && isConfirmedPolarSubscription(result.data)) {
         setStatus('confirmed');
         onConfirmed(result.data);
         return;
@@ -101,7 +101,7 @@ export function CheckoutConfirmation({
             </h2>
             <p className="onboarding-lead">
               {status === 'checking'
-                ? 'Paddle has accepted your checkout. We are waiting for the subscription confirmation, which usually takes a few seconds.'
+                ? 'Polar has accepted your checkout. We are waiting for the subscription confirmation, which usually takes a few seconds.'
                 : 'The confirmation has not reached us yet. If you were charged, your access will appear shortly. You can check again or contact support.'}
             </p>
             {status === 'timeout' && (
@@ -127,14 +127,15 @@ export function CheckoutConfirmation({
 
 /**
  * A Founding Beta row is already Pro before checkout, so confirmation must wait
- * for the real Paddle subscription written by the webhook (a non-null
- * paddle_subscription_id) rather than for the first pro-entitled row it sees.
+ * for the real Polar subscription written by the webhook (a non-null
+ * polar_subscription_id with active status) rather than for the first
+ * pro-entitled row it sees.
  */
-function isConfirmedPaddleSubscription(subscription: SubscriptionRow): boolean {
+function isConfirmedPolarSubscription(subscription: SubscriptionRow): boolean {
   const status = (subscription.status ?? '').toLowerCase();
   return (
-    Boolean(subscription.paddle_subscription_id) &&
-    (status === 'active' || status === 'trialing') &&
+    Boolean(subscription.polar_subscription_id) &&
+    status === 'active' &&
     deriveEntitlement(subscription) === 'pro'
   );
 }

@@ -29,11 +29,11 @@
 //   500 server misconfiguration or deletion failure
 //
 // Important: this deletes the Supabase account and app rows only. It does NOT
-// cancel an active Paddle subscription, so cancel billing in Paddle first or
-// separately.
+// cancel an active Polar subscription, so cancel billing in the Polar customer
+// portal first or separately.
 // ============================================================================
 
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "@supabase/supabase-js";
 
 type JsonRecord = Record<string, unknown>;
 

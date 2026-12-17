@@ -187,7 +187,7 @@ export function LandingPage({
   const currentPreview =
     PREVIEW_TABS.find((t) => t.id === activePreviewTab) ?? PREVIEW_TABS[0];
 
-  // Paddle verification requires /pricing to open on the pricing section.
+  // The review/pricing path /pricing should open on the pricing section.
   // Also handle in-app hash changes to #pricing without a full page reload.
   useEffect(() => {
     let rafId: number | null = null;

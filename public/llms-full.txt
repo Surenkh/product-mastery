@@ -1,6 +1,6 @@
 # Product Mastery - Full Content Catalog
 
-> Clean Markdown abstracts for AI agents and LLM search engines. Every live Product Course lesson and all 30 AI Knowledge Hub courses are listed with their canonical URLs. Published 2026-12-16.
+> Clean Markdown abstracts for AI agents and LLM search engines. Every live Product Course lesson and all 30 AI Knowledge Hub courses are listed with their canonical URLs. Published 2026-12-17.
 
 Canonical site: https://productmastery.app/
 Concise index: https://productmastery.app/llms.txt

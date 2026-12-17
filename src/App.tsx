@@ -99,11 +99,10 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { SyncErrorBanner } from './components/SyncErrorBanner';
 import { FoundingBetaBanner } from './components/FoundingBetaBanner';
 import {
-  getPaddlePriceDetails,
-  getPaddlePurchasePriceDetails,
-  isPaddleCheckoutConfigured,
-  startPaddleCheckout,
-} from './lib/paddle';
+  getPolarPriceDetails,
+  isBillingEnabled,
+  startPolarCheckout,
+} from './lib/polar';
 import { getAttributionParams } from './lib/attribution';
 import { TopbarGamificationHud, type XpBurstState } from './components/TopbarGamificationHud';
 import { UserAvatar } from './components/UserAvatar';
@@ -403,7 +402,7 @@ export function App() {
   );
   const [checkoutConfirmOpen, setCheckoutConfirmOpen] = useState<boolean>(() => {
     try {
-      return new URLSearchParams(window.location.search).get('upgrade') === 'success';
+      return new URLSearchParams(window.location.search).get('checkout') === 'success';
     } catch {
       return false;
     }
@@ -717,7 +716,7 @@ export function App() {
 
   // A trialing entitlement with an explicit end date (including the Founding
   // Beta pass) should expire even if the tab stays open past the cutoff date.
-  // Refetch the current subscription first so a real Paddle trial that converted
+  // Refetch the current subscription first so a real Polar trial that converted
   // to active during the open session is not incorrectly downgraded. Long
   // delays are chained because browsers cap a single setTimeout.
   useEffect(() => {
@@ -1298,24 +1297,20 @@ export function App() {
   const handleStartCheckout = useCallback(
     async (cycle: BillingCycle) => {
       if (!currentUser) return;
-      if (!isPaddleCheckoutConfigured()) return;
-      const result = await startPaddleCheckout({
-        cycle,
-        userId: currentUser.id,
-        email: currentUser.email,
-      });
-      if (result.ok) {
-        if (result.priceId && typeof result.value === 'number') {
-          trackValueEvent('begin_checkout', {
-            billing_cycle: result.billingCycle ?? cycle,
-            price_id: result.priceId,
-            value: result.value,
-            currency: 'USD',
-          });
-        }
-      } else {
-        window.alert(result.error ?? 'Could not open Paddle checkout. Please try again.');
+      if (!isBillingEnabled()) return;
+      const result = await startPolarCheckout(cycle);
+      if (!result.ok || !result.url) {
+        window.alert(result.error ?? 'Could not open Polar checkout. Please try again.');
+        return;
       }
+      const priceDetails = result.priceDetails ?? getPolarPriceDetails(cycle);
+      trackValueEvent('begin_checkout', {
+        billing_cycle: cycle,
+        price_id: priceDetails.priceId,
+        value: priceDetails.value,
+        currency: 'USD',
+      });
+      window.location.assign(result.url);
     },
     [currentUser]
   );
@@ -1334,18 +1329,15 @@ export function App() {
       signedUpAt: user.createdAt,
     });
 
-    const transactionId = subscription.paddle_subscription_id;
+    const transactionId = subscription.polar_subscription_id;
     if (!transactionId) return;
     const cycle: BillingCycle = subscription.billing_cycle === 'yearly' ? 'yearly' : 'monthly';
-    const purchasePrice = getPaddlePurchasePriceDetails(subscription.price_id);
-    const fallbackPrice = getPaddlePriceDetails(cycle);
-    const value = purchasePrice?.value ?? fallbackPrice?.value;
-    if (value === undefined) return;
+    const priceDetails = getPolarPriceDetails(cycle);
 
     void trackPurchaseOnce({
       transaction_id: transactionId,
-      billing_cycle: purchasePrice?.billingCycle ?? cycle,
-      value,
+      billing_cycle: cycle,
+      value: priceDetails.value,
       currency: 'USD',
     });
   }, []);
@@ -1353,6 +1345,8 @@ export function App() {
   const handleCheckoutClose = useCallback(() => {
     setCheckoutConfirmOpen(false);
     const url = new URL(window.location.href);
+    url.searchParams.delete('checkout');
+    url.searchParams.delete('checkout_id');
     url.searchParams.delete('upgrade');
     url.searchParams.delete('cycle');
     window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
@@ -2186,7 +2180,7 @@ export function App() {
               onOpenAuth={(mode, plan, cycle) => navigateAuth(mode, plan, null, null, cycle ?? 'yearly')}
               onOpenAccount={navigateAccount}
               onStartCheckout={
-                isPaddleCheckoutConfigured() ? handleStartCheckout : undefined
+                isBillingEnabled() ? handleStartCheckout : undefined
               }
               isPro={currentUser?.plan === 'bundle'}
               entitlementReady={entitlementReady}
@@ -2614,7 +2608,7 @@ export function App() {
                 onSignIn={(num) =>
                   navigateAuth('signin', undefined, num ? `ai/course/${num}` : 'ai')
                 }
-                onUpgradeToPro={isPaddleCheckoutConfigured() ? handleStartCheckout : undefined}
+                onUpgradeToPro={isBillingEnabled() ? handleStartCheckout : undefined}
               />
             ) : route.view === 'ai-course' && route.aiCourseNumber ? (
               <AICourseView
@@ -2664,7 +2658,7 @@ export function App() {
                 onSignIn={(num) =>
                   navigateAuth('signin', undefined, num ? `ai/course/${num}` : 'ai')
                 }
-                onUpgradeToPro={isPaddleCheckoutConfigured() ? handleStartCheckout : undefined}
+                onUpgradeToPro={isBillingEnabled() ? handleStartCheckout : undefined}
               />
             ) : route.view === 'account' && currentUser ? (
               <AccountView
@@ -2679,7 +2673,7 @@ export function App() {
                 onOpenAllAchievements={() => setAchievementsModalOpen(true)}
                 subscription={subscription}
                 onStartCheckout={
-                  isPaddleCheckoutConfigured() ? handleStartCheckout : undefined
+                  isBillingEnabled() ? handleStartCheckout : undefined
                 }
               />
             ) : route.view === 'lesson' && activeTopic ? (

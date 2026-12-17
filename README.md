@@ -101,23 +101,25 @@ Production runs on **Cloudflare Workers Static Assets**:
 - Worker config: `wrangler.jsonc` (assets directory `./dist`, SPA fallback)
 - Node version: 22+
 - Domain: `productmastery.app` (Cloudflare-managed DNS/SSL)
-- Dedicated public pricing URL for Paddle verification:
+- Dedicated public pricing URL for billing/storefront review:
   `https://productmastery.app/pricing` (also available at `/#pricing`). Both open the landing
   page scrolled to the Pricing section.
 - Supabase env vars: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
-- Optional build-time config: `VITE_PADDLE_CLIENT_TOKEN`, `VITE_PADDLE_ENV`, and the four
-  `VITE_PADDLE_PRICE_*` IDs described below. Checkout buttons stay hidden until these are set.
+- Billing UI gate: `VITE_BILLING_ENABLED=true` shows the Pro checkout CTAs. Leave it unset or
+  `false` in production until Polar approves the organization; set it to `true` locally to test
+  with Polar Sandbox. Polar product IDs, API token and webhook secret are server-side Supabase
+  secrets only (see [`supabase/README.md`](supabase/README.md)).
 - Google OAuth is shown by default after enabling the provider in Supabase Auth. Set
   `VITE_ENABLE_GOOGLE_AUTH=false` to hide it.
 
 Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `/privacy.html`, `/refund.html`, `/contact.html`). Do not use GitHub Pages for the commercial site.
 
-## Supabase Auth setup (required before Paddle review)
+## Supabase Auth and Polar billing setup
 
 - Project URL and publishable key are read from `VITE_SUPABASE_URL` and
   `VITE_SUPABASE_PUBLISHABLE_KEY`; the current project values are safe client defaults in
   `src/lib/supabase.ts`.
-- Supabase email confirmation is temporarily disabled for Paddle review; re-enable it (with a
+- Supabase email confirmation is temporarily disabled for billing/storefront review; re-enable it (with a
   custom SMTP provider) before public paid launch. Supabase's default SMTP is limited to about two
   messages per hour.
 - The forgot/reset-password flow is wired in the app and now sends recovery links to
@@ -138,32 +140,43 @@ Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `
   [`supabase/analytics_queries.sql`](supabase/analytics_queries.sql).
 - Run [`supabase/migrations/004_founding_beta_access.sql`](supabase/migrations/004_founding_beta_access.sql) for the
   server-side Founding Beta full-access pass. New signups receive a `trialing` / `beta_pass` row through
-  15 Jan 2027; existing non-Paddle accounts are backfilled, and real Paddle subscription rows are never overwritten.
+  15 Jan 2027; existing non-subscription accounts are backfilled, and real Polar or legacy Paddle
+  subscription rows are never overwritten.
+- Run [`supabase/migrations/005_polar_billing.sql`](supabase/migrations/005_polar_billing.sql) for the
+  additive Polar fields (`billing_provider`, `polar_customer_id`, `polar_subscription_id`,
+  `polar_product_id`), the `billing_webhook_events` idempotency ledger, and the strengthened
+  Founding Beta guard.
 - Guest progress is merged monotonically into the account on signup/login. Progress is debounced
   to Supabase and flushed on page hide; a visible banner offers Retry if sync fails. Pro
   entitlement is derived only from `subscriptions` (active, trialing through `current_period_end`,
   or canceled within the paid period), never from localStorage.
-- Paddle checkout is wired behind env placeholders. Map the four Paddle Price IDs as:
-  `VITE_PADDLE_PRICE_MONTHLY_LAUNCH`, `VITE_PADDLE_PRICE_MONTHLY_LIST`,
-  `VITE_PADDLE_PRICE_YEARLY_LAUNCH`, `VITE_PADDLE_PRICE_YEARLY_LIST`. The launch prices are used
-  through the campaign window; list prices apply afterward. `VITE_PADDLE_ENV` can be `sandbox` or
-  `production` (a `live_` token also implies production).
-- Deploy `supabase/functions/delete-account` and `supabase/functions/paddle-webhook` after linking
-  the Supabase CLI; the webhook must be deployed with `--no-verify-jwt` and configured with the
-  `PADDLE_WEBHOOK_SECRET` secret. See [`supabase/README.md`](supabase/README.md) for SQL,
-  deployment, webhook event, and custom-data (`user_id`) instructions. Redeploy `paddle-webhook`
-  after applying migration 003 so confirmed activations write `purchase_confirmed` into
-  `product_events`.
-- Deploy `supabase/functions/paddle-subscription-links` and set the server-side `PADDLE_API_KEY`
-  secret for fresh Paddle management/cancel links. Paddle's current webhook payloads omit
-  `management_urls`; the Account page calls this function on demand for active Pro users.
+- Polar checkout is server-driven. `polar-checkout` verifies the Supabase user JWT, maps
+  `billingCycle` to `POLAR_PRODUCT_MONTHLY_LAUNCH` / `POLAR_PRODUCT_YEARLY_LAUNCH` (with
+  `POLAR_PRODUCT_MONTHLY_LIST` after 2027-01-15 and `POLAR_PRODUCT_YEARLY_LIST` after 2027-01-31
+  as fallbacks), and creates the Polar Checkout Session with `external_customer_id = user.id`,
+  `customer_email`, `metadata.user_id` and the `?checkout=success` return URL. The browser only
+  receives `{ url }`.
+- After returning from Polar checkout, `CheckoutConfirmation` polls `public.subscriptions` until
+  the webhook has written a real `polar_subscription_id` with `active` status, then fires the
+  deduped `purchase` event and unlocks Pro immediately.
+- Deploy `supabase/functions/polar-checkout`, `supabase/functions/polar-webhook --no-verify-jwt`,
+  `supabase/functions/polar-customer-portal` and `supabase/functions/delete-account` after linking
+  the Supabase CLI, and set the `POLAR_ACCESS_TOKEN`, `POLAR_API_ENV`, `POLAR_WEBHOOK_SECRET` and
+  `POLAR_PRODUCT_*` secrets. See [`supabase/README.md`](supabase/README.md) for the exact
+  commands, SQL, webhook events, and user-linking details.
+- Active Polar subscribers get a one-click **Manage Subscription** button on the Account page,
+  backed by `polar-customer-portal` (Polar customer session -> customer portal for cancellation,
+  card updates and invoices). Founding Beta users (`beta_pass` without a `polar_subscription_id`)
+  keep the Founding Beta badge and no portal links.
 - GA4 is consent-gated and uses the opaque Supabase UUID as GA4 `user_id` only when signed in.
   Value events route through `trackValueEvent` in `src/lib/analytics.ts`: `sign_up`, `login`,
   `onboarding_goal_selected`, `lesson_start`, `quiz_attempt`, `quiz_pass`, `ai_course_start`,
   `ai_course_complete`, `arena_session_complete`, `mastery_achieved`, `first_value_achieved`,
   `paywall_view`, `begin_checkout`, `purchase`, and `manage_subscription_click`. Signed-in events
-  also log to `public.product_events`; `paddle-webhook` writes the authoritative
+  also log to `public.product_events`; `polar-webhook` writes the authoritative
   `purchase_confirmed` row. No email, display name, or payment details are sent.
+
+Legal pages in `public/` (Terms, Privacy, Refund, Contact) name **Polar (Polar Software, Inc., polar.sh)** as Merchant of Record and include `support@polar.sh` for Polar order/billing support alongside `support@productmastery.app`.
 
 ---
 

@@ -2,7 +2,7 @@
 
 > Product Mastery is an interactive learning platform for practicing product managers: a 7-pillar Product Management course, a 30-course visual AI Knowledge Hub with 150 quiz questions across 5 tracks, and a 131-drill Product Quiz Arena.
 
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 Canonical site: https://productmastery.app/
 Sitemap: https://productmastery.app/sitemap.xml
 Full Markdown catalog (all 10 live lessons + 30 AI course abstracts): https://productmastery.app/llms-full.txt
