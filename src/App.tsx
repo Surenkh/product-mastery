@@ -109,6 +109,7 @@ import { UserAvatar } from './components/UserAvatar';
 import { isFoundingBetaPass } from './lib/foundingBeta';
 import type { LessonTabId } from './components/LessonView';
 import {
+  flushPendingGaEvents,
   hasAnalyticsConsent,
   setAnalyticsIdentity,
   subscribeAnalyticsConsent,
@@ -329,6 +330,7 @@ function loadInitialTheme(): ThemeMode {
 export function App() {
   const [route, setRoute] = useState<RouteState>(() => parseHashRoute());
   const lastTrackedPageRef = useRef<string | null>(null);
+  const initialPageViewCheckedRef = useRef(false);
   const [theme, setTheme] = useState<ThemeMode>(() => loadInitialTheme());
   const [soundEnabled, setSoundEnabledState] = useState<boolean>(() => getSoundEnabled());
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -630,6 +632,10 @@ export function App() {
   useEffect(() => subscribePasswordRecovery(setPasswordRecovery), []);
 
   useEffect(() => subscribeAnalyticsConsent(setAnalyticsConsent), []);
+
+  useEffect(() => {
+    if (analyticsConsent) flushPendingGaEvents();
+  }, [analyticsConsent]);
 
   // Keep the analytics identity in sync with the server-derived plan. The
   // analyticsConsent dependency re-applies the opaque GA4 User-ID when a learner
@@ -1055,6 +1061,19 @@ export function App() {
     }
     const path = getAnalyticsRoutePath(route);
     const routeKey = `${path}|${route.view}`;
+    if (!initialPageViewCheckedRef.current) {
+      initialPageViewCheckedRef.current = true;
+      // Enhanced Measurement sends a page_view when gtag loads for this
+      // document. A hard load / refresh of an app route is already covered by
+      // that hit; only routes reached after load need a manual SPA page_view.
+      const autoCoveredUrl = (
+        window as Window & { __pmAutoPageViewUrl?: string }
+      ).__pmAutoPageViewUrl;
+      if (autoCoveredUrl === window.location.href) {
+        lastTrackedPageRef.current = routeKey;
+        return;
+      }
+    }
     // Tab switches update both the hash and local route state. De-duplicate
     // those consecutive identical route states so one navigation is one page_view.
     if (lastTrackedPageRef.current === routeKey) return;

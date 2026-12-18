@@ -163,6 +163,9 @@
         // Route-aware SPA page views are sent by src/lib/analytics.ts only
         // after consent, so disable the automatic initial page view here.
         gtag('config', 'G-SRJ6PRJ5EE', { send_page_view: false });
+        // Remember which URL the document-load page_view already covers so
+        // App.tsx does not send a second page_view for a cold app route.
+        window.__pmAutoPageViewUrl = window.location.href;
       };
     </script>
     <style>

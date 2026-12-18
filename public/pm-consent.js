@@ -29,6 +29,7 @@
       document.head.appendChild(script);
       window.gtag('js', new Date());
       window.gtag('config', MEASUREMENT_ID, { send_page_view: false });
+      window.__pmAutoPageViewUrl = window.location.href;
     };
   }
 

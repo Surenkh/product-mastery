@@ -132,6 +132,8 @@ interface GtagWindow extends Window {
 
 const PURCHASE_ONCE_STORAGE_PREFIX = 'pm_purchase_once_';
 const FIRST_VALUE_ONCE_STORAGE_PREFIX = 'pm_first_value_once_';
+const PENDING_GA_EVENTS_KEY = 'pm_ga_pending_events_v1';
+const MAX_PENDING_GA_EVENTS = 40;
 const purchaseInFlight = new Set<string>();
 const firstValueInFlight = new Set<string>();
 
@@ -222,6 +224,68 @@ function trackGaEvent(name: string, props: Record<string, string | number | bool
   gtag('event', name, props);
 }
 
+type PendingGaEvent = {
+  name: string;
+  props: Record<string, string | number | boolean>;
+};
+
+function readPendingGaEvents(): PendingGaEvent[] {
+  try {
+    const raw = window.localStorage.getItem(PENDING_GA_EVENTS_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (item): item is PendingGaEvent =>
+        Boolean(item) &&
+        typeof item === 'object' &&
+        typeof (item as PendingGaEvent).name === 'string' &&
+        typeof (item as PendingGaEvent).props === 'object'
+    );
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Value events that happen before consent is granted stay local until the
+ * visitor opts in (or declines). They are never sent to Google while consent
+ * is denied. After "Accept analytics" the queued events are replayed once so a
+ * later consent choice can still attribute the sign-up / first action that
+ * brought the visitor into the product.
+ */
+function queuePendingGaEvent(
+  name: string,
+  props: Record<string, string | number | boolean>
+): void {
+  try {
+    const pending = readPendingGaEvents();
+    pending.push({ name, props });
+    window.localStorage.setItem(
+      PENDING_GA_EVENTS_KEY,
+      JSON.stringify(pending.slice(-MAX_PENDING_GA_EVENTS))
+    );
+  } catch {
+    // Storage can be unavailable (private mode, quota); analytics is optional.
+  }
+}
+
+export function flushPendingGaEvents(): void {
+  if (!hasAnalyticsConsent()) return;
+  const gtag = getGtag();
+  if (!gtag) return;
+  const pending = readPendingGaEvents();
+  if (pending.length === 0) return;
+  try {
+    window.localStorage.removeItem(PENDING_GA_EVENTS_KEY);
+  } catch {
+    return;
+  }
+  for (const item of pending) {
+    gtag('event', item.name, item.props);
+  }
+}
+
 async function insertProductEvent(
   identity: AnalyticsIdentity,
   eventName: string,
@@ -297,7 +361,11 @@ function emitValueEvent<K extends ValueEventName>(
     eventProps.user_plan = identity.userPlan;
   }
 
-  trackGaEvent(name, eventProps);
+  if (hasAnalyticsConsent()) {
+    trackGaEvent(name, eventProps);
+  } else {
+    queuePendingGaEvent(name, eventProps);
+  }
   if (identity) {
     void insertProductEvent(identity, name, eventProps, identity.userPlan);
   }

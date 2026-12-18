@@ -181,6 +181,13 @@ Legal pages in `public/` are copied into `dist/` automatically (`/terms.html`, `
   set as a GA4 user property. Generated SEO pages use the shared consent-gated loader in
   `public/pm-consent.js`; the tracked product flows live in GA4 Explore as five saved funnel
   explorations (`01 Signup to First Value` through `05 Quiz Arena Mastery`).
+  **Reading the numbers:** GA4 is deliberately not a copy of Supabase auth. It only receives events
+  from visitors who choose **Accept analytics**; signed-out previews have no Supabase row and
+  non-consenting or ad-blocked browsers never send Google hits. Realtime shows accepted hits within
+  minutes, while standard reports/discovery can lag up to 24–48 hours (and their default range ends
+  yesterday). Value events that occur before a visitor decides are kept locally and replayed once
+  after acceptance, never while consent is denied. A hard load of an app route is counted once by
+  Enhanced Measurement; `trackPageView` sends only later SPA route changes.
 
 Legal pages in `public/` (Terms, Privacy, Refund, Contact) name **Polar (Polar Software, Inc., polar.sh)** as Merchant of Record and include `support@polar.sh` for Polar order/billing support alongside `support@productmastery.app`.
 
