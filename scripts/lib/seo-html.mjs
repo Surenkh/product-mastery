@@ -4,6 +4,14 @@ export const SITE_DESCRIPTION =
   'Master modern Product Management & AI skills in 5 minutes a day. Interactive PM course, 30 visual AI courses, and 131 scenario drills. Start free.';
 export const DEFAULT_LAST_MOD =
   process.env.SEO_LAST_MOD || new Date().toISOString().slice(0, 10);
+export const DEFAULT_SAME_AS = [
+  'https://www.linkedin.com/company/productmastery-app/',
+  'https://www.indiehackers.com/product/product-mastery',
+  'https://x.com/ProductMastery_',
+  'https://www.crunchbase.com/organization/product-mastery',
+];
+export const DEFAULT_OG_IMAGE_ALT =
+  'Product Mastery: interactive Product Management and AI courses';
 
 const FAVICON_LINKS = `
     <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -16,7 +24,7 @@ const FONT_LINKS = `
     <link rel="preload" href="/fonts/boogaloo-latin-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/nunito-latin-500-800.woff2" as="font" type="font/woff2" crossorigin />`;
 
-const SAME_AS = (process.env.SEO_SAME_AS || '')
+const SAME_AS = (process.env.SEO_SAME_AS || DEFAULT_SAME_AS.join(','))
   .split(',')
   .map((value) => value.trim())
   .filter((value) => /^https:\/\//i.test(value));
@@ -161,6 +169,17 @@ export function jsonForScript(value) {
     .replace(/\u2029/g, '\\u2029');
 }
 
+export function imageObject({ imagePath, alt, width = 1200, height = 630 }) {
+  return {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}${imagePath}`,
+    width,
+    height,
+    encodingFormat: /\.webp$/i.test(imagePath) ? 'image/webp' : 'image/png',
+    caption: alt,
+  };
+}
+
 export function organizationNode() {
   return {
     '@type': 'EducationalOrganization',
@@ -191,13 +210,14 @@ export function websiteNode() {
   };
 }
 
-export function webPageNode({ name, description, url }) {
+export function webPageNode({ name, description, url, image }) {
   return {
     '@type': 'WebPage',
     '@id': `${url}#webpage`,
     name,
     description,
     url,
+    image,
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': `${SITE_URL}/#organization` },
     inLanguage: 'en',
@@ -337,15 +357,18 @@ export function renderPage({
   canonicalPath,
   ogType = 'website',
   ogImagePath = '/og-image.png',
+  imageAlt = DEFAULT_OG_IMAGE_ALT,
+  schemaImagePath = ogImagePath,
   currentNav = '',
   jsonLdNodes,
   body,
 }) {
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+  const pageImage = imageObject({ imagePath: schemaImagePath, alt: imageAlt });
   const allJsonLdNodes = [
     organizationNode(),
     websiteNode(),
-    webPageNode({ name: title, description, url: canonicalUrl }),
+    webPageNode({ name: title, description, url: canonicalUrl, image: pageImage }),
     ...jsonLdNodes,
   ];
   const jsonLd = renderJsonLd(allJsonLdNodes);
@@ -370,7 +393,7 @@ ${FAVICON_LINKS}
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Product Mastery — interactive Product Management and AI courses" />
+    <meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="${escapeHtml(canonicalUrl)}" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />

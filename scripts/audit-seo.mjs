@@ -23,6 +23,18 @@ const HUB_FILES = [
   'ai-hub/index.html',
   'quiz-arena/index.html',
 ];
+const VERIFIED_PROFILE_URLS = [
+  'https://www.linkedin.com/company/productmastery-app/',
+  'https://www.indiehackers.com/product/product-mastery',
+  'https://x.com/ProductMastery_',
+  'https://www.crunchbase.com/organization/product-mastery',
+];
+const REQUIRED_RASTER_PREVIEWS = new Map([
+  ['index.html', '/og-image.webp'],
+  ['product-course/index.html', '/og-product-course.webp'],
+  ['ai-hub/index.html', '/og-ai-hub.webp'],
+  ['quiz-arena/index.html', '/og-quiz-arena.webp'],
+]);
 
 const NAMED_ENTITIES = {
   amp: '&',
@@ -344,6 +356,14 @@ async function main() {
           }
           if (!Array.isArray(organization.sameAs)) {
             fail(`${filePath}: EducationalOrganization JSON-LD must expose a sameAs array.`);
+          } else {
+            for (const profileUrl of VERIFIED_PROFILE_URLS) {
+              if (!organization.sameAs.includes(profileUrl)) {
+                fail(
+                  `${filePath}: EducationalOrganization sameAs is missing the verified profile ${profileUrl}.`
+                );
+              }
+            }
           }
         }
         for (const node of nodes.filter((candidate) => candidate['@type'] === 'Course')) {
@@ -356,6 +376,74 @@ async function main() {
             !offers.some((offer) => String(offer.price) === '8.99' && offer.priceCurrency === 'USD')
           ) {
             fail(`${filePath}: Course "${courseId}" is missing a valid USD Pro offer.`);
+          }
+        }
+        if (!nodes.some((node) => node['@type'] === 'WebPage')) {
+          fail(`${filePath}: JSON-LD is missing WebPage.`);
+        }
+        for (const node of nodes.filter((candidate) =>
+          ['WebPage', 'Course', 'LearningResource'].includes(candidate['@type'])
+        )) {
+          const nodeLabel = `${node['@type']} "${node['@id'] ?? node.name ?? '(unnamed)'}"`;
+          const image = node.image;
+          if (!image || image['@type'] !== 'ImageObject' || typeof image.url !== 'string') {
+            fail(`${filePath}: ${nodeLabel} JSON-LD is missing an ImageObject image.`);
+            continue;
+          }
+          try {
+            const parsedImage = new URL(image.url);
+            if (parsedImage.origin !== SITE_URL) {
+              fail(`${filePath}: ${nodeLabel} image must use the ${SITE_URL} origin.`);
+            } else if (!distFiles.has(parsedImage.pathname.slice(1))) {
+              fail(
+                `${filePath}: ${nodeLabel} image points to a missing file (${image.url}).`
+              );
+            }
+          } catch {
+            fail(`${filePath}: ${nodeLabel} image is not a valid absolute URL (${image.url}).`);
+          }
+          if (Number(image.width) !== 1200 || Number(image.height) !== 630) {
+            fail(`${filePath}: ${nodeLabel} image must declare width 1200 and height 630.`);
+          }
+          if (
+            typeof image.caption !== 'string' ||
+            image.caption.trim().split(/\s+/).length < 8
+          ) {
+            fail(`${filePath}: ${nodeLabel} image is missing a descriptive caption.`);
+          } else if (image.caption.includes('\u2014')) {
+            fail(`${filePath}: ${nodeLabel} image caption contains an em dash.`);
+          }
+        }
+      }
+
+      const requiredPreviewPath = REQUIRED_RASTER_PREVIEWS.get(filePath);
+      if (requiredPreviewPath) {
+        if (!distFiles.has(requiredPreviewPath.slice(1))) {
+          fail(`${filePath}: raster preview is missing at ${requiredPreviewPath}.`);
+        }
+        const previewImages = getTags(source, 'img')
+          .map(parseAttributes)
+          .filter((attributes) => attributes.src === requiredPreviewPath);
+        if (previewImages.length !== 1) {
+          fail(
+            `${filePath}: expected exactly one crawlable <img> for ${requiredPreviewPath}, found ${previewImages.length}.`
+          );
+        } else {
+          const [previewImage] = previewImages;
+          if (previewImage.width !== '1200' || previewImage.height !== '630') {
+            fail(`${filePath}: raster preview must declare width="1200" and height="630".`);
+          }
+          if (previewImage.loading !== 'lazy') {
+            fail(`${filePath}: raster preview must use loading="lazy".`);
+          }
+          if (previewImage.decoding !== 'async') {
+            fail(`${filePath}: raster preview must use decoding="async".`);
+          }
+          const altWords = (previewImage.alt ?? '').trim().split(/\s+/).filter(Boolean).length;
+          if (altWords < 8) {
+            fail(`${filePath}: raster preview needs a descriptive, keyword-rich alt text.`);
+          } else if ((previewImage.alt ?? '').includes('\u2014')) {
+            fail(`${filePath}: raster preview alt text contains an em dash.`);
           }
         }
       }

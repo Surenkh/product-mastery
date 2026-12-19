@@ -902,6 +902,30 @@
   }
 }
 
+/* Branded raster previews for Google Images and Search thumbnails. */
+.seo-card-preview {
+  margin: 0 0 clamp(24px, 4vw, 42px);
+}
+
+.seo-card-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  border: 2px solid var(--ink-border);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 4px 4px 0 rgba(24, 29, 24, 0.12);
+}
+
+.seo-card-preview figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 /* Inline notebook diagrams used as image-search / AI-citation assets. */
 .seo-figure {
   margin: 0 0 clamp(24px, 4vw, 42px);

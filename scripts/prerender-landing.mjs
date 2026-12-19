@@ -4,11 +4,12 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
+import { DEFAULT_SAME_AS } from './lib/seo-html.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INDEX_PATH = path.join(ROOT, 'dist', 'index.html');
 const ROOT_MARKER = '<div id="root"></div>';
-const SAME_AS = (process.env.SEO_SAME_AS || '')
+const SAME_AS = (process.env.SEO_SAME_AS || DEFAULT_SAME_AS.join(','))
   .split(',')
   .map((value) => value.trim())
   .filter((value) => /^https:\/\//i.test(value));

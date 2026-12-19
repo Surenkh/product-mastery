@@ -11,6 +11,7 @@ import {
   fitMetaDescription,
   buildBreadcrumbList,
   buildFaqPage,
+  imageObject,
   renderPage,
   renderBreadcrumbs,
   renderFaqSection,
@@ -20,6 +21,36 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST_DIR = path.join(ROOT, 'dist');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const esc = escapeHtml;
+
+// Branded card previews are also the WebP images exposed in WebPage and Course
+// JSON-LD. Keep one copy source so the alt text, figcaption, and schema agree.
+const PREVIEW_IMAGES = {
+  productCourse: {
+    path: '/og-product-course.webp',
+    alt: 'Product Management 7-pillar course overview: live lessons, 59 worked examples, and an outcome-driven curriculum for product managers',
+    caption:
+      'The Product Management course path connects seven pillars, with live lessons and worked examples available to study today.',
+  },
+  aiHub: {
+    path: '/og-ai-hub.webp',
+    alt: 'AI for Product Managers overview: 30 visual AI courses across 5 tracks covering ML foundations, RAG, MCP, agent teams, and enterprise AI',
+    caption:
+      'The AI Knowledge Hub maps 30 visual AI courses into five tracks, from ML foundations and RAG to MCP and multi-agent systems.',
+  },
+  quizArena: {
+    path: '/og-quiz-arena.webp',
+    alt: 'Product Quiz Arena overview: 131 scenario-based Product Management drills with four options, detailed explanations, and free guest practice',
+    caption:
+      'Practice Product Management judgment with 131 scenario-based Quiz Arena drills, each with an explanation for every answer option.',
+  },
+};
+
+function renderPreviewFigure(preview) {
+  return `<figure class="seo-card-preview">
+        <img src="${preview.path}" alt="${esc(preview.alt)}" width="1200" height="630" loading="lazy" decoding="async" />
+        <figcaption>${esc(preview.caption)}</figcaption>
+      </figure>`;
+}
 
 const AI_TRACK_MODULES = [
   ['/src/data/aiTracks/track1.ts', 'TRACK_1_COURSES'],
@@ -683,6 +714,7 @@ function buildProductHub({
         </header>
 
         ${renderProductCourseFigure(pillars, livePillars)}
+        ${renderPreviewFigure(PREVIEW_IMAGES.productCourse)}
 
         <section class="seo-section" aria-labelledby="syllabus-heading">
           <div class="seo-section-head">
@@ -725,6 +757,10 @@ function buildProductHub({
     name: 'Product Mastery — 7-Pillar Product Management Course',
     description,
     url: canonicalUrl,
+    image: imageObject({
+      imagePath: PREVIEW_IMAGES.productCourse.path,
+      alt: PREVIEW_IMAGES.productCourse.alt,
+    }),
     provider: { '@id': `${SITE_URL}/#organization` },
     inLanguage: 'en',
     educationalLevel: 'Aspiring to Principal Product Manager',
@@ -773,6 +809,8 @@ function buildProductHub({
       description,
       canonicalPath: pathName,
       ogImagePath: '/og-product-course.png',
+      imageAlt: PREVIEW_IMAGES.productCourse.alt,
+      schemaImagePath: PREVIEW_IMAGES.productCourse.path,
       currentNav: 'course',
       jsonLdNodes: [
         buildBreadcrumbList(
@@ -887,6 +925,7 @@ function buildAiHub({ tracks, aiEntries, bundleTier, formatCents }) {
         </header>
 
         ${renderAiHubFigure(tracks)}
+        ${renderPreviewFigure(PREVIEW_IMAGES.aiHub)}
 
         <section class="seo-section" aria-labelledby="ai-directory-heading">
           <div class="seo-section-head">
@@ -927,6 +966,10 @@ function buildAiHub({ tracks, aiEntries, bundleTier, formatCents }) {
     name: 'AI Knowledge Hub — 30 Visual AI Courses for Product Managers',
     description,
     url: canonicalUrl,
+    image: imageObject({
+      imagePath: PREVIEW_IMAGES.aiHub.path,
+      alt: PREVIEW_IMAGES.aiHub.alt,
+    }),
     provider: { '@id': `${SITE_URL}/#organization` },
     inLanguage: 'en',
     educationalLevel: 'Product Managers, AI Builders, and Technical Leaders',
@@ -979,6 +1022,8 @@ function buildAiHub({ tracks, aiEntries, bundleTier, formatCents }) {
       description,
       canonicalPath: pathName,
       ogImagePath: '/og-ai-hub.png',
+      imageAlt: PREVIEW_IMAGES.aiHub.alt,
+      schemaImagePath: PREVIEW_IMAGES.aiHub.path,
       currentNav: 'ai',
       jsonLdNodes: [
         buildBreadcrumbList(
@@ -1088,6 +1133,7 @@ function buildQuizHub({ livePillars, starterDrills, arenaDrillCount }) {
         </header>
 
         ${renderQuizArenaFigure()}
+        ${renderPreviewFigure(PREVIEW_IMAGES.quizArena)}
 
         <section class="seo-section" aria-labelledby="sample-drill-heading">
           <div class="seo-section-head">
@@ -1141,6 +1187,10 @@ function buildQuizHub({ livePillars, starterDrills, arenaDrillCount }) {
     name: 'Product Quiz Arena — 131 Product Management Scenario Drills',
     description,
     url: canonicalUrl,
+    image: imageObject({
+      imagePath: PREVIEW_IMAGES.quizArena.path,
+      alt: PREVIEW_IMAGES.quizArena.alt,
+    }),
     learningResourceType: 'Quiz',
     educationalLevel: 'Product Managers',
     teaches: livePillars.map((pillar) => pillar.title),
@@ -1158,6 +1208,8 @@ function buildQuizHub({ livePillars, starterDrills, arenaDrillCount }) {
       description,
       canonicalPath: pathName,
       ogImagePath: '/og-quiz-arena.png',
+      imageAlt: PREVIEW_IMAGES.quizArena.alt,
+      schemaImagePath: PREVIEW_IMAGES.quizArena.path,
       currentNav: 'arena',
       jsonLdNodes: [
         buildBreadcrumbList(
@@ -1307,6 +1359,10 @@ function buildLessonEntry({ topic, lesson, pillar, index, entries }) {
     name: topic.title,
     description,
     url: canonicalUrl,
+    image: imageObject({
+      imagePath: PREVIEW_IMAGES.productCourse.path,
+      alt: PREVIEW_IMAGES.productCourse.alt,
+    }),
     learningResourceType: 'Lesson',
     educationalLevel: 'Product Managers',
     teaches: lesson.hook.outcomes,
@@ -1320,6 +1376,10 @@ function buildLessonEntry({ topic, lesson, pillar, index, entries }) {
       '@id': `${SITE_URL}/product-course/#course`,
       name: 'Product Mastery Product Course',
       url: `${SITE_URL}/product-course/`,
+      image: imageObject({
+        imagePath: PREVIEW_IMAGES.productCourse.path,
+        alt: PREVIEW_IMAGES.productCourse.alt,
+      }),
     },
   };
 
@@ -1492,6 +1552,10 @@ function buildAiCourseEntry({ meta, content, track, siblings, bundleTier }) {
     name: meta.title,
     description: directAnswer,
     url: canonicalUrl,
+    image: imageObject({
+      imagePath: PREVIEW_IMAGES.aiHub.path,
+      alt: PREVIEW_IMAGES.aiHub.alt,
+    }),
     courseCode: `AI-${number}`,
     provider: { '@id': `${SITE_URL}/#organization` },
     inLanguage: 'en',
@@ -1528,6 +1592,10 @@ function buildAiCourseEntry({ meta, content, track, siblings, bundleTier }) {
       '@id': `${SITE_URL}/ai-hub/#course`,
       name: 'AI Knowledge Hub',
       url: `${SITE_URL}/ai-hub/`,
+      image: imageObject({
+        imagePath: PREVIEW_IMAGES.aiHub.path,
+        alt: PREVIEW_IMAGES.aiHub.alt,
+      }),
     },
     hasCourseInstance: {
       '@type': 'CourseInstance',

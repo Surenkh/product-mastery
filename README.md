@@ -42,6 +42,7 @@
 - **Interactive Notebook Visuals:** 6 reusable interactive diagram engines (Nested Hierarchy, Comparison Matrix, Flow Pipeline, Quadrant Grid, Hub-and-Spoke, Layered Stack) with dynamic color-matched inspector panels and `<dialog>` fullscreen zoom.
 - **Code-Split Performance:** Track-by-track lazy loading (`track1`–`track5`), per-topic lesson bundles, lightweight answer-key manifests (`arenaManifest.ts`, `capstoneManifest.ts`), and automated quality audits (`scripts/audit_main_course.py`, `scripts/audit_quiz_arena.py`, `scripts/audit_ai_hub.py`).
 - **SEO & Accessibility:** `WebSite`, `EducationalOrganization`, `Course`, and `FAQPage` JSON-LD, canonical/OG/Twitter metadata, a transparent compass favicon suite plus web manifest, semantic landmarks, keyboard navigation, and full Light/Dark theme support.
+- **Brand Entity Graph and Image Previews:** `EducationalOrganization.sameAs` defaults to the verified LinkedIn, Indie Hackers, X, and Crunchbase profiles (`SEO_SAME_AS` can override the list). The home page and the three Hub pages include lazy, responsive 1200×630 WebP card previews in semantic `<figure>` markup, and every generated `WebPage` plus the `Course` and `LearningResource` JSON-LD exposes a matching `ImageObject`.
 
 ---
 

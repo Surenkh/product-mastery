@@ -517,6 +517,21 @@ export function LandingPage({
             </article>
           </div>
 
+          <figure className="landing-raster-preview">
+            <img
+              src="/og-image.webp"
+              alt="Product Mastery overview: interactive Product Management course, 30 visual AI courses, and 131 scenario drills for product managers"
+              width={1200}
+              height={630}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              One learning workspace for Product Management foundations, visual AI courses, and
+              scenario-based product judgment practice.
+            </figcaption>
+          </figure>
+
           <p className="landing-unified-caption">
             All 3 paths feed one unified XP score, Rank ladder, Daily Streak (+2 monthly
             Auto-Shields), and 19 Achievements.
